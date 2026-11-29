@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Foundation Models
 
-**2536 papers total**
+**2539 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [Mask-Pattern Position Augmentation: Training-Free Long-Context Extrapolation for Diffusion LLMs](https://arxiv.org/abs/2611.15029) | Multimodal Foundation Models: Multimodal Large Language Models; Language Foundation Models: Long-Context Models | MPPA enables training-free 2× long-context extrapolation for diffusion LLMs by adapting rotary positions to the evolving mask pattern during denoising. | 9 | 8 |
+| 2026-11-28 | [Hint-Informed Self-Distillation for Reasoning Segmentation](https://arxiv.org/abs/2611.14931) | Multimodal Foundation Models: Multimodal Large Language Models | HISD uses offline target-disambiguation hints to improve reasoning segmentation while producing much shorter reasoning traces. | 7 | 7 |
+| 2026-11-28 | [Probing Transformer Representations Layer by Layer, Module by Module](https://arxiv.org/abs/2611.11531) | Multimodal Foundation Models | Transformer representations are best probed by jointly selecting both layer and module, with simple fixed choices capturing much of the benefit across vision and language models. | 5 | 6 |
 | 2026-11-27 | [Steering Vision-Language Models for Visual-Contextual Privacy in Location Disclosure](https://arxiv.org/abs/2610.27323) | Multimodal Foundation Models: Spatial Intelligence | An inference-time routing and steering method helps vision-language models disclose geolocation only at the level justified by an image’s visual context. | 8 | 8 |
 | 2026-11-27 | [LVMem: Image-Augmented Memory for Long-Horizon Question Answering](https://arxiv.org/abs/2610.27104) | Embodied AI; Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Embodied Memory | LVMem improves long-horizon robotic question answering by linking object-centric memory descriptions to selected images for adaptive visual retrieval. | 7 | 7 |
 | 2026-11-26 | [CASCADE: Constraint-Aware SCAffolded DEcomposition for Logical Anomaly Detection](https://arxiv.org/abs/2611.13820) | Multimodal Foundation Models: Multimodal Large Language Models | CASCADE improves few-shot logical anomaly detection by adapting the visual input to each constraint instead of repeatedly analyzing the same raw image. | 7 | 7 |

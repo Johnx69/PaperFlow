@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**192 papers total**
+**193 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [Mask-Pattern Position Augmentation: Training-Free Long-Context Extrapolation for Diffusion LLMs](https://arxiv.org/abs/2611.15029) | Multimodal Foundation Models: Multimodal Large Language Models; Language Foundation Models: Long-Context Models | MPPA enables training-free 2× long-context extrapolation for diffusion LLMs by adapting rotary positions to the evolving mask pattern during denoising. | 9 | 8 |
 | 2026-11-25 | [Letting Models Manage Their Own Context: Where We Stand](https://arxiv.org/abs/2611.34147) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | Model-driven context management can substantially improve agent accuracy and token efficiency under tight context budgets, especially when inference engines support efficient KV-cache editing. | 7 | 7 |
 | 2026-11-25 | [State Space Attention: Learning Context-Dependent Memory Retention](https://arxiv.org/abs/2611.33625) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | State Space Attention learns which past representations to retain in a bounded memory, enabling long-context reasoning with constant inference memory and performance often close to full attention. | 8 | 8 |
 | 2026-11-24 | [Factorized Context Attention: From Emulated to Native Grid Probing](https://arxiv.org/abs/2611.32423) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | Factorized Context Attention natively reproduces grid probing’s long-context benefits with much lower inference cost in frozen language and vision-language models. | 8 | 8 |

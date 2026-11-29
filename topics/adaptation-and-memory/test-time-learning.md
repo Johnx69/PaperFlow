@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Test-Time Learning
 
-**768 papers total**
+**770 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [Constraint-Aware Test-Time Scoring for LLM and VLM Candidate Selection](https://arxiv.org/abs/2611.33161) | Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | A test-time candidate-selection framework improves LLM/VLM answer safety and correctness mainly by enforcing hard constraints and comparing candidates. | 8 | 7 |
+| 2026-11-28 | [LLM-Enhanced Deep Reinforcement Learning with Human-in-the-Loop Calibration for Real-Time Optimal Power Flow](https://arxiv.org/abs/2611.15003) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | An LLM-guided DRL framework with selective human calibration improves the safety, reliability, and training stability of real-time optimal power flow decisions. | 8 | 7 |
 | 2026-11-25 | [FineDex: Bridging Fine-Grained Human-Object Interaction Generation to Dexterous Humanoid Manipulation](https://arxiv.org/abs/2611.34884) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos; Adaptation and Memory: Test-Time Learning | FineDex generates finger-level human–object interactions from detailed instructions and turns them into executable dexterous robot manipulation strategies. | 8 | 8 |
 | 2026-11-25 | [M$^{2}$AdaptVLA: Multimodal Memory-Augmented Vision-Language-Action Model with Predictive Test-Time Adaptation](https://arxiv.org/abs/2611.34560) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Embodied Memory | M²AdaptVLA combines visual and wrench memory with predictive test-time adaptation to improve robotic manipulation under changing contact dynamics. | 9 | 8 |
 | 2026-11-25 | [vSFT: Learning to Verbally Tune Agents at Test Time](https://arxiv.org/abs/2611.34440) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning | vSFT lets agents improve at test time by turning verbal feedback on failed trajectories into low-rank weight updates. | 9 | 9 |

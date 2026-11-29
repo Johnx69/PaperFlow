@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Navigation
 
-**963 papers total**
+**965 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [Interruption-Aware Recurrent Reinforcement Learning for UAS Navigation Under Temporary Overrides](https://arxiv.org/abs/2610.28121) | Embodied AI: Robot Navigation | Interruption-aware recurrent architectures improve UAS navigation safety after temporary policy overrides by preserving task information and reducing post-interruption failures. | 8 | 7 |
+| 2026-11-28 | [Temporal Difference Learning of Probabilistic Reach-Avoid Value Functions](https://arxiv.org/abs/2610.28106) | Embodied AI: Robot Navigation, Robot Learning and Manipulation | PVF learns probabilistic reach-avoid sets for black-box systems under stochastic disturbances, producing less conservative and more accurate safety estimates than adversarial HJR when disturbances are non-adversarial. | 8 | 8 |
 | 2026-11-27 | [Mechanistic Interpretability for End-to-End Self-Driving](https://arxiv.org/abs/2610.41185) | Embodied AI: Robot Navigation | Sparse Autoencoders make an end-to-end driving planner more interpretable by exposing controllable features linked to route intent, speed, braking, and scene cues. | 8 | 7 |
 | 2026-11-27 | [Enumeration-Guided Training of Neural Hamilton-Jacobi Safety Certificates](https://arxiv.org/abs/2610.27870) | Embodied AI: Robot Navigation | Enumeration-guided counterexamples improve neural Hamilton-Jacobi safety certificates and enable effective deployment-time shielding. | 8 | 8 |
 | 2026-11-26 | [ThinkLocoManip: A Whole-Body Control Agentic Harness for Legged Loco-Manipulation](https://arxiv.org/abs/2610.34370) | Embodied AI: Robot Navigation, Robot Learning and Manipulation | ThinkLocoManip is an interleaved reasoning-and-acting framework that helps legged robots perform and recover from complex long-horizon loco-manipulation tasks. | 9 | 7 |

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**310 papers total**
+**311 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [AIRIS: Benchmarking Social Embodied Intelligence in Egocentric Streaming Videos](https://arxiv.org/abs/2611.34347) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Understanding | AIRIS benchmarks whether embodied agents can make socially appropriate, time-sensitive decisions from streaming egocentric video rather than completed clips. | 8 | 8 |
 | 2026-11-25 | [FineDex: Bridging Fine-Grained Human-Object Interaction Generation to Dexterous Humanoid Manipulation](https://arxiv.org/abs/2611.34884) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos; Adaptation and Memory: Test-Time Learning | FineDex generates finger-level human–object interactions from detailed instructions and turns them into executable dexterous robot manipulation strategies. | 8 | 8 |
 | 2026-11-25 | [Who Is Ego? Scaling Cross-View Camera Wearer Identification and Segmentation beyond Humans](https://arxiv.org/abs/2611.34489) | Embodied AI: Learning from Human Videos; 3D Vision | EgoRay uses cross-view geometry from 3D reconstruction to identify and segment the wearer of an ego camera—including nonhuman carriers—without requiring task-specific training. | 7 | 7 |
 | 2026-11-25 | [Co-World Model for Human-Video-to-Robot Transfer via Co-Constructed Shared Latent Dynamics](https://arxiv.org/abs/2611.34302) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models | CoWM enables zero-shot transfer of skills from a single human video to robots by learning shared object-centric dynamics and grounding them through phase-aware control. | 9 | 9 |

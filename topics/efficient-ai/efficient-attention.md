@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient Attention
 
-**336 papers total**
+**338 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [RecoGEM: A Serving System for Production-Scale Generative Recommendation](https://arxiv.org/abs/2611.12296) | Efficient AI: Efficient Attention | RecoGEM is a production serving system that efficiently supports generative recommendation at large scale by tailoring runtime and execution optimizations to GR workloads. | 6 | 7 |
+| 2026-11-28 | [Geometric state space, memory representation and architectures](https://arxiv.org/abs/2610.29526) | Efficient AI: Efficient Attention; Language Foundation Models: Large Language Models | A geometric framework unifies existing attention mechanisms and guides the design of new architectures by varying memory, query–key pairing, and value representations. | 6 | 8 |
 | 2026-11-25 | [LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE](https://arxiv.org/abs/2611.34912) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | LiveVAE accelerates both streaming video VAE encoding and decoding using causal local-window attention while preserving quality and compatibility with the pretrained latent space. | 6 | 7 |
 | 2026-11-25 | [Do We Really Need an LLM for Weight-Space Programming? A Deterministic Forward-Only Paradigm and Its Capability Boundaries](https://arxiv.org/abs/2611.34612) | Efficient AI: Efficient Attention; Language Foundation Models: Large Language Models | FWSP shows that deterministic forward-only weight editing can replace LLM-based scripting for structured edits while revealing clear capability boundaries. | 7 | 7 |
 | 2026-11-25 | [DuCo: Exploiting Dual Cross-Layer Consistency for Sparse Geometric Attention](https://arxiv.org/abs/2611.34608) | Multimodal Foundation Models: Spatial Intelligence; Efficient AI: Efficient Attention | DuCo is a training-free sparse attention framework that uses cross-layer attention consistency and value redundancy to make long-sequence geometric inference more efficient. | 8 | 7 |

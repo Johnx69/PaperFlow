@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Adaptation and Memory
 
-**1790 papers total**
+**1794 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [Constraint-Aware Test-Time Scoring for LLM and VLM Candidate Selection](https://arxiv.org/abs/2611.33161) | Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | A test-time candidate-selection framework improves LLM/VLM answer safety and correctness mainly by enforcing hard constraints and comparing candidates. | 8 | 7 |
+| 2026-11-28 | [LLM-Enhanced Deep Reinforcement Learning with Human-in-the-Loop Calibration for Real-Time Optimal Power Flow](https://arxiv.org/abs/2611.15003) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | An LLM-guided DRL framework with selective human calibration improves the safety, reliability, and training stability of real-time optimal power flow decisions. | 8 | 7 |
+| 2026-11-28 | [Industrial ReMEmbR: Scaling Spatiotemporal Memory to Robot Fleets](https://arxiv.org/abs/2610.28624) | Adaptation and Memory: Embodied Memory | IndustrialReMEmbR enables robot fleets to share privacy-aware spatiotemporal video memory while avoiding costly caption generation and raw-frame uploads. | 8 | 8 |
+| 2026-11-28 | [EventSync: Event-Driven Memory Updates for History-Dependent Manipulation](https://arxiv.org/abs/2610.27917) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | EventSync improves history-dependent robotic manipulation by updating task memory only when visual and motion evidence confirms subgoal completion. | 9 | 8 |
 | 2026-11-27 | [How Well Do Vision-Language Scene Graphs Serve as Memory for Embodied Question Answering?](https://arxiv.org/abs/2611.34745) | Embodied AI; Adaptation and Memory: Embodied Memory | Vision-language scene graphs retain useful but unreliable memory for embodied QA, so evaluation should measure answerability—not accuracy alone. | 7 | 7 |
 | 2026-11-27 | [FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning](https://arxiv.org/abs/2611.33827) | Efficient AI; Adaptation and Memory: Continual and Online Learning | FEAST improves fair and efficient on-policy learning by protecting sampling opportunities for weaker capabilities while focusing computation on informative prompts. | 5 | 7 |
 | 2026-11-27 | [LVMem: Image-Augmented Memory for Long-Horizon Question Answering](https://arxiv.org/abs/2610.27104) | Embodied AI; Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Embodied Memory | LVMem improves long-horizon robotic question answering by linking object-centric memory descriptions to selected images for adaptive visual retrieval. | 7 | 7 |

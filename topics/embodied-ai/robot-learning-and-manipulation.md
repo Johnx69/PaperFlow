@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Learning and Manipulation
 
-**3034 papers total**
+**3039 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [Hetero-Associative Visuomotor Memory: Soft Recall as a Base for Learned Residuals in Few-Demonstration Imitation](https://arxiv.org/abs/2611.34014) | Embodied AI: Robot Learning and Manipulation | HAVM shows that soft, whole-memory recall provides a stronger base for learned residual correction than nearest-neighbor retrieval, enabling fast and effective few-demonstration imitation. | 9 | 8 |
+| 2026-11-28 | [LLM-Enhanced Deep Reinforcement Learning with Human-in-the-Loop Calibration for Real-Time Optimal Power Flow](https://arxiv.org/abs/2611.15003) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | An LLM-guided DRL framework with selective human calibration improves the safety, reliability, and training stability of real-time optimal power flow decisions. | 8 | 7 |
+| 2026-11-28 | [SimDuoReal: Object-Centric Bimanual Policy for Emergent Dexterity](https://arxiv.org/abs/2611.10410) | Embodied AI: Robot Learning and Manipulation | SimDuoReal learns a single object-centric bimanual policy that composes emergent dexterous behaviors across tasks without hand-designed coordination or task-specific fine-tuning. | 9 | 8 |
+| 2026-11-28 | [Temporal Difference Learning of Probabilistic Reach-Avoid Value Functions](https://arxiv.org/abs/2610.28106) | Embodied AI: Robot Navigation, Robot Learning and Manipulation | PVF learns probabilistic reach-avoid sets for black-box systems under stochastic disturbances, producing less conservative and more accurate safety estimates than adversarial HJR when disturbances are non-adversarial. | 8 | 8 |
+| 2026-11-28 | [EventSync: Event-Driven Memory Updates for History-Dependent Manipulation](https://arxiv.org/abs/2610.27917) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | EventSync improves history-dependent robotic manipulation by updating task memory only when visual and motion evidence confirms subgoal completion. | 9 | 8 |
 | 2026-11-27 | [Can Visual World Models See Force?](https://arxiv.org/abs/2611.34422) | Embodied AI: Robot Learning and Manipulation; World Models: Video World Models | Visual foundation models can often detect contact but generally fail to represent the magnitude and changes of interaction force. | 8 | 8 |
 | 2026-11-27 | [Learning to Be Different: Component Specialization for Compositional Diffusion Policies](https://arxiv.org/abs/2610.27194) | Embodied AI: Robot Learning and Manipulation | A score-decorrelation loss makes compositional diffusion-policy components specialize into distinct, interpretable functions without sacrificing multitask performance. | 8 | 7 |
 | 2026-11-26 | [ScaleEvals: Scaling Generalist Policy Evaluation through Reset-Free Autonomous Play](https://arxiv.org/abs/2611.28411) | Embodied AI: Robot Learning and Manipulation | ScaleEvals enables scalable, reset-free evaluation of generalist robot policies through autonomous physical play, reducing human effort while providing interpretable and predictive performance rankings. | 8 | 7 |

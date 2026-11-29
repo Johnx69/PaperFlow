@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language-Action
 
-**1101 papers total**
+**1102 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [EventSync: Event-Driven Memory Updates for History-Dependent Manipulation](https://arxiv.org/abs/2610.27917) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | EventSync improves history-dependent robotic manipulation by updating task memory only when visual and motion evidence confirms subgoal completion. | 9 | 8 |
 | 2026-11-27 | [What Would Removing This Corruption Change? Failure Attribution for Vision-Language-Action Models](https://arxiv.org/abs/2610.27277) | Embodied AI: Vision-Language-Action | A factorized risk model estimates which visual corruptions most contribute to VLA failure and the benefit of removing them, without clean-image pairs or counterfactual rollouts. | 9 | 9 |
 | 2026-11-26 | [RoboDyna: A Benchmark for Evaluating Robotic Manipulation under Physically Grounded Dynamics](https://arxiv.org/abs/2611.26969) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | RoboDyna benchmarks whether robotic manipulation policies can understand and act under realistic, evolving physical dynamics, revealing major gaps in current systems. | 8 | 6 |
 | 2026-11-26 | [Be My Eye: Learning to See Beyond a Robot's Own Perspective](https://arxiv.org/abs/2611.12295) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | A task-oriented active context-sharing framework helps robots selectively exchange compact, decision-relevant information for better collaboration under limited communication. | 9 | 8 |

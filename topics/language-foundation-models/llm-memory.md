@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # LLM Memory
 
-**802 papers total**
+**805 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [MGMem: An Efficient, Deterministic, and Provenance-Preserving Framework for Long-Horizon Agent Memory](https://arxiv.org/abs/2611.33174) | Language Foundation Models: LLM Memory | MGMem provides efficient, deterministic, and provenance-preserving long-horizon agent memory without generative indexing calls. | 8 | 7 |
+| 2026-11-28 | [Constraint-Aware Test-Time Scoring for LLM and VLM Candidate Selection](https://arxiv.org/abs/2611.33161) | Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | A test-time candidate-selection framework improves LLM/VLM answer safety and correctness mainly by enforcing hard constraints and comparing candidates. | 8 | 7 |
+| 2026-11-28 | [LLM-Enhanced Deep Reinforcement Learning with Human-in-the-Loop Calibration for Real-Time Optimal Power Flow](https://arxiv.org/abs/2611.15003) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | An LLM-guided DRL framework with selective human calibration improves the safety, reliability, and training stability of real-time optimal power flow decisions. | 8 | 7 |
 | 2026-11-25 | [Knowledge-Base Gradient Descent: Self-Structuring Learning through Question Answering](https://arxiv.org/abs/2611.34841) | Language Foundation Models: LLM Memory | Knowledge-Base Gradient Descent iteratively edits knowledge-base structures to improve question-answering performance, with gains depending on the question type used for learning. | 7 | 8 |
 | 2026-11-25 | [TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination](https://arxiv.org/abs/2611.34762) | Language Foundation Models: LLM Memory | TASK memory combines text notes, removable knowledge edits, and activation steering to substantially reduce use-time memory hallucinations in LLM agents. | 9 | 8 |
 | 2026-11-25 | [HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants](https://arxiv.org/abs/2611.34624) | Adaptation and Memory: Embodied Memory; Language Foundation Models: LLM Memory | HoMe is an evaluation-driven framework that automatically improves AI-assistant memory harnesses while reducing optimization cost and query-time token use. | 7 | 7 |

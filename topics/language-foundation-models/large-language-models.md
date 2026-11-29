@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Large Language Models
 
-**2315 papers total**
+**2318 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [What Does Each Part of Speech Need? Contexts, Subspaces and Dimensions in Static Word Embeddings](https://arxiv.org/abs/2611.15114) | Efficient AI: Token Pruning and Eviction; Language Foundation Models: Large Language Models | Part of speech determines a word’s useful representation, while frequency determines how many dimensions it needs. | 6 | 5 |
+| 2026-11-28 | [Geometric state space, memory representation and architectures](https://arxiv.org/abs/2610.29526) | Efficient AI: Efficient Attention; Language Foundation Models: Large Language Models | A geometric framework unifies existing attention mechanisms and guides the design of new architectures by varying memory, query–key pairing, and value representations. | 6 | 8 |
+| 2026-11-28 | [ECHO: Emergent Common-Mode Hidden Offsets Drive Vocabulary Collapse in Preference Optimization](https://arxiv.org/abs/2610.29410) | Language Foundation Models: Large Language Models | Preference optimization can accumulate a shared hidden-state offset that ranking losses overlook, eventually creating a single-token vocabulary well and collapsing generation. | 7 | 8 |
 | 2026-11-27 | [How Language Models Organize Task Information](https://arxiv.org/abs/2610.27724) | Language Foundation Models: Large Language Models | Language models often encode tasks with similarly organized, sparse feature readouts, and readout sparsity helps predict learning requirements and diagnose model changes. | 7 | 7 |
 | 2026-11-27 | [Global Security Blind Spots: Translation as a Safety Bypass in Low-Resource Languages](https://arxiv.org/abs/2610.27304) | Language Foundation Models: Large Language Models | Safety refusals in English often fail to transfer to low-resource languages, creating substantial translation-based bypass risks across widely deployed LLMs. | 7 | 8 |
 | 2026-11-27 | [Understanding the Benefits of Scaffolds through Computational Separations](https://arxiv.org/abs/2610.27157) | Language Foundation Models: Large Language Models | Inference-time scaffolds can provide representational power that same-class student models cannot fully absorb through distillation. | 6 | 7 |

@@ -1,6 +1,478 @@
 {
   "days": [
     {
+      "date": "2026-11-28",
+      "paper_count": 2,
+      "papers": [
+        {
+          "abstract": "Warehouse robot fleets continuously observe operational conditions, but preserving these observations as reusable semantic memory incurs substantial computation, communication, and storage costs. For example, explaining recurring aisle blockages can require reviewing video from multiple robots across several shifts. We present IndustrialRemembr, a shared spatiotemporal memory system that extends NVIDIA ReMEmbR to robot fleets and reduces server-side computation by generating scene descriptions only on demand. On each robot, an NVIDIA Jetson encodes video clips into retrieval embeddings with Cosmos-Embed1, vision tokens with Cosmos3-Edge, and reconstruction latents with the Wan2.2 VAE, without uploading raw camera frames. The encoding models are re-used to detect people in image patches, zeroing them out to support PII abstraction for GDPR-compliant deployments. We split Cosmos3-Edge at its vision-language boundary, placing the vision encoder on the robot and the language decoder on an on-premises server. A Nemotron agent retrieves memories by content, position, and time and queries the decoder using cached vision tokens. This design eliminates caption generation at write time, while cached-token decoding reproduces the unsplit model's output in all 450 tested decodes.",
+          "arxiv_id": "2610.28624",
+          "arxiv_url": "https://arxiv.org/abs/2610.28624",
+          "authors": [
+            "Jad Yammine",
+            "Malek Wahidi",
+            "Abrar Anwar",
+            "Yan Chang",
+            "Mihir Acharya",
+            "Anthony Rizk"
+          ],
+          "bullets": [
+            "Addresses the computation, communication, storage, and privacy costs of turning fleet observations into reusable semantic memory.",
+            "Robots encode video locally into retrieval embeddings, vision tokens, and reconstruction latents, uploading no raw camera frames.",
+            "People are detected and masked in image patches to support PII abstraction for GDPR-compliant deployments.",
+            "A split vision-language architecture caches robot-side vision tokens and performs language decoding on an on-premises server.",
+            "A Nemotron agent retrieves memories by content, position, and time; cached-token decoding matched the unsplit model in all 450 tested decodes."
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.AI",
+            "cs.SE"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3: Industrial ReMEmbR defers text generation until a question arrives, whereas Upgraded ReMEmbR (top) fixes the text an answer can draw on when the clip is recorded. Upgraded ReMEmbR runs the full Cosmos3-Edge captioner on every clip; Industrial ReMEmbR (bottom) runs only encoders at that point and keeps their outputs in fleet memory. The language half of Cosmos3-Edge runs once a question has arrived, on the memories the agent retrieves, and the Wan2.2 decoder turns a stored latent back into video when someone wants to see the scene. The dark tag marks the step that generates text. Green boxes are models, blue boxes are storage.",
+              "figure_id": "figure-3-10",
+              "figure_number": "3",
+              "height": 486,
+              "image_path": "figures/2610.28624/figure-001.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 983
+            },
+            {
+              "caption": "Figure 5: Robots send only a vector, pose and time, and the server turns them into a live traffic map. (1) Each robot embeds its camera clip with Cosmos-Embed1 and sends only the vector, its pose and the time. (2) The vector is compared with cached prompt vectors for an occupied and a clear aisle, and the closer one becomes the verdict stored with the memory. (3) Every 10 s, the map service asks the agent whether there is traffic ahead of each robot. (4) Each answer colors the robot’s zone, and the pose of the memory the agent retrieved is drawn beside the robot. Green boxes are NVIDIA models, blue boxes are storage.",
+              "figure_id": "figure-5-12",
+              "figure_number": "5",
+              "height": 429,
+              "image_path": "figures/2610.28624/figure-002.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 983
+            },
+            {
+              "caption": "Figure 4: Cached vision tokens let the server describe a scene on demand, without the source frames. The robot runs only the vision half of Cosmos3-Edge and stores its vision tokens (green). When a question arrives, the server’s language model receives the usual chat template and the embedded question (gray), with the cached vision tokens spliced into the slot where encoded video would normally go, after checking that the token counts match. The same cached tokens can answer any number of different questions.",
+              "figure_id": "figure-4-27",
+              "figure_number": "4",
+              "height": 382,
+              "image_path": "figures/2610.28624/figure-003.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 983
+            },
+            {
+              "caption": "Figure 1: Industrial ReMEmbR moves encoding onto the robots and defers text generation to the server, until a question arrives. Each robot encodes its camera clips on board, and only the resulting embedding, vision tokens and video latent are uploaded to the fleet memory. On the server, incoming embeddings are scored continuously to keep a live semantic traffic map up to date for the fleet manager. When a question arrives, the agent searches the memory and has the retrieved clips described on demand, and an operator can reconstruct any scene for inspection.",
+              "figure_id": "figure-1-15",
+              "figure_number": "1",
+              "height": 638,
+              "image_path": "figures/2610.28624/figure-004.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 980
+            },
+            {
+              "caption": "Figure 2: Upgraded ReMEmbR indexes video directly instead of caption text, so retrieval is no longer limited to what the captioner chose to say. Original ReMEmbR is shown on top and Upgraded ReMEmbR at the bottom, with the replaced components in green. In the original, the index is built from caption text, so retrieval can find only what the captioner chose to say. Upgraded ReMEmbR sends each clip down two independent paths: Cosmos-Embed1 produces the video embedding that serves as the index key, and Cosmos3-Edge produces the caption the agent reads once an observation is retrieved. Both workflows still caption every segment in advance. Bidirectional arrows denote agent tool calls and returned evidence.",
+              "figure_id": "figure-2-1",
+              "figure_number": "2",
+              "height": 365,
+              "image_path": "figures/2610.28624/figure-005.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 983
+            },
+            {
+              "caption": "Figure 9: A stored latent is enough to reproduce a scene on the server for inspection. Shown are three observations of the traffic run. Top: reference observations used in the fidelity evaluation. Middle: the scene reconstructed on the server from each memory’s stored latent. Bottom: absolute pixel differences, with full brightness marking an error of at least 10% of the intensity range. The examples cover a forklift ahead, a robot ahead and a clear aisle and were selected for scene content variety.",
+              "figure_id": "figure-9-8",
+              "figure_number": "9",
+              "height": 562,
+              "image_path": "figures/2610.28624/figure-006.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 966
+            },
+            {
+              "caption": "Figure 6: Zone colors encode the agent’s latest answer per zone, and an operator can request a description of the memory behind it. Each zone takes the color of the agent’s latest answer for the robot inside it, and each robot is drawn at its VDA5050 pose beside the memory the agent retrieved for it. Selecting a robot shows its answer and lets the operator request a description, which the Cosmos3-Edge decoder writes from the vision tokens already in memory. The zone layout and robots are illustrative.",
+              "figure_id": "figure-6-2",
+              "figure_number": "6",
+              "height": 377,
+              "image_path": "figures/2610.28624/figure-007.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 977
+            },
+            {
+              "caption": "Figure 7: Operators can request an on-demand description from the Industrial ReMEmbR frontend. The popover window allows users to generate on-demand descriptions using vision tokens.",
+              "figure_id": "figure-7-22",
+              "figure_number": "7",
+              "height": 384,
+              "image_path": "figures/2610.28624/figure-008.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 787
+            },
+            {
+              "caption": "Figure 8: One encoding answers many questions: the cached vision tokens serve every description without the frame. (1) A frame is encoded once into vision tokens, assigned to the robot in deployment. (2) The server decodes the logged answers on the right from the same cached tokens, without receiving the frame. The scene description is excerpted; its token count and time refer to the full response.",
+              "figure_id": "figure-8-13",
+              "figure_number": "8",
+              "height": 398,
+              "image_path": "figures/2610.28624/figure-009.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 983
+            },
+            {
+              "caption": "Figure 10: The three iw.encode services fit in 6.55 GiB of resident GPU memory, against a 26.3 GiB sampled process peak for the original server-side captioner. The figure shows GPU-memory profiles for both (Tab. 8); Cosmos3-Edge loads only its vision encoder.",
+              "figure_id": "figure-10-28",
+              "figure_number": "10",
+              "height": 259,
+              "image_path": "figures/2610.28624/figure-010.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 902
+            },
+            {
+              "caption": "Figure 11: Measured GPU time for captioning, extrapolated at one memory per robot every 12 s. Always-on captions every memory as written (4.35 s). Describe-on-demand captions a memory only when asked (1.25 s), for 10% and 1% of memories. Squares mark 100 robots.",
+              "figure_id": "figure-11-20",
+              "figure_number": "11",
+              "height": 379,
+              "image_path": "figures/2610.28624/figure-011.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 815
+            },
+            {
+              "caption": "Figure 15: Fleet memory supplies Cosmos3 fine-tuning without rerunning the encoders. Cached vision tokens H feed the vision-language reasoner, and cached Wan2.2 latents z0, noised to level 𝑡, feed the generator. Semantic filtering selects high-priority memories, and validated text labels and aligned action targets supply supervision. With everything upstream of the cache boundary frozen, the language, diffusion or action components can be adapted (Appendix G).",
+              "figure_id": "figure-15-9",
+              "figure_number": "15",
+              "height": 490,
+              "image_path": "figures/2610.28624/figure-012.webp",
+              "kind": "figure",
+              "page": 30,
+              "width": 979
+            },
+            {
+              "caption": "Figure 12: The caption-free embedding verdict (green) has the highest balanced accuracy among the reported representations. Results are on simulated warehouse traffic over 914 frames, by what each frame writes to memory; caption arms use reasoning. Scores exclude frames without usable context; coverage is listed at the right. The dashed line marks chance, where always answering “traffic” sits.",
+              "figure_id": "figure-12-16",
+              "figure_number": "12",
+              "height": 222,
+              "image_path": "figures/2610.28624/figure-013.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 943
+            },
+            {
+              "caption": "Figure 13: NIM (FP8) scales to 1217 tokens/s at 8 concurrent requests, while Ollama (Q8_0) stays near 235. Throughput is aggregate output for Nemotron-3-Nano-4B at 8k context on one RTX PRO 6000 Blackwell Server Edition.",
+              "figure_id": "figure-13-26",
+              "figure_number": "13",
+              "height": 237,
+              "image_path": "figures/2610.28624/figure-014.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 754
+            },
+            {
+              "caption": "Figure 14: GPU exact search’s throughput advantage over CPU exact search grows across the tested index sizes, from parity at 104 rows to 3.3× at 105 and 19× at 106. Results are for 32 concurrent queries in one Milvus instance over synthetic 768-dimensional vectors; the GPU index uses NVIDIA cuVS (RAPIDS Team, 2024). Both searches return identical neighbours. The axis is logarithmic, so the length of each green bar is the relative speedup.",
+              "figure_id": "figure-14-5",
+              "figure_number": "14",
+              "height": 230,
+              "image_path": "figures/2610.28624/figure-015.webp",
+              "kind": "figure",
+              "page": 25,
+              "width": 771
+            },
+            {
+              "caption": "Table 5: Full seven-sequence NaVQA component ablation: three trials, 201 yes/no responses per configuration. Agents are Llama-3.1-8B and Nemotron-3-Nano-4B; VILA is VILA-1.5-13B. “First-try fail.” is the first-attempt parse-failure rate. Position and time errors are medians over parsed answers. “Original” is original ReMEmbR and “Upgraded” is Upgraded ReMEmbR.",
+              "figure_id": "table-5-17",
+              "figure_number": "5",
+              "height": 262,
+              "image_path": "figures/2610.28624/table-016.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 898
+            },
+            {
+              "caption": "Table 1: Main results and their baselines.",
+              "figure_id": "table-1-21",
+              "figure_number": "1",
+              "height": 144,
+              "image_path": "figures/2610.28624/table-017.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 791
+            },
+            {
+              "caption": "Table 2: Swapping one component of original ReMEmbR at a time on full NaVQA, three trials per configuration. Original ReMEmbR uses Llama-3.1-8B, VILA-1.5-13B and MxBai. Each one-swap row replaces one of them and keeps the other two. Bold marks the best single swap in each column where it beats original ReMEmbR. Tab. 5 reports all eight configurations.",
+              "figure_id": "table-2-19",
+              "figure_number": "2",
+              "height": 186,
+              "image_path": "figures/2610.28624/table-018.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 731
+            },
+            {
+              "caption": "Table 3: Time to elaborate one memory on the server. Descriptions use the Cosmos3-Edge language decoder and scene inspection the Wan2.2 decoder. Description times and token counts are means over the 150 frames of that run; the inspection time is a median.",
+              "figure_id": "table-3-14",
+              "figure_number": "3",
+              "height": 150,
+              "image_path": "figures/2610.28624/table-019.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 663
+            },
+            {
+              "caption": "Table 8: GPU memory by process. Encoder values are resident memory with the services loaded; server and captioner values are peaks during inference; the NIM value excludes the key-value cache that NIM reserves.",
+              "figure_id": "table-8-25",
+              "figure_number": "8",
+              "height": 319,
+              "image_path": "figures/2610.28624/table-020.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 419
+            },
+            {
+              "caption": "Table 9: NIM FP8 synthetic-request sweep. TTFT is time to first token; TPOT is time per output token.",
+              "figure_id": "table-9-3",
+              "figure_number": "9",
+              "height": 321,
+              "image_path": "figures/2610.28624/table-021.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 619
+            },
+            {
+              "caption": "Table 4: Memory record for one three-second clip. Each memory retains 546.1 kB of objects and uploads 549.2 kB with the search vector; its index row is 3.2 kB. The vision-token size includes the token-grid and prompt-template metadata the decoder reads.",
+              "figure_id": "table-4-11",
+              "figure_number": "4",
+              "height": 117,
+              "image_path": "figures/2610.28624/table-022.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 725
+            },
+            {
+              "caption": "Table 6: Reconstruction fidelity of the stored BF16 latent over 150 traffic frames, each repeated five times, and its change from decoding the FP32 latent.",
+              "figure_id": "table-6-18",
+              "figure_number": "6",
+              "height": 117,
+              "image_path": "figures/2610.28624/table-023.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 537
+            },
+            {
+              "caption": "Table 7: Mean and P95 latency of warmed TensorRT 8.5.2 engines on a Jetson AGX Xavier with random inputs, including host–device transfers. Cosmos-Embed1 uses custom TensorRT plugins.",
+              "figure_id": "table-7-24",
+              "figure_number": "7",
+              "height": 117,
+              "image_path": "figures/2610.28624/table-024.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 671
+            },
+            {
+              "caption": "Table 10: P95 map-update time (s) for robots polling every 10 s, with one NIM instance per GPU. A setup serves a fleet when 95% of updates finish within 20 s; 48 robots is the largest fleet tested.",
+              "figure_id": "table-10-4",
+              "figure_number": "10",
+              "height": 264,
+              "image_path": "figures/2610.28624/table-025.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 285
+            },
+            {
+              "caption": "Table 13: Simulated warehouse traffic over 914 frames (%). The embedding verdict is read from the Cosmos-Embed1 vector; the detection and description arms use Cosmos3-Edge with reasoning enabled. Coverage counts frames with usable context; the other columns exclude dropped frames. Bold marks the best of the three representations in each column. Rows are ordered by balanced accuracy.",
+              "figure_id": "table-13-23",
+              "figure_number": "13",
+              "height": 183,
+              "image_path": "figures/2610.28624/table-026.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 696
+            },
+            {
+              "caption": "Table 11: Per-robot demand and storage. Sources are Tab. 3, Tab. 4 and Tab. 10.",
+              "figure_id": "table-11-6",
+              "figure_number": "11",
+              "height": 184,
+              "image_path": "figures/2610.28624/table-027.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 646
+            },
+            {
+              "caption": "Table 12: Totals over each period at one memory every 12 s over an 8-hour day.",
+              "figure_id": "table-12-7",
+              "figure_number": "12",
+              "height": 150,
+              "image_path": "figures/2610.28624/table-028.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 631
+            }
+          ],
+          "first_seen_at": "2026-11-28T21:00:00-05:00",
+          "hero_figure": "figures/2610.28624/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2610.28624",
+          "relevance": 8,
+          "selection_reason": "Spatiotemporal memory system for robot fleets, directly fitting embodied memory and efficient on-demand processing.",
+          "summary_status": "generated",
+          "title": "Industrial ReMEmbR: Scaling Spatiotemporal Memory to Robot Fleets",
+          "tldr": "IndustrialReMEmbR enables robot fleets to share privacy-aware spatiotemporal video memory while avoiding costly caption generation and raw-frame uploads.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "embodied-memory"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "History-dependent robotic manipulation requires task context and interaction history, as the current observation alone is insufficient to determine the next action. Hierarchical frameworks use task memory for high-level subgoal reasoning and low-level policies for execution. However, memory updates require accurate completion assessment: similar observations may correspond to different execution phases, and prematurely recording completion can mislead subsequent subgoal reasoning. We present EventSync, a hierarchical framework that coordinates task reasoning and action execution through event-driven memory updates. A vision-language model generates subgoals from task plans and interaction history, while a vision-language-action model executes them. A lightweight Event Monitor combines visual observations with end-effector trajectories to determine whether the current subgoal is complete. The framework records the current subgoal in its completed-subgoal history and triggers subsequent reasoning only after obtaining completion evidence. With visual history in the executor, EventSync achieves 64.5% overall success on RoboMME, exceeding the best baseline reported in the benchmark by 20.0 percentage points. Further analysis shows that this update mechanism helps build a reliable completed-subgoal history. Experiments on four real-robot tasks with different memory requirements validate the framework's effectiveness in real-world robotic manipulation.",
+          "arxiv_id": "2610.27917",
+          "arxiv_url": "https://arxiv.org/abs/2610.27917",
+          "authors": [
+            "Jingjiao Zhao",
+            "Dong Jing",
+            "Mingyu Cao",
+            "Ruochuan Shi",
+            "Xiansheng Chen",
+            "Pengwei Wang",
+            "Zhiwu Lu"
+          ],
+          "bullets": [
+            "Addresses ambiguity in determining whether a subgoal is complete from observations alone, which can cause premature memory updates.",
+            "Uses a vision-language model for subgoal generation and a vision-language-action model for execution.",
+            "A lightweight Event Monitor combines visual observations with end-effector trajectories to detect completion events.",
+            "Records completed subgoals and triggers new reasoning only after completion evidence is obtained.",
+            "Achieves 64.5% overall success on RoboMME and is validated on four real-robot tasks with varied memory requirements."
+          ],
+          "categories": [
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 2. Overview of EventSync. Top: the Memory Reasoner combines task memory and current context to generate grounded subgoals for the Action Executor. Completion evidence from the Event Monitor updates the completed-subgoal history and triggers subsequent reasoning. Bottom: visual, trajectory, and event-condition tokens feed shared Transformer fusion for completion prediction and recurrent event-increment prediction.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 529,
+              "image_path": "figures/2610.27917/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1026
+            },
+            {
+              "caption": "Fig. 5. Memory–execution alignment on SwingXtimes. Top: paired executions; arrows indicate commanded targets. Bottom left: cumulative arrivals recorded in memory (solid) and verified in task order by the simulator (dashed); shading marks memory ahead, and dotted lines mark displayed frames. Bottom right: percentages of premature episodes, premature completion records (one per nonterminal operation), and steps with memory ahead (episode average). Statistics cover 50 paired episodes per method.",
+              "figure_id": "figure-5-5",
+              "figure_number": "5",
+              "height": 201,
+              "image_path": "figures/2610.27917/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1033
+            },
+            {
+              "caption": "Fig. 3. Real-robot setup and four history-dependent tasks: (a) SwingXTimes, (b) UnmaskCube, (c) ImagePickPlace, and (d) SequencePickPlace. Blue headers indicate reference inputs; green headers indicate execution.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 314,
+              "image_path": "figures/2610.27917/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1042
+            },
+            {
+              "caption": "Fig. 1. Execution-phase ambiguity and erroneous memory updates. The pump head occupies the same position during pressing (a) and release (c), but must move downward in (a) and upward in (c). From (a), continuing to the bottom and returning to the fully released position completes the first pump. Recording a return before reaching the bottom as completion incorrectly triggers the second pump, causing the progress recorded in memory to exceed actual execution progress.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 452,
+              "image_path": "figures/2610.27917/figure-004.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 508
+            },
+            {
+              "caption": "Fig. 4. Task-memory and subgoal update strategies with the base executor. Only EventSync uses the Event Monitor. (a) Success versus online highlevel calls; the dashed line shows asynchronous success. (b) Mean episode wall-clock time. Calls and time are normalized to Fixed 1:1.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 297,
+              "image_path": "figures/2610.27917/figure-005.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 485
+            },
+            {
+              "caption": "TABLE I TASK SUCCESS RATES (%) ON ROBOMME. EACH CATEGORY INCLUDES FOUR TASK RESULTS AND THEIR AVERAGE; OVERALL AVG IS THE AVERAGE OVER ALL 16 TASKS. RESULTS FOR THE FOUR BASELINES ARE MEANS OVER REPEATED EVALUATIONS REPORTED IN ROBOMME [5]. BOLD INDICATES THE HIGHEST VALUE IN EACH COLUMN. RESULTS ARE DISPLAYED TO ONE DECIMAL PLACE.",
+              "figure_id": "table-I-3",
+              "figure_number": "I",
+              "height": 235,
+              "image_path": "figures/2610.27917/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1054
+            },
+            {
+              "caption": "TABLE IV REAL-ROBOT TASK SUCCESS (SUCCESSFUL TRIALS / TOTAL TRIALS). BOLD INDICATES THE HIGHEST COUNT IN EACH TASK.",
+              "figure_id": "table-IV-8",
+              "figure_number": "IV",
+              "height": 181,
+              "image_path": "figures/2610.27917/table-007.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 512
+            },
+            {
+              "caption": "TABLE II COMPLETION MONITOR COMPARISON ON ROBOMME. OVERALL TASK SUCCESS RATES (%) ARE DISPLAYED TO ONE DECIMAL PLACE. BOLD INDICATES THE HIGHEST VALUE IN EACH COLUMN.",
+              "figure_id": "table-II-4",
+              "figure_number": "II",
+              "height": 148,
+              "image_path": "figures/2610.27917/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 512
+            },
+            {
+              "caption": "TABLE III MEMORY COMPONENT ABLATIONS ON ROBOMME. ✓ AND × INDICATE RETAINED AND REMOVED COMPONENTS. VALUES ARE OVERALL TASK SUCCESS RATES (%) WITH THE TWO EXECUTORS.",
+              "figure_id": "table-III-6",
+              "figure_number": "III",
+              "height": 132,
+              "image_path": "figures/2610.27917/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 512
+            }
+          ],
+          "first_seen_at": "2026-11-28T21:00:00-05:00",
+          "hero_figure": "figures/2610.27917/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2610.27917",
+          "relevance": 9,
+          "selection_reason": "Hierarchical VLM/VLA manipulation framework with event-driven memory updates, directly fitting VLA, manipulation, and embodied memory.",
+          "summary_status": "generated",
+          "title": "EventSync: Event-Driven Memory Updates for History-Dependent Manipulation",
+          "tldr": "EventSync improves history-dependent robotic manipulation by updating task memory only when visual and motion evidence confirms subgoal completion.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-action",
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "embodied-memory"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-27",
       "paper_count": 2,
       "papers": [
@@ -25119,211 +25591,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1. Architecture of PhysVLMM on one Hoi! scene: four look-alike drawers (blue), one pulled (orange). (a) Modules M1–M6, from sensors to the answer. (b) Look-alike prior of M4: a pull updates the group effort, and every untouched member receives the predictive effort (11).",
-              "figure_id": "figure-1-15",
-              "figure_number": "1",
-              "height": 321,
-              "image_path": "figures/2610.40539/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1029
-            },
-            {
-              "caption": "Figure 4. (a) Axis error on the held-out homes, PhysVLMM vs. FlowBot3D. (b) Final-position error, split by whether the pull reached the stop.",
-              "figure_id": "figure-4-7",
-              "figure_number": "4",
-              "height": 298,
-              "image_path": "figures/2610.40539/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 991
-            },
-            {
-              "caption": "Figure 5. Force error of untouched parts per home, per-object prior vs. PhysVLMM; labels: improvement factor.",
-              "figure_id": "figure-5-19",
-              "figure_number": "5",
-              "height": 293,
-              "image_path": "figures/2610.40539/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 982
-            },
-            {
-              "caption": "Figure 2. Predicted effort after one measured pull (bars: 80 % interval; ×: measured effort, held out). (a) Per-object: only the pulled drawer D3 is known. (b) PhysVLMM: the pull also informs its look-alikes (blue); the oven O, in another group, keeps the prior.",
-              "figure_id": "figure-2-16",
-              "figure_number": "2",
-              "height": 246,
-              "image_path": "figures/2610.40539/figure-004.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1013
-            },
-            {
-              "caption": "Figure 6. Query “will F N keep it moving?” on untouched parts, swept over the stated risk δ. (a) Share of “yes” answers that were false-safe (band: 95 % CI over homes for PhysVLMM; dotted: δ). (b) Share of queries answered.",
-              "figure_id": "figure-6-17",
-              "figure_number": "6",
-              "height": 265,
-              "image_path": "figures/2610.40539/figure-005.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 490
-            },
-            {
-              "caption": "Figure 3. One recorded pull (wardrobe drawer); shaded: grasped phase.",
-              "figure_id": "figure-3-20",
-              "figure_number": "3",
-              "height": 274,
-              "image_path": "figures/2610.40539/figure-006.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 446
-            },
-            {
-              "caption": "Figure 7. Worked door model (plan view). The door link rotates about the hinge axis by the joint coordinate q (3); a wrench w at the handle drives it through (4). The swept volume of the link is tested against the scanned scene; the first contact opening qfree bounds the collision-free motion.",
-              "figure_id": "figure-7-10",
-              "figure_number": "7",
-              "height": 262,
-              "image_path": "figures/2610.40539/figure-007.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 297
-            },
-            {
-              "caption": "Table 1. Comparison with published methods (official code), same cases per block. Joint type: % correct; axis, hinge: median error; response: CRPS of the final position (RigPI minus PhysVLMM, 95 % CI: +0.249 [+0.239, +0.261] in simulation, +0.221 [+0.126, +0.312] on real data); time: median per case on one thread of the same CPU, measured on real data. –: not predicted. aAnswers 42 % / 45 % of the parts / pulls. bOn its 106 drawer pulls (PhysVLMM: 2.8◦). cGPU only. dJoint, physical belief and response. ∗Code not released; ‡released code lacks the articulation stage; †no joint response.",
-              "figure_id": "table-1-1",
-              "figure_number": "1",
-              "height": 290,
-              "image_path": "figures/2610.40539/table-008.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 496
-            },
-            {
-              "caption": "Table 5. Test homes (Hoi! dataset) and the typical error (%) of the force predicted for a part before it is touched: per-object model (category prior) vs. the PhysVLMM map belief. Parts: parts with at least one look-alike; groups: look-alike groups of at least two parts; pulls: valid pulls of these parts; homes are numbered, not named.",
-              "figure_id": "table-5-12",
-              "figure_number": "5",
-              "height": 497,
-              "image_path": "figures/2610.40539/table-009.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 496
-            },
-            {
-              "caption": "Table 3. Simulation ablations, same inputs and parts. Final position: CRPS of the final joint position under fixed 3–12 N pulls (12320 pulls, the RigPI set), ∆ = variant minus PhysVLMM (positive: PhysVLMM better) with 95 % CI over layouts. Force and query: look-alike rule of the paper on the rendered part points; true groups in brackets (diagnostic).",
-              "figure_id": "table-3-18",
-              "figure_number": "3",
-              "height": 219,
-              "image_path": "figures/2610.40539/table-010.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 918
-            },
-            {
-              "caption": "Table 4. Identifiability of the door dynamics θ = (I, b, τc, k, τ0) from a measured applied torque (simulated single revolute joint; rank of the Fisher information out of 5). Without a measured torque the rank is 0 (Proposition 1).",
-              "figure_id": "table-4-9",
-              "figure_number": "4",
-              "height": 142,
-              "image_path": "figures/2610.40539/table-011.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 485
-            },
-            {
-              "caption": "Table 8. How alike are look-alikes? Within-group variance ω2 over the variance of all parts s2 (log force; 0 = look-alikes identical, 1 = no more alike than random parts), with 95 % bootstrap CI over groups, and the mean squared log-force difference of lookalike pairs vs. other pairs in the same home. Fixed rule: GO if ω2/s2 ≤ 0.25, STOP if ≥ 0.5.",
-              "figure_id": "table-8-13",
-              "figure_number": "8",
-              "height": 204,
-              "image_path": "figures/2610.40539/table-012.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 496
-            },
-            {
-              "caption": "Table 6. Whole-trajectory error of the held-out response (RMSE as a fraction of the stroke; the same 253 pulls as Tab. 2, whose motion column gives the final-position CRPS). –: B1 predicts no trajectory.",
-              "figure_id": "table-6-14",
-              "figure_number": "6",
-              "height": 186,
-              "image_path": "figures/2610.40539/table-013.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 456
-            },
-            {
-              "caption": "Table 13. Running force (N) of every part in look-alike groups with at least 3 parts; homes are numbered, not named.",
-              "figure_id": "table-13-3",
-              "figure_number": "13",
-              "height": 498,
-              "image_path": "figures/2610.40539/table-014.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 496
-            },
-            {
-              "caption": "Table 11. Query “will F N keep part j moving?” before touching j (δ = 0.1). False-safe: “yes” although more force is needed.",
-              "figure_id": "table-11-2",
-              "figure_number": "11",
-              "height": 181,
-              "image_path": "figures/2610.40539/table-015.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 496
-            },
-            {
-              "caption": "Table 9. Predicting an untouched part’s force from the measured forces of the other parts in its home (leave-one-part-out; hyperparameters fitted on the other homes). NLL and MAE of log force (lower is better); × = typical multiplicative error; cov. = coverage of the 80 % interval. Left: running force; right: speed-normalised force.",
-              "figure_id": "table-9-4",
-              "figure_number": "9",
-              "height": 173,
-              "image_path": "figures/2610.40539/table-016.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 496
-            },
-            {
-              "caption": "Table 10. Touch one, know many: share of a home’s parts the robot must touch before 80 % of them are known within a factor of 1.25 (touched, or predicted within that factor). Mean over homes; random = 20 random touch orders; greedy = largest summed variance reduction.",
-              "figure_id": "table-10-5",
-              "figure_number": "10",
-              "height": 162,
-              "image_path": "figures/2610.40539/table-017.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 408
-            },
-            {
-              "caption": "Table 12. Grouping mistakes: each part is moved to a wrong lookalike group with probability ρ (5 seeds). NLL difference outlieraware − hierarchical pooling with 95 % CI over homes (negative = outlier-aware better).",
-              "figure_id": "table-12-6",
-              "figure_number": "12",
-              "height": 162,
-              "image_path": "figures/2610.40539/table-018.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 392
-            },
-            {
-              "caption": "Table 2. Ablations (same inputs). –: cannot answer. Force, query: 140 untouched parts (17 homes); final position: CRPS of the final joint position of 253 held-out pulls (18 homes). ∆: variant minus PhysVLMM (positive: PhysVLMM better). Control: mean of the home’s measured parts of the type.",
-              "figure_id": "table-2-8",
-              "figure_number": "2",
-              "height": 180,
-              "image_path": "figures/2610.40539/table-019.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 1036
-            },
-            {
-              "caption": "Table 7. Swept-volume collision check: share of parts for which a collision is predicted before 90 % of the opening a person actually reached (false alarm; lower is better). Development homes were used to set the edge tolerance.",
-              "figure_id": "table-7-11",
-              "figure_number": "7",
-              "height": 95,
-              "image_path": "figures/2610.40539/table-020.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 421
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-10-29T21:00:00-04:00",
-          "hero_figure": "figures/2610.40539/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2610.40539",
           "relevance": 7,
@@ -25365,311 +25636,10 @@
             "cs.AI",
             "cs.MA"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. Soei layered architecture. One pipeline (L1–L5) feeds every projection (L6). Evidence is persisted before inference (P3), and verification is separate from inference (P4).",
-              "figure_id": "figure-2-1",
-              "figure_number": "2",
-              "height": 927,
-              "image_path": "figures/2610.39468/figure-001.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 1056
-            },
-            {
-              "caption": "Figure 3. Core data path. The top row is the write path; the bottom row is the incremental read path. Evidence becomes visible only after it is durable, so the view after a crash equals the view before it.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 312,
-              "image_path": "figures/2610.39468/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 992
-            },
-            {
-              "caption": "Figure 5. Evidence-graph schema (PROV-aligned) with an H2 hand-off and a verified claim.",
-              "figure_id": "figure-5-7",
-              "figure_number": "5",
-              "height": 316,
-              "image_path": "figures/2610.39468/figure-003.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 913
-            },
-            {
-              "caption": "Figure 10. Share of code-editing episodes that end unverified (blue) and of edit-backed to-dos completed without proof (orange) across classifier versions. The red marker is the audit-corrected estimate with a 95% CI.",
-              "figure_id": "figure-10-16",
-              "figure_number": "10",
-              "height": 469,
-              "image_path": "figures/2610.39468/figure-004.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 1056
-            },
-            {
-              "caption": "Figure 9. Tool-execution profile of the real corpus (top 16 tools) with failure rates. Terminal use and file reading dominate, and edits are frequent (3,548 mutation requests).",
-              "figure_id": "figure-9-15",
-              "figure_number": "9",
-              "height": 442,
-              "image_path": "figures/2610.39468/figure-005.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 1056
-            },
-            {
-              "caption": "Figure 1. Symptom → gap → mechanism map for the high-severity gaps.",
-              "figure_id": "figure-1-29",
-              "figure_number": "1",
-              "height": 994,
-              "image_path": "figures/2610.39468/figure-006.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 1056
-            },
-            {
-              "caption": "Figure 11. What agents use as “proof” (v4). Executing the changed artifact and UI checks dominate. Formal tests are rare (166 of 3,697 verification actions, 4.5%).",
-              "figure_id": "figure-11-11",
-              "figure_number": "11",
-              "height": 412,
-              "image_path": "figures/2610.39468/figure-007.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 521
-            },
-            {
-              "caption": "Figure 13. Gap between the latest write of an artifact in session A and its read in session B, over 292 real cross-session lineage links. The red line is the 10-minute window of the temporal hand-off heuristic (H0).",
-              "figure_id": "figure-13-5",
-              "figure_number": "13",
-              "height": 462,
-              "image_path": "figures/2610.39468/figure-008.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 1056
-            },
-            {
-              "caption": "Figure 14. Left: CDF of session span (19/45 exceed a 24 h discovery window). Right: CDF of transcript size against a 2 MiB replay bound.",
-              "figure_id": "figure-14-30",
-              "figure_number": "14",
-              "height": 473,
-              "image_path": "figures/2610.39468/figure-009.webp",
-              "kind": "figure",
-              "page": 16,
-              "width": 1056
-            },
-            {
-              "caption": "Figure 15. Raw records with credential-like patterns, by record type, compared with the Soei ledger.",
-              "figure_id": "figure-15-23",
-              "figure_number": "15",
-              "height": 419,
-              "image_path": "figures/2610.39468/figure-010.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 521
-            },
-            {
-              "caption": "Figure 7. Trust boundaries. Everything entering B2 is untrusted. Persistence happens only after the privacy gate. Every API call needs the capability token and passes Host/Origin checks, which rules out the unauthenticated-localhost class of issue common in local developer tools.",
-              "figure_id": "figure-7-18",
-              "figure_number": "7",
-              "height": 261,
-              "image_path": "figures/2610.39468/figure-011.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 1027
-            },
-            {
-              "caption": "Figure 6. Task lifecycle. A task cannot leave Proposed without acknowledgement, and it cannot reach Verified without a proof that ran after the last edit and used the produced artifacts. Any later change returns it to ClaimedDone.",
-              "figure_id": "figure-6-17",
-              "figure_number": "6",
-              "height": 231,
-              "image_path": "figures/2610.39468/figure-012.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 1027
-            },
-            {
-              "caption": "Figure 17. Golden harness built on Soei. Observation (Soei core) stays read-only, as required by P1. Any enforcement lives in a separate policy plane that consumes Soei verdicts, so it remains an explicit, auditable and reversible decision.",
-              "figure_id": "figure-17-22",
-              "figure_number": "17",
-              "height": 317,
-              "image_path": "figures/2610.39468/figure-013.webp",
-              "kind": "figure",
-              "page": 19,
-              "width": 1027
-            },
-            {
-              "caption": "Figure 18. Improvement roadmap and the autonomy level each phase is intended to unlock.",
-              "figure_id": "figure-18-8",
-              "figure_number": "18",
-              "height": 339,
-              "image_path": "figures/2610.39468/figure-014.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 1056
-            },
-            {
-              "caption": "Figure 12. Audited classifier precision with 95% Wilson intervals, n = 30 per point.",
-              "figure_id": "figure-12-10",
-              "figure_number": "12",
-              "height": 381,
-              "image_path": "figures/2610.39468/figure-015.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 520
-            },
-            {
-              "caption": "Figure 16. Ledger size and prototype throughput on the real corpus.",
-              "figure_id": "figure-16-25",
-              "figure_number": "16",
-              "height": 200,
-              "image_path": "figures/2610.39468/figure-016.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 520
-            },
-            {
-              "caption": "Table 2. Closest concurrent work and how Soei differs.",
-              "figure_id": "table-2-20",
-              "figure_number": "2",
-              "height": 444,
-              "image_path": "figures/2610.39468/table-017.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 1056
-            },
-            {
-              "caption": "Table 1. Positioning of observability approaches for AI coding agents.",
-              "figure_id": "table-1-12",
-              "figure_number": "1",
-              "height": 343,
-              "image_path": "figures/2610.39468/table-018.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 1056
-            },
-            {
-              "caption": "Table 5. Reference implementation choices.",
-              "figure_id": "table-5-9",
-              "figure_number": "5",
-              "height": 319,
-              "image_path": "figures/2610.39468/table-019.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 1056
-            },
-            {
-              "caption": "Table 6. Roadmap.",
-              "figure_id": "table-6-3",
-              "figure_number": "6",
-              "height": 436,
-              "image_path": "figures/2610.39468/table-020.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 1056
-            },
-            {
-              "caption": "Table 8. Content lineage versus temporal heuristic (H0, Δ = 10 min).",
-              "figure_id": "table-8-4",
-              "figure_number": "8",
-              "height": 429,
-              "image_path": "figures/2610.39468/table-021.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 1056
-            },
-            {
-              "caption": "Table 9. Prototype cost and integrity on the real corpus (single laptop core, CPython).",
-              "figure_id": "table-9-24",
-              "figure_number": "9",
-              "height": 342,
-              "image_path": "figures/2610.39468/table-022.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 1056
-            },
-            {
-              "caption": "Table 10. Follow-on studies.",
-              "figure_id": "table-10-13",
-              "figure_number": "10",
-              "height": 394,
-              "image_path": "figures/2610.39468/table-023.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 1056
-            },
-            {
-              "caption": "Table 3. Gap taxonomy G1–G14 with Soei requirement and empirical evidence.",
-              "figure_id": "table-3-19",
-              "figure_number": "3",
-              "height": 281,
-              "image_path": "figures/2610.39468/table-024.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 1056
-            },
-            {
-              "caption": "Table 4. Graded hand-off evidence between sessions S1 and S2.",
-              "figure_id": "table-4-26",
-              "figure_number": "4",
-              "height": 200,
-              "image_path": "figures/2610.39468/table-025.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 1056
-            },
-            {
-              "caption": "Table 12. Proposed autonomy levels for coding agents and the Soei evidence each requires before the level is granted.",
-              "figure_id": "table-12-28",
-              "figure_number": "12",
-              "height": 356,
-              "image_path": "figures/2610.39468/table-026.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 1056
-            },
-            {
-              "caption": "Table 13. How Soei evidence supports common AI-governance obligations (indicative mapping, not legal advice).",
-              "figure_id": "table-13-27",
-              "figure_number": "13",
-              "height": 356,
-              "image_path": "figures/2610.39468/table-027.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 1056
-            },
-            {
-              "caption": "Table 14. Prioritised improvement backlog.",
-              "figure_id": "table-14-6",
-              "figure_number": "14",
-              "height": 244,
-              "image_path": "figures/2610.39468/table-028.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 1056
-            },
-            {
-              "caption": "Table 7. Claim–proof results by classifier version (real corpus; 893 code-editing episodes; 322 edit-backed completed to-dos).",
-              "figure_id": "table-7-14",
-              "figure_number": "7",
-              "height": 154,
-              "image_path": "figures/2610.39468/table-029.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 1056
-            },
-            {
-              "caption": "Table 11. Golden-harness metrics. Baselines are measured on our 45-session corpus (human in the loop); targets are proposals for granting autonomy.",
-              "figure_id": "table-11-21",
-              "figure_number": "11",
-              "height": 69,
-              "image_path": "figures/2610.39468/table-030.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 1056
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-10-29T21:00:00-04:00",
-          "hero_figure": "figures/2610.39468/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2610.39468",
           "relevance": 7,
@@ -25706,141 +25676,10 @@
             "cs.CV",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2: Overview of EmbodiExp. The experience construction stage constructs a bank for outcome-grounded subgoal experience from both successful and failed trajectories, while the experience-guided execution stage retrieves and composes relevant experience to inform execution.",
-              "figure_id": "figure-2-8",
-              "figure_number": "2",
-              "height": 309,
-              "image_path": "figures/2610.39180/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 826
-            },
-            {
-              "caption": "Figure 3: Qualitative Comparison with NoExp on EmbodiedBench. A. Verified hammer acquisition enables subsequent placement, while NoExp repeats invalid pickups. B. EmbodiExp completes applicable subgoals before returning to place the drill, while NoExp remains stalled.",
-              "figure_id": "figure-3-7",
-              "figure_number": "3",
-              "height": 335,
-              "image_path": "figures/2610.39180/figure-002.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 826
-            },
-            {
-              "caption": "Figure 1: Motivating Example: Compositional Experience Transfer across Tasks. Different tasks can share subgoals even when their overall goals and execution sequences differ. The new task is successfully completed by composing experiences from different previous tasks.",
-              "figure_id": "figure-1-2",
-              "figure_number": "1",
-              "height": 186,
-              "image_path": "figures/2610.39180/figure-003.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 826
-            },
-            {
-              "caption": "Figure 5: Qualitative Results on EB-ALFRED. In A and B, NoExp returns to repeated slicing after microwave-operation failures, whereas EmbodiExp retrieves the heated food and completes placement. In C, NoExp repeats invalid pickups, whereas EmbodiExp proceeds through slicing, heating, and placement. Blue outlines mark verified local outcomes during experience application.",
-              "figure_id": "figure-5-11",
-              "figure_number": "5",
-              "height": 135,
-              "image_path": "figures/2610.39180/figure-004.webp",
-              "kind": "figure",
-              "page": 20,
-              "width": 824
-            },
-            {
-              "caption": "Figure 6: Qualitative Results on VIGIL. In A and B, EmbodiExp progresses from pickup to placement and from search to pickup, respectively, while NoExp stalls during navigation or interaction. In C, NoExp repeats unsuccessful opening attempts, whereas EmbodiExp recovers by moving closer before opening the fridge. In D, both agents open the box, but only EmbodiExp completes the subsequent card pickup.",
-              "figure_id": "figure-6-1",
-              "figure_number": "6",
-              "height": 125,
-              "image_path": "figures/2610.39180/figure-005.webp",
-              "kind": "figure",
-              "page": 21,
-              "width": 826
-            },
-            {
-              "caption": "Table 3: Ablation Study on EB-Habitat using Qwen3.6-35B-A3B. Results are reported as task success rate (%), with Avg. computed over all 300 held-out episodes.",
-              "figure_id": "table-3-6",
-              "figure_number": "3",
-              "height": 361,
-              "image_path": "figures/2610.39180/table-006.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 624
-            },
-            {
-              "caption": "Table 4: Overview of the Evaluated Environments. Episode counts refer to the complete pools partitioned into construction and held-out evaluation folds.",
-              "figure_id": "table-4-12",
-              "figure_number": "4",
-              "height": 99,
-              "image_path": "figures/2610.39180/table-007.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 460
-            },
-            {
-              "caption": "Table 1: Task Success Rates (%) on EmbodiedBench using Qwen3.6-35B-A3B (Qwen Team, 2026b). Avg. denotes overall success rate across all 300 held-out episodes in each environment.",
-              "figure_id": "table-1-3",
-              "figure_number": "1",
-              "height": 218,
-              "image_path": "figures/2610.39180/table-008.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 826
-            },
-            {
-              "caption": "Table 2: World-State Completion Rates (%) on VIGIL using Qwen3.6-27B (Qwen Team, 2026a). Avg. denotes the overall completion rate across all 250 held-out episodes from SI and SM.",
-              "figure_id": "table-2-4",
-              "figure_number": "2",
-              "height": 108,
-              "image_path": "figures/2610.39180/table-009.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 827
-            },
-            {
-              "caption": "Table 7: Fold-Wise Results under the Grouped Three-Fold Evaluation Protocol. We report the number of successful episodes on EB-Habitat and EB-ALFRED, and the number of episodes achieving world-state completion (W ) on VIGIL. Overall denotes the total count across the three held-out evaluation folds.",
-              "figure_id": "table-7-9",
-              "figure_number": "7",
-              "height": 246,
-              "image_path": "figures/2610.39180/table-010.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 760
-            },
-            {
-              "caption": "Table 8: Online Efficiency on EB-Habitat with Qwen3.6-35B-A3B. Except for SR, all metrics are per-episode averages over 300 held-out episodes, including failures. Model calls include all online logical invocations, retries, and cache hits. Tokens sum the corresponding server-reported input and output usage, using saved usage for cached responses. Offline experience construction is excluded.",
-              "figure_id": "table-8-10",
-              "figure_number": "8",
-              "height": 81,
-              "image_path": "figures/2610.39180/table-011.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 544
-            },
-            {
-              "caption": "Table 5: Episode Counts under the Three-Fold Evaluation Protocol. Construction and evaluation counts are listed in run order.",
-              "figure_id": "table-5-13",
-              "figure_number": "5",
-              "height": 100,
-              "image_path": "figures/2610.39180/table-012.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 468
-            },
-            {
-              "caption": "Table 6: Fields of an Outcome-Grounded Subgoal Experience.",
-              "figure_id": "table-6-5",
-              "figure_number": "6",
-              "height": 134,
-              "image_path": "figures/2610.39180/table-013.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 798
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-10-29T21:00:00-04:00",
-          "hero_figure": "figures/2610.39180/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2610.39180",
           "relevance": 8,
@@ -25882,81 +25721,10 @@
             "cs.AI",
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2: Overview of our hierarchical planning framework for embodied instruction following. Given a task instruction and the current visual state, our method recursively decides whether to decompose the current goal into finer-grained subgoals or execute it directly. This process incrementally builds an explicit hierarchical goal tree, shown in the upper-right panel, where higher-level goals are progressively refined into executable actions. In contrast, we compare against two representative paradigms: (1) a fully supervised end-to-end EIF model trained on the full dataset, and (2) an LLM-based method using retrieved few-shot examples. While these baselines may produce incorrect action sequences, our method maintains a structured tree-based plan and performs step-by-step decomposition conditioned on the current state and memory, enabling more accurate long-horizon reasoning and execution.",
-              "figure_id": "figure-2-6",
-              "figure_number": "2",
-              "height": 593,
-              "image_path": "figures/2610.38744/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1052
-            },
-            {
-              "caption": "Fig. 3: Overview of our state-aware decision prompt. The prompt summarizes the role and mission, decision options, input information, available atomic actions, global rules, output format, and a small set of decision-guiding examples. Given the current subgoal together with the current state and memory, the LLM predicts whether to decompose the goal into subtasks or execute it directly.",
-              "figure_id": "figure-3-7",
-              "figure_number": "3",
-              "height": 608,
-              "image_path": "figures/2610.38744/figure-002.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 512
-            },
-            {
-              "caption": "Fig. 4: Qualitative comparison with and without memory. Without memory, the model predicts an incorrect subgoal after picking up the cleaned lettuce, whereas AtomTree correctly predicts the next subgoal as navigating to the fridge.",
-              "figure_id": "figure-4-4",
-              "figure_number": "4",
-              "height": 395,
-              "image_path": "figures/2610.38744/figure-003.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 512
-            },
-            {
-              "caption": "Fig. 1: Error analysis on the Valid Seen split of the ALFRED benchmark with respect to ground-truth PDDL plan length, showing that for FLARE, a state-of-the-art few-shot method, incorrect-plan errors dominate overall and become the primary failure mode for long-horizon tasks (PDDL length > 7).",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 360,
-              "image_path": "figures/2610.38744/figure-004.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 512
-            },
-            {
-              "caption": "Fig. 5: Comparison between a few-shot baseline and AtomTree on a multi-instance task.",
-              "figure_id": "figure-5-5",
-              "figure_number": "5",
-              "height": 395,
-              "image_path": "figures/2610.38744/figure-005.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 514
-            },
-            {
-              "caption": "TABLE I: Quantitative comparison on ALFRED [1]. We report SR and GC on four splits: Valid Seen, Valid Unseen, Test Seen, and Test Unseen. We annotate each method by its evaluation setting, publication venue, and whether it is explicitly state- and history-aware. For methods that do not report results on certain splits or metrics, we mark them as “N/A”. Results marked with an asterisk (*) are produced by [13].",
-              "figure_id": "table-I-2",
-              "figure_number": "I",
-              "height": 100,
-              "image_path": "figures/2610.38744/table-006.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 1052
-            },
-            {
-              "caption": "TABLE II: Ablation of ATOMTREE on ALFRED validation splits. “Hier.” enables hierarchical planning with Decompose and a subgoal tree. “Memory” adds the state&history memory mt = (St, Ht). “Replan” enables hierarchical backtracking replanning. We report SR on Valid Seen and Valid Unseen.",
-              "figure_id": "table-II-3",
-              "figure_number": "II",
-              "height": 121,
-              "image_path": "figures/2610.38744/table-007.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 524
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-10-29T21:00:00-04:00",
-          "hero_figure": "figures/2610.38744/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2610.38744",
           "relevance": 8,
@@ -25997,121 +25765,10 @@
             "cs.RO",
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Spatiotemporal memory for zero-shot VLN. Task memory tracks instruction progress, temporal memory retains pose-anchored observations and summaries, and spatial memory accumulates geometry and the committed target. The reasoner uses these representations to select a waypoint or request additional views through PREVIEW, geometric control executes the waypoint and subsequent observations update memory.",
-              "figure_id": "figure-1-7",
-              "figure_number": "1",
-              "height": 442,
-              "image_path": "figures/2610.38318/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 735
-            },
-            {
-              "caption": "Figure 2: Qualitative results on R2R (top) and in real-world experiments (bottom).",
-              "figure_id": "figure-2-11",
-              "figure_number": "2",
-              "height": 463,
-              "image_path": "figures/2610.38318/figure-002.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 582
-            },
-            {
-              "caption": "Figure 3: Qualitative results for the reconstructed office scene: (a) reconstructed point cloud; (b) image rendered using 3D Gaussian Splatting; and (c) original image.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 390,
-              "image_path": "figures/2610.38318/figure-003.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 582
-            },
-            {
-              "caption": "Table 1: Results on R2R-CE val-unseen. Bold: best within the post-training group, and best among Qwen3(-VL)-8B-based methods in the zero-shot group.",
-              "figure_id": "table-1-3",
-              "figure_number": "1",
-              "height": 374,
-              "image_path": "figures/2610.38318/table-004.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 829
-            },
-            {
-              "caption": "Table 2: Ablation study evaluation of model variants across navigation performance, path efficiency, step budget, and average token consumption per episode.",
-              "figure_id": "table-2-10",
-              "figure_number": "2",
-              "height": 441,
-              "image_path": "figures/2610.38318/table-005.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 677
-            },
-            {
-              "caption": "Table 7: PARAPHRASE experiment on 200 episodes of R2R Val Unseen. A1: same register; A2: terse; A3: colloquial; A4: landmark re-description. NE is in meters. CA-Nav uses Qwen for instruction parsing.",
-              "figure_id": "table-7-4",
-              "figure_number": "7",
-              "height": 379,
-              "image_path": "figures/2610.38318/table-006.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 606
-            },
-            {
-              "caption": "Table 4: Real-world evaluation in the corridor and the office. Simple Instruction: follow a short instruction and stop. Complex Instruction: a multi-step instruction that requires a turn or passing a doorway before reaching the target. NE (m) is the navigation error; SR is the success rate within 2.0m.",
-              "figure_id": "table-4-8",
-              "figure_number": "4",
-              "height": 233,
-              "image_path": "figures/2610.38318/table-007.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 622
-            },
-            {
-              "caption": "Table 3: Comparison of VLM call frequency and token consumption between HSGM and Ours, reported per call/step and per episode.",
-              "figure_id": "table-3-9",
-              "figure_number": "3",
-              "height": 201,
-              "image_path": "figures/2610.38318/table-008.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 830
-            },
-            {
-              "caption": "Table 5: Initial-turn obedience on 82 selected episodes of R2R Val Unseen. ORIG uses the original instructions, while FLIP reverses only the selected direction word. Both conditions use the same v13 start orientation. Follow, Opposite, and Straight are fractions of all evaluated episodes; Straight includes straight or insufficient departures. MeanFollow and WordEffect aggregate the paired conditions. SR measures success at the original goal and is auxiliary. Aggregate values are approximately computed from the rounded rates shown.",
-              "figure_id": "table-5-5",
-              "figure_number": "5",
-              "height": 193,
-              "image_path": "figures/2610.38318/table-009.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 752
-            },
-            {
-              "caption": "Table 6: GOAL-ONLY experiment on 174 episodes of R2R Val Unseen, retaining only the final annotated sub-instruction. SR is evaluated against the unchanged target location, nDTW uses the original reference trajectory.",
-              "figure_id": "table-6-6",
-              "figure_number": "6",
-              "height": 139,
-              "image_path": "figures/2610.38318/table-010.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 810
-            },
-            {
-              "caption": "Table 8: law2 cohorts. The four paraphrase styles share 200 source episodes and yield 800 rewrites; every condition has a matched ORIG control.",
-              "figure_id": "table-8-1",
-              "figure_number": "8",
-              "height": 150,
-              "image_path": "figures/2610.38318/table-011.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 560
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-10-29T21:00:00-04:00",
-          "hero_figure": "figures/2610.38318/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2610.38318",
           "relevance": 9,
@@ -26152,231 +25809,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "FIGURE 1. Overview of the review framework for recursive self-improvement in physical AI. (a) Conceptual distinctions among programmed robots, learned policies, persistent self-improvement, and recursive improvement. (b) Physical experience and feedback support capability updates, while system-generated process revisions are retained and reused to govern later learning. (c) Persistent artifacts can modify the learner, the improver, or both. (d) The evidence rubric distinguishes task-local adaptation (L0), persistent capability gain (L1), inherited process revision (L2), and verified improver gain (L3). L3 requires greater subsequent gains from shared learner starts under matched resource budgets and independent tests. The levels specify evidence requirements for individual claims. Comparisons are schematic, and robot scenes are illustrative renderings.",
-              "figure_id": "figure-1-11",
-              "figure_number": "1",
-              "height": 661,
-              "image_path": "figures/2610.38266/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1051
-            },
-            {
-              "caption": "FIGURE 3. Evidence requirements across a declared reset boundary. Episode context c, retained learner state x, and improvement procedure ϕ have different persistence roles. L0 describes task-local changes that reset; L1 concerns retained capability gains in later independent attempts. L2 requires a system-generated process revision to be inherited and used in a later learner update. L3 requires greater subsequent gains under shared learner starts, matched resource budgets, and independent tests. The diagrams illustrate the criteria and corresponding evaluation conditions.",
-              "figure_id": "figure-3-1",
-              "figure_number": "3",
-              "height": 529,
-              "image_path": "figures/2610.38266/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 1051
-            },
-            {
-              "caption": "FIGURE 5. Four carriers of persistent physical experience. Policy and value updates change parameters and action selection; world models retain predictive structure learned from observed transitions; indexed memory and skill libraries support retrieval and composition; programs and harnesses retain changes to execution logic, illustrated by a recovery branch. Each panel exposes the retained representation and its later use. A program change is classified by its functional role in execution or in producing later updates.",
-              "figure_id": "figure-5-14",
-              "figure_number": "5",
-              "height": 529,
-              "image_path": "figures/2610.38266/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 1051
-            },
-            {
-              "caption": "FIGURE 6. Fixed-model planning and model–policy co-improvement. The fixed-model planner evaluates imagined action alternatives and executes a selected action while retaining model parameters. In the coupled loop, real transitions train the model, the updated model generates imagined trajectories for policy learning, and the updated policy collects further physical experience. Solid and dashed paths distinguish physical and model-generated experience. The observed–predicted offset is schematic; coupling alone does not establish inherited revision of the improvement procedure.",
-              "figure_id": "figure-6-10",
-              "figure_number": "6",
-              "height": 529,
-              "image_path": "figures/2610.38266/figure-004.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 1051
-            },
-            {
-              "caption": "FIGURE 2. Information boundaries between physical interaction, learner updates, and improver revision. Observations supply experience for learner updates; system-generated procedure changes are retained and used in later update rounds. Development screening can inform these revisions. A concealed reporting audit evaluates frozen candidates on independent held-out outcomes and supplies no feedback to the updates being assessed. Grids, contact geometry, records, and program differences are schematic representations.",
-              "figure_id": "figure-2-22",
-              "figure_number": "2",
-              "height": 552,
-              "image_path": "figures/2610.38266/figure-005.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 887
-            },
-            {
-              "caption": "FIGURE 7. Four locations for inherited improver revision. Changes to acquisition alter the selected experience; changes to feedback alter the training signal; changes to learning or search alter the update routine; changes to a development gate alter which candidates are retained. Highlighted differences are accepted, inherited, and used in a later cycle. The rows describe alternative intervention locations. Development-gate revisions remain subject to declared external constraints, while independent reporting tests stay fixed for the comparison.",
-              "figure_id": "figure-7-18",
-              "figure_number": "7",
-              "height": 529,
-              "image_path": "figures/2610.38266/figure-006.webp",
-              "kind": "figure",
-              "page": 12,
-              "width": 1051
-            },
-            {
-              "caption": "FIGURE 8. Physical continuity and learning-state retention are separate, coordinated processes. Contact changes or calibration drift can require physical recovery before redeployment. Candidate changes to retained state are checked on earlier and new tasks, then accepted or rolled back to the previous checkpoint. Recovery is not itself a learning update. The resource ledger spans collection, recovery, updating, and verification, including robot time, computation, human effort, and wear or repair.",
-              "figure_id": "figure-8-6",
-              "figure_number": "8",
-              "height": 529,
-              "image_path": "figures/2610.38266/figure-007.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 1051
-            },
-            {
-              "caption": "FIGURE 4. Developmental trajectories of self-improvement in Physical AI. The 46 selected works are grouped by mechanism, with a separate column for recent work. Branches indicate thematic grouping, not causal inheritance or increasing RSI maturity. Intervals have unequal duration; within-period placement follows mechanism. R, S, and D denote reported real-robot, simulated/virtual, and non-embodied settings, not evidence strength. P denotes a project report without an assigned experimental-setting tag. Persistent updates and task gains alone do not establish improver gain.",
-              "figure_id": "figure-4-7",
-              "figure_number": "4",
-              "height": 1059,
-              "image_path": "figures/2610.38266/figure-008.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 1033
-            },
-            {
-              "caption": "FIGURE 9. Conceptual physical failure modes. (a) A plausible pose can yield unstable contact, illustrated by contact-normal and tangential-slip directions. (b) Partial observations can produce a false-positive judgment despite an unsuccessful physical outcome. (c) A new-task update can disrupt an earlier skill. (d) Sensor calibration or actuator offsets can change the observation–action mapping. The scenes, state changes, and offsets are illustrative rather than experimental measurements.",
-              "figure_id": "figure-9-12",
-              "figure_number": "9",
-              "height": 529,
-              "image_path": "figures/2610.38266/figure-009.webp",
-              "kind": "figure",
-              "page": 18,
-              "width": 1051
-            },
-            {
-              "caption": "FIGURE 11. Common-data and interactive conditions for improver comparison. In the common-data condition, cloned learner starts and identical permitted evidence enter the reference and revised improvers. In the interactive condition, each improver acquires its own evidence under matched starts and resource ceilings. Branch-specific successor learners are assessed by independent held-out tests that provide no update feedback. The two conditions assess evidence use and acquisition plus updating, respectively; report subsequent gain, retention, transfer, and actual costs.",
-              "figure_id": "figure-11-9",
-              "figure_number": "11",
-              "height": 529,
-              "image_path": "figures/2610.38266/figure-010.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 1051
-            },
-            {
-              "caption": "FIGURE 12. Crossed evaluation of learner starts and improvement procedures. Each row clones a learner start and applies the reference and revised improvers; the horizontal contrast uses G and ∆G as defined in Eq. (3), with common budgets and test conditions omitted from the displayed notation. Diagonal comparisons change both learner state and improver. Estimate uncertainty over independent replicates and report absolute gains alongside relative contrasts. Match resource ceilings and record realized consumption, including construction, collection, computation, human assistance, energy, and resets. The diagram contains no measured results.",
-              "figure_id": "figure-12-13",
-              "figure_number": "12",
-              "height": 500,
-              "image_path": "figures/2610.38266/figure-011.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 917
-            },
-            {
-              "caption": "FIGURE 10. Evaluation objects in representative robot-learning protocols. Cells name the task structure, split, or metric targeted by each scoped protocol. Dashes denote objectives not encoded as direct targets in that protocol, rather than capabilities absent from the environment. CALVIN instruction chains differ from a learning history; LIBERO and Continual World explicitly evaluate sequential retention and transfer. The RoboCasa365 row denotes its public multi-task leaderboard. Sources: RLBench, Meta-World, ManiSkill2, CALVIN, LIBERO, Continual World, RoboCasa, and RoboCasa365. [183], [196]–[198], [201], [202], [205], [206]",
-              "figure_id": "figure-10-20",
-              "figure_number": "10",
-              "height": 930,
-              "image_path": "figures/2610.38266/figure-012.webp",
-              "kind": "figure",
-              "page": 20,
-              "width": 1015
-            },
-            {
-              "caption": "TABLE 4. Improvement objects and evaluation focus of representative methods",
-              "figure_id": "table-4-16",
-              "figure_number": "4",
-              "height": 567,
-              "image_path": "figures/2610.38266/table-013.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 1049
-            },
-            {
-              "caption": "TABLE 1. Relation to closely related surveys. Comparisons concern organizing perspectives and overlapping coverage.",
-              "figure_id": "table-1-15",
-              "figure_number": "1",
-              "height": 311,
-              "image_path": "figures/2610.38266/table-014.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 1051
-            },
-            {
-              "caption": "TABLE 2. Progressive claims and minimum evidence",
-              "figure_id": "table-2-21",
-              "figure_number": "2",
-              "height": 344,
-              "image_path": "figures/2610.38266/table-015.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 506
-            },
-            {
-              "caption": "TABLE 8. Improvement mechanisms and evaluation scope of RoboDojo studies.",
-              "figure_id": "table-8-3",
-              "figure_number": "8",
-              "height": 518,
-              "image_path": "figures/2610.38266/table-016.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 1051
-            },
-            {
-              "caption": "TABLE 10. Data, update conditions and evaluation resources for the reported contrasts.",
-              "figure_id": "table-10-5",
-              "figure_number": "10",
-              "height": 630,
-              "image_path": "figures/2610.38266/table-017.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 1051
-            },
-            {
-              "caption": "TABLE 5. Controls for an improver-gain claim",
-              "figure_id": "table-5-8",
-              "figure_number": "5",
-              "height": 415,
-              "image_path": "figures/2610.38266/table-018.webp",
-              "kind": "table",
-              "page": 22,
-              "width": 491
-            },
-            {
-              "caption": "TABLE 6. Reported task and cumulative success on the full 26-task RoboMemArena benchmark (%).",
-              "figure_id": "table-6-19",
-              "figure_number": "6",
-              "height": 452,
-              "image_path": "figures/2610.38266/table-019.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 1051
-            },
-            {
-              "caption": "TABLE 7. Reported RoboDojo simulation results from the 28 September 2026 leaderboard snapshot.",
-              "figure_id": "table-7-2",
-              "figure_number": "7",
-              "height": 304,
-              "image_path": "figures/2610.38266/table-020.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 1051
-            },
-            {
-              "caption": "TABLE 3. Evidence fields used independently of the L0–L3 rubric",
-              "figure_id": "table-3-17",
-              "figure_number": "3",
-              "height": 369,
-              "image_path": "figures/2610.38266/table-021.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 491
-            },
-            {
-              "caption": "TABLE 9. Within-study performance changes after improvement.",
-              "figure_id": "table-9-4",
-              "figure_number": "9",
-              "height": 294,
-              "image_path": "figures/2610.38266/table-022.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 1051
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-10-29T21:00:00-04:00",
-          "hero_figure": "figures/2610.38266/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2610.38266",
           "relevance": 8,
@@ -26426,41 +25862,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 1: Overview of the proposed memory-aware multi-sensory perception and navigation framework, integrating onboard state estimation, dynamic obstacle detection, online environment representation learning, and stage-adaptive MCBF control for safe and live navigation in previously unmapped environments.",
-              "figure_id": "figure-1-3",
-              "figure_number": "1",
-              "height": 435,
-              "image_path": "figures/2609.30495/figure-001.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 873
-            },
-            {
-              "caption": "Fig. 3: Representative navigation trajectories of the evaluated controllers in Scenario 6 of the hospital environment.",
-              "figure_id": "figure-3-1",
-              "figure_number": "3",
-              "height": 227,
-              "image_path": "figures/2609.30495/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 496
-            },
-            {
-              "caption": "Fig. 2: Hospital (left) and warehouse (right) simulation.",
-              "figure_id": "figure-2-2",
-              "figure_number": "2",
-              "height": 137,
-              "image_path": "figures/2609.30495/figure-003.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 506
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-10-29T21:00:00-04:00",
-          "hero_figure": "figures/2609.30495/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2609.30495",
           "relevance": 9,
@@ -36557,5 +35962,5 @@
   "schema_version": 1,
   "subtopic_id": "embodied-memory",
   "topic_id": "adaptation-and-memory",
-  "total_paper_count": 357
+  "total_paper_count": 359
 }

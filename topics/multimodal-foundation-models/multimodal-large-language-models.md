@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Large Language Models
 
-**1480 papers total**
+**1482 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [Mask-Pattern Position Augmentation: Training-Free Long-Context Extrapolation for Diffusion LLMs](https://arxiv.org/abs/2611.15029) | Multimodal Foundation Models: Multimodal Large Language Models; Language Foundation Models: Long-Context Models | MPPA enables training-free 2× long-context extrapolation for diffusion LLMs by adapting rotary positions to the evolving mask pattern during denoising. | 9 | 8 |
+| 2026-11-28 | [Hint-Informed Self-Distillation for Reasoning Segmentation](https://arxiv.org/abs/2611.14931) | Multimodal Foundation Models: Multimodal Large Language Models | HISD uses offline target-disambiguation hints to improve reasoning segmentation while producing much shorter reasoning traces. | 7 | 7 |
 | 2026-11-26 | [CASCADE: Constraint-Aware SCAffolded DEcomposition for Logical Anomaly Detection](https://arxiv.org/abs/2611.13820) | Multimodal Foundation Models: Multimodal Large Language Models | CASCADE improves few-shot logical anomaly detection by adapting the visual input to each constraint instead of repeatedly analyzing the same raw image. | 7 | 7 |
 | 2026-11-25 | [Can image generation help visual reasoning? An empirical study](https://arxiv.org/abs/2611.34935) | Multimodal Foundation Models: Multimodal Large Language Models | Generated helper images generally hurt rather than improve visual reasoning, though repeated edits can help on some tasks. | 6 | 6 |
 | 2026-11-25 | [Seeing the Right Context: Grounded On-Policy Distillation for Remote Sensing](https://arxiv.org/abs/2611.34700) | Multimodal Foundation Models: Multimodal Large Language Models, Spatial Intelligence | GeOPD improves remote-sensing VQA by distilling context-grounded teacher corrections into MLLMs using explicit spatial and visual evidence. | 6 | 6 |

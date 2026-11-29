@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient AI
 
-**2751 papers total**
+**2756 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [Contrastive Bootstrap Representation Learning for Label-Efficient Agricultural Image Classification](https://arxiv.org/abs/2611.15610) | Efficient AI: Token Pruning and Eviction | CBRL combines contrastive and bootstrap self-supervision to improve agricultural image classification when only 10% of labels are available. | 6 | 6 |
+| 2026-11-28 | [What Does Each Part of Speech Need? Contexts, Subspaces and Dimensions in Static Word Embeddings](https://arxiv.org/abs/2611.15114) | Efficient AI: Token Pruning and Eviction; Language Foundation Models: Large Language Models | Part of speech determines a word’s useful representation, while frequency determines how many dimensions it needs. | 6 | 5 |
+| 2026-11-28 | [RecoGEM: A Serving System for Production-Scale Generative Recommendation](https://arxiv.org/abs/2611.12296) | Efficient AI: Efficient Attention | RecoGEM is a production serving system that efficiently supports generative recommendation at large scale by tailoring runtime and execution optimizations to GR workloads. | 6 | 7 |
+| 2026-11-28 | [Geometric state space, memory representation and architectures](https://arxiv.org/abs/2610.29526) | Efficient AI: Efficient Attention; Language Foundation Models: Large Language Models | A geometric framework unifies existing attention mechanisms and guides the design of new architectures by varying memory, query–key pairing, and value representations. | 6 | 8 |
+| 2026-11-28 | [A KAN-based Non-linear Factorization for Embedding Layer Compression](https://arxiv.org/abs/2610.29424) | Efficient AI: KV Cache and Memory Efficiency | A KAN-inspired nonlinear factorization makes compressed embedding layers more expressive than standard low-rank methods under matched parameter budgets. | 6 | 7 |
 | 2026-11-27 | [SPGSR: A Small Pixel-Space Generator for One-Step Super-Resolution](https://arxiv.org/abs/2611.34418) | Efficient AI | SPGSR delivers competitive one-step super-resolution with a compact 31.8M-parameter pixel-space generator guided by frozen DINOv2 features. | 6 | 7 |
 | 2026-11-27 | [FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning](https://arxiv.org/abs/2611.33827) | Efficient AI; Adaptation and Memory: Continual and Online Learning | FEAST improves fair and efficient on-policy learning by protecting sampling opportunities for weaker capabilities while focusing computation on informative prompts. | 5 | 7 |
 | 2026-11-27 | [Reconstruction-Optimized Expert Pruning for Mixture-of-Experts Language Models](https://arxiv.org/abs/2610.27123) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | OptEP prunes MoE experts by optimizing which experts best reconstruct the original layer output, preserving more task performance under aggressive pruning. | 7 | 7 |

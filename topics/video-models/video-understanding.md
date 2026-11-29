@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Understanding
 
-**746 papers total**
+**747 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-28 | [AIRIS: Benchmarking Social Embodied Intelligence in Egocentric Streaming Videos](https://arxiv.org/abs/2611.34347) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Understanding | AIRIS benchmarks whether embodied agents can make socially appropriate, time-sensitive decisions from streaming egocentric video rather than completed clips. | 8 | 8 |
 | 2026-11-25 | [Tracking Any Point with Agentic Visual Reasoning](https://arxiv.org/abs/2611.34943) | Video Generation and Understanding: Video Understanding | AgenTAP uses agentic visual reasoning to track physical points through video, including periods when they disappear and reappear. | 6 | 8 |
 | 2026-11-25 | [ProbFaS: Probabilistic Video Frame Selection for MLLMs via Multi-Fidelity Calibration](https://arxiv.org/abs/2611.34903) | Video Generation and Understanding: Video Understanding; Efficient AI: Token Pruning and Eviction | ProbFaS improves long-video understanding by calibrating cheap frame–question scores with sparse MLLM judgments before selecting diverse, relevant frames. | 7 | 7 |
 | 2026-11-25 | [What a Drop Reveals: Sim-to-Real Material Estimation for Deformable Objects from Video](https://arxiv.org/abs/2611.34894) | Video Generation and Understanding: Video Understanding | PhysReader estimates deformable-object material properties from a single real drop video using simulation-trained learning and transfers better with 2D motion cues than with explicit 3D tracks. | 5 | 7 |
