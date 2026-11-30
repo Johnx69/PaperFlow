@@ -1,6 +1,1993 @@
 {
   "days": [
     {
+      "date": "2026-11-29",
+      "paper_count": 11,
+      "papers": [
+        {
+          "abstract": "Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention, letting long-range interactions share positional representations with short-range ones. To realize this co-design, we make position reindexing native to sparse-attention training: each query's selected tokens receive consecutive positions in their original order during both training and inference, limiting relative distances to the attention budget rather than the full sequence length. Unlike inference-time reindexing in StreamingLLM, native training lets the model adapt to these query-dependent positions rather than merely tolerate them. Applying this rule to rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). A challenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains of sparse attention; we address it with structure-aware rotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializing per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a sparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points ($74.10 \\to 80.24$) and 4.40 HELMET points ($42.97 \\to 47.37$). At 512K---eight times the training length---it retains about 90\\% of its 64K RULER score without further training or positional retuning. Native training also outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates co-designing positional encodings with sparse attention, reframing sparsity not merely as a computational constraint but as an opportunity for better long-context modeling.",
+          "arxiv_id": "2611.37952",
+          "arxiv_url": "https://arxiv.org/abs/2611.37952",
+          "authors": [
+            "Lei Zhu, Zexuan Qiu, Zhiwei Li, Zhongwei Wan, Tong Che, Huayang Li, Tian Liang, Hao Gu, Zhijiang Guo, Irwin King, Leo Liang"
+          ],
+          "bullets": [
+            "Sparse attention with standard positional encodings poorly represents the large, query-dependent distances created by selecting a limited context.",
+            "Native position reindexing assigns selected tokens consecutive positions during both training and inference, constraining relative distances to the attention budget.",
+            "RiRoPE applies this approach to rotary position encoding and uses structure-aware rotation reuse plus fused kernels to preserve efficient matrix multiplication.",
+            "With matched OLMo-3-7B continued pretraining, RiRoPE improves 64K performance by 6.14 RULER points and 4.40 HELMET points over a RoPE+YaRN sparse-attention baseline.",
+            "It retains about 90% of its 64K RULER score at 512K without further training or retuning, while native training substantially outperforms inference-only reindexing."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1 Position reindexing for sparse attention and its long-context performance. (a) For one query, the selected keys (colored tokens, including the key corresponding to the query token) receive consecutive indices in their original order, skipping unselected positions (dashed tokens). The model uses these query-specific indices during training, not only at inference; with at most B selected tokens, relative distances stay within [0, B − 1] independently of sequence length. (b) RULER [15] scores for models with the same continued-pretraining recipe. The dashed line marks the 64K training length; shading denotes evaluation beyond it, without further training or changes to positional-encoding settings.",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 390,
+              "image_path": "figures/2611.37952/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 961
+            },
+            {
+              "caption": "Figure 2 Position reindexing: serial versus parallel. (a) A cached key has one id per decoding step, which may change after eviction. (b) The same key can have different query-specific ids simultaneously: π6(4) = 2 and π7(4) = 1. Yellow highlights k4; overbars denote reassigned ids. Query-specific rows are logical views, not KV copies.",
+              "figure_id": "figure-2-1",
+              "figure_number": "2",
+              "height": 360,
+              "image_path": "figures/2611.37952/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 943
+            },
+            {
+              "caption": "Figure 5 LM loss during continued pretraining. Full-RoPE and Sparse-RiRoPE follow the Stage-2 (8K, left) and Stage-3 (64K, right) recipes. Curves show trailing moving averages over 1B training tokens. Insets show the LM-loss gap (RiRoPE minus Full-RoPE) over the boxed final 1B-token regions on a shared vertical scale; the dashed zero line denotes equal loss. Full-RoPE uses YaRN in Stage 3.",
+              "figure_id": "figure-5-15",
+              "figure_number": "5",
+              "height": 360,
+              "image_path": "figures/2611.37952/figure-003.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 943
+            },
+            {
+              "caption": "Figure 4 TrainingwithRiRoPE versus switching at inference. All configurations use a NoPE indexer; arrows in the legend denote training and inference encodings. The ∆ row reports trained RiRoPE minus inference-only switching at each length. Shading marks evaluation beyond the training length. RoPE uses YaRN in Stage 3.",
+              "figure_id": "figure-4-14",
+              "figure_number": "4",
+              "height": 350,
+              "image_path": "figures/2611.37952/figure-004.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 954
+            },
+            {
+              "caption": "Figure 6 Forward overhead of incremental inter-block rotation on NVIDIA H20: the overhead decreases with context length and is lower for GQA with group sizes G=4 and G=8 than for MHA. (a) Real OLMo-3 MHA workloads at 4K–256K, relative to core attention or indexer+preparation+core attention baselines, where preparation comprises gate processing, block-union construction, and output initialization. (b) Calibrated synthetic workloads with 32 query heads and G=Hq/Hkv ∈ {1, 2, 4, 8}; each configuration uses its own PE-off baseline. Error bars: 95% bootstrap CIs. Q/K pre-rotation excluded; lengths above 64K exceed training.",
+              "figure_id": "figure-6-10",
+              "figure_number": "6",
+              "height": 345,
+              "image_path": "figures/2611.37952/figure-005.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 962
+            },
+            {
+              "caption": "Figure 8 Shared-KV attention: head-major tiling and kernel dataflow (Case II; Algorithm 2). All H heads of query i = 19 share KV and A(i) = {0, 3, 8, 14, 18, 19}; the two packed tiles use backward ranks 0–2 and 3–5. The lower panels show unrotated caching, the per-query counter, and the gather–rotate–matmul–accumulate flow; each rotated key is reused across heads, not across query tokens. Tile sizes are schematic.",
+              "figure_id": "figure-8-8",
+              "figure_number": "8",
+              "height": 1066,
+              "image_path": "figures/2611.37952/figure-006.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 918
+            },
+            {
+              "caption": "Figure 9 Absolute forward PE increments for the calibrated synthetic workloads in Figure 6(b). Each point is the mean additional time per core layer over five independent seeds; thin error bars are 95% bootstrap intervals. The vertical axis is logarithmic, with tick labels in milliseconds.",
+              "figure_id": "figure-9-16",
+              "figure_number": "9",
+              "height": 335,
+              "image_path": "figures/2611.37952/figure-007.webp",
+              "kind": "figure",
+              "page": 36,
+              "width": 962
+            },
+            {
+              "caption": "Table 1 Stage-2 (8K mid-training) results. All models start from the same OLMo-3-7B pre-training checkpoint and are trained on 50B tokens of 8K mid-training data. They share OLMo-3’s architecture and differ only in the 8 globalattention layers (dense or block-sparse) and their position encoding; ours is shaded. Sparse attention uses the LogGate scheme described in Section 3.3. Avg. is the mean over all 15 benchmarks. Best per row in bold, second underlined.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 585,
+              "image_path": "figures/2611.37952/table-008.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 692
+            },
+            {
+              "caption": "Table 2 Stage-3 (64K long-context extension) results on RULER andHELMET. Each model continues from its own Stage-2 checkpoint (Table 1) on 50B tokens of 64K long-context data. The RoPE models are extended with YaRN (factor 8 over the 8K Stage-2 length), whereas HoPE and RiRoPE (ours, shaded) use no scaling. Best per column in bold, second underlined.",
+              "figure_id": "table-2-18",
+              "figure_number": "2",
+              "height": 219,
+              "image_path": "figures/2611.37952/table-009.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 1009
+            },
+            {
+              "caption": "Table 8 Stage-3 HELMET scores by category. Each length contains 21 tasks and 2,100 examples per model. Tasks are averaged equally within each category; Total averages the seven categories equally. 128K exceeds the 64K training length. Best per category and Total at each length is bold; RiRoPE is shaded.",
+              "figure_id": "table-8-19",
+              "figure_number": "8",
+              "height": 813,
+              "image_path": "figures/2611.37952/table-010.webp",
+              "kind": "table",
+              "page": 31,
+              "width": 998
+            },
+            {
+              "caption": "Table 3 Length extrapolation beyond the 64K training length. The same Stage-3 models as Table 2, evaluated at context lengths above the 64K they were trained on. The grey 64K columns provide in-range reference scores and are excluded from ranking. Best per extrapolation column in bold, second underlined. †Five-category HELMET extension (Appendix D).",
+              "figure_id": "table-3-17",
+              "figure_number": "3",
+              "height": 218,
+              "image_path": "figures/2611.37952/table-011.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 892
+            },
+            {
+              "caption": "Table 7 Stage-3 RULER scores by task. 64K is the training length; 128K, 256K, and 512K are extrapolation settings. Each task has 100 examples per model and length; Total averages the 13 tasks equally. Lengths denote target input budgets. Best in each row is bold; RiRoPE is shaded.",
+              "figure_id": "table-7-7",
+              "figure_number": "7",
+              "height": 826,
+              "image_path": "figures/2611.37952/table-012.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 812
+            },
+            {
+              "caption": "Table 4 Training settings for the main experiments. Token budgets are nominal; the same settings apply to Full-RoPE and the four sparse variants within each stage.",
+              "figure_id": "table-4-3",
+              "figure_number": "4",
+              "height": 376,
+              "image_path": "figures/2611.37952/table-013.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 986
+            },
+            {
+              "caption": "Table 10 MSA-KLat8Kmid-training (Stage2). Both models start from the OLMo-3-7B pre-training checkpoint of Table 1 and are trained on the same 50B tokens of 8K mid-training data, which for MSA-KL include the 5.0B-token indexer warmup. Benchmarks and scoring follow Table 1; Avg. is the mean over the 15 benchmarks, and ∆ is MSA-KL minus Full Attn.",
+              "figure_id": "table-10-11",
+              "figure_number": "10",
+              "height": 256,
+              "image_path": "figures/2611.37952/table-014.webp",
+              "kind": "table",
+              "page": 33,
+              "width": 966
+            },
+            {
+              "caption": "Table 11 MSA-KL routes to 64K (Stage 3) on RULER. Full Attn. is the RoPE + YaRN row of Table 2 (dense, 50B tokens of 64K CPT data); all models use RoPE + YaRN. Initialisation is the checkpoint a route starts from (8K or 64K CPT stage); Data states whether the route makes one full pass over the 64K CPT data, uses the part its initialisation has not consumed, or replays it. Tokens are nominal budgets for indexer warmup (dense attention) and sparse KL training; Avg. is the mean over 16K–64K. †An earlier full-attention 64K CPT run with the same recipe, continued from an 8K checkpoint whose learning rate was decayed to 10−4 instead of zero; not the Full Attn. run above. ‡With a 512-token local window alongside the 16 selected blocks. Best per column in bold, second underlined.",
+              "figure_id": "table-11-9",
+              "figure_number": "11",
+              "height": 218,
+              "image_path": "figures/2611.37952/table-015.webp",
+              "kind": "table",
+              "page": 34,
+              "width": 976
+            },
+            {
+              "caption": "Table 7 Stage-3 RULER scores by task (continued).",
+              "figure_id": "table-7-5",
+              "figure_number": "7",
+              "height": 826,
+              "image_path": "figures/2611.37952/table-016.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 812
+            },
+            {
+              "caption": "Table 6 General benchmark evaluation settings. Samples denotes generations per problem; a dash denotes likelihoodbased evaluation. Sampling uses temperature 0.6 and top-p 0.6. All scores are reported on a 0–100 scale.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 281,
+              "image_path": "figures/2611.37952/table-017.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 986
+            },
+            {
+              "caption": "Table 12 HELMET of the bestMSA-KL route at 64K (Stage 3). Route B of Table 11 against the Full Attn. row of Table 2, under the same HELMET protocol. Avg. is the mean over the four lengths, and ∆ is MSA-KL (B) minus Full Attn.",
+              "figure_id": "table-12-12",
+              "figure_number": "12",
+              "height": 168,
+              "image_path": "figures/2611.37952/table-018.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 529
+            },
+            {
+              "caption": "Table 5 Position encodings in the eight global layers. Stage-3 scaling and the HoPE cutoff are specified in the text. Full-RoPE has no indexer.",
+              "figure_id": "table-5-4",
+              "figure_number": "5",
+              "height": 170,
+              "image_path": "figures/2611.37952/table-019.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 472
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.37952/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2611.37952",
+          "relevance": 8,
+          "selection_reason": "Co-designs positional encoding with sparse attention for long-context modeling, directly relevant to efficient attention and long-context language models.",
+          "summary_status": "generated",
+          "title": "Native Position Reindexing for Sparse Attention",
+          "tldr": "RiRoPE co-designs positional encoding with sparse attention by reindexing each query’s selected tokens into consecutive positions, improving long-context performance and efficiency.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Memory is essential for event-based vision. Event cameras respond to changes in brightness and objects with little motion relative to the camera can generate few events. Detection thus relies on memory from earlier observations. Prior recurrent detectors address this challenge, but truncate backpropagation through time to approximately one second of events. We lift this limit with a $60\\times$ longer gradient horizon and train decoupled temporal modules on frozen spatial features. To process temporal information, we compare recently proposed state-space models and stateful linear attention variants, which differ in their update rules governing what the model can retain and forget over time, as well as in their state-tracking capabilities. We introduce an event-based shell game to inspect permutation tracking performance, which has been linked to improved reasoning capabilities in large language models. We find that models that perform best in this controlled setting are also the strongest detectors on event recordings, particularly when current evidence is insufficient. Stacking these recurrent blocks with depth-scaled training further improves detection, in line with theoretical guarantees established for state tracking. The resulting detector outperforms existing methods on Gen1 and 1Mpx.",
+          "arxiv_id": "2611.37880",
+          "arxiv_url": "https://arxiv.org/abs/2611.37880",
+          "authors": [
+            "Xiao Xiang, Johan Lindqvist, Tim Brockmeyer, Antonio Orvieto"
+          ],
+          "bullets": [
+            "Event cameras require memory because stationary or slowly moving objects may produce few events.",
+            "The study extends backpropagation through time to a 60× longer horizon and trains temporal modules on frozen spatial features.",
+            "It compares state-space models with stateful linear attention based on how they retain, forget, and track state.",
+            "An event-based shell game evaluates permutation tracking; stronger tracking models also perform better on event recordings, especially with insufficient current evidence.",
+            "Stacking recurrent blocks with depth-scaled training further improves detection, outperforming prior methods on Gen1 and 1Mpx."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 4. The delta rule keeps a detection through event silence. The car produces no events from 3 to 5 s. KDA and GDN keep its box, while Mamba-2, LTI Mamba-2 and linear attention lose it. Top: ground-truth boxes, one frame per second. Middle: boxes predicted with each update for the same object. Bottom: confidence of that box above the detection threshold. A single sequence, shown for illustration.",
+              "figure_id": "figure-4-3",
+              "figure_number": "4",
+              "height": 360,
+              "image_path": "figures/2611.37880/figure-001.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1000
+            },
+            {
+              "caption": "Figure 5. Only the delta-rule models follow the swaps. a, Parity game. One pair of identical discs is swapped K times, and the answer depends only on the parity of K. b, Accuracy at K = 0 and odd K. Green marks values of K unseen in training.",
+              "figure_id": "figure-5-6",
+              "figure_number": "5",
+              "height": 185,
+              "image_path": "figures/2611.37880/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 449
+            },
+            {
+              "caption": "Figure 3. Published blocks differ in more than the recurrent update. The blocks of linear attention, Mamba-2 and KDA process features differently before and after the update. We use the KDA block (shaded) for every recurrence we compare.",
+              "figure_id": "figure-3-7",
+              "figure_number": "3",
+              "height": 452,
+              "image_path": "figures/2611.37880/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 448
+            },
+            {
+              "caption": "Table 1. LRDet-B achieves the best mAP on Gen1 and 1Mpx. We report test-set mAP, with baseline numbers from the original publications. Best in bold, second best underlined. Parameter counts include frozen weights. Runtimes are our measurements with the released code and weights on an NVIDIA H100, reported as the median of three runs, using compiled mode and autocast to BF16.† Float32. ‡ Not compiled. Bracketed runtimes are published values as T4 or T4-equivalent times.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 565,
+              "image_path": "figures/2611.37880/table-004.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 952
+            },
+            {
+              "caption": "Table 3. Decay, selectivity and the delta rule each improve detection, most for faint objects. Memory updates on Gen1 validation, one block per scale. Each row adds one property to the row above. Faint denotes objects in the lowest quarter of event occupancy for their size. APw weights each class by its box count, as faint objects are class-imbalanced. Best in bold, second best underlined.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 246,
+              "image_path": "figures/2611.37880/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 475
+            },
+            {
+              "caption": "Table 4. Scaling depth improves detection, whereas expanding spatial kernels does not. Validation mAP on Gen1, with blocks per scale (L3, L4, L5). The last two rows enlarge the kernel of the memory from 1× 1 to 3× 3 and 5× 5.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 282,
+              "image_path": "figures/2611.37880/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 342
+            },
+            {
+              "caption": "Table 2. Comparison on the eTraM test set. Baseline numbers are as reported in literature. Best in bold, second best underlined.",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 235,
+              "image_path": "figures/2611.37880/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 402
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.37880/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2611.37880",
+          "relevance": 6,
+          "selection_reason": "Compares state-space and linear attention variants for event-based vision; relevant to efficient attention.",
+          "summary_status": "generated",
+          "title": "The Role of Recurrent Memory in Event-Based Vision",
+          "tldr": "Longer-horizon recurrent memory and state-tracking modules substantially improve event-based object detection when current observations are sparse or ambiguous.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "We introduce SANA-Video 2.5, a 16B model that generates 5-15 s 768p videos with synchronised sound in seconds on a single GPU. Linear attention keeps a fixed-size state at any length, suiting long-horizon generation. SANA-Video 2.5 scales the hybrid linear-attention backbone of SANA-Video 2.0 to 16B parameters and 15 s clips with sound. Core designs include: (1) Parallel audio stream: a 2B audio stream exchanges information with every layer of a 14B hybrid video model through time-aligned cross-attention. (2) Staged pre-training: audio is bootstrapped beside the frozen, LoRA-adapted video weights, then all 16B parameters train jointly. (3) Cross-latent few-step distillation: 4- and 8-step students learn from the stronger 33B MiniMax-H3 in its own latent space, and a Gauss-Newton pullback through a learned adapter raises the realised cosine of the teacher's update from 0.33 to 0.88. On one GB200, the 4-step student generates a 5 s 768p clip with audio in 2.9 s, about 45x faster than the 50-step teacher and 6-7x faster than few-step H3 models, yet scores higher than both on HPSv3. The 8-step student generates a 15 s clip in 14.7 s, faster than 8-step LTX-2.5 distilled (20.8 s), and in 9.0 s with Sol-Engine, MXFP8 and a tiny VAE decoder. Fine-tuned with read-only reference banks, the model further generates video and sound from multiple reference images, clips and sounds, following H3, with each asset bound to a subject in the prompt.",
+          "arxiv_id": "2611.37711",
+          "arxiv_url": "https://arxiv.org/abs/2611.37711",
+          "authors": [
+            "Junsong Chen, Shuchen Xue, Yitong Li, Jincheng Yu, Haopeng Li, Haozhe Liu, Jingyu Xin, Daquan Zhou, Ping Luo, Song Han, Enze Xie"
+          ],
+          "bullets": [
+            "Generates 5–15 second, 768p videos with synchronized sound in seconds on a single GPU.",
+            "Combines a 14B hybrid video model with a parallel 2B audio stream connected through time-aligned cross-attention.",
+            "Uses staged pre-training and cross-latent few-step distillation from the 33B MiniMax-H3 teacher.",
+            "A 4-step student produces 5-second clips in 2.9 seconds on one GB200; an 8-step student produces 15-second clips in 14.7 seconds.",
+            "Supports generation conditioned on multiple reference images, video clips, and sounds, with assets associated to prompted subjects."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.SD"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 12 | Ref2AV defines seventeen reference-conditioning tasks (a) and composes reference images into one coherent shot on held-out prompts (b). In (b), left of each arrow: references in prompt order. Right: frames of the generated clip with sound.",
+              "figure_id": "figure-12-3",
+              "figure_number": "12",
+              "height": 746,
+              "image_path": "figures/2611.37711/figure-001.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 979
+            },
+            {
+              "caption": "Figure 2 | A parallel audio stream exchanges information with every layer of the hybrid video backbone. The video layers, kernels and 3D RoPE are unchanged. Cross-modal RoPE uses time in seconds, so audio and video tokens of one instant share a phase.",
+              "figure_id": "figure-2-10",
+              "figure_number": "2",
+              "height": 340,
+              "image_path": "figures/2611.37711/figure-002.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 941
+            },
+            {
+              "caption": "Figure 11 | Ref2AV reads references through a semantic path and read-only banks. Qwen3-VL reads the images inline with the prompt. The video softmax layers read the visual bank and every audio layer reads both banks, all through zero-gated attention.",
+              "figure_id": "figure-11-9",
+              "figure_number": "11",
+              "height": 324,
+              "image_path": "figures/2611.37711/figure-003.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 960
+            },
+            {
+              "caption": "Figure 7 | Appearance transfer and attribute following. The larger 16B student puts the green glasses on the white dog (green box), the 5B student on the orange dog (red box). Same source captions, 4-step students. *: structured rewrite.",
+              "figure_id": "figure-7-6",
+              "figure_number": "7",
+              "height": 310,
+              "image_path": "figures/2611.37711/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 983
+            },
+            {
+              "caption": "Figure 6 | A latent adapter lets a teacher in another latent space supervise the student. Blue: student latent space. Green: teacher’s. Teacher and critic estimate 𝑔 from the same noised adapter output. ① The Gauss–Newton pullback finds a student correction whose image through 𝐽 matches 𝑔. ② As in DMD2, a GAN branch uses the teacher’s smooth, high-motion videos as reals.",
+              "figure_id": "figure-6-2",
+              "figure_number": "6",
+              "height": 299,
+              "image_path": "figures/2611.37711/figure-005.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 906
+            },
+            {
+              "caption": "Figure 5 | Training proceeds in stages from the video model to a joint audio–video model, which then seeds Ref2AV and the few-step student. Video adaptation (0a, 0b), audio bootstrap beside the frozen, LoRA-adapted video (1–2), then joint training (3).",
+              "figure_id": "figure-5-24",
+              "figure_number": "5",
+              "height": 265,
+              "image_path": "figures/2611.37711/figure-006.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 959
+            },
+            {
+              "caption": "Figure 1 | SANA-Video 2.5 generates video with synchronised sound from text in seconds on one GPU, and from reference images after fine-tuning. Top: 5 to 15 s clips from one 8-step 16B student. Middle: text-to-audio–video samples, tagged with prompted sounds. Bottom: 15 s latency with audio on one GB200 (+ Sol-Engine [55], Section 5.4), Ref2AV and the hybrid backbone.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 963,
+              "image_path": "figures/2611.37711/figure-007.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 1058
+            },
+            {
+              "caption": "Figure 8 | Where the teacher’s update loses its direction, and where the motion is (5B student). (a) Realised fidelity cos(𝐽𝑑, 𝑔) against CG iterations 𝑘 (𝑘 = 1: backpropagation). (b) Energy share of 𝐽𝑑 in the lowest spatial frequency (solid) and in channel means (hatched). (c, d) Motion relative to the student against 𝜎. Horizontal lines: student (1) and teacher. (c) On large-motion prompts, the DMD target (red) and the teacher’s one-step prediction (blue) move no more than the student, while the 30-step rollout (green) climbs towards the teacher. (d) On static prompts, the rollout removes the student’s drift and the DMD target keeps it.",
+              "figure_id": "figure-8-15",
+              "figure_number": "8",
+              "height": 254,
+              "image_path": "figures/2611.37711/figure-008.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 966
+            },
+            {
+              "caption": "Figure 9 | The student is faster than 8-step H3-Turbo and LTX-2.5 distilled at every clip length, and the gap widens with duration. End to end on one GB200 at 1344×768 with audio. H3-Turbo: LightX2V LoRA (5 steps in Table 2), bars truncated. Durations use the nearest supported frame counts (Section F). Sol-Engine uses MXFP8 and TAEHV at the indicated step count.",
+              "figure_id": "figure-9-21",
+              "figure_number": "9",
+              "height": 248,
+              "image_path": "figures/2611.37711/figure-009.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 467
+            },
+            {
+              "caption": "Figure 10 | Sol-Engine deployment [55] of the 8-step student. Latency on one GB200 at 1344×768 with audio. Cumulative settings from the student baseline of Figure 9. TAEHV: distilled VAE decoder. Red: speedup over the baseline. Each bar is the median of twelve requests on one node.",
+              "figure_id": "figure-10-22",
+              "figure_number": "10",
+              "height": 230,
+              "image_path": "figures/2611.37711/figure-010.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 467
+            },
+            {
+              "caption": "Figure 13 | The teacher’s multi-step rollout recovers motion missing from the one-step DMD target (a fighter jet taxiing). Red: at 𝜎 = 0.98 the one-step predictions are blurred, and the DMD target moves no more than the student (0.85×). Green: the teacher’s 30-step rollout from the same noise moves 2.8× as much, like the teacher’s own video (2.3×).",
+              "figure_id": "figure-13-4",
+              "figure_number": "13",
+              "height": 539,
+              "image_path": "figures/2611.37711/figure-011.webp",
+              "kind": "figure",
+              "page": 25,
+              "width": 969
+            },
+            {
+              "caption": "Figures 14 and 15 show 5–15 s samples. Figures 16 and 17 compare with H3 and LTX-2.5 distilled on matched prompts and seeds. Selected clips can be played with sound on the project page.",
+              "figure_id": "figure-14-12",
+              "figure_number": "14",
+              "height": 335,
+              "image_path": "figures/2611.37711/figure-012.webp",
+              "kind": "figure",
+              "page": 28,
+              "width": 858
+            },
+            {
+              "caption": "Figure 14 | Text-to-audio–video samples of the 16B student at 8 steps (top) and 4 steps (bottom). 5 s, 1344×768, with audio.",
+              "figure_id": "figure-14-13",
+              "figure_number": "14",
+              "height": 335,
+              "image_path": "figures/2611.37711/figure-013.webp",
+              "kind": "figure",
+              "page": 28,
+              "width": 858
+            },
+            {
+              "caption": "Figure 3 | Four ways to connect the audio stream to the hybrid video stream, each shown for one linear and one softmax layer. Green: video, red: audio, amber: where they exchange information. Only (b) leaves the video attention unchanged.",
+              "figure_id": "figure-3-18",
+              "figure_number": "3",
+              "height": 173,
+              "image_path": "figures/2611.37711/figure-014.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 971
+            },
+            {
+              "caption": "Figure 17 | Multi-shot 15 s (top) and 10 s (bottom) comparison against MiniMax-H3 and LTX-2.5 distilled. Ours and LTX-2.5: 8 steps. H3: 50 steps. Same prompt, seed, 1344×768 with audio, eight frames per clip.",
+              "figure_id": "figure-17-23",
+              "figure_number": "17",
+              "height": 1184,
+              "image_path": "figures/2611.37711/figure-015.webp",
+              "kind": "figure",
+              "page": 31,
+              "width": 983
+            },
+            {
+              "caption": "Figure 16 | 5 s text-to-audio–video comparison against MiniMax-H3 and LTX-2.5 distilled. Ours and LTX-2.5: 8 steps. H3: 50 steps. Same prompt and seed, 1344×768 with audio, eight evenly spaced frames per clip. Prompts are shortened.",
+              "figure_id": "figure-16-5",
+              "figure_number": "16",
+              "height": 1134,
+              "image_path": "figures/2611.37711/figure-016.webp",
+              "kind": "figure",
+              "page": 30,
+              "width": 983
+            },
+            {
+              "caption": "Figure 15 | Multi-shot 10 and 15 s samples of the 8-step 16B student. 1344×768 with audio, eight evenly spaced frames per clip. Shots, camera moves, speech and music all come from one prompt per clip, without any editing.",
+              "figure_id": "figure-15-8",
+              "figure_number": "15",
+              "height": 1055,
+              "image_path": "figures/2611.37711/figure-017.webp",
+              "kind": "figure",
+              "page": 29,
+              "width": 984
+            },
+            {
+              "caption": "Figure 4 | A shared physical-time clock at 24 fps. Dots mark token-centre times. Video latent 0 is placed at time 0, and later latents group eight frames. RoPE uses these times even when the two grids do not coincide.",
+              "figure_id": "figure-4-16",
+              "figure_number": "4",
+              "height": 82,
+              "image_path": "figures/2611.37711/figure-018.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 415
+            },
+            {
+              "caption": "Table 2 | Our few-step audio–video model against multi-step and few-step video generators. Lat.: end-to-end seconds on one GB200 at each model’s short-clip setting (Section C). HPSv3 and VR (VideoReward): 256 prompts. Re-tested VBench: 946 prompts × 5 seeds. Audio–video models at 1344×768 with audio, SANA-Video 2.0 at 1280×704, Wan2.2 at 1280×720 and HunyuanVideo-1.5 at 848×480. SPublished, 121 frames and one seed. Bold: best few-step.",
+              "figure_id": "table-2-7",
+              "figure_number": "2",
+              "height": 333,
+              "image_path": "figures/2611.37711/table-019.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 808
+            },
+            {
+              "caption": "Table 5 | Configurations of the 5B SANA-Video 2.0 model, the 14B video seed and the joint 16B model. Video-only columns show the starting models before adapting the denoiser to Qwen3-VL and adding audio. The 5B model is the testbed (Section B).",
+              "figure_id": "table-5-11",
+              "figure_number": "5",
+              "height": 254,
+              "image_path": "figures/2611.37711/table-020.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 912
+            },
+            {
+              "caption": "Table 4 | Ablations on the 5B testbed. (a) Realised fidelity 𝜌 through 𝒯 , 𝒯 + and the exact VAE path (eight pairs, †GN-6). VBench: 946 prompts, one sample each, 832×480, after matched continuations (Section C). (b) 4-step students. Judge, HPSv3 and VR use 256 prompts. VBench: same 946 prompts, five seeds each, 480p, so the 5B SANA-Video 2.0 parent differs from Table 2.",
+              "figure_id": "table-4-14",
+              "figure_number": "4",
+              "height": 177,
+              "image_path": "figures/2611.37711/table-021.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 987
+            },
+            {
+              "caption": "Table 1 | Audio–video interaction designs. Params: audio-side parameters. Quality: 20 prompts, 5 s at 16 fps. DS: DeSync (s). Cost: extra sampling time over video only at 15 s, 24 fps.",
+              "figure_id": "table-1-17",
+              "figure_number": "1",
+              "height": 134,
+              "image_path": "figures/2611.37711/table-022.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 536
+            },
+            {
+              "caption": "Table 6 | Sampler finalists on an intermediate base checkpoint (36 held-out prompts, 720p, 5–15 s). Joint: one joint unconditional pass. Int.: interval guidance. Time: denoising seconds per clip on one B200. Judge Score: multimodal judge overall score. Production Quality: Audiobox Aesthetics PQ. Gray: real clips. Bold: best generated. Highlighted: adopted.",
+              "figure_id": "table-6-20",
+              "figure_number": "6",
+              "height": 208,
+              "image_path": "figures/2611.37711/table-023.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 812
+            },
+            {
+              "caption": "Table 7 | Default and tuned samplers on the same base checkpoint (36 held-out prompts, 720p, 5–15 s). Gray: real clips, for reference. Judge Score: multimodal judge score. Production Quality: Audiobox Aesthetics PQ. ASR Accuracy: Whisper speech-recognition accuracy. All columns are higher-is-better. Bold: best generated scores.",
+              "figure_id": "table-7-19",
+              "figure_number": "7",
+              "height": 118,
+              "image_path": "figures/2611.37711/table-024.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 915
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.37711/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2611.37711",
+          "relevance": 8,
+          "selection_reason": "Efficient audio-video generation with hybrid linear attention and few-step distillation; fits video diffusion and efficient attention.",
+          "summary_status": "generated",
+          "title": "SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation",
+          "tldr": "SANA-Video 2.5 is a 16B hybrid linear-attention model that efficiently generates synchronized 768p video and audio, including long clips and multi-reference content.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Token Statistics Transformer (ToST) obtains linear-time attention by summarizing projected tokens through coordinatewise second moments. This efficient statistic omits cross-coordinate moments: for fixed projections and memberships, different joint second-order structures can produce the same diagonal filter. Its coding-rate upper bound is tight only when the projected group moments are diagonal, a condition that a shared learned basis need not satisfy for each input. We introduce Structured Token Statistics Transformer (SToST), which retains joint moments within small feature-coordinate groups. Applying the Hadamard--Fischer inequality yields a coding-rate upper bound that is no looser than ToST's diagonal surrogate under matched projections and memberships, and strictly tighter when a retained within-group off-diagonal moment is nonzero. A gradient step produces Structured Token Statistics Attention (STSA), replacing scalar coordinate gates with small positive definite linear solves. Singleton groups recover the theoretical ToST operator. Group sizes may differ; when their maximum size is bounded independently of sequence length and head width, the statistical core retains ToST's $O(np)$ time and $O(p)$ statistics storage, with additional constant overhead. In single-run size-two-group pilots, SToST improves CIFAR-10 accuracy from 86.42% to 86.81% and reduces WikiText-2 test perplexity from 326.09 to 318.91, with higher measured training time in both settings. The resulting architecture preserves selected cross-coordinate statistics without introducing token-pair attention.",
+          "arxiv_id": "2611.37614",
+          "arxiv_url": "https://arxiv.org/abs/2611.37614",
+          "authors": [
+            "Menghui Zhou, Po Yang"
+          ],
+          "bullets": [
+            "ToST uses only coordinatewise second moments, potentially missing within-group correlations.",
+            "SToST retains joint moments in small feature-coordinate groups and uses Hadamard–Fischer bounds.",
+            "Its attention operator replaces scalar gates with small positive-definite linear solves; singleton groups recover ToST.",
+            "With bounded group size, the statistical core remains O(np) time and O(p) storage, up to constant overhead.",
+            "In single-run size-two pilots, it improved CIFAR-10 accuracy and WikiText-2 perplexity, but required more training time."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Table 1. Per-head statistical core. Uniform-size rows assume b | p. Projections and token activations are excluded.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 150,
+              "image_path": "figures/2611.37614/table-001.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 466
+            },
+            {
+              "caption": "Table 2. CIFAR-10 pilot: test accuracy, training time, and fullmodel inference latency.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 88,
+              "image_path": "figures/2611.37614/table-002.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 454
+            },
+            {
+              "caption": "Table 3. WikiText-2 pilot: test perplexity, training time, and teacher-forced evaluation throughput.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 88,
+              "image_path": "figures/2611.37614/table-003.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 442
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.37614/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2611.37614",
+          "relevance": 8,
+          "selection_reason": "Linear-time attention mechanism with tighter coding-rate bounds, directly relevant to efficient attention.",
+          "summary_status": "generated",
+          "title": "Structured Token Statistics Transformer: Linear-Time Attention via Tighter Coding-Rate Bounds",
+          "tldr": "SToST extends linear-time token-statistics attention by retaining small-group cross-coordinate moments, tightening the coding-rate bound without token-pair attention.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Linear attention replaces the softmax attention of Transformers with a fixed-size recurrent state, so that the runtime of prefill grows linearly rather than quadratically with the sequence length and the runtime of every decode step is constant in it. Many recent models have adopted a hybrid architecture where some layers swap dense attention for linear attention variants. cuDNN now ships optimized fused kernels for five linear attention variants, Mamba-2, Gated DeltaNet (GDN), Gated DeltaProduct (GDP), Kimi Delta Attention (KDA), and Gated DeltaNet-2 (GDN-2), on Blackwell (SM100, SM103), covering the training forward and backward passes. All of the kernels are open source and ship in cuDNN at https://github.com/NVIDIA/cudnn-frontend. In this paper, we walk through the optimizations that produce speedups over the state-of-the-art baselines. We start the kernel design from a single persistent kernel per pass. Then, in low $B \\cdot H$ settings, where a grid of one CTA per (batch, head) pair does not cover the SMs, we use intra-card context parallelism (intra-card CP) or a split of the value dimension (split-$d_v$), both introduced by prior work in FlashQLA. We also fuse the other components that surround the linear attention operation in the block, the L2 normalization of the queries and keys and the gate and write-strength transforms, in both the forward and the backward pass. On GB200, the fused kernels for the four delta-rule variants run up to $7.1\\times$ faster than the reference Triton implementations in the forward pass and up to $8.1\\times$ in the backward pass, up to $3.2\\times$ faster than FlashQLA, and up to $6.1\\times$ faster than FlashKDA. The Mamba-2 kernels run up to $15.9\\times$ faster than FLA and up to $4.2\\times$ faster than mamba_ssm in the forward pass, and up to $6.9\\times$ and $5.5\\times$ in the backward pass.",
+          "arxiv_id": "2611.36424",
+          "arxiv_url": "https://arxiv.org/abs/2611.36424",
+          "authors": [
+            "Joshua Park, Jingze Cui, Sherry Jiang, Mengyu Guo, Anerudhan Gopal, Vedaanta Agarwalla, Timmy Liu, Yu-Jung Chen, Yang Xu"
+          ],
+          "bullets": [
+            "Targets Mamba-2, GDN, GDP, KDA, and GDN-2, covering training forward and backward passes.",
+            "Uses one persistent kernel per pass, with intra-card context parallelism or value-dimension splitting when GPU occupancy is low.",
+            "Fuses surrounding operations, including query/key L2 normalization and gate/write-strength transforms, in both passes.",
+            "On GB200, reported speedups reach 7.1× forward and 8.1× backward over reference Triton implementations for delta-rule variants.",
+            "Kernels are open source and integrated into cuDNN for NVIDIA Blackwell GPUs."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 9: The KDA and GDN-2 forward pipeline over a single main-loop iteration. Blue is chunk t, gray chunk t−1, orange chunk t+1, and yellow chunk t+2, and the red dashed box is a wait of the MMA warp. Compute group 0 is drawn as its two ping-pong groups of four warps, which alternate chunks. In this iteration, warps 4 to 7 finish chunk t+1’s gate scan and decay-folded operands, and warps 0 to 3 run chunk t+2’s.",
+              "figure_id": "figure-9-34",
+              "figure_number": "9",
+              "height": 321,
+              "image_path": "figures/2611.36424/figure-001.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 781
+            },
+            {
+              "caption": "Figure 22: The KDA and GDN-2 backward pipeline. Blue is chunk t, gray chunk t+1, visited before it, and orange chunk t−1, visited next.",
+              "figure_id": "figure-22-15",
+              "figure_number": "22",
+              "height": 471,
+              "image_path": "figures/2611.36424/figure-002.webp",
+              "kind": "figure",
+              "page": 35,
+              "width": 965
+            },
+            {
+              "caption": "Figure 3: The blockwise inverse of M[t] and how it occupies a warpgroup. Top Left: The diagram shows one 64× 64 M[t] with the blocks for each of steps 1 to 4, colored by step. Top Right: The diagram shows which of the four warps have work in each step when one chunk is inverted at a time. Steps 1, 3, and 4 have work for only two warps, so warps 2 and 3 sit idle. Bottom: The diagram shows the same schedule for a chunk pair. Warps 0 and 1 invert M[t] while warps 2 and 3 invert M[t+1]. All four warps are busy in every step.",
+              "figure_id": "figure-3-10",
+              "figure_number": "3",
+              "height": 515,
+              "image_path": "figures/2611.36424/figure-003.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 693
+            },
+            {
+              "caption": "Figure 21: The GDN and GDP backward pipeline. Blue is chunk t, gray chunk t+1, and purple the blockwise inverse.",
+              "figure_id": "figure-21-9",
+              "figure_number": "21",
+              "height": 365,
+              "image_path": "figures/2611.36424/figure-004.webp",
+              "kind": "figure",
+              "page": 34,
+              "width": 870
+            },
+            {
+              "caption": "Figure 6: Forward kernel breakdown. FLA runs five steps that communicate through global memory. FlashKDA runs a chunk-parallel preparation kernel and a recurrence kernel. FlashQLA runs one fused kernel after a separate gate cumsum and inverse kernel. Ours is a single persistent kernel with the gate scan, the inverse, and every per-chunk MMA inside of it.",
+              "figure_id": "figure-6-11",
+              "figure_number": "6",
+              "height": 304,
+              "image_path": "figures/2611.36424/figure-005.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 869
+            },
+            {
+              "caption": "Figure 7: Backward kernel breakdown. FLA runs seven steps, two of which recompute forward intermediates. FlashQLA fuses the main backward pass into one kernel with a separate state recompute kernel and a reverse cumsum kernel. Ours fuses the state recompute and all eighteen backward MMAs into a single persistent kernel. FlashKDA has no backward.",
+              "figure_id": "figure-7-12",
+              "figure_number": "7",
+              "height": 265,
+              "image_path": "figures/2611.36424/figure-006.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 889
+            },
+            {
+              "caption": "Figure 8: The GDN and GDP forward pipeline over a chunk pair. Blue is chunk t, orange chunk t+1, and gray the next pair. Purple is the blockwise inverse of Section 4.4, labeled with its steps. The MMA warp issues the next pair’s two fused [K;Q]KT MMAs after the U MMA of chunk t and after its state update, where it would otherwise wait for the U downcast and for the S epilogue that restages the state. Compute group 0 works one pair ahead, as it is on the critical path.",
+              "figure_id": "figure-8-5",
+              "figure_number": "8",
+              "height": 180,
+              "image_path": "figures/2611.36424/figure-007.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 948
+            },
+            {
+              "caption": "Figure 11: Intra-card CP in the forward pass. Every segment is summarized from a zero initial state and from an identity initial state, the summaries are chained in fp32 to recover each segment’s true incoming state Sj , and the main kernel then runs the segments as independent sequences.",
+              "figure_id": "figure-11-17",
+              "figure_number": "11",
+              "height": 290,
+              "image_path": "figures/2611.36424/figure-008.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 932
+            },
+            {
+              "caption": "Figure 12: Split-dv in swap-AB orientation. The two CTAs own the two halves of the value rows of ST and of the value-side tiles, and both load or compute the shared operands.",
+              "figure_id": "figure-12-32",
+              "figure_number": "12",
+              "height": 407,
+              "image_path": "figures/2611.36424/figure-009.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 603
+            },
+            {
+              "caption": "Figure 4: The blockwise inverse of one 16× 16 I+N for KDA and GDN-2. Left: The diagram shows the blocks each step touches. Step 1 inverts the four 4× 4 diagonal blocks by the two-term series, step 2 corrects two 4× 4 blocks into 8× 8 inverses, and step 3 corrects one 8× 8 block. Right: The diagram shows the six dependent MMA stages of the register-MMA warp, colored by step, with the product each stage forms.",
+              "figure_id": "figure-4-25",
+              "figure_number": "4",
+              "height": 225,
+              "image_path": "figures/2611.36424/figure-010.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 725
+            },
+            {
+              "caption": "Figure 16: Intra-card CP in the backward pass. Each segment’s backward summary kernel produces Gj from a zero outgoing gradient. Mj is reused from the forward to recover the true dSj . Then, we run the main kernel started from dSj .",
+              "figure_id": "figure-16-28",
+              "figure_number": "16",
+              "height": 287,
+              "image_path": "figures/2611.36424/figure-011.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 964
+            },
+            {
+              "caption": "Figure 19: Forward throughput at B = 4 on GB200 sweeping over the sequence length in tokens. H = 64 for Mamba-2 (Hqk = 8), GDN (Hqk = 16), and GDN-2, H = 40 for GDP, and H = 96 for KDA, at the head dimensions of Figure 17. The label above each group is the speedup of Ours over FLA.",
+              "figure_id": "figure-19-26",
+              "figure_number": "19",
+              "height": 375,
+              "image_path": "figures/2611.36424/figure-012.webp",
+              "kind": "figure",
+              "page": 27,
+              "width": 838
+            },
+            {
+              "caption": "Figure 17: Forward throughput at B = 1 and H = 16 on GB200 sweeping over the sequence length in tokens. dqk = 128 throughout, and dv = 128 except for GDP (nh = 3) and Mamba-2 at dv = 64. The label above each group is the speedup of Ours over FLA.",
+              "figure_id": "figure-17-3",
+              "figure_number": "17",
+              "height": 377,
+              "image_path": "figures/2611.36424/figure-013.webp",
+              "kind": "figure",
+              "page": 26,
+              "width": 824
+            },
+            {
+              "caption": "Figure 18: Backward throughput at B = 1 and H = 16 on GB200 sweeping over the sequence length in tokens, at the same head dimensions as Figure 17. The label above each group is its speedup over FLA.",
+              "figure_id": "figure-18-27",
+              "figure_number": "18",
+              "height": 352,
+              "image_path": "figures/2611.36424/figure-014.webp",
+              "kind": "figure",
+              "page": 27,
+              "width": 833
+            },
+            {
+              "caption": "Figure 20: Backward throughput at B = 4 on GB200 sweeping over the sequence length in tokens, at the same head counts and dimensions as Figure 19. The label above each group is its speedup over FLA.",
+              "figure_id": "figure-20-19",
+              "figure_number": "20",
+              "height": 352,
+              "image_path": "figures/2611.36424/figure-015.webp",
+              "kind": "figure",
+              "page": 28,
+              "width": 833
+            },
+            {
+              "caption": "Figure 1: Data-dependent decay.",
+              "figure_id": "figure-1-13",
+              "figure_number": "1",
+              "height": 100,
+              "image_path": "figures/2611.36424/figure-016.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 668
+            },
+            {
+              "caption": "Figure 13: Split-K in the forward pass on a toy sequence. CTA 0 runs the tokens before the cut and writes their outputs. CTA 1 starts from a zero state at the beginning of the warmup, only accumulates the state through it, and writes outputs from the cut onward.",
+              "figure_id": "figure-13-6",
+              "figure_number": "13",
+              "height": 208,
+              "image_path": "figures/2611.36424/figure-017.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 653
+            },
+            {
+              "caption": "Figure 5: Checkpointing every n = 4C tokens. Sckpt[0] is the incoming state, and the final state is a separate output.",
+              "figure_id": "figure-5-20",
+              "figure_number": "5",
+              "height": 156,
+              "image_path": "figures/2611.36424/figure-018.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 690
+            },
+            {
+              "caption": "Figure 10: The loop structure of quadratic attention and fused linear attention.",
+              "figure_id": "figure-10-24",
+              "figure_number": "10",
+              "height": 197,
+              "image_path": "figures/2611.36424/figure-019.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 976
+            },
+            {
+              "caption": "Figure 14: LPT scheduling on a toy example. Suppose we have eight work items of lengths 2, 2, 2, 2, 2, 2, 8, and 6 chunks on four CTAs. Each CTA takes the next item as it is free. In the naive order, the two long items start last, so one CTA finishes at 10 and another at 8 while the other two idle from 4. Sorted longest first (LPT), the long items start at the beginning. The total time is now the length of the longest item, which is optimal for this case.",
+              "figure_id": "figure-14-7",
+              "figure_number": "14",
+              "height": 144,
+              "image_path": "figures/2611.36424/figure-020.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 799
+            },
+            {
+              "caption": "Figure 15: Wave quantization on a toy machine with four SMs and five tiles of eight chunks. Left: With one CTA per tile, the second wave keeps one SM busy while three idle. Right: The four tiles of the full wave run together, and the leftover tile is cut into four segments by the plan of Table 7.",
+              "figure_id": "figure-15-18",
+              "figure_number": "15",
+              "height": 151,
+              "image_path": "figures/2611.36424/figure-021.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 915
+            },
+            {
+              "caption": "Figure 2: The stacked score MMA for GDN. K and Q share the right operand KT, so one M = 128 MMA yields both KKT and QKT.",
+              "figure_id": "figure-2-30",
+              "figure_number": "2",
+              "height": 215,
+              "image_path": "figures/2611.36424/figure-022.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 182
+            },
+            {
+              "caption": "Table 5: Warp roles of the GDN and GDP forward kernel.",
+              "figure_id": "table-5-4",
+              "figure_number": "5",
+              "height": 252,
+              "image_path": "figures/2611.36424/table-023.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 864
+            },
+            {
+              "caption": "Table 6: Warp roles of the KDA and GDN-2 forward kernel.",
+              "figure_id": "table-6-33",
+              "figure_number": "6",
+              "height": 284,
+              "image_path": "figures/2611.36424/table-024.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 867
+            },
+            {
+              "caption": "Table 3: The same seven MMAs after swap-AB.",
+              "figure_id": "table-3-21",
+              "figure_number": "3",
+              "height": 227,
+              "image_path": "figures/2611.36424/table-025.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 394
+            },
+            {
+              "caption": "Table 4: The GDN and GDP forward’s six MMAs per chunk after swap-AB and stacking, at C = 64.",
+              "figure_id": "table-4-29",
+              "figure_number": "4",
+              "height": 203,
+              "image_path": "figures/2611.36424/table-026.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 427
+            },
+            {
+              "caption": "Table 2: Natural token-major shapes of the forward’s seven MMAs per chunk.",
+              "figure_id": "table-2-22",
+              "figure_number": "2",
+              "height": 229,
+              "image_path": "figures/2611.36424/table-027.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 264
+            },
+            {
+              "caption": "Table 9: Location of each transform in each implementation and pass. Separate means kernels of its own around the recurrence, fused means inside the recurrence kernels, and preparation and cumsum name FlashKDA’s preparation kernel and FLA’s gate cumsum kernel. A dash marks a transform the implementation does not provide.",
+              "figure_id": "table-9-1",
+              "figure_number": "9",
+              "height": 288,
+              "image_path": "figures/2611.36424/table-028.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 902
+            },
+            {
+              "caption": "Table 12: Warp roles of the KDA and GDN-2 backward kernel.",
+              "figure_id": "table-12-8",
+              "figure_number": "12",
+              "height": 407,
+              "image_path": "figures/2611.36424/table-029.webp",
+              "kind": "table",
+              "page": 34,
+              "width": 865
+            },
+            {
+              "caption": "Table 11: Warp roles of the GDN and GDP backward kernel.",
+              "figure_id": "table-11-14",
+              "figure_number": "11",
+              "height": 327,
+              "image_path": "figures/2611.36424/table-030.webp",
+              "kind": "table",
+              "page": 33,
+              "width": 865
+            },
+            {
+              "caption": "Table 1: The five variants and how finely their gates are resolved.",
+              "figure_id": "table-1-23",
+              "figure_number": "1",
+              "height": 178,
+              "image_path": "figures/2611.36424/table-031.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 836
+            },
+            {
+              "caption": "Table 7: The plan per number of segments P . Split-K applies to GDN and GDP only, and KDA and GDN-2 run uncut where it is listed.",
+              "figure_id": "table-7-16",
+              "figure_number": "7",
+              "height": 165,
+              "image_path": "figures/2611.36424/table-032.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 482
+            },
+            {
+              "caption": "Table 8: The seven MMAs of Table 3 per CTA under split-dv.",
+              "figure_id": "table-8-31",
+              "figure_number": "8",
+              "height": 228,
+              "image_path": "figures/2611.36424/table-033.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 372
+            },
+            {
+              "caption": "Table 10: The library versions for the performance numbers below.",
+              "figure_id": "table-10-2",
+              "figure_number": "10",
+              "height": 177,
+              "image_path": "figures/2611.36424/table-034.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 418
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.36424/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2611.36424",
+          "relevance": 8,
+          "selection_reason": "Optimized fused linear attention kernels (Mamba-2, delta-rule variants) for NVIDIA GPUs, a direct efficient-attention contribution.",
+          "summary_status": "generated",
+          "title": "cuDNN Linear Attention: Optimized Mamba-2, GDN, GDP, KDA, and GDN-2 Kernels for NVIDIA GPUs",
+          "tldr": "cuDNN provides open-source Blackwell GPU kernels that substantially accelerate training for five linear-attention variants through persistent, fused, and parallelized designs.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Linear-time sequence models and fast-weight associative memories (Linear Attention, RetNet, Mamba-2, Gated DeltaNet) compress sequence history into a fixed 2D matrix state to achieve O(1) per-token inference, but degree-1 dot-product kernels suffer distractor bleed-through and sharp capacity collapse once stored items exceed O(d) on correlated embeddings. We introduce Stiefel-Projected 4D Tucker Fast-Weight Memory, elevating the recurrent state to an asymmetric 4th-order Tucker core projected through orthonormal Stiefel frames. We prove two exact structural theorems: (1) ambient 4th-order outer-product updates map isomorphically into the latent core with zero SVD truncation, and (2) parallel dual-form training computes a degree-3 product kernel ((Q2 K2^T) * (Q3 K3^T) * (Q4 K4^T) * M) V1 without materializing the 4D core, matching O(1) recurrent inference to max_diff = 2.29e-6. Using three independent Stiefel key frames (r_k = 10 -> 1,000 effective key dims) with r_v = 64 (64,000 floats = 250 KiB, smaller than a 256x256 2D matrix), our Hadamard-Gram Dual-Ridge solver achieves 98.6% Recall@1 at N = 1,024 correlated needles (4x past D = 256) where 2D DeltaNet collapses to 0.0%. On real BAAI/bge-small-en-v1.5 Wikipedia embeddings (1,000 edges), a single 0.256 MB 4D core hits 99.8% Recall@1 vs 94.8% for a 2.3x larger 2D core; on 12k-edge HotpotQA (1,500 bridge questions), it reaches 82.6% Both-Gold@2 vs 29.6% for single-shot Vector RAG. Dropped into a 4-layer TinyStories Transformer, 4D Stiefel-Tucker Attention reaches 111.78 PPL (2.88M backbone) vs 116.76 PPL for 2D Linear Attention (3.16M) and 134.09 for Softmax (3.15M), while achieving 100.00% on over-saturated MQAR and bit-exact (||Mk|| = 0.0000) 1-step machine unlearning via orthogonal subspace erasure.",
+          "arxiv_id": "2611.36196",
+          "arxiv_url": "https://arxiv.org/abs/2611.36196",
+          "authors": [
+            "Shubham Barmase"
+          ],
+          "bullets": [
+            "Addresses distractor bleed-through and capacity collapse in 2D fast-weight memories for correlated embeddings.",
+            "Uses an asymmetric 4D Tucker core with orthonormal Stiefel key frames and a Hadamard-Gram dual-ridge solver.",
+            "Theoretical results establish zero-SVD latent updates and a degree-3 kernel computation without materializing the 4D core.",
+            "Reports strong retrieval results, including 98.6% Recall@1 on 1,024 correlated items and 82.6% Both-Gold@2 on HotpotQA.",
+            "In a TinyStories Transformer, it improves perplexity over the reported 2D and softmax baselines and supports bit-exact one-step subspace erasure."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Stiefel-Projected 4D Tucker Memory architecture. Three independent orthonormal key frames (U2, U3, U4) lift keys into a 1,000-dimensional cubic product space inside a 250 KB core (64 × 10 × 10 × 10). Parallel dual-form training and O(1) recurrent inference are bit-identical (max diff = 2.29 × 10−6).",
+              "figure_id": "figure-1-7",
+              "figure_number": "1",
+              "height": 432,
+              "image_path": "figures/2611.36196/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 940
+            },
+            {
+              "caption": "Figure 2: Geometric comparison of 2D Matrix States versus Asymmetric 4D Stiefel-Tucker Memory at equal ∼ 250 KB budget. (a) On correlated embeddings, degree-1 dot products allow 0.50 distractors to bleed through, collapsing recall to 0.0% at N = 1,024. (b) Three independent Stiefel frames (U2, U3, U4) project keys into a 1,000-D cubic product core that crushes 0.50 distractors to 0.503 = 0.125 while preserving 0.953 = 0.86 signal.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 388,
+              "image_path": "figures/2611.36196/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 960
+            },
+            {
+              "caption": "Figure 4: (a) Single-core stress test on 1,000 real BGE Wikipedia edges: 4D Stiefel-Tucker cuts error by 26× (99.8% vs. 94.8%) at 2.3× smaller VRAM. (b) On 12k-edge HotpotQA, 4D StiefelTucker reaches 82.6% Both-Gold@2 in 0.10 s write time, within 0.7% of the 83.3% Hop-1 BGE ceiling.",
+              "figure_id": "figure-4-3",
+              "figure_number": "4",
+              "height": 373,
+              "image_path": "figures/2611.36196/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 932
+            },
+            {
+              "caption": "Figure 3: Recall@1 versus stored correlated needles (D = 256, equal ∼ 256 KB state). At N = 1,024 (4× past the D = 256 matrix rank wall), 4D Dual-Ridge Stiefel-Tucker holds 98.6% while 2D DeltaNet is at 0.0%.",
+              "figure_id": "figure-3-2",
+              "figure_number": "3",
+              "height": 427,
+              "image_path": "figures/2611.36196/figure-004.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 764
+            },
+            {
+              "caption": "Figure 6: Operational capabilities of Stiefel-Projected 4D Tucker Memory. (a) On 12k-edge HotpotQA, latent Hop-2 routing through 0.256 MB cores achieves 99.2% Hop-2 accuracy (82.6% Both-Gold@2 vs. 29.6% for Standard RAG) with zero extra LLM calls. (b) Exact 1-step orthogonal subspace erasure M ′ = M(I − Pe) collapses erased keys to bit-exact zero (∥M ′k∥ = 0.0000) while preserving 100.0% recall on the orthogonal complement.",
+              "figure_id": "figure-6-4",
+              "figure_number": "6",
+              "height": 331,
+              "image_path": "figures/2611.36196/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 860
+            },
+            {
+              "caption": "Figure 5: (a) Controlled TinyStories 4-layer LM shootout (4.9M tokens): 4D Stiefel-Tucker achieves the lowest perplexity (111.78) with the smallest backbone (2.88M). (b) Exact 1-step orthogonal subspace erasure achieves 0% erased recall (||Mk|| = 0.0000) with 100% retention.",
+              "figure_id": "figure-5-6",
+              "figure_number": "5",
+              "height": 337,
+              "image_path": "figures/2611.36196/figure-006.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 844
+            },
+            {
+              "caption": "Table 2: Real BAAI/bge-small-en-v1.5 (D = 384) Wikipedia single-core stress test (1,000 edges) and full 12k-edge HotpotQA 2-hop retrieval (1,500 bridge questions, Hop-1 BGE ceiling = 83.3%).",
+              "figure_id": "table-2-1",
+              "figure_number": "2",
+              "height": 196,
+              "image_path": "figures/2611.36196/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 980
+            },
+            {
+              "caption": "Table 1: Exact Recall@1 (%) on correlated D = 256 embeddings (10,000-entity vocab) at equal ∼ 256 KB state budget.",
+              "figure_id": "table-1-8",
+              "figure_number": "1",
+              "height": 167,
+              "image_path": "figures/2611.36196/table-008.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 980
+            },
+            {
+              "caption": "Table 3: End-to-end LLM attention benchmarks on Colab T4: MQAR over-saturation (dh = 16, 28 KV pairs) and TinyStories 4-layer causal LM (4.9M tokens).",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 162,
+              "image_path": "figures/2611.36196/table-009.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 980
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.36196/hero.webp",
+          "novelty": 9,
+          "pdf_url": "https://arxiv.org/pdf/2611.36196",
+          "relevance": 9,
+          "selection_reason": "Introduces higher-order fast-weight memory with linear attention and O(1) retrieval, directly relevant to efficient attention, memory-efficient inference, and LLM memory.",
+          "summary_status": "generated",
+          "title": "Stiefel-Projected 4D Tucker Fast-Weight Memory: Zero-SVD Cubic-Kernel Linear Attention, Exact Subspace Unlearning and O(1) Multi-Hop Retrieval",
+          "tldr": "A Stiefel-projected 4D Tucker fast-weight memory expands linear attention’s capacity and enables exact subspace unlearning and constant-time multi-hop retrieval without SVD truncation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "llm-memory"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Causal attention must prevent future tokens from influencing earlier predictions, including during parallel training and prompt prefill. Its cost grows quadratically with sequence length, making lower-precision arithmetic an attractive way to accelerate these computations. MXFP8 enables fast eight-bit matrix products on NVIDIA Blackwell GPUs, but sharing quantization scales across tokens can break causality. In Transformer Engine's stock MXFP8 attention, a masked future token can change how an earlier value is rounded and alter an earlier prediction. We demonstrate this dependency in released language models and present a causal attention kernel that removes it. Within value blocks containing both visible and future tokens, our kernel uses token-local scales and folds them into the corresponding attention weights, retaining native MXFP8 for both forward matrix products. We support training with a causal dequantized-input backward and inference with an MXFP8 KV cache. On Qwen3-4B-Base at 32K context, our kernel reduces full-sequence versus prefix disagreement on the most likely next token from 0.416% to 0.021%, close to the BF16 reference of 0.015%. In end-to-end Qwen3-4B training at 32K, our recipe improves throughput by 4.9% and reduces peak memory by 5.2% relative to BF16. For single-request inference, it improves Qwen3-4B decode throughput by 3.8-9.9% over vLLM with FP8 attention and an FP8 KV cache at 4K-32K context, with broadly comparable throughput on Qwen3-14B.",
+          "arxiv_id": "2611.36044",
+          "arxiv_url": "https://arxiv.org/abs/2611.36044",
+          "authors": [
+            "Pushkar Patel, Romit Jain, Tejesh Bhalla"
+          ],
+          "bullets": [
+            "Stock MXFP8 attention can violate causality because shared token-block scales let masked future values affect earlier rounding.",
+            "The proposed kernel uses token-local scales within mixed visible/future value blocks and folds them into attention weights.",
+            "It supports training via causal dequantized-input backward and inference with an MXFP8 KV cache.",
+            "On Qwen3-4B at 32K context, disagreement falls from 0.416% to 0.021%, near the BF16 reference of 0.015%.",
+            "It improves training throughput by 4.9%, lowers peak memory by 5.2%, and raises single-request decode throughput by 3.8–9.9% in the reported settings."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Shared-scale leakage in MXFP8 attention. (a) The attention matrix, shown for 96 token positions, is partitioned into 32× 32 blocks. Blue blocks use fully visible value groups. Red diagonal blocks mark where shared scales can mix visible and future values. Hatching marks masked entries above the dashed causal diagonal, where Pi,j = 0. (b) For query i = 47, the transposed value matrix highlights feature r. Tokens 32–63 share scale s1,r, although only tokens 32–47 are visible to this query. Future values at positions 48–63 can therefore change the dequantized visible values V̂j,r and, through them, the output O47,r. Here V̂j,r denotes the FP8 payload multiplied by its scale; it need not equal the original value Vj,r. Causal masking blocks future tokens’ direct contribution but not this indirect dependency.",
+              "figure_id": "figure-1-7",
+              "figure_number": "1",
+              "height": 336,
+              "image_path": "figures/2611.36044/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 829
+            },
+            {
+              "caption": "Figure 2: Causal MXFP8 attention for query i = 47. The transposed value matrix shows the scale groups used by the two kernels, which read separate value representations. The completed-block kernel shares each feature’s scale s0,r across visible tokens 0–31. The boundary kernel instead computes a scale sVj across the features of each token at positions 32– 47 and folds it into the unnormalized attention weights pi,j . The folded-weight scale sRi uses only visible boundary entries; the value operand uses a fixed scale of 1/256. Masked tokens 48–63 therefore cannot affect these scales. Darker outlines highlight one scale group of each type; feature rows are schematic.",
+              "figure_id": "figure-2-1",
+              "figure_number": "2",
+              "height": 463,
+              "image_path": "figures/2611.36044/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 446
+            },
+            {
+              "caption": "Table 3: Qwen3-4B systems evaluation. Attention latencies are measured on one B200, including preparation and backward preprocessing. Forward, backward, and whole attention are timed separately; their measurements need not be additive. Full-training throughput and peak memory are measured on 16 B200 GPUs. Bold and underline mark the best and second-best MXFP8 recipes; BF16 is the reference. BF16 boundary denotes the MatX-style correction. Stock MXFP8 exhibits future-token dependence.",
+              "figure_id": "table-3-6",
+              "figure_number": "3",
+              "height": 275,
+              "image_path": "figures/2611.36044/table-003.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 698
+            },
+            {
+              "caption": "Table 4: Single-request decode throughput (tokens/s) on one B200, with BF16 weights and projections. Baseline labels give vLLM attention/KV-cache precision. Gain is our throughput increase over FP8/FP8.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 332,
+              "image_path": "figures/2611.36044/table-004.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 518
+            },
+            {
+              "caption": "Table 2: Full-sequence versus prefix consistency on released Qwen3-Base checkpoints, with 163,840 comparisons per setting. Flips are top-1 disagreement counts; KL is mean KL(pfull∥pprefix) in nats, written in scientific notation. Lower is better. Bold and underline mark the best and second-best MXFP8 variants; BF16 is the reference.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 321,
+              "image_path": "figures/2611.36044/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 516
+            },
+            {
+              "caption": "Table 5: Qwen3-4B after 5B training tokens. Loss uses each checkpoint’s training attention variant; flips count full-sequence versus prefix top-1 disagreements across 163,840 comparisons. Lower is better. Bold and underline mark the best and secondbest MXFP8 recipes respectively with BF16 as the reference.",
+              "figure_id": "table-5-5",
+              "figure_number": "5",
+              "height": 172,
+              "image_path": "figures/2611.36044/table-006.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 516
+            },
+            {
+              "caption": "Table 1: Fixed-shape suffix amplification under stock MXFP8 on Qwen3-Base. Counts are position–cut pairs. The logit column reports the median per-cut maximum absolute change over prefix positions and vocabulary entries, excluding blockaligned cuts. NLL reports the mean absolute change over at-risk positions, in nats. All difference metrics are zero for BF16 and both causal kernels.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 171,
+              "image_path": "figures/2611.36044/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 518
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.36044/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2611.36044",
+          "relevance": 8,
+          "selection_reason": "Presents a causal attention kernel with MXFP8 quantization and KV cache, directly contributing to efficient attention and memory efficiency.",
+          "summary_status": "generated",
+          "title": "A Masked Future Is Not a Hidden Future: Keeping MXFP8 Attention Causal",
+          "tldr": "A causal MXFP8 attention kernel prevents masked future tokens from altering earlier predictions while preserving efficient training and inference.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Self-attention in Vision Transformers (ViTs) mixes information along the spatial-token axis, an operator quadratic in token count with weak locality priors, leaving high-resolution stages expensive and small-data training fragile. The dominant response keeps spatial attention as the primary mixer and adds machinery around it: hierarchical tokenization, convolutional stems and Q/K/V, or secondary channel branches. Even channel-aware models typically change only the axis while inheriting that spatial-first pipeline. We ask how far a deliberately simple alternative can go by making content-adaptive mixing 'channel-primary and co-designing the stage around it instead of grafting channel attention onto a spatial backbone. We introduce an axis-decoupling lens that views a stage through four design dimensions and assigns its two jobs to purpose-matched operators: depthwise convolutions extract spatial structure, while single-head self-attention over channel tokens mixes information adaptively, providing global context at linear spatial cost, without auxiliary modules. Trained from scratch, ADViT leads three evaluated from-scratch benchmarks, gaining +5.9 on CIFAR-100 and +4.6 on Tiny-ImageNet over larger spatial-attention ViTs; on ImageNet-1K it comes within 0.8 points of the strongest channel-aware ViTs at 40% fewer parameters, with the best accuracy-efficiency trade-off on ADE20K. We offer the lens and this evidence as a case for channel-primary mixing as first-class backbone design.",
+          "arxiv_id": "2611.35949",
+          "arxiv_url": "https://arxiv.org/abs/2611.35949",
+          "authors": [
+            "Aon Safdar, Mohamed Saadeldin"
+          ],
+          "bullets": [
+            "Motivation: spatial self-attention is quadratic in token count, weakly local, and difficult for high-resolution or small-data settings.",
+            "Method: depthwise convolutions handle spatial extraction, while single-head self-attention over channel tokens provides adaptive global mixing at linear spatial cost.",
+            "Design: an axis-decoupling lens co-designs stages around separate spatial and channel operators rather than adding channel attention to a spatial-first backbone.",
+            "Results: trained from scratch, ADViT improves over larger spatial-attention ViTs by 5.9 points on CIFAR-100 and 4.6 on Tiny-ImageNet.",
+            "Scope: on ImageNet-1K it approaches the strongest channel-aware ViTs with 40% fewer parameters and reports the best accuracy-efficiency trade-off on ADE20K."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. ADViT is parameter- and data-efficient. Left: trained from scratch on CIFAR-10, CIFAR-100, and Tiny-ImageNet, the ADViT family (stars) sits above and to the left of spatial-attention ViTs (dots) at matched or smaller parameter budgets, with the largest margins on CIFAR-100 and Tiny-ImageNet. Right: on ImageNet-1K, ADViT-S matches the strongest channel-aware models within 0.8 points at ∼40% fewer parameters, while remaining competitive with spatial-attention and efficient ViTs at comparable budgets. All numbers are from Tables 4 and 5.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 215,
+              "image_path": "figures/2611.35949/figure-001.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 491
+            },
+            {
+              "caption": "Figure 3. Capabilities of backbone families. Each row is a representative family; each column a design property for efficient, data-limited recognition. Prior designs satisfy some properties at the expense of others. Among the families shown, ADViT attains all six. The columns are design properties, not a ranking: a backbone need not hold all six to be effective, and the figure locates designs in this space rather than scoring them. “Partial” marks a property held only locally, only as a secondary branch, or only in part.",
+              "figure_id": "figure-3-11",
+              "figure_number": "3",
+              "height": 333,
+              "image_path": "figures/2611.35949/figure-002.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 496
+            },
+            {
+              "caption": "Figure 4. ADViT schedule and dimension-swap mechanism. Channel-token attention transposes the token and channel axes so that attention is computed over a C×C matrix rather than an N×N one. ADViT applies channel attention at high resolution and spatial MHSA at the lowest resolution, where the two mixers are complementary.",
+              "figure_id": "figure-4-15",
+              "figure_number": "4",
+              "height": 280,
+              "image_path": "figures/2611.35949/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 496
+            },
+            {
+              "caption": "Figure 5. Qualitative ADE20K segmentation. Input, ground truth, and ADViT-S (UperNet) on two validation scenes. Channelprimary mixing recovers correct semantic layout across indoor and outdoor scenes without windowed or dual-axis spatial-attention machinery. Failure modes are also visible: small and thin structures (distant pedestrians, signage, chair legs) are merged or missed, consistent with a 42.0 mIoU operating point.",
+              "figure_id": "figure-5-6",
+              "figure_number": "5",
+              "height": 249,
+              "image_path": "figures/2611.35949/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Figure 6. Attention visualization (DINO-style rollout at the final 14×14 stage, bilinearly upsampled). ADViT-S produces concentrated, object-focused attention with less background diffusion than a comparable spatial-attention hybrid ViT.",
+              "figure_id": "figure-6-8",
+              "figure_number": "6",
+              "height": 246,
+              "image_path": "figures/2611.35949/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table 1. Design-dimension comparison. Architectures viewed through the four design dimensions of Section 1. Most prior channel-aware models retain a spatial-first pipeline, inheriting tokenization and Q/K/V and interleaving, fusing, or gating the two axes. ADViT redesigns the full pipeline around channel attention as the primary mixer. PW: pointwise; DW: depthwise; DW-sep: depthwise-separable.",
+              "figure_id": "table-1-10",
+              "figure_number": "1",
+              "height": 272,
+              "image_path": "figures/2611.35949/table-006.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 506
+            },
+            {
+              "caption": "Figure 2. Block-level comparison. Top: conventional ViT (spatial attention, pointwise projections). Middle: hybrid (spatial attention, convolutional Q/K/V ). Bottom: the ADViT block (channel attention, depthwise-only Q/K/V , separate spatial extraction via SRCE). The legend distinguishes extraction from mixing and static from content-adaptive operators.",
+              "figure_id": "figure-2-5",
+              "figure_number": "2",
+              "height": 442,
+              "image_path": "figures/2611.35949/figure-007.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 446
+            },
+            {
+              "caption": "Figure 7. Channel-primary mixing on its own. (a) ADViT-XS, equal params: matched tail-free exceeds tailed (+1.99 CIFAR100, +3.77 Tiny-ImageNet; 3 seeds); naive removal always loses. (b) CIFAR-100 depth ladder (fixed width/MLP): small, flat gap (mean −0.37 pp) that does not grow with capacity.",
+              "figure_id": "figure-7-14",
+              "figure_number": "7",
+              "height": 450,
+              "image_path": "figures/2611.35949/figure-008.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 358
+            },
+            {
+              "caption": "Table 5. ImageNet-1K classification at 2242, grouped by mixing strategy. We do not claim state of the art: EdgeNeXt-B is more accurate at 18.5M and 3.8G. ADViT-S is competitive with models 20–75% larger without windowing, dual-axis alternation, or gating.",
+              "figure_id": "table-5-3",
+              "figure_number": "5",
+              "height": 525,
+              "image_path": "figures/2611.35949/table-009.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 523
+            },
+            {
+              "caption": "Table 8. Ablations on Tiny-ImageNet (from scratch, 2242, ADViT-XS scale). Each row changes one design choice relative to the full model.",
+              "figure_id": "table-8-12",
+              "figure_number": "8",
+              "height": 182,
+              "image_path": "figures/2611.35949/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 446
+            },
+            {
+              "caption": "Table 4. From-scratch recognition at 2242. Bold = best, underline = second best per group. P: parameters (M); F: FLOPs (G); C10/C100: CIFAR; TIN: Tiny-ImageNet.",
+              "figure_id": "table-4-2",
+              "figure_number": "4",
+              "height": 263,
+              "image_path": "figures/2611.35949/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 392
+            },
+            {
+              "caption": "Table 7. ADE20K segmentation with UperNet [29]. MS = multiscale. FLOPs at 512×2048; FPS on a single GPU.",
+              "figure_id": "table-7-7",
+              "figure_number": "7",
+              "height": 184,
+              "image_path": "figures/2611.35949/table-012.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 516
+            },
+            {
+              "caption": "Table 9. Tail-free ADViT from scratch (mean± std over 3 seeds). Naive deletes the spatial tail (4 blocks at XS, 5 at S, per Table 3); matched reallocates that budget into stage-3 channel depth at equal parameters. The tail is 3.2M of 5.1M (62%) at XS and 5.2M of 16.8M (31%) at S. Bold = best, underline = second best per scale.",
+              "figure_id": "table-9-13",
+              "figure_number": "9",
+              "height": 204,
+              "image_path": "figures/2611.35949/table-013.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 446
+            },
+            {
+              "caption": "Table 6. Transfer learning (Top-1 %) on Oxford Flowers-102 and Oxford-IIIT Pets with ImageNet-1K pretrained backbones, following [8]. ↑= fine-tuned at higher resolution. Bold = best, underline = second best.",
+              "figure_id": "table-6-9",
+              "figure_number": "6",
+              "height": 197,
+              "image_path": "figures/2611.35949/table-014.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 446
+            },
+            {
+              "caption": "Table 3. ADViT model family. All variants use 3 stages, SRCE k/s/p=[7, 3, 3]/[4, 2, 2]/[2, 1, 1], and depthwise-only Q/K/V in CSA. The tail uses pointwise Q/K/V with multi-head spatial attention.",
+              "figure_id": "table-3-4",
+              "figure_number": "3",
+              "height": 105,
+              "image_path": "figures/2611.35949/table-015.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 2. Compute profile of convolutional operators. Vin ∈ RH×W×Cin , Vout ∈RH×W×Cout . ✓/– indicate whether the operator performs spatial extraction or channel mixing. For Cin ≈Cout and k>1 the cost ordering is standard > DW-sep > pointwise > depthwise-only.",
+              "figure_id": "table-2-16",
+              "figure_number": "2",
+              "height": 119,
+              "image_path": "figures/2611.35949/table-016.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.35949/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2611.35949",
+          "relevance": 6,
+          "selection_reason": "Channel-primary attention for ViTs, an efficient attention mechanism.",
+          "summary_status": "generated",
+          "title": "A Case for Axis-Decoupled, Channel-Primary Vision Transformers without Auxiliary Modules",
+          "tldr": "ADViT makes channel mixing primary and uses depthwise convolutions for spatial structure, achieving strong accuracy-efficiency trade-offs without auxiliary modules.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "In long-video generation, streaming video diffusion models spend up to 58% of denoising time attending to a key-value (KV) cache of past frames at every step. Keeping both the cache and the attention computation in 4-bit precision would save substantial memory and time, yet existing methods achieve only one of the two: FP4 attention requantizes a bf16 cache at every call and loses 4-28% of high-frequency latent detail in streaming rollouts, whereas 4-bit KV caches dequantize back to bf16 before attention. We trace the quality drop of 4-bit attention on a cache to two causes: FP4 attention error is systematically biased and fed back through the cache, amplifying single-chunk loss roughly 3x on Self-Forcing; and the newest cached frame requires more precise attention scores than older history. ZenAttention addresses each cause with one component -- closed-form bias corrections costing one fused multiply-add per score and an 8-bit tier for the newest frame -- and computes attention directly on a write-once NVFP4 KV cache. ZenAttention is fast: 628 effective TOPS on an RTX 5090 (1.45x SageAttention2++), 2.6-3.5x faster self-attention than bf16 (1.23-1.50x SageAttention2++, faster than 8-bit and 4-bit SageAttention), and up to 1.89x faster denoising than bf16 (1.84x over LongLive 2.0's 4-bit release); general: one kernel runs without retraining across eight streaming video and world models (1.3B-5B); small: KV-cache memory drops by two-thirds (33-35% of bf16); and faithful: latent detail stays within 0.7% of bf16 across all eight models (vs. 4-28% lost by SageAttention3), while VBench matches bf16 on Self-Forcing (946 prompts) and LongLive-2.0-5B (VBench-Long). Code: https://github.com/wrencanfly/ZenAttention",
+          "arxiv_id": "2611.35314",
+          "arxiv_url": "https://arxiv.org/abs/2611.35314",
+          "authors": [
+            "Yingwei Song, Tony Zhu, Kelly Peng, Yuan Gao, Huanrui Yang"
+          ],
+          "bullets": [
+            "Targets the high cost of repeatedly attending to long histories in streaming video diffusion.",
+            "Uses closed-form bias corrections to reduce systematic 4-bit attention error and an 8-bit tier for the newest frame.",
+            "Runs attention directly on a write-once NVFP4 KV cache without retraining across eight streaming video and world models.",
+            "Reports 1.45× the effective throughput of SageAttention2++, up to 1.89× faster denoising than bf16, and KV-cache memory at 33–35% of bf16.",
+            "Maintains latent detail within 0.7% of bf16 and matches bf16 on reported VBench evaluations."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 4: Overview of ZenAttention. (a) A finished chunk is written once as NVFP4 records, with the statistics for the corrections (Section 4.1). (b) One call: an FP4 tier on the records and an 8-bit tier update one online softmax (Section 4.3); steps 1–4 are lines 14, 15, 17 and 19 of Algorithm 1. (c) The corrections of Equation (1) (Section 4.2). (d) The cache window of a rollout and the thread block of the kernel (Section 4.4).",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 470,
+              "image_path": "figures/2611.35314/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1044
+            },
+            {
+              "caption": "Figure 5: A one-minute rollout (LongLive-2.0-5B, “reading on a cloud”, 704× 1280 at half resolution; one rollout per row, same prompt and seed). SageAttention3 breaks into specks by 15 s, then changes the character and style; ZenAttention stays with bf16, as does LongLive 2.0’s NVFP4 cache, which is as slow as bf16. The other paths of this rollout and a second scene are in Figures 8 and 9.",
+              "figure_id": "figure-5-13",
+              "figure_number": "5",
+              "height": 391,
+              "image_path": "figures/2611.35314/figure-002.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 1054
+            },
+            {
+              "caption": "Figure 2: FP4 errors compound through the cache (Self-Forcing, 45 latent frames, 8 held-out scenes; Section 3.1). (a) Relative L2 error of one attention call and shift of attention mass onto cached keys, mean ± s.d. over scenes. (b, c) Medians over scenes with interquartile bands; vertical dotted line: the window starts to slide. The brackets in (b) compare the loss in chunks 10–14 with the loss of the same kernel in (c), means over scenes; this gap is the compounded part.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 377,
+              "image_path": "figures/2611.35314/figure-003.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1044
+            },
+            {
+              "caption": "Figure 3: The copy head (Wan 2.1, layer 29, head 9). (a) In the bidirectional model it is the only one of 360 heads that puts almost all its mass on the same position of the previous frame with a large score margin. (b) First-frame contrast on Self-Forcing (4 scenes, FP4 tier emulated; bars: means, dots: scenes): this head’s 4-bit error alone reproduces the loss of the FP4 operator without the 8-bit newest frame, and exact scores for this head alone remove it; the same for a random head or the highest-entropy head does not.",
+              "figure_id": "figure-3-17",
+              "figure_number": "3",
+              "height": 534,
+              "image_path": "figures/2611.35314/figure-004.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 501
+            },
+            {
+              "caption": "Figure 9: A second LongLive-2.0-5B scene, “gold-rush town” (same layout as Figure 5, all six paths). From about 45 s all paths exhibit streak artifacts, including both bf16 runs, while SageAttention3 turns hazy starting around 30 s.",
+              "figure_id": "figure-9-2",
+              "figure_number": "9",
+              "height": 566,
+              "image_path": "figures/2611.35314/figure-005.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 1054
+            },
+            {
+              "caption": "Figure 6: Sign and size of the compounded error (Self-Forcing, 8 held-out scenes; Section C). (a, b) Free and teacher-forced detail deviation for errors built from the uncorrected operator’s own error; medians over scenes with interquartile bands. (c) Compounded part against the per-call error, means with bootstrap 95% intervals over scenes; the grey line joins the zero-mean Gaussian errors of three sizes, and the two parts of the uncorrected operator’s error are labeled.",
+              "figure_id": "figure-6-12",
+              "figure_number": "6",
+              "height": 377,
+              "image_path": "figures/2611.35314/figure-006.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 1044
+            },
+            {
+              "caption": "Figure 11: Single rollouts with the same prompt and seed per row: LongLive-1.3B at 30 s and Self-Forcing (Wan 2.1 1.3B, 480× 832) at 15 s and 30 s, for “reading on a cloud” (seed 23) and “gold-rush town” (seed 29). On Self-Forcing the bf16 baseline itself oversaturates by 30 s, beyond the 5 s it was trained on, and ZenAttention follows it; SageAttention3 already collapses into blur and horizontal streaks at 15 s.",
+              "figure_id": "figure-11-6",
+              "figure_number": "11",
+              "height": 850,
+              "image_path": "figures/2611.35314/figure-007.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 1049
+            },
+            {
+              "caption": "Figure 7: Kernel speed of one call on the Wan 2.1 1.3B streaming shape (4,680 queries; 4,680 current keys plus 1,560 per cached frame) on an RTX 5090; SageAttention3 was not profiled at 18 frames in this sweep.",
+              "figure_id": "figure-7-16",
+              "figure_number": "7",
+              "height": 362,
+              "image_path": "figures/2611.35314/figure-008.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 627
+            },
+            {
+              "caption": "Figure 8: Additional paths for the rollout in Figure 5: perturbed bf16 (Section B) and 8-bit attention (SageAttention2++). The speckled clouds from about 30 s appear in both.",
+              "figure_id": "figure-8-15",
+              "figure_number": "8",
+              "height": 200,
+              "image_path": "figures/2611.35314/figure-009.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 1054
+            },
+            {
+              "caption": "Figure 10: A one-minute rollout of LongLive-1.3B (480 × 832, “gold-rush town”; one rollout per row with the same prompt and seed). SageAttention3 turns hazy from about 10 s on and does not recover; ZenAttention follows bf16. Content diverges between rows over time, as it does between two bf16 runs.",
+              "figure_id": "figure-10-3",
+              "figure_number": "10",
+              "height": 275,
+              "image_path": "figures/2611.35314/figure-010.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 1054
+            },
+            {
+              "caption": "Table 7: Time per rollout (s, RTX 5090) for self-attention, including cache writes, and for the whole denoising network in each model’s official pipeline. Speed-up reports ZenAttention over SageAttention2++. W4A4: LongLive 2.0’s 4-bit release (W4A4 linear layers with its NVFP4 KV cache) against the same linear layers with ZenAttention.",
+              "figure_id": "table-7-11",
+              "figure_number": "7",
+              "height": 426,
+              "image_path": "figures/2611.35314/table-011.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 1030
+            },
+            {
+              "caption": "Table 3: Latent detail on eight models: change against the bf16 baseline over the whole video (%), mean over n prompts, for SageAttention2++ (SA2++), SageAttention3 (SA3) and ZenAttention (Ours). Ours − SA2++ is paired by prompt; bold: the 95% interval excludes zero. bf16 spread: half the range of a prompt’s bf16 runs. Speed per model: Figure 1 and Table 7.",
+              "figure_id": "table-3-9",
+              "figure_number": "3",
+              "height": 253,
+              "image_path": "figures/2611.35314/table-012.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 844
+            },
+            {
+              "caption": "Table 1: How existing methods treat the cached history. “Per call”: work performed on the full cached K,V at each attention call. B/key: bytes per cached key and head (K, V , and all scales; d = 128) on Self-Forcing.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 203,
+              "image_path": "figures/2611.35314/table-013.webp",
+              "kind": "table",
+              "page": 2,
+              "width": 520
+            },
+            {
+              "caption": "Table 4: VBench-Long scores on LongLive-2.0-5B (LongLive 2.0’s protocol: 60-s videos of MovieGen prompts, bf16 weights, whole video, score ×100, higher is better). Perturbed: bf16 with 0.17% attention-output noise (Section B). Flagged: dimensions of 6 significantly separated from bf16. SageAttention3 is evaluated on 8 prompts; the last two columns report means over those 8. Dynamic degree is the share of 2-s clips classified as dynamic (paired standard error ≈ 3 points on 32 prompts).",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 241,
+              "image_path": "figures/2611.35314/table-014.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1032
+            },
+            {
+              "caption": "Table 5: Ablation on Self-Forcing (18 latent frames, 8 held-out scenes, chunks 1–5): change of latent detail and latent norm (%) against exact attention; reference spread 0.03. Emulated FP4 tier in fp32.",
+              "figure_id": "table-5-14",
+              "figure_number": "5",
+              "height": 281,
+              "image_path": "figures/2611.35314/table-015.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 412
+            },
+            {
+              "caption": "Table 2: VBench on Self-Forcing. Flagged: cells of 21 (7 dimensions × whole, first, and last third) flagged against bf16 (Section B). Max |∆|: largest whole-video difference from bf16 over the six continuous dimensions (VBench score ×100). Full scores: Section G.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 171,
+              "image_path": "figures/2611.35314/table-016.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 488
+            },
+            {
+              "caption": "Table 8: VBench scores on Self-Forcing (whole video, score ×100, higher is better). Flagged: cells of 21 (7 dimensions × whole, first, and last third) flagged against bf16. ∗SageAttention3 is evaluated on 128 prompts at 11 s and 32 prompts at 60 s.",
+              "figure_id": "table-8-10",
+              "figure_number": "8",
+              "height": 469,
+              "image_path": "figures/2611.35314/table-017.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 682
+            },
+            {
+              "caption": "Table 6: Sign and size controls on Self-Forcing (45 latent frames, 8 held-out scenes; means over scenes). Error: relative L2 error of one attention call (%). One chunk: teacher-forced detail deviation, chunks 5–14 (%). Free: detail deviation of the free rollout, chunks 10–14 (%). Compounded: teacher-forced minus free deviation, chunks 5–14 (points; positive: the free rollout lost more).",
+              "figure_id": "table-6-18",
+              "figure_number": "6",
+              "height": 319,
+              "image_path": "figures/2611.35314/table-018.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 590
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.35314/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2611.35314",
+          "relevance": 8,
+          "selection_reason": "4-bit attention directly on quantized KV cache for streaming video diffusion; efficient attention and KV cache memory reduction.",
+          "summary_status": "generated",
+          "title": "ZenAttention: 4-bit Attention Directly on a Quantized KV Cache for Streaming Video Diffusion",
+          "tldr": "ZenAttention performs attention directly on a 4-bit KV cache for streaming video diffusion, substantially reducing memory and speeding denoising while preserving bf16-level quality.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Triangle attention (TriAttn) and triangle multiplication (TriMul) are core operations in protein structure models, but their cubic scaling limits training and inference on large biomolecules. We introduce TriHyena, a gated FFT-based triangle mixer with O(L^2 logL) compute complexity. At sequence length 2048, TriHyena trains 3.2 - 7.0x faster than TriAttn and 1.5 - 1.7x faster than TriMul across NVIDIA B300, B200, H200, H100, and A100 GPUs, with further gains at wider pair representations. In reduced-scale RoseTTAFold3 (RF3) ablations, replacing TriAttn with TriHyena preserves baseline protein and protein-protein interface lDDT. Replacing both TriAttn and TriMul with TriHyena, yielding an all-TriHyena model, retains baseline lDDT for monomers and is close in lDDT (-0.04) for protein interfaces. In protein generation with Genie2, replacing TriMul with TriHyena yields comparable designability and diversity. TriHyena is thus an efficient substitute for TriAttn and TriMul, and a basis for architectures that further reduce computational cost. Code: https://github.com/NVIDIA-BioNeMo/nvSubquadratic .",
+          "arxiv_id": "2611.35055",
+          "arxiv_url": "https://arxiv.org/abs/2611.35055",
+          "authors": [
+            "Alireza Moradzadeh, Ben Fauber, Youhan Lee, Nathaniel Corley, Rohith Krishna, David Baker, Michelle Gill, Emine Kucukbenli, Saee Paliwal, Olivia Viessmann"
+          ],
+          "bullets": [
+            "Triangle attention and multiplication are computational bottlenecks for large biomolecules because they scale cubically with sequence length.",
+            "TriHyena uses gated FFT-based mixing with O(L² log L) compute complexity.",
+            "At sequence length 2048, it trains 1.5–7.0× faster than the corresponding baseline operations across several NVIDIA GPUs.",
+            "Replacing TriAttn preserves baseline lDDT; replacing both operations retains monomer performance and nearly retains interface performance.",
+            "In Genie2 protein generation, replacing TriMul maintains comparable designability and diversity."
+          ],
+          "categories": [
+            "cs.LG",
+            "q-bio.BM"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3: Training (forward + backward) and inference (forward only) wall time vs. sequence length for cuEq-TriAttn (blue), cuEq-TriMul (gold), and TriHyena (orange) on NVIDIA B300 and H200 GPUs (bf16, 𝐵=1, 𝑑pair=256, 𝑛head=4). Points show the mean of five replicates; error bars indicate ±1 standard deviation.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 457,
+              "image_path": "figures/2611.35055/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 739
+            },
+            {
+              "caption": "Figure 5: TriHyena closely matches the reduced-scale RF3 baseline in per-chain structure prediction accuracy. (a, b) Per-chain protein best-of-1 (BO1) lDDT for the baseline (2×TriMul + 2×TriAttn) versus (a) 2×TriMul + 2×TriHyena and (b) 4×TriHyena, averaged over 10 seeds. Horizontal and vertical error bars give the standard error of the mean (SEM) over seeds for the baseline and the TriHyena runs, respectively. Boxes report the Pearson correlation and the median per-chain difference (TriHyena − baseline). Insets enlarge the high-lDDT region, and lettered markers denote the entries in (c). (c) Representative predictions spanning 191–1,072 tokens from each arm (colored), superposed on experimental structures (gray). Labels report PDB ID and token count; values below each structure report the lDDT of that run.",
+              "figure_id": "figure-5-6",
+              "figure_number": "5",
+              "height": 1016,
+              "image_path": "figures/2611.35055/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 983
+            },
+            {
+              "caption": "Figure 4: Training (forward + backward) wall time vs. pair dimension (𝑑pair) for cuEq-TriAttn, cuEq-TriMul, and TriHyena on an NVIDIA B300 GPU (bf16, 𝐵=1, 𝑛head=4). Colors denote sequence length (𝐿 = 256, 512, 1024, 2048); × marks OOM. Points show the mean of five replicates; error bars indicate ±1 standard deviation.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 273,
+              "image_path": "figures/2611.35055/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 983
+            },
+            {
+              "caption": "Figure 2: TriHyena starting-node interaction for one output pair. Green represents pair-feature processing and filtering; grey represents target-pair gating and input/output. Channels are suppressed. The anchor 𝑖 selects a row and reciprocal column, the target 𝑗 identifies the output, and 𝑘 is swept through both. The row and column streams are multiplied, mixed from the swept positions to the target by long depthwise FFT convolution using a SIREN-generated filter, gated by the target stream, and output-projected.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 248,
+              "image_path": "figures/2611.35055/figure-004.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 912
+            },
+            {
+              "caption": "Figure 1: Triangle mixing geometries depict three mixers updating the target pair (𝑖, 𝑗) by aggregating over 𝑘: grey marks target-pair inputs and gates, green edges mark pair features, and the dashed edge marks only a sequence offset. (A) TriAttn reads keys and values from (𝑖, 𝑘) and a bias from (𝑗, 𝑘), using input-dependent softmax weights over 𝑘. (B) TriMul multiplies projections of (𝑖, 𝑘) and (𝑗, 𝑘) elementwise and sums them uniformly over 𝑘. (C) TriHyena filters reciprocal (𝑖, 𝑘) and (𝑘, 𝑖) features with learned depthwise weights h𝑗−𝑘 via FFT convolution, without reading (𝑗, 𝑘) features.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 202,
+              "image_path": "figures/2611.35055/figure-005.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 696
+            },
+            {
+              "caption": "Table 2: RF3 ablation configurations. Pairformer architecture and training conditions are held fixed across arms; only the operators assigned to the TriMul and TriAttn update slots differ.",
+              "figure_id": "table-2-4",
+              "figure_number": "2",
+              "height": 117,
+              "image_path": "figures/2611.35055/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 696
+            },
+            {
+              "caption": "Table 3: RF3 ablation accuracy measured by lDDT on a held-out test set of 1,206 PDB entries. Best-of-1 (BO1) and best-of-5 (BO5) denote the best of one and five diffusion samples, respectively. Values are mean ± standard deviation over 10 random seeds.",
+              "figure_id": "table-3-3",
+              "figure_number": "3",
+              "height": 117,
+              "image_path": "figures/2611.35055/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 921
+            },
+            {
+              "caption": "Table 1: Time and memory complexity of self-attention [25], Hyena/HyenaDNA [23], TriAttn and TriMul [2], and TriHyena (ours). Memory assumes memory-efficient kernels; channel widths omitted.",
+              "figure_id": "table-1-5",
+              "figure_number": "1",
+              "height": 101,
+              "image_path": "figures/2611.35055/table-008.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 827
+            },
+            {
+              "caption": "Table 4: Genie2 generative performance for TriMul and TriHyena over the converged checkpoints (epochs 31–40 for TriMul, 31–48 for TriHyena). Designability is the fraction of designable generated structures, and diversity is the fraction of distinct structural clusters among them. F1 score summarizes the designability–diversity trade-off and is averaged over per-epoch F1 scores rather than computed from the mean metrics. Values are mean ± standard deviation across evaluated checkpoints.",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 117,
+              "image_path": "figures/2611.35055/table-009.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 421
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.35055/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2611.35055",
+          "relevance": 6,
+          "selection_reason": "Introduces a subquadratic triangle mixer for protein structure models, improving efficiency of attention-like operations.",
+          "summary_status": "generated",
+          "title": "Triangles Are All You Need: Subcubic Protein Structure Prediction with TriHyena",
+          "tldr": "TriHyena replaces cubic-scaling triangle operations with an FFT-based mixer, reducing computational cost while largely preserving protein-structure prediction and generation quality.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Transformers excel at sequence modeling through attention, but their quadratic compute and growing key-value cache make them costly for long-range streaming tasks. Linear attention variants, such as DeltaNet, address this by reformulating attention as a recurrent memory equipped with an error-corrective update rule. However, we show that DeltaNet's update rule induces unintended interference on past-key responses, as the correction signal leaks into every past key that is not orthogonal to the current one. We propose Interference-Aware DeltaNet (IA-DeltaNet), which generalizes the delta rule by decoupling the key used for error evaluation from the direction along which the memory is updated. We formulate the choice of write direction as a constrained quadratic program that minimizes the total squared interference on past-key responses while exactly preserving DeltaNet's current-key correction, and derive its closed-form solution as a preconditioned key obtained from the inverse uncentered covariance of past keys. To ensure scalability, we further introduce a diagonal approximation of the past-key covariance, preserving the per-step efficiency and chunk-parallelizability of the original architecture. When integrated as a memory module in a VideoLLM, IA-DeltaNet consistently outperforms baselines on streaming video understanding under equivalent bounded memory budgets, with further analyses offering insights into its memory dynamics and computational efficiency. Collectively, these results indicate that explicitly accounting for past-key geometry is essential for designing associative memory in linear-attention architectures.",
+          "arxiv_id": "2611.34985",
+          "arxiv_url": "https://arxiv.org/abs/2611.34985",
+          "authors": [
+            "Sanghyeok Chu, Pyunghwan Ahn, Gwangmo Song, Seung Hwan Kim, Honglak Lee, Bohyung Han"
+          ],
+          "bullets": [
+            "DeltaNet’s error-correction updates can unintentionally alter responses associated with non-orthogonal past keys.",
+            "IA-DeltaNet separates the key used to evaluate errors from the direction used to write updates.",
+            "It chooses the write direction by minimizing total interference while exactly preserving the current-key correction.",
+            "A diagonal past-key covariance approximation retains per-step efficiency and chunk parallelizability.",
+            "In a VideoLLM, IA-DeltaNet consistently outperforms baselines under equivalent bounded-memory streaming video settings."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure B.1: Synthetic interference sweep over covariance rotation θ and anisotropy levels (reff). The diagonal approximation closely follows the exact IA-DeltaNet update when the covariance is diagonal or mildly rotated, while the gap increases as off-diagonal covariance becomes stronger.",
+              "figure_id": "figure-B.1-3",
+              "figure_number": "B.1",
+              "height": 699,
+              "image_path": "figures/2611.34985/figure-001.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 825
+            },
+            {
+              "caption": "Figure 1: VNBench [35] accuracy across LLM-visible window sizes W . Dashed lines indicate the attention, which requires retaining all past KVs. IA-DeltaNet consistently outperforms fixed-size recurrent memory baselines and progressively narrows the gap to attention as W grows.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 333,
+              "image_path": "figures/2611.34985/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 829
+            },
+            {
+              "caption": "Figure A.1: Visible-window sensitivity of Qwen3.5. Benchmarks are sorted by the accuracy gain from W = 2 to W = 180. Benchmarks with larger gains are used in the main evaluation because they provide a clearer test of memory beyond a short visible window.",
+              "figure_id": "figure-A.1-7",
+              "figure_number": "A.1",
+              "height": 331,
+              "image_path": "figures/2611.34985/figure-003.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 743
+            },
+            {
+              "caption": "Figure 2: Analysis of IA-DeltaNet. (a) IA-DeltaNet reduces write interference on real video keys compared with DeltaNet. (b) IA-DeltaNet increases the effective rank of learned keys and write directions. (c) IA-DeltaNet preserves the efficiency of fixed-size recurrent memory.",
+              "figure_id": "figure-2-6",
+              "figure_number": "2",
+              "height": 210,
+              "image_path": "figures/2611.34985/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 826
+            },
+            {
+              "caption": "Table 1: Results on TempCompass [18], NExT-QA [28], MVBench [14], and TemporalBench [3]. Identity denotes the LoRA-only baseline with temporal mixer replaced with an identity mapping. Bold indicates the best performance among models with fixed-size state. † denotes full-KV reference.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 490,
+              "image_path": "figures/2611.34985/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 822
+            },
+            {
+              "caption": "Table A.1: Additional trainable parameters for each memory block type. Identity denotes the LoRAonly baseline where the temporal mixer is replaced with an identity mapping.",
+              "figure_id": "table-A.1-4",
+              "figure_number": "A.1",
+              "height": 139,
+              "image_path": "figures/2611.34985/table-006.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 344
+            },
+            {
+              "caption": "Table 2: Quantitative results on Video-MME [9].",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 147,
+              "image_path": "figures/2611.34985/table-007.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 234
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.34985/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2611.34985",
+          "relevance": 7,
+          "selection_reason": "Proposes a new linear attention variant with interference-aware update, directly relevant to efficient attention and streaming video understanding.",
+          "summary_status": "generated",
+          "title": "Interference-Aware DeltaNet for Streaming Data",
+          "tldr": "IA-DeltaNet reduces interference in DeltaNet’s recurrent memory updates, improving streaming video understanding under bounded memory.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-28",
       "paper_count": 2,
       "papers": [
@@ -35567,5 +37554,5 @@
   "schema_version": 1,
   "subtopic_id": "efficient-attention",
   "topic_id": "efficient-ai",
-  "total_paper_count": 338
+  "total_paper_count": 349
 }

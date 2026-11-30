@@ -1,6 +1,550 @@
 {
   "days": [
     {
+      "date": "2026-11-29",
+      "paper_count": 2,
+      "papers": [
+        {
+          "abstract": "Collaborative Forcing is a training-free framework that coordinates a smaller Draft and a larger Target for autoregressive video generation. RankPulse detects relative drops in the effective rank of Draft features and schedules later Target bursts within a fixed budget. StateBridge reuses Draft's native KV cache and incorporates missing Target outputs. FuseStep combines that prefill with the first resumed denoising step. On one H200 per video, we pair Krea Realtime 14B with Self-Forcing, Rolling Forcing, and LongLive at 15 and 30 seconds. The original 128-prompt, three-seed evaluation yields 1.84-2.21x speedups over pure Target through video encoding. Rolling Forcing at 15 seconds gains 1.35 VBench points at 1.88x speedup. A later 384-pair LongLive 15-second rerun yields 1.79x speedup and scores 2.79 points below Target.",
+          "arxiv_id": "2611.37541",
+          "arxiv_url": "https://arxiv.org/abs/2611.37541",
+          "authors": [
+            "Zirui Lang, Xijun Wang, Wenbiao Zhao, Runzhong Qiao, Saining Zhang"
+          ],
+          "bullets": [
+            "Targets the high cost of running a large autoregressive video model continuously.",
+            "RankPulse detects Draft feature-rank drops to schedule Target bursts within a fixed budget.",
+            "StateBridge reuses the Draft KV cache and adds Target outputs; FuseStep integrates resumed denoising.",
+            "Reported speedups are 1.84–2.21× in the original evaluation and 1.79× in a later LongLive rerun.",
+            "Quality results vary: Rolling Forcing improved VBench at 15 seconds, while the later LongLive rerun scored below pure Target.￼"
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 5. Qualitative comparison across Draft backends. From top to bottom, the Draft backends are Self-Forcing 1.3B, Rolling Forcing 1.3B, and LongLive 1.3B, each paired with Krea Realtime 14B as Target. Each group contains two prompts. SDVG uses the ImageReward adaptation. Within each case, the methods share the prompt, seed, and frame times. Ours uses one Target root plus 36 additional Target chunks for Self-Forcing and four each for Rolling Forcing and LongLive. The Rolling Forcing motorcycle shows a selected temporal window. Self-Forcing (30 s), left / right. a zebra taking a peaceful walk / a motorcycle accelerating to gain speed. Rolling Forcing (60 s), left / right. a motorcycle accelerating to gain speed / Snow rocky mountains peaks canyon. snow blanketed rocky mountains surround and shadow deep canyons. the canyons twist and bend through the high elevated mountain peaks. LongLive, left (30 s) / right (60 s). a giraffe taking a peaceful walk / A small fluffy white rabbit with pale pink ears hops through a garden of blush-pink tulips and fresh green grass. It pauses to sniff a flower, gently twitches its nose and ears, then makes a few small hops forward. Soft morning daylight, delicate pink and cream tones, smooth low-angle camera tracking, cinematic realism, one continuous shot. The time ranges are rounded to whole seconds. The supplement lists the exact frame indices.",
+              "figure_id": "figure-5-1",
+              "figure_number": "5",
+              "height": 912,
+              "image_path": "figures/2611.37541/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1026
+            },
+            {
+              "caption": "Figure 2. Collaborative Forcing on one GPU. The filmstrip and handoff thumbnails illustrate a fixed-schedule Self-Forcing example in a library aisle. RankPulse keeps the current Draft block and uses its relative eRank drop to decide whether Target generates the next burst. StateBridge extends Draft’s native KV with committed Target latents; the SDVG path illustrates resumption from private Draft history. FuseStep combines history prefill with the first resumed denoising step, after which Draft follows its native sampler.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 658,
+              "image_path": "figures/2611.37541/figure-002.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1022
+            },
+            {
+              "caption": "Figure 3. eRank and image quality over generation. Solid lines show mean eRank and dashed lines show mean MUSIQ-SPAQ. Dots pair block means from early (purple) to late (yellow). Brackets give 95% prompt-bootstrap intervals for ρs.",
+              "figure_id": "figure-3-6",
+              "figure_number": "3",
+              "height": 258,
+              "image_path": "figures/2611.37541/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 488
+            },
+            {
+              "caption": "Figure 4. Matched Target-to-Draft boundaries. Each row starts with the shared last Target frame (f140), then shows the first Draft frame (f141) for each conditioning history under the same resumption noise. Cut RGB MAE is 19.9 vs. 8.3 for Crosswalk and 30.1 vs. 17.8 for Dog trot.",
+              "figure_id": "figure-4-7",
+              "figure_number": "4",
+              "height": 218,
+              "image_path": "figures/2611.37541/figure-004.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 492
+            },
+            {
+              "caption": "Table 1. Single-GPU results at 15 and 30 seconds. Each generation uses one H200. Each comparison uses 128 prompts and three random seeds per prompt. Quality is the arithmetic mean of six VBench dimensions on a 0–100 scale. Latency measures end-to-end video generation time, including decoding and encoding. Speedup is computed relative to the matched Target-only baseline within each model pair and duration. The supplement gives additional comparisons and their matched Target references. All Ours rows use FuseStep; the Rolling Forcing and LongLive Ours runs use K = 4. Shaded rows indicate our method.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 445,
+              "image_path": "figures/2611.37541/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1048
+            },
+            {
+              "caption": "Table 3. Routing and execution ablations. (a) On 12 SelfForcing development prompts at 15 seconds on one H200, all policies share a Target first block, a four-block Target burst, an eightposition candidate window, StateBridge, and FuseStep. Random averages three uniform draws per prompt; Fixed uses the last eligible position. (b) A separate full-video comparison on 12 SelfForcing development prompts at 15 seconds uses one H200 and fixed inputs and routing. The sequential configuration re-encodes the prefix. The combined configuration reuses valid prefix KV through StateBridge and fuses prefill with the first resumed Draft step. Reported latency includes decoding and encoding.",
+              "figure_id": "table-3-4",
+              "figure_number": "3",
+              "height": 252,
+              "image_path": "figures/2611.37541/table-006.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 496
+            },
+            {
+              "caption": "Table 2. Fixed-history FuseStep ablation. Local time runs from the start of handoff through the first resumed denoising step. Time and peak allocated memory are medians over 12 interleaved measurements per variant on one H800. Calls count Draft forwards over that interval. Bold marks the minimum in each column.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 117,
+              "image_path": "figures/2611.37541/table-007.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.37541/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2611.37541",
+          "relevance": 8,
+          "selection_reason": "Training-free draft-target burst scheduling for autoregressive video generation with KV-cache reuse; directly fits autoregressive video models and efficient inference.",
+          "summary_status": "generated",
+          "title": "Collaborative Forcing: eRank-Guided Burst Scheduling for Autoregressive Video Generation",
+          "tldr": "Collaborative Forcing accelerates autoregressive video generation by using effective-rank signals to schedule bursts from a larger Target model while preserving quality through KV-cache and denoising-state reuse.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "autoregressive-video-models"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Discrete autoregressive video models generate fast, streamable clips, and their coarse tokens can anchor a compact memory. Yet it is unclear which tokens continuous controls such as camera geometry should steer. Existing methods discretize controls, or condition every token without asking where the control acts. We find that the structure of the token hierarchy is both the source of the control challenge and the key to solving it. The discrete tokens span a feature pyramid, abstracting features of scene identity at the top, all the way down to pixel-level detail. Isolating which band of levels decides or renders a property gives a recipe for continuous control: make sure the control signal reaches the band that decides it, and retain the coarse levels as reusable scene conditioning. We demonstrate how this recipe can guide different forms of efficient control from the same autoregressive model. First, we steer continuous camera motion, beating comparable diffusion models across user commanded motion types and real camera paths, in less time. Secondly, we move a subject along a path while a camera moves, beating its continuous diffusion counterpart in median path accuracy while generating 15x faster. Finally, we generate long videos efficiently with a coarse-token cache 11.6x smaller than the full token pyramid, while revisiting scenes as accurately as models trained for memory. All data and code will be made public at https://tharindu-nirmal.github.io/HierarchyInMotion/.",
+          "arxiv_id": "2611.35268",
+          "arxiv_url": "https://arxiv.org/abs/2611.35268",
+          "authors": [
+            "Tharindu Wickremasinghe, Zeeshan Nadir, Harshana Weligampola, Yu Yuan, Stanley H. Chan"
+          ],
+          "bullets": [
+            "Token hierarchies range from high-level scene identity to pixel-level detail, and different levels determine or render different properties.",
+            "Continuous controls should target the hierarchy band responsible for the controlled property while retaining coarse tokens as reusable scene conditioning.",
+            "The approach supports camera-motion control, joint subject-and-camera path following, and efficient long-video generation.",
+            "It outperforms comparable diffusion methods on reported motion and path-accuracy evaluations, with faster generation.",
+            "A coarse-token cache is 11.6× smaller than the full token pyramid while preserving scene revisitation accuracy comparable to memory-trained models."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 16. Placement of the subject transplant, one example. DAVIS [29] flamingo, own path, still camera. White dashes: the flamingo at frame 0, which the puppet cuts out and fills by inpainting; right: zoom on that hole at 3.75 s (orange box). Writing the puppet into the finer levels, with (B) or without (C) the control band, pastes the blurred inpainting onto the rock and the background; ours writes only levels 0–3 and the model redraws the rock and the background behind the flamingo. Copy PSNR: to the puppet video on this sequence (subject / hole zone; higher = pasted).",
+              "figure_id": "figure-16-15",
+              "figure_number": "16",
+              "height": 537,
+              "image_path": "figures/2611.35268/figure-001.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 1031
+            },
+            {
+              "caption": "Figure 7. Pan right 90◦ and back, same first frame and command. Held-out RealEstate10K [60] start frame. Our model, (with camera control on all levels) turns closer to the commanded 90◦ with a sharp new view and returns to the start. DaS barely moves, and CameraCtrl smears as the pan angle grows. We encourage readers to refer the videos on the project page and Sec. D.5.",
+              "figure_id": "figure-7-2",
+              "figure_number": "7",
+              "height": 238,
+              "image_path": "figures/2611.35268/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1013
+            },
+            {
+              "caption": "Figure 6. Inference recipe: force tokens at the coarse levels. Left: each clip’s levels 0–10 are cached; a later clip is forced with them, re-ordered to its camera path with the detail redrawn, or with the subject region of a puppet video. The model of Fig. 5 generates the rest under the continuous control. Right: a region transplant forces only the subject’s tokens in the control band.",
+              "figure_id": "figure-6-37",
+              "figure_number": "6",
+              "height": 231,
+              "image_path": "figures/2611.35268/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 481
+            },
+            {
+              "caption": "Figure 12. What each level adds. One held-out RealEstate10K [60] clip (aerial), frame 60, decoded from levels 0..k only. Below level ∼4 the decodes are blurred and carry decoder artifacts; by level 10 the layout is complete, and levels 11–13 add texture and detail. Visibility, however, is not where things are decided (Sec. 4).",
+              "figure_id": "figure-12-5",
+              "figure_number": "12",
+              "height": 387,
+              "image_path": "figures/2611.35268/figure-004.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 1026
+            },
+            {
+              "caption": "Figure 14. Five commanded motions, out and back in 5 s. Held-out RealEstate10K [60] start frames; frames at 0 s, halfway out, the peak of the motion (2.5 s), halfway back and the end. Orange: where a baseline smears the view or loses the scene; blue: our model. Examples from the project page.",
+              "figure_id": "figure-14-20",
+              "figure_number": "14",
+              "height": 1126,
+              "image_path": "figures/2611.35268/figure-005.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 1028
+            },
+            {
+              "caption": "Figure 17. Turning back in a living room, three frames of the return. Held-out RealEstate10K [60] return. Without memory, the model invents a new room. The 88 KB coarse store restores the room but is blurry; redrawing the detail sharpens it (25.0 vs. 22.5 dB, LPIPS 0.23 vs. 0.39), close to a ∼1MB store (26.2 dB).",
+              "figure_id": "figure-17-32",
+              "figure_number": "17",
+              "height": 369,
+              "image_path": "figures/2611.35268/figure-006.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 15. One flamingo, three commands. DAVIS [29] flamingo, still camera. White dashes: the commanded path; white ring: where the command puts the subject at that time; orange: the tracked subject so far; bars: time to generate one 5 s video on one A100. On its own path, all three methods walk the flamingo (error 0.05, 0.05 and 0.07). On move–stop–move, ours stands still during the pause and then walks on; TTM keeps walking through the pause (pause motion 0.23 of the path) and does not walk on, and SG-I2V leaves the flamingo in place while the background shifts. Under stay, all three hold the flamingo still.",
+              "figure_id": "figure-15-34",
+              "figure_number": "15",
+              "height": 279,
+              "image_path": "figures/2611.35268/figure-007.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 1029
+            },
+            {
+              "caption": "Figure 2. Discrete next-scale video generation. Left: a 5 s clip is a bottom-heavy pyramid of 14 token maps, from a 1×1 grid per latent frame at level 0 to 30×53 at level 13. Right: Next-scale prediction with an Autoregressive transformer block. Clips are generated one after another; every level of the next clip attends to the finest level of the previous one (purple), and the text prompt conditions each clip. The coarse features are forgotten at the next clip(×), and it is not known at which level a continuous camera signal should enter.",
+              "figure_id": "figure-2-19",
+              "figure_number": "2",
+              "height": 279,
+              "image_path": "figures/2611.35268/figure-008.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1021
+            },
+            {
+              "caption": "Figure 3. Render bands, measured on the tokenizer, mark when a property becomes visible on partial decode. Left: The fraction of each property’s final values: Latent scene identity, Flow direction, low-res. LPIPS, and high-freq. energy are tracked when only levels 0..k are decoded. Middle: the resulting bands: Scene, Motion, Layout and Detail on the token pyramid. Motion is decided in the control band (levels 1–3, measured by token transplant), but becomes visible only in the later Motion band. Right: one held-out clip decoded.",
+              "figure_id": "figure-3-28",
+              "figure_number": "3",
+              "height": 256,
+              "image_path": "figures/2611.35268/figure-009.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1013
+            },
+            {
+              "caption": "Figure 5. The training recipe. A continuous signal (camera rays, or a subject’s outline) is encoded into ∆Q,∆K of a trained attention branch that runs parallel to 8 blocks and adds to their residual stream.",
+              "figure_id": "figure-5-36",
+              "figure_number": "5",
+              "height": 277,
+              "image_path": "figures/2611.35268/figure-010.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 490
+            },
+            {
+              "caption": "Figure 11. Clip structure. Video is made in 5 s clips; every level of clip n attends only to the finest level of clip n−1. Older clips are not attended to directly, so a view that stays out of frame for longer may be forgotten.",
+              "figure_id": "figure-11-18",
+              "figure_number": "11",
+              "height": 297,
+              "image_path": "figures/2611.35268/figure-011.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 452
+            },
+            {
+              "caption": "Figure 4. Token transplant: Motion transfer against the number of levels copied from a donor generation. Lines: median over clips; shading: 95% bootstrap confidence interval of the median. Both types of motion, camera(blue) and subject(yellow) are decided in the control band (levels 1-3: blue shading), before the motion render band (green).",
+              "figure_id": "figure-4-27",
+              "figure_number": "4",
+              "height": 260,
+              "image_path": "figures/2611.35268/figure-012.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 486
+            },
+            {
+              "caption": "Figure 10. Next-scale prediction writes a clip coarse to fine. The transformer writes the clip level by level; each step reads every coarser level of the clip and writes the next one. Each level refines the one above it: coarse levels set the scene, fine levels add detail.",
+              "figure_id": "figure-10-33",
+              "figure_number": "10",
+              "height": 238,
+              "image_path": "figures/2611.35268/figure-013.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 475
+            },
+            {
+              "caption": "Figure 13. Render bands and control bands do not coincide. Right: render bands, measured on the tokenizer, mark when each property becomes visible in a partial decode (Scene 1–4, Motion 5–7, Layout 8–10, Detail 11–13; level 0 is a near-constant 20- token map). Left: control bands, measured by token transplant, mark where it is decided. Camera and subject motion are both decided at levels 1–3, before the Motion band, where motion first becomes visible (levels 5–7).",
+              "figure_id": "figure-13-6",
+              "figure_number": "13",
+              "height": 229,
+              "image_path": "figures/2611.35268/figure-014.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 465
+            },
+            {
+              "caption": "Figure 8. Turning back in a living room. Held-out RealEstate10K [60] return. Without memory, a new room appears; the 88 KB store restores it, blurry; redrawing the detail sharpens it (25.0 vs. 22.5 dB).",
+              "figure_id": "figure-8-24",
+              "figure_number": "8",
+              "height": 130,
+              "image_path": "figures/2611.35268/figure-015.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 9. Coming back after 20 s. After turning right, back, left and back, the frame at t=20 s should match the start view (dB: PSNR to it). Interact alone does not come back. With our adapter, store and redraw, it does. Held-out RealEstate10K [60] scene.",
+              "figure_id": "figure-9-26",
+              "figure_number": "9",
+              "height": 110,
+              "image_path": "figures/2611.35268/figure-016.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 496
+            },
+            {
+              "caption": "Table 14. Ours has the lowest camera error on almost every commanded motion, with the lowest generation time and FVD. Camera control on test100, per motion. Errors of the generated camera, re-measured by MegaSAM [23], with the reference path resampled to each system’s frame count. Ours: camera adapter at all levels, or only at levels 1–3. ‡InfinityStar without camera control: the same backbone with our adapter switched off, given the same start frame, seed and caption, which names the commanded motion. †AC3D is released only as text-to-video: it does not see the start frame, so only its camera is comparable. The camera paths go out and back, so a model that barely moves also has a moderate rotation error: DaS and MotionCtrl reach only 1–30% and 7–14% of the commanded rotation, against 47–86% for ours. MotionCtrl has no intrinsics input, so its zoom entry measures only stray rotation. Last rows: minutes per 10 s video on one A100 (model loading excluded) and FVD against 80 held-out RealEstate10K clips (I3D, every video resampled to 16 frames evenly spaced in time).",
+              "figure_id": "table-14-10",
+              "figure_number": "14",
+              "height": 490,
+              "image_path": "figures/2611.35268/table-017.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 1036
+            },
+            {
+              "caption": "Table 4. Subject control with a moving camera, own path, same 14 sequences. The camera turns towards where the subject walks, by half or all of its sideways travel. Worse than still: runs whose error exceeds the same method’s still-camera error. Camera reach: measured / commanded turn, on the full turn.",
+              "figure_id": "table-4-12",
+              "figure_number": "4",
+              "height": 213,
+              "image_path": "figures/2611.35268/table-018.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table 7. A training-free 88 KB memory returns as accurately as models trained for memory (†). Ours: 88 KB store + redraw. Per return (first / second): PSNR, camera error (◦); LPIPS averaged over both; Aes: VBench aesthetic quality.",
+              "figure_id": "table-7-23",
+              "figure_number": "7",
+              "height": 185,
+              "image_path": "figures/2611.35268/table-019.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 471
+            },
+            {
+              "caption": "Table 5. Coarse levels restore a revisited view. PSNR (dB) of the return leg against real RealEstate10K [60] videos. Raw token copying fails. Our plain read (reorder+ reencode, without redrawing detail) recovers most of the gain of an 11.6× larger store. Generated revisits do not retrace the stored clip and are scored against the model’s own frames.",
+              "figure_id": "table-5-13",
+              "figure_number": "5",
+              "height": 169,
+              "image_path": "figures/2611.35268/table-020.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 504
+            },
+            {
+              "caption": "Table 23. Our store brings both bases back to the start view (+10.3 and +14.5 dB over no memory); on the Interact base it gives the highest return PSNR and lowest LPIPS of all systems. The 20 s chain in full. Return PSNR (dB) and return error on the first / second return; LPIPS averaged over both. Gain: mean gain in return PSNR over our no-memory chain, with a 95% bootstrap interval, for systems that share our first call. Min.: minutes to generate the 20 s video on one A100 (see Generation time).",
+              "figure_id": "table-23-21",
+              "figure_number": "23",
+              "height": 265,
+              "image_path": "figures/2611.35268/table-021.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 898
+            },
+            {
+              "caption": "Table 15. On real camera paths that no system trained on, ours has the lowest rotation and translation error. RealEstate10K test split, 299 clips. Mean errors of the generated camera, remeasured by MegaSAM [23], with the clip’s own path as the command. RotErr in degrees; lower is better for every column. MegaSAM floor: MegaSAM re-measuring the real clips. †AC3D is text-to-video and does not see the first frame.",
+              "figure_id": "table-15-9",
+              "figure_number": "15",
+              "height": 276,
+              "image_path": "figures/2611.35268/table-022.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 460
+            },
+            {
+              "caption": "Table 16. Conditioning 0.7% of the tokens (A, the control band) recovers 98% of the every-level rotation gain and 93% of its translation gain. Gain: improvement over no camera, relative to (B). Conditioning the render bands (C, 98.5% of the tokens) is no better than no camera. Percentages: share of the clip’s tokens. 40 held-out natural RealEstate10K clips [60], errors re-measured by MegaSAM [23] with the reference path resampled to each system’s frame count.",
+              "figure_id": "table-16-8",
+              "figure_number": "16",
+              "height": 163,
+              "image_path": "figures/2611.35268/table-023.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 496
+            },
+            {
+              "caption": "Table 12. Levels 1–3 together carry the motion, also in the base model without an adapter; level 3 alone does not. Motion transfer (0 = recipient, 1 = donor) when only the listed levels are forced. ∗Level 0 is forced as well (it carries no motion, first column). Base model: the adapter switched off at every level. Arm B: adapter at every level (Sec. D.3). Medians; values above 1 overshoot the donor slightly.",
+              "figure_id": "table-12-30",
+              "figure_number": "12",
+              "height": 163,
+              "image_path": "figures/2611.35268/table-024.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 433
+            },
+            {
+              "caption": "Table 17. In the same weights, the camera acts through levels 1–3: the adapter there alone keeps 88% of the rotation gain and 96% of the translation gain; at levels 5–13 it keeps almost none. Inference-time gating of our model on test100 (RotErr in degrees over the rotation and zoom items, TransErr over the translation items). “Kept”: share of the every-level model’s improvement over no camera that remains. Tokens: share of all tokens in the clip’s full pyramid (levels 0–13, 77,980 tokens; Tab. 8) that the adapter conditions. ∗Trained with the adapter at levels 1–3 only (same recipe), and tested the same way.",
+              "figure_id": "table-17-38",
+              "figure_number": "17",
+              "height": 242,
+              "image_path": "figures/2611.35268/table-025.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 483
+            },
+            {
+              "caption": "Table 9. Each render band is measured by one property of the partial decode. Each measure is computed on every partial pyramid 0..k and averaged over the 80 clips.",
+              "figure_id": "table-9-17",
+              "figure_number": "9",
+              "height": 369,
+              "image_path": "figures/2611.35268/table-026.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 442
+            },
+            {
+              "caption": "Table 1. Camera control. Errors of the generated camera, remeasured with MegaSAM [23] (RotErr in degrees, TransErr in RealEstate10K [60] units). Ours: camera adapter at all levels, or only at levels 1–3. Full table and videos in Sec. D.1.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 273,
+              "image_path": "figures/2611.35268/table-027.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 500
+            },
+            {
+              "caption": "Table 6. At equal size, coarse tokens gain more than image or latent stores. Gain in return PSNR over no memory of the 20 s chain. Our 88 KB store is above JPEG frames of the same size, and reaches 93% of the gain of lossless frames.",
+              "figure_id": "table-6-25",
+              "figure_number": "6",
+              "height": 173,
+              "image_path": "figures/2611.35268/table-028.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 500
+            },
+            {
+              "caption": "Table 8. Levels 1–3, where we will find the camera is decided, hold only 0.7% of a clip’s tokens; levels 11–13 hold 82%. Token grid per latent frame and tokens per 5 s clip (T=20).",
+              "figure_id": "table-8-16",
+              "figure_number": "8",
+              "height": 163,
+              "image_path": "figures/2611.35268/table-029.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 496
+            },
+            {
+              "caption": "Table 11. Three coarse levels decide camera and subject motion: copying levels 0–2 (300 of 77,980 positions) transfers a donor’s standard camera motion, and levels 0–3 its largest. Transfer of motion from a donor generation into a recipient when levels 0..m are copied. Standard motions transfer even against an opposite command, while the output still differs from the donor in content (PSNR, standard commands). Positions: token positions copied, of 77,980 per 5 s clip. Camera rows: mean over the 20 scenes of each command. Subject rows show transfer of the subject’s final position (median over sequences); most motion is decided at m=2, and 54 of the 66 sequences are past half at m=3. Main-text Fig. 4 pools the camera rows over all scene–command clips and plots their median with a 95% bootstrap confidence interval.",
+              "figure_id": "table-11-29",
+              "figure_number": "11",
+              "height": 423,
+              "image_path": "figures/2611.35268/table-030.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 473
+            },
+            {
+              "caption": "Table 22. Writing the finer levels (B, C) lowers the path error only by pasting the puppet and its inpainted hole; writing the control band (A) steers the subject without pasting. Region transplant written into the listed levels, subject branch off; DAVIS, still camera; medians over the 80 sequences with a moving subject (90 for stay). Held: the subject stays within 2% of the frame width under stay. Copy PSNR: to the puppet video, at the subject’s commanded position and in the hole it left (higher = pasted). Grey rows, for reference: our camera model without a transplant (floor) and our region transplant with the subject branch.",
+              "figure_id": "table-22-11",
+              "figure_number": "22",
+              "height": 180,
+              "image_path": "figures/2611.35268/table-031.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 506
+            },
+            {
+              "caption": "Table 24. Every return that does not retrace the stored clip gains 11–14 dB, as stated in the main text. Revisit PSNR (dB) against the model’s own earlier frames at the same pose; 8 heldout RealEstate10K scenes each; ours: our camera model with the 88 KB store and redrawn detail.",
+              "figure_id": "table-24-31",
+              "figure_number": "24",
+              "height": 143,
+              "image_path": "figures/2611.35268/table-032.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 450
+            },
+            {
+              "caption": "Table 3. Subject control, still camera, 14 DAVIS [29] sequences (medians). Time per 5 s video on one A100. †SG-I2V barely moves the subject. Videos on the project page.",
+              "figure_id": "table-3-14",
+              "figure_number": "3",
+              "height": 137,
+              "image_path": "figures/2611.35268/table-033.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 504
+            },
+            {
+              "caption": "Table 2. Placement ablation of the camera adapters on 40 heldout clips [60]. Control in the control band alone (0.7% of tokens) recovers nearly all of the every-level gain; at the levels where motion becomes visible, it is no better than no camera.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 125,
+              "image_path": "figures/2611.35268/table-034.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 466
+            },
+            {
+              "caption": "Table 10. Motion becomes visible only at level 5, after scene identity (level 4) and before layout (8) and detail (11). Render-band progress per level (0 = worst value, 1 = the full decode), mean over 80 held-out RealEstate10K clips. Bold: the first level past 0.5, the onset of the property’s band. High-frequency energy is counted from its minimum at level 4; gray: out-of-distribution decodes below it.",
+              "figure_id": "table-10-4",
+              "figure_number": "10",
+              "height": 139,
+              "image_path": "figures/2611.35268/table-035.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 856
+            },
+            {
+              "caption": "Table 13. The ray moment carries translation: zeroing it raises the translation error 7×, with rotation almost unchanged. A camera adapter with and without its moment input, on 40 held-out natural RealEstate10K [60] clips; errors re-measured by MegaSAM [23].",
+              "figure_id": "table-13-22",
+              "figure_number": "13",
+              "height": 94,
+              "image_path": "figures/2611.35268/table-036.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 466
+            },
+            {
+              "caption": "Table 19. As on the 14 sequences of the main text (its Tab. 3; Tab. 18 here), on all of DAVIS our region transplant matches TTM on Wan 2.2 in path error and pauses and restarts more cleanly, at 15× faster generation. Subject control on all of DAVIS [29], still camera, pre-registered subsets: the 80 sequences with a moving subject for own path and move–stop–move, all 90 sequences for stay. Medians over sequences; metrics as defined at the start of Sec. E. Copying the whole frame also copies the camera (main text, Sec. 4.3), so only our region transplant can be combined with camera control. Against InfinityStar without an adapter, our region transplant follows the path more closely and drifts less under stay in most sequences.",
+              "figure_id": "table-19-35",
+              "figure_number": "19",
+              "height": 39,
+              "image_path": "figures/2611.35268/table-037.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 1040
+            },
+            {
+              "caption": "Table 25. Memory brings every trajectory back to the start view: 22.9–24.9 dB at 20 s, against 10.5–11.8 dB without memory. Other camera motions over 20 s. Ours on the Interact base, 84 KB store with redraw. PSNR (dB) of the frame at 20 s against the start view (one frame, not the whole return as in Tab. 23).",
+              "figure_id": "table-25-7",
+              "figure_number": "25",
+              "height": 125,
+              "image_path": "figures/2611.35268/table-038.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 471
+            }
+          ],
+          "first_seen_at": "2026-11-29T21:00:00-05:00",
+          "hero_figure": "figures/2611.35268/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2611.35268",
+          "relevance": 8,
+          "selection_reason": "Continuous control of discrete autoregressive video models; camera/subject control and long-video generation with coarse-token cache.",
+          "summary_status": "generated",
+          "title": "Hierarchy in Motion: Continuous Control of Discrete Autoregressive Video",
+          "tldr": "A hierarchical token-level strategy enables fast, continuous control and compact scene memory in discrete autoregressive video models.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "interactive-world-models"
+              ],
+              "topic_id": "world-models"
+            },
+            {
+              "subtopic_ids": [
+                "autoregressive-video-models"
+              ],
+              "topic_id": "video-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-25",
       "paper_count": 2,
       "papers": [
@@ -10293,5 +10837,5 @@
   "schema_version": 1,
   "subtopic_id": "autoregressive-video-models",
   "topic_id": "video-models",
-  "total_paper_count": 83
+  "total_paper_count": 85
 }

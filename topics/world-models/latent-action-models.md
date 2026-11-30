@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**167 papers total**
+**169 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-29 | [LaGarNet: Latent World Models for Quasi-Static Pick-and-Place Garment Flattening](https://arxiv.org/abs/2611.37632) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | LaGarNet uses a goal-conditioned latent world model to efficiently plan quasi-static pick-and-place actions for flattening garments across simulation and the real world. | 8 | 7 |
+| 2026-11-29 | [Planning with Expected Free Energy in Learned World Models](https://arxiv.org/abs/2611.36588) | World Models: Latent Action Models, Interactive World Models | An EFE-based planner using a learned Bayesian world model enables effective exploration and sparse-reward control without a learned policy or value function. | 7 | 7 |
 | 2026-11-27 | [VPFlow: Value-Predictive Planning with Imperfect World Models for Offline Goal Reaching](https://arxiv.org/abs/2610.27280) | World Models: Latent Action Models | VPFlow improves offline goal-reaching by planning with value-predictive, imperfect world models rather than requiring accurate state prediction. | 9 | 9 |
 | 2026-11-25 | [ELMO: Emergent Representations In Imitation Learning Via Dynamic Hierarchical Action Chunking](https://arxiv.org/abs/2611.34741) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models | ELMO learns semantically grounded robot action representations end-to-end by dynamically chunking trajectories and conditioning decoding on observations. | 8 | 8 |
 | 2026-11-25 | [Long-Horizon Planning with Latent World Models via Graph Anchors](https://arxiv.org/abs/2611.34509) | Embodied AI: Robot Navigation, Robot Learning and Manipulation; World Models: Latent Action Models | Graph Anchors improve long-horizon latent-world-model planning by replacing distant goals with nearby targets along recorded trajectories, substantially improving manipulation and navigation success. | 9 | 8 |
