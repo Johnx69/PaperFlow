@@ -1,6 +1,677 @@
 {
   "days": [
     {
+      "date": "2026-11-30",
+      "paper_count": 4,
+      "papers": [
+        {
+          "abstract": "Documents, codebases and agent histories are read long before their questions arrive and are then queried many times. Their memory may serve any later question. Compressing the KV cache before the questions keeps this memory small but loses the evidence. Storing the full cache keeps the evidence but costs gigabytes per document, and dense retrievers bring an embedding model and an index of their own. We show that the LLM already contains a retriever that keeps the memory small and still finds the evidence. Its retrieval heads, detected once per model, find the evidence even when they read the question alone. They are token-matching heads, and masking them hurts the model's own long-context reading far more than masking random heads. \\ours{} stores only the compressed keys of these heads, using $290\\times$ less memory than the KV cache of Llama-3.1-8B. For each question, the heads' own softmax selects the tokens the model re-reads. It needs no training, no model besides the LLM and no pass over the context per question. On multi-question RULER-style contexts, \\ours{} alone beats four KV compression methods by a wide margin. Because it only proposes tokens to re-read, it combines readily with the memories already in use. On Llama-3.1-8B it can share the token budget of a KV cache compressed by StreamingLLM or SnapKV and keep over 90\\% of its full-budget score at every length. Fused with BM25 or a dense retriever, it beats BM25 and reranked dense RAG at 128k tokens on both this model and Qwen2.5-7B. \\ours{} also works when question and evidence share no words, on long chat histories and beyond the model's context window.",
+          "arxiv_id": "2611.41395",
+          "arxiv_url": "https://arxiv.org/abs/2611.41395",
+          "authors": [
+            "Qingsen Ma, Dianyun Wang, Jiahong Liu, Yaoye Wang, Irwin King"
+          ],
+          "bullets": [
+            "Addresses the cost of retaining full KV caches while preserving evidence for repeated future queries.",
+            "Stores only compressed keys from retrieval heads, using 290× less memory than Llama-3.1-8B’s KV cache.",
+            "At query time, the heads’ softmax selects tokens to reread without scanning the full context or using a separate retriever.",
+            "On multi-question RULER-style contexts, it outperforms four KV-compression methods by a wide margin.",
+            "It can complement KV compression, BM25, and dense retrieval, and supports long chat histories and evidence without shared words."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. Overview of HeadMem. Detection picks the heads once per model, and the grid shows the 16 detected heads of Llama-3.1-8B. Their key codes are stored once per context. Each question, read alone, scores every position with these heads’ softmax, and the model re-reads the best 2,048 tokens. The score strip and the codes are schematic.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 371,
+              "image_path": "figures/2611.41395/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 4. Memory and cost at 128k tokens (Llama-3.1-8B). (a) State per context token vs. RULER-MQ score. Dashed lines mark text retrievers, whose index lives outside the LLM. (b) Total cost of Q questions. Each method builds once (FullKV prefills) and then retrieves and answers per question (idle H200 NVL, Table S54).",
+              "figure_id": "figure-4-6",
+              "figure_number": "4",
+              "height": 421,
+              "image_path": "figures/2611.41395/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 976
+            },
+            {
+              "caption": "Figure 3. Ablation ladder (Llama-3.1-8B, development answer presence, vertical lines mark BM25). mp ranks heads by the prompt-end tokens. (a) Aggregation over all heads stays near random. On the detected heads, SAE codes keep the signal (orange) until IDF, frequency pruning or an inverted index remove it. (b) What HeadMem (blue) needs. Values are in Table S35.",
+              "figure_id": "figure-3-4",
+              "figure_number": "3",
+              "height": 422,
+              "image_path": "figures/2611.41395/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1014
+            },
+            {
+              "caption": "Figure 2. What detection captures (schematic, one head (ℓ, h), line widths illustrative). Context keys are computed before any question, and the bare question is forwarded alone, each after a sink ⟨s⟩. Each question token’s softmax over the context positions puts mass aj(ℓ, h) on the answer tokens A (thick lines). Eq. (1) averages this mass, and the 16 heads with the largest average are kept.",
+              "figure_id": "figure-2-5",
+              "figure_number": "2",
+              "height": 918,
+              "image_path": "figures/2611.41395/figure-004.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 525
+            },
+            {
+              "caption": "Table 1. One memory per context, eight questions each (RULER-MQ). Macro score (×100), 400 questions per length. All methods except FullKV read B=2,048 context tokens, and eviction keeps 2,048 entries. B/token is the state kept per context token on Llama. Port rows move the scoring operators of REFORM and ILRe into HeadMem’s pipeline, and further variants are in Appendix H. Bold marks the top score among methods reading B tokens. Brackets give the 95% CI of each score, with episodes bootstrapped within family (Appendix G). Paired differences with CIs are in Tables S9 and S10.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 254,
+              "image_path": "figures/2611.41395/table-005.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 932
+            },
+            {
+              "caption": "Table 2. Tasks and domains (all retrieval methods read B=2,048 tokens). (a) NoLiMa, no lexical overlap between question and needle (Llama-3.1-8B, 290 samples per length, FullKV truncated to the window at 128k). Paired ∆s in the text average per-needle means. (b) LongBench QA, macro F1 (×100) on six tasks, 920 test examples per model, FullKV middle-truncated. (c) LongMemEval-S, chat histories of about 105k tokens (Llama-3.1-8B), evidence-turn recall of the selection (479 questions) and answer containment (470 non-abstention questions), in %. Parentheses give bytes per context token, the same on all three models. Bold marks the top score among methods reading B tokens. Each ± is half the width of the score’s 95% bootstrap CI (Appendix G).",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 152,
+              "image_path": "figures/2611.41395/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 932
+            }
+          ],
+          "first_seen_at": "2026-11-30T21:00:00-05:00",
+          "hero_figure": "figures/2611.41395/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2611.41395",
+          "relevance": 9,
+          "selection_reason": "Compresses KV cache using retrieval heads for later question answering, directly relevant to KV-cache efficiency and LLM memory.",
+          "summary_status": "generated",
+          "title": "HeadMem: Turning an LLM's Retrieval Heads into a Compact Memory for Later Question",
+          "tldr": "HeadMem turns an LLM’s own retrieval heads into a highly compact, training-free memory that efficiently selects evidence for later questions.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "llm-memory",
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "When each softmax row concentrates on a few keys, can averaging rows still remove value noise? We study one attention head on a shared context of $n$ i.i.d.\\ Gaussian tokens in fixed dimension, under full and causal masks. At fixed score norm $H$, the sharp worst-case exponent for the expected absolute error of a pooled 1-Lipschitz statistic is $\\min\\{1/2,1/(1+H^2)\\}$; a two-coordinate head attains it for every $H$, answering the Gaussian case of a sharpness question of Bohbot et al.\\ (ICML 2026). Now let the score matrix $H_nB_n$ grow with $n$, where $B_n$ has singular values $1=\\sigma_{1,n}\\ge\\cdots\\ge\\sigma_{d,n}$, and put $a_n=\\sqrt{2\\log n}$. For i.i.d.\\ centered unit-variance values independent of the scores, the expected squared pooled mean is the probability that two rows, sampled uniformly with replacement, draw the same key when each samples from its own weights. For either mask and $H_n\\ge ha_n$ with fixed $h>0$, this risk is of order $\\prod_{j=2}^d(1+a_n\\sigma_{j,n})^{-1}$ uniformly in the spectrum, so for $d\\ge2$ it vanishes if and only if $a_n\\sigma_{2,n}\\to\\infty$. When $H_n\\to\\infty$ and $H_n=o(a_n)$, it acquires a further factor $\\exp[-(2+o(1))\\log n/H_n^2]$. In planar hardmax attention, a weak second direction yields different full and causal crossover curves, with rank-one endpoints $1/2$ and $1/4$. On Qwen2.5-0.5B, at a matched byte budget, a 2/4-bit value cache improves LAMBADA accuracy by 2.00 points over a 2-bit/BF16 allocation. With bit counts and measured reconstruction errors held fixed, ranking values by pooled rather than averaged squared attention changes accuracy by only $-0.17$ points (95\\% paired interval $[-0.60,0.27]$). With eight 16,384-token prefixes on an H100, the 2/4-bit cache cuts prefix KV storage by 36.9\\% and steady-state device memory by 7.4\\%, at the cost of a 7.5\\% longer decode step than BF16 in the same implementation.",
+          "arxiv_id": "2611.40895",
+          "arxiv_url": "https://arxiv.org/abs/2611.40895",
+          "authors": [
+            "Niles Yang"
+          ],
+          "bullets": [
+            "At fixed score norm, the sharp worst-case pooled-statistic error exponent is min{1/2, 1/(1+H²)}, achieved by a two-coordinate head under full and causal masks.",
+            "For growing scores, pooled-mean risk is governed by the probability that two attention rows select the same key and scales with the non-leading singular values of the score matrix.",
+            "For d≥2 and H_n≥h√(2 log n), the risk vanishes exactly when √(2 log n)·σ₂,n→∞; intermediate score growth adds an exponential factor.",
+            "Planar hardmax attention has different full-versus-causal crossover behavior, with rank-one endpoints 1/2 and 1/4.",
+            "On Qwen2.5-0.5B, a 2/4-bit value cache improved LAMBADA accuracy by 2.00 points, reduced prefix KV storage by 36.9%, and increased decode-step time by 7.5% versus BF16."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Exponents γ of the two squared errors in Theorem 3, in a typical context (solid) and in expectation (dashed). At the dotted lines the power law leaves the parametric regime γ = 1. For Lipschitz pooling, β(H) is half the typical exponent of the squared pooled mean.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 364,
+              "image_path": "figures/2611.40895/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 932
+            },
+            {
+              "caption": "Figure 2: Left: the limiting row risk qc(B) of Theorem 6 when all nonzero singular values of B equal one. Right: exact rank-one hardmax risks, and rank-three simulations in which all rows share the same isotropic key list. Each token has independent key, query and value coordinates. Each point is an average over 80 contexts, with the values integrated out analytically conditional on the scores. Bars show 1.96 Monte Carlo standard errors.",
+              "figure_id": "figure-2-6",
+              "figure_number": "2",
+              "height": 363,
+              "image_path": "figures/2611.40895/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 932
+            },
+            {
+              "caption": "Figure 3: The limiting risks of Theorem 11 (curves) and finite planar hardmax self-attention (points). Each point averages 96 independent contexts, with the values integrated out exactly; error bars are 1.96 Monte Carlo standard errors. Keys and queries are the same tokens.",
+              "figure_id": "figure-3-1",
+              "figure_number": "3",
+              "height": 296,
+              "image_path": "figures/2611.40895/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 848
+            },
+            {
+              "caption": "Table 2: Prefix K and V storage per layer and KV head at 512 tokens, number of LAMBADA final words predicted exactly (out of 5,153), and WikiText-2 test perplexity at two prefix lengths. All 2/4 rows share the same quantizer and the same bit counts and differ only in the allocation score.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 278,
+              "image_path": "figures/2611.40895/table-004.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 793
+            },
+            {
+              "caption": "Table 3: Full-model greedy decoding on an H100 80 GB. The Flash column uses FlashAttention 2.7.4; the two split columns use the same tiled attention with softmax merging. Device memory is total minus free memory during steady decoding on an exclusive GPU. Each step emits one token per sequence.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 212,
+              "image_path": "figures/2611.40895/table-005.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 729
+            },
+            {
+              "caption": "Table 1: Finite-temperature self-attention with n = 1024 and Hn = √ 2 logn. Each entry averages 64 independent Gaussian contexts, with one Monte Carlo standard error in parentheses. The values are integrated out analytically, conditional on the scores. The last column is the limit q1(Ir) of EQn from Theorem 6.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 127,
+              "image_path": "figures/2611.40895/table-006.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 683
+            }
+          ],
+          "first_seen_at": "2026-11-30T21:00:00-05:00",
+          "hero_figure": "figures/2611.40895/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2611.40895",
+          "relevance": 8,
+          "selection_reason": "Theoretical and empirical analysis of self-attention at long contexts, including KV cache quantization and memory savings; directly relevant to efficient long-context inference.",
+          "summary_status": "generated",
+          "title": "Gaussian Self-Attention at Long Contexts: Sharp Rates, Score Rank, and Causal Masks",
+          "tldr": "Gaussian self-attention can suppress value noise at long contexts when its score matrix has sufficient effective rank, enabling substantial KV-cache compression with modest decoding overhead.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Long-context modeling supports document understanding and long-horizon interaction. Selective access to the key-value cache offers one way to process very long contexts, with recent methods enabling retrieval far beyond the training window. However, poor length generalization in attention limits the context length over which models can reliably retrieve information. Although prior work has improved extrapolation through positional encoding, attention scaling, and sparse retrieval, some methods remain limited in range. What enables some attention architectures to retrieve evidence reliably far beyond the training window remains unclear. Through controlled comparisons of positional encodings and attention architectures, we jointly analyze positional generalization, attention entropy stability, and evidence retrieval accuracy to explain the observed extrapolation gaps. First, our probes suggest that a model without explicit positional encoding can still overfit to absolute-position patterns learned within the training window. Second, we find that architectures using the same positional encoding can maintain similarly stable attention entropy yet differ sharply in how highly they rank the required evidence. Third, our comparisons within a single architecture show that changing the positional encoding affects both entropy drift and evidence ranking at longer lengths. These findings explain how positional generalization, attention stability, and evidence selection jointly support reliable retrieval far beyond the training window.",
+          "arxiv_id": "2611.40623",
+          "arxiv_url": "https://arxiv.org/abs/2611.40623",
+          "authors": [
+            "Xinying Hu, Xiang Hu, Xinyu Wei, Kewei Tu"
+          ],
+          "bullets": [
+            "Investigates why some attention architectures retrieve evidence reliably beyond their training context length while others fail.",
+            "Uses controlled comparisons of attention architectures and positional encodings, analyzing positional generalization, attention entropy, and retrieval accuracy.",
+            "Finds that models without explicit positional encoding can still overfit to absolute-position patterns within the training window.",
+            "Shows that similar attention-entropy stability does not guarantee similar evidence ranking, even with the same positional encoding.",
+            "Demonstrates that changing positional encoding within one architecture alters both entropy drift and long-range evidence selection."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Overview. The top panel summarizes the analyses of positional generalization, attention entropy stability, and evidence retrieval accuracy. The arrows mark the relationships examined in Secs. 5.2 and 6.2. The bottom panel summarizes the results for each criterion and the length extrapolation performance of 345M models trained with an 8K context. The symbols ✓, ∼, and × indicate that a criterion is met, partially met, or unmet, respectively. In the Full-HoPE row, the dash indicates that full attention has no block selector.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 327,
+              "image_path": "figures/2611.40623/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 942
+            },
+            {
+              "caption": "Figure 2: (a) Within-window position-probe MAE of HiLS at step 30k (lower is more decodable). (b) Mean RULER EM at steps 10k (dashed) and 30k (solid).",
+              "figure_id": "figure-2-12",
+              "figure_number": "2",
+              "height": 454,
+              "image_path": "figures/2611.40623/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 950
+            },
+            {
+              "caption": "Figure 4: Absolute-position error of frozen two-layer MLP probes for HiLS-NoPE, HiLS-T5, and HiLS-HoPE at 30,000 pretraining step, fitted within 8K and evaluated on held-out 32K prefixes. Colors show MAE divided by 32,768 on a shared scale (green is lower). Dashed and dotted lines mark 8K and 16K, respectively.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 277,
+              "image_path": "figures/2611.40623/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 932
+            },
+            {
+              "caption": "Figure 5: Higher within-window position decodability is associated with larger entropy change from 8K to 64K across the three probed HiLS settings (dashed: linear fit).",
+              "figure_id": "figure-5-4",
+              "figure_number": "5",
+              "height": 277,
+              "image_path": "figures/2611.40623/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 595
+            },
+            {
+              "caption": "Figure 6: Higher within-window position decodability is associated with lower 64K evidence R@1 (averaged over tasks) across the three probed HiLS settings (dashed: linear fit).",
+              "figure_id": "figure-6-7",
+              "figure_number": "6",
+              "height": 260,
+              "image_path": "figures/2611.40623/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 417
+            },
+            {
+              "caption": "Figure 3: Within-8K position-probe MAE for Full-NoPE at step 30k (left) and Full-HoPE at step 30k (right). Lower MAE (green) means more decodable absolute position.",
+              "figure_id": "figure-3-13",
+              "figure_number": "3",
+              "height": 204,
+              "image_path": "figures/2611.40623/figure-006.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 769
+            },
+            {
+              "caption": "Table 6: Architecture and training settings of the 345M models.",
+              "figure_id": "table-6-10",
+              "figure_number": "6",
+              "height": 466,
+              "image_path": "figures/2611.40623/table-007.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 373
+            },
+            {
+              "caption": "Table 7: Position-probe architecture and fitting settings.",
+              "figure_id": "table-7-9",
+              "figure_number": "7",
+              "height": 233,
+              "image_path": "figures/2611.40623/table-008.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 281
+            },
+            {
+              "caption": "Table 1: RULER answer-token exact match (EM, %) under gold prefixes for 345M models trained at 8K, with 100 examples per task and length. SN, MK, and VT denote Single-NIAH, Multi-key, and Variable Tracking. Darker blue indicates higher EM on a 0–100 scale. Bold and underlined values rank first and second within each column.",
+              "figure_id": "table-1-8",
+              "figure_number": "1",
+              "height": 259,
+              "image_path": "figures/2611.40623/table-009.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 858
+            },
+            {
+              "caption": "Table 4: Full-context entropy drift relative to 8K. Entries are mean absolute entropy changes in nats, measured on matched query tokens across 100 passages and averaged over layers and heads. The Extrap. column summarizes RULER extrapolation as in Fig. 1 (✓ strong, ∼ partial, × limited). The dash marks the inference-time scaling variant.",
+              "figure_id": "table-4-5",
+              "figure_number": "4",
+              "height": 276,
+              "image_path": "figures/2611.40623/table-010.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 461
+            },
+            {
+              "caption": "Table 8: Answer-token EM (%) of Full-HoPE with and without logarithmic query scaling. SN, MK, and VT denote Single-NIAH, Multi-key, and Variable Tracking, respectively.",
+              "figure_id": "table-8-6",
+              "figure_number": "8",
+              "height": 166,
+              "image_path": "figures/2611.40623/table-011.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 294
+            },
+            {
+              "caption": "Table 3: Within-window position decodability D over decoder blocks 0–15 at 10k and 30k pretraining steps. Changes are in percentage points (pp), computed before rounding.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 112,
+              "image_path": "figures/2611.40623/table-012.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 357
+            },
+            {
+              "caption": "Table 2: RULER answer-token EM (%, SN/MK/VT) for RoPE models with and without dynamic YaRN (Peng et al., 2024). For each model, both runs use the same checkpoint weights and the RULER prompts from Table 1. Appendix B.1 gives the YaRN configuration.",
+              "figure_id": "table-2-11",
+              "figure_number": "2",
+              "height": 35,
+              "image_path": "figures/2611.40623/table-013.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 461
+            }
+          ],
+          "first_seen_at": "2026-11-30T21:00:00-05:00",
+          "hero_figure": "figures/2611.40623/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2611.40623",
+          "relevance": 7,
+          "selection_reason": "Analyzes positional encoding and attention architectures for length extrapolation, directly relevant to long-context modeling.",
+          "summary_status": "generated",
+          "title": "Explaining Length Extrapolation Across Attention Architectures",
+          "tldr": "The study explains long-context length extrapolation by showing that reliable retrieval depends jointly on positional generalization, attention-entropy stability, and evidence ranking—not on positional encoding alone.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Long-context LLM serving faces a frustrating trade-off on 4-bit tensor cores: uniform 4-bit attention degrades long-range retrieval, while selective FP16 fallback forces systems to keep a full-precision KV cache and leaves decoding unaccelerated. We show that no FP16 backup is needed. Analyzing why 4-bit retrieval fails reveals two root causes: quantization error concentrates along a few dominant key directions, creating strongly correlated score errors, and retrieval heads operate with narrow score margins where modest 4-bit noise flips the winning key. ZenMargin resolves both directly in 4-bit precision. It smooths keys with causal centering and a lightweight Hadamard transform, then splits every KV pair into a primary 4-bit tensor and a residual 4-bit tensor under a shared scale (two-limb NVFP4). During prefill, an online margin gate reads only the primary 4-bit limb for 95-99% of blocks and refines the remaining 1-5% of near-peak blocks natively on FP4 tensor cores; during decoding, ZenMargin-Cache reuses the exact same split layout with zero repacking. Across six open LLMs on a single RTX 5090 (up to 128K context), ZenMargin is simultaneously fast, compact, and faithful. It reaches 867-967 TFLOPS on real activations (4.0-4.4x FlashAttention-2, 1.5-1.6x SageAttention2++, and faster than FlashInfer NVFP4), holds flat throughput across diffuse and code workloads with zero degradation cliff, and speeds up 64K time-to-first-token by up to 1.9x. By cutting KV-cache memory 44% below BF16 while reading mostly the primary 4-bit limb, ZenMargin-Cache lifts 32-layer single-GPU serving throughput 2.1-2.9x over FlashInfer BF16, and outperforms FlashInfer FP8, across both long-input and incremental-flush Long-CoT workloads. Without retraining, it matches BF16 accuracy across full 13-task RULER (up to 67.6K) and LongBench.",
+          "arxiv_id": "2611.39144",
+          "arxiv_url": "https://arxiv.org/abs/2611.39144",
+          "authors": [
+            "Yingwei Song, Tony Zhu, Kelly Peng, Yuan Gao, Huanrui Yang"
+          ],
+          "bullets": [
+            "Addresses FP4 retrieval failures caused by correlated quantization errors and narrow attention-score margins.",
+            "Smooths keys with causal centering and a Hadamard transform, then stores each KV pair as primary and residual FP4 limbs under a shared scale.",
+            "Uses an online margin gate to refine only 1–5% of near-peak blocks, while decoding reuses the same layout without repacking.",
+            "Reports 867–967 TFLOPS, up to 1.9× faster 64K time-to-first-token, and 44% lower KV-cache memory than BF16.",
+            "Matches BF16 accuracy on RULER and LongBench without retraining across contexts up to 67.6K."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3: Overview of ZenMargin and unified prefill–decode execution. (a) Shared-scale two-limb NVFP4 (rec1, rec2: 144B/key each, zero FP16 backup). (b) Single-sweep online margin gate: stages within ∆ of the cheap-only mref r add the two limb-2 score terms and P̂ V (2) in place. (c) Conditioning and per-tile gate. (d) SM120 12-warp ring layout, recent-first then BOS-first scan, and zero-repack FlashDecoding (ZenMargin-Cache).",
+              "figure_id": "figure-3-1",
+              "figure_number": "3",
+              "height": 444,
+              "image_path": "figures/2611.39144/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 971
+            },
+            {
+              "caption": "Figure 4: Full-model prefill TTFT, 32-layer serving vs. production FlashInfer 0.7.6 SM120 XQA, and 67.6K unified RULER (32 GB RTX 5090). (a) 64K full-model TTFT speed-up (1.57–1.91×). (b) Real 32-layer Llama-3.1-8B batched serving in an identical zero-HFoverhead decode loop (real 32-layer gov_report KV, flag rate 0.54–1.04%): ZenMargin-Cache (∆=1) outperforms production FlashInfer XQA BF16 (2.36×/2.87× peak) and XQA FP8 (1.15× at 32K B=7, 1.13× at 64K B=3), reaching 94–95% of 1-limb decode-only XQA NVFP4 throughput (∗1-limb XQA NVFP4 incurs 9–13× higher decode error and requires KV repacking after prefill). (c) 67.6K unified RULER (48 prompts): single-GPU BF16 OOMs, exact CPU-offloaded BF16 scores 100%, unified 1-limb+FWHT drops to 95.4% (mk2 83.3%), and ZenMargin-Cache fits in 28.0GB at 100.0% (3.1× faster than offload).",
+              "figure_id": "figure-4-10",
+              "figure_number": "4",
+              "height": 298,
+              "image_path": "figures/2611.39144/figure-002.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 959
+            },
+            {
+              "caption": "Figure 5: SM120 systems analysis on Nanbeige4.2-3B slot 16 (T=31,296, 12.04TFLOPs, RTX 5090). (a) Optimization trajectory from the initial 4-warp prototype to the final 12-warp First-Flagger-Fetches kernel: ∆=1 drops 16.38 → 11.87ms (−27.5%) and ∆=1+band drops 20.78 → 13.95ms (−32.9%), surpassing official SageAttention2++, ThriftAttention, and the upgraded 12-warp K8V4-wide (13.11ms). (b) End-to-end breakdown showing fused FWHT + CUDA packing adds 0.78ms (5.6% of 13.89ms E2E).",
+              "figure_id": "figure-5-11",
+              "figure_number": "5",
+              "height": 317,
+              "image_path": "figures/2611.39144/figure-003.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 1041
+            },
+            {
+              "caption": "Figure 2: Diagnosis and theory on 17K–31K prompts across four LLMs (same ZenMargin-FWHT suite as Tables 7 and 8). (a) Exact raw-error linearization (Proposition 1) matches measured MSE within 2.9–12.9% across margin gating (∆∈ [0.5, 4]). (b) Coverage of ∑ p2j : on Llama-3.1-8B (23.4K), margin gating (∆=1) covers 99.8% at 1.1% global budget (99.97% at 1.9% actual online budget) vs. 38.1% (5%) and 73.2% (25%) for ThriftAttention. (c) All-head RMS score noise vs. Nanbeige’s 0.30-logit gap; 89.4–90.9% of 1-limb error lies in the top-16 key-PCA directions.",
+              "figure_id": "figure-2-16",
+              "figure_number": "2",
+              "height": 259,
+              "image_path": "figures/2611.39144/figure-004.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 960
+            },
+            {
+              "caption": "Table 2: Same-GPU attention benchmark on real LLM activations (RTX 5090, SM120): Qwen2.5-7B slot 12 (31.2K, 6.96TF), Nanbeige slot 16 (31.3K, 12.04TF), and Llama-3.1-8B 64K (65.5K, 35.18TF, 8-layer mean across L0,4,…,28 on real gov_report prose). All ZenMargin and K8V4-wide rows are true E2E; SageAttention2++ uses native GQA.",
+              "figure_id": "table-2-15",
+              "figure_number": "2",
+              "height": 340,
+              "image_path": "figures/2611.39144/table-005.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1064
+            },
+            {
+              "caption": "Table 3: Standardized autoregressive RULER and official LongBench across four LLMs (G∈ {3, 4, 7, 8}; RULER n=20/task at 8K– 32K, 30/task = 180 on Llama-8B R-48K, 15/task on Phi-4/Qwen-3B; LB-10 300 prompts; LB-6 180). Uniform 1-limb FP4 (even +FWHT) and raw ThriftAttention degrade on hard retrieval, whereas ZenMargin-FWHT recovers BF16 accuracy within paired bootstrap 95% CIs (Table 21).",
+              "figure_id": "table-3-22",
+              "figure_number": "3",
+              "height": 335,
+              "image_path": "figures/2611.39144/table-006.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 1064
+            },
+            {
+              "caption": "Table 11: Full-model end-to-end prefill TTFT (ms and speedup over BF16) across all Transformer layers + final-token lm_head across four open LLMs on RTX 5090.",
+              "figure_id": "table-11-23",
+              "figure_number": "11",
+              "height": 469,
+              "image_path": "figures/2611.39144/table-007.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 902
+            },
+            {
+              "caption": "Table 6: Compiled SM120 resource profile (cuobjdump, CUDA 13.2, RTX 5090, WC=12, 384 threads/CTA). All specializations remain within the 168-register/thread sub-core ceiling with zero hot-loop spills and zero cluster-ABI calls.",
+              "figure_id": "table-6-20",
+              "figure_number": "6",
+              "height": 694,
+              "image_path": "figures/2611.39144/table-008.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 1052
+            },
+            {
+              "caption": "Table 1: Low-bit causal attention on Blackwell (SM120). Storage: KV B/key/head (d=128). Speed: E2E×FA2 on real Llama-3.1-8B 64K activations (8-layer mean, RTX 5090; Table 2). Quality: Llama3.1-8B 10-task LongBench (n=300; Table 3).",
+              "figure_id": "table-1-7",
+              "figure_number": "1",
+              "height": 256,
+              "image_path": "figures/2611.39144/table-009.webp",
+              "kind": "table",
+              "page": 2,
+              "width": 512
+            },
+            {
+              "caption": "Table 8: Online vs. offline-oracle gate forensics and worst-case score error tails (ZenMargin-FWHT across all four LLMs). ot16: exact offline oracle (16-row tile); cglob: global cheap-score gate; onl: actual recent-16 + BOS-first online gate; ltr: naive left-to-right online scan. FN_cg: false negatives vs. cglob (0.0000 everywhere, verifying Lemma 1). FN_or, mis_p2, mis_p1: stage FN rate and missed ∑ p2j , ∑ pj vs. exact oracle ot16. Bottom: per-row cheap-score error tails across all keys vs. high-weight keys (pj ≥ 0.01).",
+              "figure_id": "table-8-17",
+              "figure_number": "8",
+              "height": 354,
+              "image_path": "figures/2611.39144/table-010.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 1056
+            },
+            {
+              "caption": "Table 4: 2×2×2 factorial control isolation on Qwen2.5-3B RULER 19.6K (n=15/task, 60 prompts) and SageAttention3 causal-mode forensic diagnosis. Left: cleanly isolates conditioning, selection rule, and refinement precision. Right: official sageattn3_blackwell v1.0.0 works non-causally (0.145) but incurs 0.61–0.63 causal error even on clean unit Gaussians regardless of per_block_mean, centering, or FWHT.",
+              "figure_id": "table-4-2",
+              "figure_number": "4",
+              "height": 268,
+              "image_path": "figures/2611.39144/table-011.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 1064
+            },
+            {
+              "caption": "Table 5: Conditioning ablation (compiled SM120 kernels, LongBench n=32 ∆lp, ∆=1). Offline cal.: 6 disjoint prompts (5.5– 7.4 s).",
+              "figure_id": "table-5-3",
+              "figure_number": "5",
+              "height": 216,
+              "image_path": "figures/2611.39144/table-012.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 516
+            },
+            {
+              "caption": "Table 15: Multi-slot mean E2E and kernel timings on real 31K prompts (RTX 5090). Left: Nanbeige4.2-3B (T=31,360, 8 evenly spaced slots). Right: Qwen2.5-7B-Instruct (T=31,232, 5 slots).",
+              "figure_id": "table-15-5",
+              "figure_number": "15",
+              "height": 289,
+              "image_path": "figures/2611.39144/table-013.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 972
+            },
+            {
+              "caption": "Table 16: Teacher-forced LongBench likelihood diagnostics across four LLM families (n=32, 12K–30K tokens, mean 18.6K): paired ∆logp (nats vs. BF16), greedy exact match tf-ok (/32), and tail failures bad (< −0.3 nats). Compiled CUDA kernels: ⋆.",
+              "figure_id": "table-16-8",
+              "figure_number": "16",
+              "height": 393,
+              "image_path": "figures/2611.39144/table-014.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 1052
+            },
+            {
+              "caption": "Table 18: Extended ablations: (a)∆ sensitivity and cross-domain offline transfer (Llama-3.1-8B RULER 16K,n=15/task; offline spectral basis (R, s, µk) calibrated on 1–4 disjoint documents transfers zero-shot to synthetic needle retrieval); (b) necessity of two-limbV refinement (paired 1-limb vs. 2-limb V at matched refined stage budget rf, ∆=2) and decoupled cheap-only mref r (compiled SM120 kernel, ∆=1, Qwen2.5-3B LongBench n=32 and Nanbeige slot 16 kernel latency).",
+              "figure_id": "table-18-12",
+              "figure_number": "18",
+              "height": 419,
+              "image_path": "figures/2611.39144/table-015.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 1052
+            },
+            {
+              "caption": "Table 19: Strict token-causal quantization consistency audit (Section 4.3) on 16 held-out LongBench prompts (hotpotqa + narrativeqa) under ZenMargin-FWHT (∆=1). Static offline (µoff k , goff Q , goff K , goff V ) calibrated on 4 disjoint prompts (gov_report, qasper; 5.2–6.2 s, 2× headroom) removes all future-token coupling from Q,K quantization with 0.000% E4M3 microscale clipping and matching attention relative error.",
+              "figure_id": "table-19-13",
+              "figure_number": "19",
+              "height": 322,
+              "image_path": "figures/2611.39144/table-016.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 1036
+            },
+            {
+              "caption": "Table 12: Six-workload diffuse, QA, prose, and code stress profile on real Llama-3.1-8B activations (RTX 5090, SM120; 32K = all 32 layers, 64K = 8 evenly spaced layers L0,4,…,28). E2E latency and throughput for ZenMargin-FWHT (∆=1) remain flat across peaked (niah_mk2), diffuse word aggregation (cwe, fwe), multi-doc QA (qa_2), dense prose (gov_report), and repetitive long-context code (lcc), ruling out any refinement cliff.",
+              "figure_id": "table-12-24",
+              "figure_number": "12",
+              "height": 301,
+              "image_path": "figures/2611.39144/table-017.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 1054
+            },
+            {
+              "caption": "Table 13: Real 32-layer Llama-3.1-8B single-GPU (32 GB) serving vs. production FlashInfer 0.7.6 SM120 XQA (left, identical zero-HFoverhead decode loop, real 32-layer gov_report KV, ZenMargin-Cache flag rate 1.04% at 32K and 0.54% at 64K) and unified prefill+decode accuracy (right). ZenMargin-Cache beats production XQA FP8 at every B ≥ 2–3 (1.15× at 32K B=7, 1.13× at 64K B=3) and reaches 94–95% of 1-limb decode-only XQA NVFP4 throughput at matched B while cutting decode error 9–13×.",
+              "figure_id": "table-13-4",
+              "figure_number": "13",
+              "height": 294,
+              "image_path": "figures/2611.39144/table-018.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 1054
+            },
+            {
+              "caption": "Table 14: 32-layer Long-CoT Test-Time Scaling serving on DeepSeek-R1-Distill-Llama-8B (single 32 GB RTX 5090, real 32-layer AIME Long-CoT KV, identical zero-HF decode harness). ZenMargin-Cache (∆=1, incremental 64-token flush) includes amortized flush latency (0.003–0.005ms/step) and preallocated bounded < 64-token BF16 tail (8MB/seq across 32L; real decode rf 5.8–5.9% at 8K, 3.9% at 16K; ∆=2 achieves 1,367.3/678.3 tok/s at peakB=26/13with rf 6.4%/4.5%). Despite storing 12.5% more KV bytes than FP8, ZenMargin-Cache outperforms production FlashInfer XQA FP8 peak at both 8K (1.05×; 1.14× at B=24) and 16K (1.06×; 1.10× at B=13), beats XQA BF16 peak by 2.10–2.15×, and reaches 95–100% of 1-limb XQA NVFP4 at matched B=12–26.",
+              "figure_id": "table-14-6",
+              "figure_number": "14",
+              "height": 214,
+              "image_path": "figures/2611.39144/table-019.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 1056
+            },
+            {
+              "caption": "Table 17: 32K and 64K 2-hop JSON chain lookup (hop-2 ∆logp vs. BF16, bad < −0.3 nats, refined share rf). Compiled SM120 kernels: ⋆.",
+              "figure_id": "table-17-9",
+              "figure_number": "17",
+              "height": 209,
+              "image_path": "figures/2611.39144/table-020.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 1052
+            },
+            {
+              "caption": "Table 20: Full 13-task RULER evaluation on Llama-3.1-8B-Instruct at 16K (n=20/task = 260 prompts) and 32K (n=15/task = 195 prompts), adding niah_s3/mk1/mk3, diffuse aggregation (cwe, fwe), and multi-doc QA (qa_1 SQuAD, qa_2 HotpotQA). ZenMargin-FWHT (∆=1) matches BF16 within paired bootstrap 95% CIs at both lengths while running 1.16–1.34× faster E2E than BF16 (faster than SageAttention2++); diffuse and QA tasks exhibit lower prefill warp/CTA flag rates than peaked niah_mk2.",
+              "figure_id": "table-20-14",
+              "figure_number": "20",
+              "height": 242,
+              "image_path": "figures/2611.39144/table-021.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 1058
+            },
+            {
+              "caption": "Table 21: Paired bootstrap 95% confidence intervals vs. BF16 (10,000 resamples, per-prompt paired differences) on Llama-3.1-8B highpower RULER 48K (n=30/task = 180 prompts) and official 10-task LongBench (n=300 prompts). Unrefined 1-limb+FWHT (p=0.0002) and raw ThriftAttention 5% (p=0.0342) significantly degrade on RULER 48K, whereas ZenMargin-FWHT (∆=1) and unified ZenMargin-Cache are statistically indistinguishable from BF16.",
+              "figure_id": "table-21-21",
+              "figure_number": "21",
+              "height": 213,
+              "image_path": "figures/2611.39144/table-022.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 1068
+            },
+            {
+              "caption": "Table 10: Fused CUDA packing + in-register 128-pt FWHT overhead scaling on real Llama-3.1-8B Layer 16 activations (4K→ 128K, same unified run as Table 9). The 7-stage register/warp-shuffle FWHT adds ≤ 0.01ms over plain packing and shrinks monotonically from 19.33% at 8K to 1.78% of total E2E layer time at 128K (967.1TFLOPS E2E). Individual components and E2E are independent medians (minor ±0.05–0.3ms host/launch variance).",
+              "figure_id": "table-10-19",
+              "figure_number": "10",
+              "height": 187,
+              "image_path": "figures/2611.39144/table-023.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 956
+            },
+            {
+              "caption": "Table 9: Unified single-run end-to-end latency (ms) and speedup over BF16 FA2 on real Llama-3.1-8B Layer 16 activations (H=8, G=4, Hq=32; real gov_report prose, RTX 5090). Includes official ThriftAttention (5%), native-GQA SageAttention2++, isomorphic K8V4-wide, ZenMargin-FWHT (∆=1, 2 with exact warp-stage flag rate rf), and ZenMargin-Band (∆b=4).",
+              "figure_id": "table-9-18",
+              "figure_number": "9",
+              "height": 155,
+              "image_path": "figures/2611.39144/table-024.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 1056
+            }
+          ],
+          "first_seen_at": "2026-11-30T21:00:00-05:00",
+          "hero_figure": "figures/2611.39144/hero.webp",
+          "novelty": 9,
+          "pdf_url": "https://arxiv.org/pdf/2611.39144",
+          "relevance": 9,
+          "selection_reason": "FP4 attention with two-limb KV quantization directly improves long-context LLM efficiency and memory footprint.",
+          "summary_status": "generated",
+          "title": "ZenMargin: Margin-Refined Two-Limb FP4 Attention for Long-Context Language Models",
+          "tldr": "ZenMargin preserves long-context attention accuracy while accelerating FP4 inference by refining only low-margin attention blocks with a two-limb 4-bit representation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-29",
       "paper_count": 1,
       "papers": [
@@ -22336,5 +23007,5 @@
   "schema_version": 1,
   "subtopic_id": "long-context-models",
   "topic_id": "language-foundation-models",
-  "total_paper_count": 194
+  "total_paper_count": 198
 }

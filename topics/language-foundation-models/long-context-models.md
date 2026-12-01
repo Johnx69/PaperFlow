@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**194 papers total**
+**198 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-11-30 | [HeadMem: Turning an LLM's Retrieval Heads into a Compact Memory for Later Question](https://arxiv.org/abs/2611.41395) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | HeadMem turns an LLM’s own retrieval heads into a highly compact, training-free memory that efficiently selects evidence for later questions. | 9 | 8 |
+| 2026-11-30 | [Gaussian Self-Attention at Long Contexts: Sharp Rates, Score Rank, and Causal Masks](https://arxiv.org/abs/2611.40895) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | Gaussian self-attention can suppress value noise at long contexts when its score matrix has sufficient effective rank, enabling substantial KV-cache compression with modest decoding overhead. | 8 | 8 |
+| 2026-11-30 | [Explaining Length Extrapolation Across Attention Architectures](https://arxiv.org/abs/2611.40623) | Language Foundation Models: Long-Context Models | The study explains long-context length extrapolation by showing that reliable retrieval depends jointly on positional generalization, attention-entropy stability, and evidence ranking—not on positional encoding alone. | 7 | 6 |
+| 2026-11-30 | [ZenMargin: Margin-Refined Two-Limb FP4 Attention for Long-Context Language Models](https://arxiv.org/abs/2611.39144) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | ZenMargin preserves long-context attention accuracy while accelerating FP4 inference by refining only low-margin attention blocks with a two-limb 4-bit representation. | 9 | 9 |
 | 2026-11-29 | [Native Position Reindexing for Sparse Attention](https://arxiv.org/abs/2611.37952) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | RiRoPE co-designs positional encoding with sparse attention by reindexing each query’s selected tokens into consecutive positions, improving long-context performance and efficiency. | 8 | 8 |
 | 2026-11-28 | [Mask-Pattern Position Augmentation: Training-Free Long-Context Extrapolation for Diffusion LLMs](https://arxiv.org/abs/2611.15029) | Multimodal Foundation Models: Multimodal Large Language Models; Language Foundation Models: Long-Context Models | MPPA enables training-free 2× long-context extrapolation for diffusion LLMs by adapting rotary positions to the evolving mask pattern during denoising. | 9 | 8 |
 | 2026-11-25 | [Letting Models Manage Their Own Context: Where We Stand](https://arxiv.org/abs/2611.34147) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | Model-driven context management can substantially improve agent accuracy and token efficiency under tight context budgets, especially when inference engines support efficient KV-cache editing. | 7 | 7 |
