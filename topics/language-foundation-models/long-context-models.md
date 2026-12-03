@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**198 papers total**
+**202 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-01 | [PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention](https://arxiv.org/abs/2612.01902) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | PickPack enables training-free extension of language-model context windows to millions of tokens by combining positional remapping with dynamically sparse attention. | 9 | 8 |
+| 2026-12-01 | [From Dilution to Alignment: Understanding and Mitigating Long-Context Safety Degradation](https://arxiv.org/abs/2612.01078) | Language Foundation Models: Large Language Models, Long-Context Models | SALSA mitigates long-context safety degradation by restoring attention to risky content and strengthening downstream safety perception while preserving general capabilities and response rates. | 7 | 8 |
+| 2026-12-01 | [Native Compressed Attention: Trainable Attention with Non-Uniform KV Compression](https://arxiv.org/abs/2612.00550) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | Native Compressed Attention enables short-finetuned models to use non-uniformly compressed KV caches, preserving uncompressed-model performance at 4–8× compression while improving serving efficiency. | 9 | 8 |
+| 2026-12-01 | [Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context](https://arxiv.org/abs/2611.41874) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models, Long-Context Models | Millie 2 streams a 177B-parameter language model with million-token context on a 12 GB phone by predicting and prioritizing data likely to be needed next. | 9 | 9 |
 | 2026-11-30 | [HeadMem: Turning an LLM's Retrieval Heads into a Compact Memory for Later Question](https://arxiv.org/abs/2611.41395) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | HeadMem turns an LLM’s own retrieval heads into a highly compact, training-free memory that efficiently selects evidence for later questions. | 9 | 8 |
 | 2026-11-30 | [Gaussian Self-Attention at Long Contexts: Sharp Rates, Score Rank, and Causal Masks](https://arxiv.org/abs/2611.40895) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | Gaussian self-attention can suppress value noise at long contexts when its score matrix has sufficient effective rank, enabling substantial KV-cache compression with modest decoding overhead. | 8 | 8 |
 | 2026-11-30 | [Explaining Length Extrapolation Across Attention Architectures](https://arxiv.org/abs/2611.40623) | Language Foundation Models: Long-Context Models | The study explains long-context length extrapolation by showing that reliable retrieval depends jointly on positional generalization, attention-entropy stability, and evidence ranking—not on positional encoding alone. | 7 | 6 |

@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**178 papers total**
+**181 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-01 | [Beyond Single Goal Images: Learning Goal Metrics for LeWorldModel Planning](https://arxiv.org/abs/2612.01869) | Embodied AI: Robot Navigation; World Models: Latent Action Models | LeWorldModel is extended to plan toward diverse successful outcomes by learning a task-specific goal metric without changing its predictive world model. | 7 | 6 |
+| 2026-12-01 | [DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation](https://arxiv.org/abs/2612.00916) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models | DexLaWAM improves language-conditioned bimanual dexterous manipulation by grounding latent world-action modeling in object geometry. | 9 | 8 |
+| 2026-12-01 | [Benchmarking Neural Moment Closures for Landau Damping across Physical Conditions](https://arxiv.org/abs/2612.00815) | World Models: Latent Action Models | A benchmark evaluates neural moment closures for Landau damping across physical conditions, showing that the proposed ARMC improves trajectory accuracy and completion relative to a history-based baseline. | 7 | 7 |
 | 2026-11-30 | [EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation](https://arxiv.org/abs/2611.41220) | World Models: Latent Action Models | EO-JEPA forecasts long-term, weather-driven land-surface dynamics by rolling out an action-conditioned latent state instead of predicting pixels directly. | 9 | 9 |
 | 2026-11-30 | [LiND-JEPA: Structured Linear-Nonlinear Dynamics for Latent World Models](https://arxiv.org/abs/2611.40543) | World Models: Latent Action Models, Interactive World Models | LiND-JEPA improves latent-world-model planning by separating representations into linear and nonlinear dynamics components. | 9 | 8 |
 | 2026-11-30 | [FreeAct: Demonstration-Free Robot Adaptation via Action-Grounded Generated Videos](https://arxiv.org/abs/2611.40406) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models | FreeAct adapts robot VLA policies to unseen environments without expert demonstrations by converting generated videos into reliable, action-grounded supervision. | 8 | 8 |

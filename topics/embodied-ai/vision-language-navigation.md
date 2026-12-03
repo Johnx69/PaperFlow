@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**217 papers total**
+**223 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-01 | [ArbiterVLN: Bounded Test-Time Arbitration for Vision-and-Language Navigation](https://arxiv.org/abs/2612.01567) | Embodied AI: Vision-Language Navigation | ArbiterVLN improves frozen vision-and-language navigation policies at test time by safely arbitrating among candidate actions with bounded critic-based adjustments. | 9 | 6 |
+| 2026-12-01 | [HarnessNav-0: A Generalizable Agentic Framework for Interactive Vision-Language Navigation](https://arxiv.org/abs/2612.01281) | Embodied AI: Vision-Language Navigation | HarnessNav-0 enables vision-language agents to perform long-horizon navigation and interaction in dynamic, partially observable environments through hierarchical planning and reusable skills. | 8 | 7 |
+| 2026-12-01 | [FaB-Fly: Foresight and Backtracking for Aerial Vision-and-Language Navigation](https://arxiv.org/abs/2612.01211) | Embodied AI: Vision-Language Navigation; World Models: Video World Models | FaB-Fly improves aerial vision-and-language navigation by previewing candidate flights and backtracking when execution does not follow the instruction. | 10 | 9 |
+| 2026-12-01 | [CoReMem: Coverage-Aware Multi-Resolution Spatial Memory for Vision-Language Navigation](https://arxiv.org/abs/2612.01187) | Embodied AI: Vision-Language Navigation; Adaptation and Memory: Embodied Memory | CoReMem helps vision-language navigation agents retain broad spatial coverage and fine local geometry within a fixed memory budget using adaptive multi-resolution spatial representations. | 9 | 7 |
+| 2026-12-01 | [ReGeoVLN: Reliability-Guided Geometric State Learning for Vision-Language Navigation](https://arxiv.org/abs/2612.01147) | Embodied AI: Vision-Language Navigation | ReGeoVLN improves vision-language navigation by learning action-dependent geometric state changes while down-weighting unreliable geometric supervision. | 9 | 8 |
+| 2026-12-01 | [UAV-ON 2.0: Towards Realistic Aerial Object-Goal Navigation](https://arxiv.org/abs/2612.01021) | Embodied AI: Vision-Language Navigation | UAV-ON 2.0 is a benchmark for evaluating realistic UAV object-goal navigation under occlusion, moving targets, and physical flight-execution constraints. | 7 | 6 |
 | 2026-11-30 | [RANGER: Learning Socially Aware Visual Navigation Skills via Guided Exploration and Refinement](https://arxiv.org/abs/2611.41562) | Embodied AI: Vision-Language Navigation | RANGER trains a visual navigation policy to learn diverse, socially aware behaviors through interaction-rich demonstrations and guided reinforcement refinement. | 10 | 8 |
 | 2026-11-30 | [ScoutNav: Look-Act Decoupling for Cost-Efficient Agentic Vision-and-Language Navigation](https://arxiv.org/abs/2611.41535) | Embodied AI: Vision-Language Navigation | ScoutNav lowers the cost of agentic vision-and-language navigation by using a lightweight Scout for local evidence gathering and a stronger VLM only for final action decisions. | 8 | 7 |
 | 2026-11-30 | [AeroSkill: From Composable Skills to Long-Horizon Aerial Autonomy](https://arxiv.org/abs/2611.40566) | Embodied AI: Vision-Language Navigation | AeroSkill enables reliable long-horizon UAV autonomy by composing parameterized flight skills with execution correction, progress estimation, and visually guided transitions. | 7 | 7 |

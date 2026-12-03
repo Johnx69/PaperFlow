@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**90 papers total**
+**94 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-01 | [Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond](https://arxiv.org/abs/2612.02428) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Video generation is evolving from open-ended content creation into faithful, condition-driven rendering guided by increasingly structured external specifications. | 7 | 7 |
+| 2026-12-01 | [GOCS: Gradient Backpropagation of One Chunk is All You Need for Streaming Video Generation](https://arxiv.org/abs/2612.01998) | Video Generation and Understanding: Autoregressive Video Models | GOCS makes long-horizon on-policy streaming video training memory-efficient by backpropagating one chunk at a time without changing the training target. | 8 | 9 |
+| 2026-12-01 | [ARLIFT: Training-Free Resolution Extrapolation for Few-Step Autoregressive Video Generation](https://arxiv.org/abs/2612.01190) | Video Generation and Understanding: Autoregressive Video Models | ARLIFT enables few-step autoregressive video models to generate at twice their native resolution without training by coupling low- and high-resolution branches. | 7 | 7 |
+| 2026-12-01 | [Chain of Frames Requires Autoregressive Generation](https://arxiv.org/abs/2612.00090) | Video Generation and Understanding: Autoregressive Video Models | Autoregressive video generation better solves long sequential visual tasks than jointly denoising all frames. | 8 | 7 |
 | 2026-11-30 | [Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation](https://arxiv.org/abs/2611.41909) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Semantic Forcing improves interactive streaming video generation by planning evolving visual semantics before rendering video chunks. | 8 | 8 |
 | 2026-11-30 | [Semantic Delta Tokens for Autoregressive Video Generation](https://arxiv.org/abs/2611.40891) | Video Generation and Understanding: Autoregressive Video Models | DeTAR enables long-horizon autoregressive video generation by predicting compact semantic motion changes and rendering them into video. | 8 | 8 |
 | 2026-11-30 | [DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes](https://arxiv.org/abs/2611.40556) | Video Generation and Understanding: Autoregressive Video Models | DriveRender enables efficient, temporally consistent novel-view synthesis for driving scenes using geometry-guided autoregressive generation with only 1–4 denoising steps. | 6 | 7 |
