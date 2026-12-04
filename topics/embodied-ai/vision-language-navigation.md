@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**231 papers total**
+**234 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-03 | [World as Interface: Unlocking Frontier Agents for Embodied Navigation through Interactive 3D Worlds](https://arxiv.org/abs/2612.05553) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | 3DWorld-Nav lets pretrained agents inspect and act through a persistent reconstructed 3D world, improving embodied navigation without navigation-specific training. | 8 | 8 |
+| 2026-12-03 | [NavBrain-VLN: A Self-Evolving and Collaborative System for Vision-Language Navigation](https://arxiv.org/abs/2612.05398) | Embodied AI: Vision-Language Navigation | NavBrain-VLN combines self-evolving training with optional VLM-assisted corrections to improve continuous indoor vision-language navigation. | 9 | 7 |
+| 2026-12-03 | [Compass 1: Towards Open-World and Persistent Embodied Navigation from Monocular RGB Videos](https://arxiv.org/abs/2611.12087) | Embodied AI: Vision-Language Navigation, Robot Navigation; Adaptation and Memory: Embodied Memory | Compass 1 enables persistent, long-horizon embodied navigation by combining language, video generation, and nearly two minutes of visual memory for open-world environments. | 9 | 8 |
 | 2026-12-02 | [SpatioSight: From Motion Intent to Spatially Informed Flight Actions for Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.04110) | Embodied AI: Vision-Language Navigation | SpatioSight improves aerial vision-language navigation by predicting future 3D geometry from motion intent before generating flight actions. | 8 | 8 |
 | 2026-12-02 | [Robot Only Looks Once: Advancing ERP-Native Open-Vocabulary Panoramic Referring Segmentation for Embodied Target Acquisition and Inspection](https://arxiv.org/abs/2612.04024) | Embodied AI: Vision-Language Navigation | ROLO enables a robot to identify and segment a language-referred target from a single 360° panorama for subsequent inspection and navigation. | 8 | 8 |
 | 2026-12-02 | [SURE: Dual-Source Uncertainty-Aware Historical Memory for Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.03878) | Embodied AI: Vision-Language Navigation; Adaptation and Memory: Embodied Memory | SURE improves aerial vision-language navigation by filtering unreliable historical observations and stabilizing goal updates with semantic and geometric uncertainty estimates. | 9 | 7 |

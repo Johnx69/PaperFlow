@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**183 papers total**
+**185 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-03 | [Decodable, Not Transferable: Latent Actions Across Worlds](https://arxiv.org/abs/2612.06101) | World Models: Latent Action Models | Latent action models encode action information that can be decoded in familiar environments, but the representations do not reliably transfer across unseen environments. | 8 | 7 |
+| 2026-12-03 | [One Memory, Three Interfaces: Aligned Latent Codes for Shared World Memory and the Capacity-Interference Limit](https://arxiv.org/abs/2612.05638) | World Models: Latent Action Models; Adaptation and Memory: Embodied Memory | BindGram enables generative, language-query, and action interfaces to share one latent world memory, while revealing unavoidable capacity-driven interference. | 8 | 8 |
 | 2026-12-02 | [Eq-WaLa: Equivariant Augmentation and Regularization for Wavelet Latent Flow Matching](https://arxiv.org/abs/2612.03882) | World Models: Latent Action Models; 3D Vision: 3D Foundation Models | Eq-WaLa improves 3D shape generation under arbitrary orientations by combining wavelet-based rotation augmentation and latent equivariance regularization with flow matching. | 8 | 9 |
 | 2026-12-02 | [Approximation Families and the Statistical Efficiency of Denoising Score Matching](https://arxiv.org/abs/2610.36205) | World Models: Latent Action Models | The statistical efficiency of denoising score matching depends strongly on the approximation family and diffusion: polynomial scores under Ornstein–Uhlenbeck flow can be exponentially unstable, while trigonometric scores under heat flow achieve classical minimax rates. | 7 | 8 |
 | 2026-12-01 | [Beyond Single Goal Images: Learning Goal Metrics for LeWorldModel Planning](https://arxiv.org/abs/2612.01869) | Embodied AI: Robot Navigation; World Models: Latent Action Models | LeWorldModel is extended to plan toward diverse successful outcomes by learning a task-specific goal metric without changing its predictive world model. | 7 | 6 |

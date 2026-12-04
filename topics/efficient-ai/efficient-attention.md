@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient Attention
 
-**382 papers total**
+**388 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-03 | [Not Every Token Deserves Softmax](https://arxiv.org/abs/2612.06276) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Attention Routing Kernels (Ark) adaptively assign each token to either full softmax attention or compressed linear attention, reducing memory while preserving long-context performance. | 9 | 8 |
+| 2026-12-03 | [MosaicAttention: Dual-Pooled Sparse Attention for Accelerating Multi-View 3D Geometry Transformers](https://arxiv.org/abs/2612.05940) | 3D Vision; Efficient AI: Efficient Attention | MosaicAttention accelerates multi-view 3D geometry Transformers by routing sparse attention over spatially structured, importance-ranked blocks while preserving competitive accuracy. | 7 | 7 |
+| 2026-12-03 | [Minimax-Optimal Kernel Two-sample Testing in Sub-quadratic Time](https://arxiv.org/abs/2612.05470) | Efficient AI: Efficient Attention | A fast approximation makes kernel MMD two-sample tests subquadratic while retaining minimax-optimal power under minimal distributional assumptions. | 7 | 8 |
+| 2026-12-03 | [Solving One Problem with Another: Linear-Cost Diffusion for Long-Context Language Modeling](https://arxiv.org/abs/2612.05460) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | LaLanD combines masked diffusion with bidirectional RWKV-7 recurrence to enable efficient long-context language modeling with linear sequence-mixing cost. | 8 | 7 |
+| 2026-12-03 | [Semantic Token Ordering for Faithful Video Diffusion Acceleration](https://arxiv.org/abs/2612.05158) | Video Generation and Understanding: Video Diffusion; Efficient AI: Efficient Attention | SemCurve accelerates video diffusion attention by organizing tokens along semantic curves, preserving visual coherence and improving fidelity without modifying paged-attention kernels. | 8 | 7 |
+| 2026-12-03 | [Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation](https://arxiv.org/abs/2612.04447) | Efficient AI: Efficient Attention | A business-controllable autoregressive re-ranking framework reduces industrial serving cost while improving Shopee recommendation performance. | 5 | 7 |
 | 2026-12-02 | [SparkStreamer: A unified acceleration framework for streaming audio-visual generation](https://arxiv.org/abs/2612.04263) | Video Generation and Understanding: Video Diffusion; Efficient AI: Efficient Attention | SparkStreamer converts the frozen 33B MiniMax-H3 into a chunk-by-chunk streaming audio-visual generator that runs substantially faster and fits on consumer GPUs. | 7 | 7 |
 | 2026-12-02 | [From Scan to Scale: Rethinking State-Space Models for Vision](https://arxiv.org/abs/2612.03931) | Efficient AI: Efficient Attention | ScaleState replaces spatial scanning in vision state-space models with hierarchical, quadtree-based recurrence across image scales. | 5 | 8 |
 | 2026-12-02 | [Linear Attention Has Superlinear Capacity](https://arxiv.org/abs/2612.03155) | Efficient AI: Efficient Attention | Hebbian linear attention can reliably store and retrieve superlinearly many key-value associations under carefully chosen representations, though capacity is at most quadratic in the dimension. | 9 | 8 |

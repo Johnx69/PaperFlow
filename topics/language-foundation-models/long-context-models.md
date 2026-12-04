@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**204 papers total**
+**205 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-03 | [Solving One Problem with Another: Linear-Cost Diffusion for Long-Context Language Modeling](https://arxiv.org/abs/2612.05460) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | LaLanD combines masked diffusion with bidirectional RWKV-7 recurrence to enable efficient long-context language modeling with linear sequence-mixing cost. | 8 | 7 |
 | 2026-12-02 | [LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training](https://arxiv.org/abs/2612.03679) | Language Foundation Models: Long-Context Models | LEAN compresses RAG contexts with a lightweight, goal-aligned training strategy that preserves useful evidence while reducing context size and compression latency. | 8 | 8 |
 | 2026-12-02 | [Far, Not Just Long: What Limits Long-Context Speculative Decoding](https://arxiv.org/abs/2612.03576) | Efficient AI; Language Foundation Models: Long-Context Models | Long-context speculative decoding fails mainly because relevant text lies beyond the drafter’s effective range, and FreeLong fixes this by bringing that text closer. | 8 | 7 |
 | 2026-12-01 | [PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention](https://arxiv.org/abs/2612.01902) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | PickPack enables training-free extension of language-model context windows to millions of tokens by combining positional remapping with dynamically sparse attention. | 9 | 8 |
