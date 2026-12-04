@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient Attention
 
-**376 papers total**
+**382 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-02 | [SparkStreamer: A unified acceleration framework for streaming audio-visual generation](https://arxiv.org/abs/2612.04263) | Video Generation and Understanding: Video Diffusion; Efficient AI: Efficient Attention | SparkStreamer converts the frozen 33B MiniMax-H3 into a chunk-by-chunk streaming audio-visual generator that runs substantially faster and fits on consumer GPUs. | 7 | 7 |
+| 2026-12-02 | [From Scan to Scale: Rethinking State-Space Models for Vision](https://arxiv.org/abs/2612.03931) | Efficient AI: Efficient Attention | ScaleState replaces spatial scanning in vision state-space models with hierarchical, quadtree-based recurrence across image scales. | 5 | 8 |
+| 2026-12-02 | [Linear Attention Has Superlinear Capacity](https://arxiv.org/abs/2612.03155) | Efficient AI: Efficient Attention | Hebbian linear attention can reliably store and retrieve superlinearly many key-value associations under carefully chosen representations, though capacity is at most quadratic in the dimension. | 9 | 8 |
+| 2026-12-02 | [SparseGUI: Accelerating Long-Horizon GUI Agents with Learned Sparse Attention](https://arxiv.org/abs/2612.02762) | Efficient AI: Token Pruning and Eviction, Efficient Attention, KV Cache and Memory Efficiency | SparseGUI speeds up long-horizon GUI agents by learning which tokens from full-resolution screenshot histories each query needs, preserving accuracy while reducing attention and memory costs. | 8 | 7 |
+| 2026-12-02 | [Born Attention is Linear: Exact Sub-Quadratic Attention and Constant-State Inference from Quantum Measurement](https://arxiv.org/abs/2612.02459) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Born-rule attention provides exact linear-time causal attention and constant-state decoding by using a finite rank-one density-matrix feature map. | 8 | 9 |
+| 2026-12-02 | [Turnout: Adaptive Attention Switching for Efficient Reasoning](https://arxiv.org/abs/2611.27500) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | Turnout adaptively switches transformer layers from full to linear attention to reduce memory use while preserving reasoning accuracy. | 8 | 8 |
 | 2026-12-01 | [PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention](https://arxiv.org/abs/2612.01902) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | PickPack enables training-free extension of language-model context windows to millions of tokens by combining positional remapping with dynamically sparse attention. | 9 | 8 |
 | 2026-12-01 | [Dual-Band Attention: Efficient LLM Inference With Lightweight Block Sparsity Estimation](https://arxiv.org/abs/2612.01823) | Efficient AI: Efficient Attention | Dual-Band Attention accelerates long-context LLM prefill through training-free dynamic block sparsity while largely preserving attention quality. | 8 | 7 |
 | 2026-12-01 | [AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k](https://arxiv.org/abs/2612.01233) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | AttnEx lowers long-context sparse-attention cost by allocating indexer heads per layer and streaming exact top-k selection without sacrificing reported quality. | 8 | 8 |

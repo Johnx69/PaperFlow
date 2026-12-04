@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**202 papers total**
+**204 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-02 | [LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training](https://arxiv.org/abs/2612.03679) | Language Foundation Models: Long-Context Models | LEAN compresses RAG contexts with a lightweight, goal-aligned training strategy that preserves useful evidence while reducing context size and compression latency. | 8 | 8 |
+| 2026-12-02 | [Far, Not Just Long: What Limits Long-Context Speculative Decoding](https://arxiv.org/abs/2612.03576) | Efficient AI; Language Foundation Models: Long-Context Models | Long-context speculative decoding fails mainly because relevant text lies beyond the drafter’s effective range, and FreeLong fixes this by bringing that text closer. | 8 | 7 |
 | 2026-12-01 | [PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention](https://arxiv.org/abs/2612.01902) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | PickPack enables training-free extension of language-model context windows to millions of tokens by combining positional remapping with dynamically sparse attention. | 9 | 8 |
 | 2026-12-01 | [From Dilution to Alignment: Understanding and Mitigating Long-Context Safety Degradation](https://arxiv.org/abs/2612.01078) | Language Foundation Models: Large Language Models, Long-Context Models | SALSA mitigates long-context safety degradation by restoring attention to risky content and strengthening downstream safety perception while preserving general capabilities and response rates. | 7 | 8 |
 | 2026-12-01 | [Native Compressed Attention: Trainable Attention with Non-Uniform KV Compression](https://arxiv.org/abs/2612.00550) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | Native Compressed Attention enables short-finetuned models to use non-uniformly compressed KV caches, preserving uncompressed-model performance at 4–8× compression while improving serving efficiency. | 9 | 8 |

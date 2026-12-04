@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**181 papers total**
+**183 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-02 | [Eq-WaLa: Equivariant Augmentation and Regularization for Wavelet Latent Flow Matching](https://arxiv.org/abs/2612.03882) | World Models: Latent Action Models; 3D Vision: 3D Foundation Models | Eq-WaLa improves 3D shape generation under arbitrary orientations by combining wavelet-based rotation augmentation and latent equivariance regularization with flow matching. | 8 | 9 |
+| 2026-12-02 | [Approximation Families and the Statistical Efficiency of Denoising Score Matching](https://arxiv.org/abs/2610.36205) | World Models: Latent Action Models | The statistical efficiency of denoising score matching depends strongly on the approximation family and diffusion: polynomial scores under Ornstein–Uhlenbeck flow can be exponentially unstable, while trigonometric scores under heat flow achieve classical minimax rates. | 7 | 8 |
 | 2026-12-01 | [Beyond Single Goal Images: Learning Goal Metrics for LeWorldModel Planning](https://arxiv.org/abs/2612.01869) | Embodied AI: Robot Navigation; World Models: Latent Action Models | LeWorldModel is extended to plan toward diverse successful outcomes by learning a task-specific goal metric without changing its predictive world model. | 7 | 6 |
 | 2026-12-01 | [DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation](https://arxiv.org/abs/2612.00916) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models | DexLaWAM improves language-conditioned bimanual dexterous manipulation by grounding latent world-action modeling in object geometry. | 9 | 8 |
 | 2026-12-01 | [Benchmarking Neural Moment Closures for Landau Damping across Physical Conditions](https://arxiv.org/abs/2612.00815) | World Models: Latent Action Models | A benchmark evaluates neural moment closures for Landau damping across physical conditions, showing that the proposed ARMC improves trajectory accuracy and completion relative to a history-based baseline. | 7 | 7 |
