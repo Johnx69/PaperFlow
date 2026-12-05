@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language-Action
 
-**1307 papers total**
+**1311 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [When Action History Overrides Vision: Understanding and Mitigating Late-Layer Copying in Multimodal Game Agents](https://arxiv.org/abs/2612.05412) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Video Generation and Understanding: Video Understanding | Late-layer attention heads can override current vision with stale action history in VLA game agents, but targeted LoRA adapters substantially reduce this behavior and improve control. | 8 | 7 |
+| 2026-12-04 | [Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents](https://arxiv.org/abs/2612.05002) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | ManipISA enables low-cost LLM-based robot agents to perform competitive manipulation through explicit action semantics, execution monitoring, and closed-loop replanning. | 9 | 7 |
+| 2026-12-04 | [Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents](https://arxiv.org/abs/2612.00978) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | Kairos 3.2 scales steerability-focused world-action pretraining to improve reliable, instruction-following robot control across granularities and embodiments. | 9 | 8 |
+| 2026-12-04 | [PhysPPF: Learning Robotic Manipulation with Past, Present, and Future Physical Representations](https://arxiv.org/abs/2611.28551) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | PhysPPF improves long-horizon robotic manipulation by jointly modeling 3D contact and temporal dynamics in a compact physical-token space. | 9 | 8 |
 | 2026-12-03 | [Introspective Features for Failure Prediction in Vision-Language-Action Models](https://arxiv.org/abs/2612.06308) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | WAIT introspective features enable earlier and more accurate failure prediction in vision-language-action models by tracking relationships among internal signals over time. | 8 | 8 |
 | 2026-12-03 | [Agentic Policies: A Tutorial](https://arxiv.org/abs/2612.06301) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Multimodal Foundation Models: Multimodal Large Language Models | A tutorial on building robot agentic policies that use off-the-shelf language or vision-language models in a closed-loop harness without robot-specific training. | 8 | 5 |
 | 2026-12-03 | [Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates](https://arxiv.org/abs/2612.06252) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | Agentic Data Curation uses coding agents to iteratively improve robot demonstration data and training, largely closing the gap between privileged teacher code and learned policy success. | 9 | 9 |

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Large Language Models
 
-**2580 papers total**
+**2581 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [MoTA: Moment-Tilted Attention for Looped Transformers](https://arxiv.org/abs/2611.39477) | Language Foundation Models: Large Language Models | MoTA improves looped Transformers by explicitly targeting the next attention retrieval through moment matching, yielding consistent pretraining and reasoning gains. | 6 | 6 |
 | 2026-12-03 | [Linear? Representation? Hypothesis?](https://arxiv.org/abs/2612.06321) | Language Foundation Models: Large Language Models | The paper disentangles seven distinct claims often grouped under the Linear Representation Hypothesis and shows that linear decodability does not consistently imply transfer or behavioral control. | 6 | 7 |
 | 2026-12-03 | [Not Every Token Deserves Softmax](https://arxiv.org/abs/2612.06276) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Attention Routing Kernels (Ark) adaptively assign each token to either full softmax attention or compressed linear attention, reducing memory while preserving long-context performance. | 9 | 8 |
 | 2026-12-03 | [PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers](https://arxiv.org/abs/2612.06258) | Language Foundation Models: Large Language Models | PLAIDEval is a 1,450-item instruction-following benchmark that unifies evaluation across 78 constraint types and exposes weaknesses in reasoning, in-context learning, agentic, and unsolvable instructions. | 6 | 7 |

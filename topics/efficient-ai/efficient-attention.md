@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient Attention
 
-**388 papers total**
+**389 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) | World Models: Latent Action Models, Video World Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | UFMF enables real-time 4D occupancy forecasting by combining an efficient temporal model with radar-guided motion and geometric priors. | 8 | 7 |
 | 2026-12-03 | [Not Every Token Deserves Softmax](https://arxiv.org/abs/2612.06276) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Attention Routing Kernels (Ark) adaptively assign each token to either full softmax attention or compressed linear attention, reducing memory while preserving long-context performance. | 9 | 8 |
 | 2026-12-03 | [MosaicAttention: Dual-Pooled Sparse Attention for Accelerating Multi-View 3D Geometry Transformers](https://arxiv.org/abs/2612.05940) | 3D Vision; Efficient AI: Efficient Attention | MosaicAttention accelerates multi-view 3D geometry Transformers by routing sparse attention over spatially structured, importance-ranked blocks while preserving competitive accuracy. | 7 | 7 |
 | 2026-12-03 | [Minimax-Optimal Kernel Two-sample Testing in Sub-quadratic Time](https://arxiv.org/abs/2612.05470) | Efficient AI: Efficient Attention | A fast approximation makes kernel MMD two-sample tests subquadratic while retaining minimax-optimal power under minimal distributional assumptions. | 7 | 8 |

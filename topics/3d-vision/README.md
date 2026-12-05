@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Vision
 
-**1362 papers total**
+**1363 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [SceneWright: Benchmarking Coding Agents on Multi-View Procedural 3D Modeling of Outdoor Scenes](https://arxiv.org/abs/2611.40692) | 3D Vision | SceneWright benchmarks coding agents that generate procedural Blender scenes from posed multi-view imagery, revealing substantial gaps in metric 3D structure and opportunities for better agent harnesses. | 6 | 6 |
 | 2026-12-03 | [EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture](https://arxiv.org/abs/2612.06320) | 3D Vision; Video Generation and Understanding: Video Understanding | EvEgoIMU combines an egocentric event camera with sparse body-worn IMUs to improve full-body 3D motion capture during fast motion, occlusions, and difficult lighting. | 5 | 8 |
 | 2026-12-03 | [Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes](https://arxiv.org/abs/2612.06255) | Embodied AI; 3D Vision | CR-GS SLAM improves RGB-D Gaussian Splatting camera tracking in degenerate scenes by downweighting unreliable, correlated information and validating global errors against motion predictions. | 6 | 7 |
 | 2026-12-03 | [CADRoom3D: One Image, Shared Geometry, Structured Rooms](https://arxiv.org/abs/2612.06233) | 3D Vision | CADRoom3D rapidly reconstructs CAD objects and room geometry from one image using shared scene-wide features and hybrid pose estimation. | 6 | 7 |

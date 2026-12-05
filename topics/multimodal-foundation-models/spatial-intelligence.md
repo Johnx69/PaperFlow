@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Spatial Intelligence
 
-**1028 papers total**
+**1029 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [Epistemically Gated Chrono-Topological Visual Memory for Physical-World Multimodal Reasoning](https://arxiv.org/abs/2612.01396) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Embodied Memory | An epistemically gated visual-memory framework improves MLLM reasoning about occluded, out-of-view, and temporally changing physical environments by combining structured retrieval, conflict verification, and calibration. | 7 | 8 |
 | 2026-12-03 | [Agentic Geometric Perception](https://arxiv.org/abs/2612.06322) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Test-Time Learning | Agentic Geometric Perception lets an AI coding agent dynamically construct per-sample inference programs for 3D vision tasks, substantially improving performance without task-specific training. | 8 | 9 |
 | 2026-12-03 | [Reason the Scene, Reconstruct the Space, Render the Unseen: TinkerCube for Spatial Intelligence](https://arxiv.org/abs/2612.06016) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | TinkerCube unifies language-based spatial reasoning, 3D reconstruction, camera control, and novel-view generation in one coordinated multimodal model. | 9 | 8 |
 | 2026-12-03 | [DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.06007) | Embodied AI: Vision-Language-Action; Multimodal Foundation Models: Spatial Intelligence; Efficient AI: Token Pruning and Eviction | DriveZip compresses visual tokens using driving-relevant geometry and semantics, reducing inference cost while largely preserving or improving autonomous-driving planning performance. | 9 | 8 |

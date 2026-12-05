@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Foundation Models
 
-**2962 papers total**
+**2966 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [Where Language Lives: Investigating Code-Switching Across Modalities in Small Vision-Language Models](https://arxiv.org/abs/2612.03605) | Multimodal Foundation Models: Multimodal Large Language Models | Small vision-language models often use distinct attention heads for code-switched text and its image representation, with head behavior shaped more by decoder lineage than vision or language ability. | 5 | 6 |
+| 2026-12-04 | [Epistemically Gated Chrono-Topological Visual Memory for Physical-World Multimodal Reasoning](https://arxiv.org/abs/2612.01396) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Embodied Memory | An epistemically gated visual-memory framework improves MLLM reasoning about occluded, out-of-view, and temporally changing physical environments by combining structured retrieval, conflict verification, and calibration. | 7 | 8 |
+| 2026-12-04 | [Changing the Script Is Not Recovering the Answer: Donor-Content Controls for Multilingual OCR-VQA](https://arxiv.org/abs/2611.39588) | Multimodal Foundation Models: Multimodal Large Language Models | Hidden-state interventions can change a VLM’s output script, but most apparent OCR-VQA answer recovery comes from donor content rather than recovering the model’s latent answer. | 7 | 6 |
+| 2026-12-04 | [Discovering Interpretable Acoustic Features in Autoregressive Voice-Cloning TTS Models](https://arxiv.org/abs/2610.40505) | Multimodal Foundation Models | A feature-based study shows that autoregressive voice-cloning TTS models encode interpretable acoustic and speaker-related properties, but probing and controllable steering do not always align. | 6 | 7 |
 | 2026-12-03 | [Agentic Geometric Perception](https://arxiv.org/abs/2612.06322) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Test-Time Learning | Agentic Geometric Perception lets an AI coding agent dynamically construct per-sample inference programs for 3D vision tasks, substantially improving performance without task-specific training. | 8 | 9 |
 | 2026-12-03 | [Agentic Policies: A Tutorial](https://arxiv.org/abs/2612.06301) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Multimodal Foundation Models: Multimodal Large Language Models | A tutorial on building robot agentic policies that use off-the-shelf language or vision-language models in a closed-loop harness without robot-specific training. | 8 | 5 |
 | 2026-12-03 | [PlanSimArt: Image-Grounded Structural Planning with a Multimodal Large Language Model for Simulation-Ready Articulated Asset Generation](https://arxiv.org/abs/2612.06124) | Multimodal Foundation Models: Multimodal Large Language Models | PlanSimArt generates simulation-ready articulated 3D assets from a single partial image by explicitly planning structure before decoding geometry. | 6 | 7 |

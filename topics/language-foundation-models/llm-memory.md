@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # LLM Memory
 
-**890 papers total**
+**891 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [Enhancing sLLM Translation for the Construction Domain via Fine-tuning and Retrieval-Augmented Generation](https://arxiv.org/abs/2611.40458) | Language Foundation Models: LLM Memory | A small language model paired with retrieval-augmented generation improves Korean–English translation of construction terminology, especially for safety-critical terms, without updating model parameters. | 6 | 5 |
 | 2026-12-03 | [Learning to Learn Experiential Knowledge](https://arxiv.org/abs/2612.06319) | Adaptation and Memory: Test-Time Learning, Continual and Online Learning; Language Foundation Models: LLM Memory | NoteTaker learns to update a persistent notebook from downstream task rewards, enabling language models to accumulate reusable experience and substantially improve on later tasks. | 8 | 8 |
 | 2026-12-03 | [The Erasure Index: Your Model Still Remembers What It Unlearned](https://arxiv.org/abs/2612.05870) | Language Foundation Models: LLM Memory | The Erasure Index reveals that apparent model unlearning usually hides knowledge rather than removing it, while high relearning cost alone is not proof of erasure. | 7 | 8 |
 | 2026-12-03 | [Words or Contexts? What Word-Level Labels Built from Surprisal Trajectories Measure](https://arxiv.org/abs/2612.05791) | Language Foundation Models: LLM Memory | Word-level labels based on surprisal trajectories often measure sampled contexts rather than stable properties of the words themselves. | 6 | 7 |

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**371 papers total**
+**372 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation](https://arxiv.org/abs/2612.02329) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Diffusion | PhysGenHOI generates more physically consistent hand–object interaction videos by conditioning video synthesis on simulated object responses and fitted hand motions. | 7 | 8 |
 | 2026-12-03 | [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297) | Embodied AI: Robot Navigation, Learning from Human Videos | RoboLINE enables humanoid robots to navigate safely to destinations while timely orienting toward active speakers in dynamic, multi-person environments. | 9 | 8 |
 | 2026-12-03 | [Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients](https://arxiv.org/abs/2612.06199) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Interactive World Models | Toccata uses learned, contact-aware world-model gradients to efficiently train a generalist policy for dexterous hand-object tracking. | 9 | 9 |
 | 2026-12-03 | [DemoPrior: Learning a One-Shot Demo-to-Action Policy for Unseen Robot Tasks](https://arxiv.org/abs/2612.06043) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos | DemoPrior enables robots to perform unseen manipulation tasks from a single demonstration video by converting semantic and spatial cues into an action prior refined through closed-loop control. | 9 | 9 |

@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Language Foundation Models
 
-**3824 papers total**
+**3827 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [Enhancing sLLM Translation for the Construction Domain via Fine-tuning and Retrieval-Augmented Generation](https://arxiv.org/abs/2611.40458) | Language Foundation Models: LLM Memory | A small language model paired with retrieval-augmented generation improves Korean–English translation of construction terminology, especially for safety-critical terms, without updating model parameters. | 6 | 5 |
+| 2026-12-04 | [MoTA: Moment-Tilted Attention for Looped Transformers](https://arxiv.org/abs/2611.39477) | Language Foundation Models: Large Language Models | MoTA improves looped Transformers by explicitly targeting the next attention retrieval through moment matching, yielding consistent pretraining and reasoning gains. | 6 | 6 |
+| 2026-12-04 | [DolphinRouting: Cluster-Level Binary Routing for Disaggregated LLM Inference Serving](https://arxiv.org/abs/2610.40292) | Efficient AI; Language Foundation Models | DolphinRouting improves disaggregated LLM serving by learning cluster-level local-versus-remote prefill routing from end-to-end SLO feedback. | 7 | 6 |
 | 2026-12-03 | [Linear? Representation? Hypothesis?](https://arxiv.org/abs/2612.06321) | Language Foundation Models: Large Language Models | The paper disentangles seven distinct claims often grouped under the Linear Representation Hypothesis and shows that linear decodability does not consistently imply transfer or behavioral control. | 6 | 7 |
 | 2026-12-03 | [Learning to Learn Experiential Knowledge](https://arxiv.org/abs/2612.06319) | Adaptation and Memory: Test-Time Learning, Continual and Online Learning; Language Foundation Models: LLM Memory | NoteTaker learns to update a persistent notebook from downstream task rewards, enabling language models to accumulate reusable experience and substantially improve on later tasks. | 8 | 8 |
 | 2026-12-03 | [Not Every Token Deserves Softmax](https://arxiv.org/abs/2612.06276) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Attention Routing Kernels (Ark) adaptively assign each token to either full softmax attention or compressed linear attention, reducing memory while preserving long-context performance. | 9 | 8 |

@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient AI
 
-**3160 papers total**
+**3165 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [DiT2MoE: Learnable Non-Exclusive MoEfication for Diffusion Transformers](https://arxiv.org/abs/2611.38039) | Efficient AI | DiT2MoE converts dense diffusion-transformer FFNs into flexible sparse MoE layers, substantially reducing per-token computation while largely preserving generation quality. | 7 | 7 |
+| 2026-12-04 | [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) | World Models: Latent Action Models, Video World Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | UFMF enables real-time 4D occupancy forecasting by combining an efficient temporal model with radar-guided motion and geometric priors. | 8 | 7 |
+| 2026-12-04 | [Let LiDAR Decide Where to Look: Geometry-Measured Token Selection for Efficient Sparse Latent World Models](https://arxiv.org/abs/2610.40935) | World Models: Latent Action Models, Video World Models; Efficient AI: Token Pruning and Eviction | GATS uses LiDAR/radar geometry to select only driving-relevant image tokens before visual encoding, reducing computation by up to 18× while improving planning performance over dense processing. | 8 | 8 |
+| 2026-12-04 | [AquaProbe: Efficient Adaptation of Frozen Vision Models for Underwater Images](https://arxiv.org/abs/2610.40900) | Efficient AI: KV Cache and Memory Efficiency | AquaProbe improves underwater segmentation by measuring where domain shifts emerge in a frozen vision encoder and allocating LoRA capacity accordingly. | 6 | 7 |
+| 2026-12-04 | [DolphinRouting: Cluster-Level Binary Routing for Disaggregated LLM Inference Serving](https://arxiv.org/abs/2610.40292) | Efficient AI; Language Foundation Models | DolphinRouting improves disaggregated LLM serving by learning cluster-level local-versus-remote prefill routing from end-to-end SLO feedback. | 7 | 6 |
 | 2026-12-03 | [LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration](https://arxiv.org/abs/2612.06318) | Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | LiteCa sharply reduces diffusion feature-cache memory by compressing AdaLN parameters while preserving or improving generation quality and speed. | 8 | 9 |
 | 2026-12-03 | [DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator](https://arxiv.org/abs/2612.06298) | Video Generation and Understanding: Video Diffusion; Efficient AI | DDMD-V distills a discrete video diffusion model into a one-step generator that produces coherent 49-frame videos with near-teacher quality and substantially lower inference cost. | 8 | 8 |
 | 2026-12-03 | [Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning](https://arxiv.org/abs/2612.06293) | Video Generation and Understanding: Video Understanding; Efficient AI: Token Pruning and Eviction | Object-centric video reasoning improves when VLMs retain not only object patches but also their surrounding “halo” tokens, enabling HaloTok to halve visual tokens without significant performance loss. | 8 | 8 |

@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # KV Cache and Memory Efficiency
 
-**833 papers total**
+**835 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) | World Models: Latent Action Models, Video World Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | UFMF enables real-time 4D occupancy forecasting by combining an efficient temporal model with radar-guided motion and geometric priors. | 8 | 7 |
+| 2026-12-04 | [AquaProbe: Efficient Adaptation of Frozen Vision Models for Underwater Images](https://arxiv.org/abs/2610.40900) | Efficient AI: KV Cache and Memory Efficiency | AquaProbe improves underwater segmentation by measuring where domain shifts emerge in a frozen vision encoder and allocating LoRA capacity accordingly. | 6 | 7 |
 | 2026-12-03 | [LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration](https://arxiv.org/abs/2612.06318) | Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | LiteCa sharply reduces diffusion feature-cache memory by compressing AdaLN parameters while preserving or improving generation quality and speed. | 8 | 9 |
 | 2026-12-03 | [Not Every Token Deserves Softmax](https://arxiv.org/abs/2612.06276) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Attention Routing Kernels (Ark) adaptively assign each token to either full softmax attention or compressed linear attention, reducing memory while preserving long-context performance. | 9 | 8 |
 | 2026-12-03 | [Privacy-Preserving Classification of German Thoracic CT Reports Under Resource Constraints Using Large Language Models and Fine-Tuned Encoders](https://arxiv.org/abs/2612.05382) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Locally deployable LLMs can classify German thoracic CT reports for privacy-preserving dataset curation, with GPT-OSS 120B performing best and ModernBERT offering a faster CPU-based alternative. | 8 | 6 |

@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Generation and Understanding
 
-**1637 papers total**
+**1641 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [When Action History Overrides Vision: Understanding and Mitigating Late-Layer Copying in Multimodal Game Agents](https://arxiv.org/abs/2612.05412) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Video Generation and Understanding: Video Understanding | Late-layer attention heads can override current vision with stale action history in VLA game agents, but targeted LoRA adapters substantially reduce this behavior and improve control. | 8 | 7 |
+| 2026-12-04 | [PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation](https://arxiv.org/abs/2612.02329) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Diffusion | PhysGenHOI generates more physically consistent hand–object interaction videos by conditioning video synthesis on simulated object responses and fitted hand motions. | 7 | 8 |
+| 2026-12-04 | [Programmatic Multimodal Memory: Learning to Read Long Videos with Code](https://arxiv.org/abs/2611.41408) | Video Generation and Understanding: Video Understanding | PMM enables long-video question answering by letting a trained model programmatically search persistent, timestamped multimodal memory and inspect raw frames on demand. | 8 | 8 |
+| 2026-12-04 | [FairTalking-Bench: A Large-Scale Demographic-Balanced Talking-Head Video Benchmark for Deepfake Detection](https://arxiv.org/abs/2611.38010) | Video Generation and Understanding: Video Understanding | FairTalking-Bench is a demographically balanced benchmark for evaluating deepfake detectors across modern talking-head generators, fairness settings, and generalization challenges. | 6 | 7 |
 | 2026-12-03 | [EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture](https://arxiv.org/abs/2612.06320) | 3D Vision; Video Generation and Understanding: Video Understanding | EvEgoIMU combines an egocentric event camera with sparse body-worn IMUs to improve full-body 3D motion capture during fast motion, occlusions, and difficult lighting. | 5 | 8 |
 | 2026-12-03 | [LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration](https://arxiv.org/abs/2612.06318) | Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | LiteCa sharply reduces diffusion feature-cache memory by compressing AdaLN parameters while preserving or improving generation quality and speed. | 8 | 9 |
 | 2026-12-03 | [DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator](https://arxiv.org/abs/2612.06298) | Video Generation and Understanding: Video Diffusion; Efficient AI | DDMD-V distills a discrete video diffusion model into a one-step generator that produces coherent 49-frame videos with near-teacher quality and substantially lower inference cost. | 8 | 8 |

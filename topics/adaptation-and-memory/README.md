@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Adaptation and Memory
 
-**2087 papers total**
+**2089 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [Epistemically Gated Chrono-Topological Visual Memory for Physical-World Multimodal Reasoning](https://arxiv.org/abs/2612.01396) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Embodied Memory | An epistemically gated visual-memory framework improves MLLM reasoning about occluded, out-of-view, and temporally changing physical environments by combining structured retrieval, conflict verification, and calibration. | 7 | 8 |
+| 2026-12-04 | [Mode Dynamics: A Framework for Neural Network Learning](https://arxiv.org/abs/2610.40143) | Adaptation and Memory | Mode Dynamics links collective patterns in neural-network parameter updates to their evolving effects on model behavior, showing that a few leading modes often explain substantial output change. | 6 | 8 |
 | 2026-12-03 | [Agentic Geometric Perception](https://arxiv.org/abs/2612.06322) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Test-Time Learning | Agentic Geometric Perception lets an AI coding agent dynamically construct per-sample inference programs for 3D vision tasks, substantially improving performance without task-specific training. | 8 | 9 |
 | 2026-12-03 | [Learning to Learn Experiential Knowledge](https://arxiv.org/abs/2612.06319) | Adaptation and Memory: Test-Time Learning, Continual and Online Learning; Language Foundation Models: LLM Memory | NoteTaker learns to update a persistent notebook from downstream task rewards, enabling language models to accumulate reusable experience and substantially improve on later tasks. | 8 | 8 |
 | 2026-12-03 | [LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts](https://arxiv.org/abs/2612.06147) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Continual and Online Learning | LoopEngine recursively improves generalist robot policies by learning from both successful and failed deployment rollouts using only binary task outcomes. | 9 | 8 |

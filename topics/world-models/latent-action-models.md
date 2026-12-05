@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**185 papers total**
+**188 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents](https://arxiv.org/abs/2612.00978) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | Kairos 3.2 scales steerability-focused world-action pretraining to improve reliable, instruction-following robot control across granularities and embodiments. | 9 | 8 |
+| 2026-12-04 | [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) | World Models: Latent Action Models, Video World Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | UFMF enables real-time 4D occupancy forecasting by combining an efficient temporal model with radar-guided motion and geometric priors. | 8 | 7 |
+| 2026-12-04 | [Let LiDAR Decide Where to Look: Geometry-Measured Token Selection for Efficient Sparse Latent World Models](https://arxiv.org/abs/2610.40935) | World Models: Latent Action Models, Video World Models; Efficient AI: Token Pruning and Eviction | GATS uses LiDAR/radar geometry to select only driving-relevant image tokens before visual encoding, reducing computation by up to 18× while improving planning performance over dense processing. | 8 | 8 |
 | 2026-12-03 | [Decodable, Not Transferable: Latent Actions Across Worlds](https://arxiv.org/abs/2612.06101) | World Models: Latent Action Models | Latent action models encode action information that can be decoded in familiar environments, but the representations do not reliably transfer across unseen environments. | 8 | 7 |
 | 2026-12-03 | [One Memory, Three Interfaces: Aligned Latent Codes for Shared World Memory and the Capacity-Interference Limit](https://arxiv.org/abs/2612.05638) | World Models: Latent Action Models; Adaptation and Memory: Embodied Memory | BindGram enables generative, language-query, and action interfaces to share one latent world memory, while revealing unavoidable capacity-driven interference. | 8 | 8 |
 | 2026-12-02 | [Eq-WaLa: Equivariant Augmentation and Regularization for Wavelet Latent Flow Matching](https://arxiv.org/abs/2612.03882) | World Models: Latent Action Models; 3D Vision: 3D Foundation Models | Eq-WaLa improves 3D shape generation under arbitrary orientations by combining wavelet-based rotation augmentation and latent equivariance regularization with flow matching. | 8 | 9 |

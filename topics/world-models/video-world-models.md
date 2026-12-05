@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video World Models
 
-**561 papers total**
+**564 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [CrashTransfer: Evaluating Autonomous Vehicle Safety with Dashcam Crash-Conditioned World Models](https://arxiv.org/abs/2612.03058) | World Models: Video World Models, Interactive World Models | CrashTransfer turns dashcam crash footage into reusable, simulator-ready scenarios for testing autonomous-driving safety policies under realistic failures and near-misses. | 7 | 7 |
+| 2026-12-04 | [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) | World Models: Latent Action Models, Video World Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | UFMF enables real-time 4D occupancy forecasting by combining an efficient temporal model with radar-guided motion and geometric priors. | 8 | 7 |
+| 2026-12-04 | [Let LiDAR Decide Where to Look: Geometry-Measured Token Selection for Efficient Sparse Latent World Models](https://arxiv.org/abs/2610.40935) | World Models: Latent Action Models, Video World Models; Efficient AI: Token Pruning and Eviction | GATS uses LiDAR/radar geometry to select only driving-relevant image tokens before visual encoding, reducing computation by up to 18× while improving planning performance over dense processing. | 8 | 8 |
 | 2026-12-03 | [Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours](https://arxiv.org/abs/2612.06312) | World Models: Video World Models | WDDQ is an efficient recipe for training an expressive Minecraft video-diffusion world model from scratch in under 50 GPU hours. | 9 | 9 |
 | 2026-12-03 | [Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning](https://arxiv.org/abs/2612.06223) | World Models: Video World Models; Video Generation and Understanding: Video Understanding; Efficient AI | This work establishes compute- and data-scaling laws for LeVJEPA video pretraining, finding that larger models are generally favored for compute-efficient learning, especially when fresh data are scarce. | 7 | 7 |
 | 2026-12-03 | [Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models](https://arxiv.org/abs/2612.06153) | Embodied AI: Robot Learning and Manipulation; World Models: Video World Models, Interactive World Models | Self-Imagination Post-Training aligns a world model’s imagined futures with futures its action expert can successfully execute, improving robust task completion in simulation and real-world robotics. | 9 | 8 |

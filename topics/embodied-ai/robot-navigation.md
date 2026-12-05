@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Navigation
 
-**1101 papers total**
+**1102 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [Which Configuration Can Do the Job? Certified Capability Prediction for Modular Robots That Split and Merge](https://arxiv.org/abs/2611.41702) | Embodied AI: Robot Navigation, Robot Learning and Manipulation | Certified capability prediction uses a single 12-second test drive, learned module-state estimates, physics simulation, and calibrated safety margins to safely predict which split or merged robot configurations can perform a job. | 7 | 7 |
 | 2026-12-03 | [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297) | Embodied AI: Robot Navigation, Learning from Human Videos | RoboLINE enables humanoid robots to navigate safely to destinations while timely orienting toward active speakers in dynamic, multi-person environments. | 9 | 8 |
 | 2026-12-03 | [DisasterWorld: A Benchmark for Survivor Search in Immediate Post-Disaster Response](https://arxiv.org/abs/2612.06219) | Embodied AI: Robot Navigation | DisasterWorld is a procedurally generated benchmark for evaluating robot teams searching for survivors in realistic, hazardous post-disaster environments. | 6 | 6 |
 | 2026-12-03 | [A Hybrid Vision Framework for Autonomous Driving in the FIRA Urban Challenge](https://arxiv.org/abs/2612.06035) | Embodied AI: Robot Navigation | A lightweight hybrid vision system enables CPU-only autonomous driving by combining classical perception, YOLOv8n traffic-sign recognition, and hierarchical control on an AGILEX LIMO platform. | 6 | 5 |

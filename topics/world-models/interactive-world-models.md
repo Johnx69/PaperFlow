@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Interactive World Models
 
-**956 papers total**
+**960 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-04 | [CrashTransfer: Evaluating Autonomous Vehicle Safety with Dashcam Crash-Conditioned World Models](https://arxiv.org/abs/2612.03058) | World Models: Video World Models, Interactive World Models | CrashTransfer turns dashcam crash footage into reusable, simulator-ready scenarios for testing autonomous-driving safety policies under realistic failures and near-misses. | 7 | 7 |
+| 2026-12-04 | [Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents](https://arxiv.org/abs/2612.00978) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | Kairos 3.2 scales steerability-focused world-action pretraining to improve reliable, instruction-following robot control across granularities and embodiments. | 9 | 8 |
+| 2026-12-04 | [Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model](https://arxiv.org/abs/2611.41771) | Embodied AI: Robot Learning and Manipulation; World Models: Interactive World Models | Terrain-grounded imagination speeds up perceptive legged-locomotion training by learning only robot dynamics while querying known terrain geometry differentiably for perception, rewards, and terminations. | 8 | 8 |
+| 2026-12-04 | [Apollo World: Building Driveable Worlds at Scale](https://arxiv.org/abs/2611.36445) | World Models: Interactive World Models | Apollo World is an agentic multimodal world model that generates interactive, driveable environments beyond fixed driving logs. | 8 | 8 |
 | 2026-12-03 | [Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients](https://arxiv.org/abs/2612.06199) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Interactive World Models | Toccata uses learned, contact-aware world-model gradients to efficiently train a generalist policy for dexterous hand-object tracking. | 9 | 9 |
 | 2026-12-03 | [WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning](https://arxiv.org/abs/2612.06185) | Embodied AI: Robot Learning and Manipulation; World Models: Interactive World Models | WAX enables cross-embodiment robot learning by grounding shared actions in task-space motion and embodiment-aware visual dynamics. | 9 | 8 |
 | 2026-12-03 | [RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model](https://arxiv.org/abs/2612.06159) | Embodied AI: Robot Learning and Manipulation; World Models: Interactive World Models | RoboMo generates long-horizon whole-body humanoid motions from text or music and refines them through differentiable physics feedback for more stable physical execution. | 7 | 8 |
