@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Vision
 
-**1363 papers total**
+**1366 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [World As a Program: Programmable Spatial Reasoning for Multimodal LLMs](https://arxiv.org/abs/2611.40532) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | WRAP turns ordinary videos into programmable 3D scene states that enable multimodal LLMs to perform more reliable spatial reasoning and scene editing. | 9 | 9 |
+| 2026-12-05 | [Entity3R: An End-to-End Entity-Aware Geometric Foundation Model](https://arxiv.org/abs/2611.35909) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | Entity3R is an end-to-end 3D/4D foundation model that efficiently predicts consistent entity masks and scene geometry without hyperparameter-sensitive clustering. | 8 | 7 |
+| 2026-12-05 | [Queryable Gaussian View Index: Retrieval, Localization, and Agentic View Search](https://arxiv.org/abs/2610.41373) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision | QGVI enables text-, RGB-, and image-instruction-based retrieval and search for calibrated camera views in existing 3D Gaussian scenes. | 7 | 8 |
 | 2026-12-04 | [SceneWright: Benchmarking Coding Agents on Multi-View Procedural 3D Modeling of Outdoor Scenes](https://arxiv.org/abs/2611.40692) | 3D Vision | SceneWright benchmarks coding agents that generate procedural Blender scenes from posed multi-view imagery, revealing substantial gaps in metric 3D structure and opportunities for better agent harnesses. | 6 | 6 |
 | 2026-12-03 | [EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture](https://arxiv.org/abs/2612.06320) | 3D Vision; Video Generation and Understanding: Video Understanding | EvEgoIMU combines an egocentric event camera with sparse body-worn IMUs to improve full-body 3D motion capture during fast motion, occlusions, and difficult lighting. | 5 | 8 |
 | 2026-12-03 | [Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes](https://arxiv.org/abs/2612.06255) | Embodied AI; 3D Vision | CR-GS SLAM improves RGB-D Gaussian Splatting camera tracking in degenerate scenes by downweighting unreliable, correlated information and validating global errors against motion predictions. | 6 | 7 |

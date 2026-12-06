@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Large Language Models
 
-**1746 papers total**
+**1749 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory](https://arxiv.org/abs/2611.40926) | Multimodal Foundation Models: Multimodal Large Language Models | Youtu-VL 2.0 is a native multimodal MoE model that combines modality-aware routing, recurrent/sparse attention, and text-specific memory for scalable long-context vision-language modeling. | 9 | 8 |
+| 2026-12-05 | [StreamWeave: Curating Multi-Timescale Visual Evidence for Streaming Video Understanding](https://arxiv.org/abs/2611.35833) | Multimodal Foundation Models: Multimodal Large Language Models; Video Generation and Understanding: Video Understanding | StreamWeave is a training-free agent that adaptively selects multi-timescale visual evidence for each streaming-video question, improving context coverage under finite visual memory. | 7 | 6 |
+| 2026-12-05 | [ReVEAL: Eliciting Role-Aware Latent Visual Evidence from MLLMs for Reasoning Video Object Segmentation](https://arxiv.org/abs/2610.41257) | Multimodal Foundation Models: Multimodal Large Language Models; Video Generation and Understanding: Video Understanding | ReVEAL uses role-aware visual evidence elicited from an MLLM to guide a frozen SAM2 for reasoning video object segmentation without costly cross-model alignment. | 7 | 7 |
 | 2026-12-04 | [Where Language Lives: Investigating Code-Switching Across Modalities in Small Vision-Language Models](https://arxiv.org/abs/2612.03605) | Multimodal Foundation Models: Multimodal Large Language Models | Small vision-language models often use distinct attention heads for code-switched text and its image representation, with head behavior shaped more by decoder lineage than vision or language ability. | 5 | 6 |
 | 2026-12-04 | [Changing the Script Is Not Recovering the Answer: Donor-Content Controls for Multilingual OCR-VQA](https://arxiv.org/abs/2611.39588) | Multimodal Foundation Models: Multimodal Large Language Models | Hidden-state interventions can change a VLM’s output script, but most apparent OCR-VQA answer recovery comes from donor content rather than recovering the model’s latent answer. | 7 | 6 |
 | 2026-12-03 | [Agentic Policies: A Tutorial](https://arxiv.org/abs/2612.06301) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Multimodal Foundation Models: Multimodal Large Language Models | A tutorial on building robot agentic policies that use off-the-shelf language or vision-language models in a closed-loop harness without robot-specific training. | 8 | 5 |

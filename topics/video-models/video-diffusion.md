@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**530 papers total**
+**531 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [Diffutoon-2: Toon Shading with Video Diffusion Models](https://arxiv.org/abs/2611.30945) | Video Generation and Understanding: Video Diffusion | Diffutoon-2 enables reference-free photorealistic-to-anime video toon shading using frozen video diffusion guided by reconstructed animation cues. | 7 | 6 |
 | 2026-12-04 | [PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation](https://arxiv.org/abs/2612.02329) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Diffusion | PhysGenHOI generates more physically consistent hand–object interaction videos by conditioning video synthesis on simulated object responses and fitted hand motions. | 7 | 8 |
 | 2026-12-03 | [LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration](https://arxiv.org/abs/2612.06318) | Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | LiteCa sharply reduces diffusion feature-cache memory by compressing AdaLN parameters while preserving or improving generation quality and speed. | 8 | 9 |
 | 2026-12-03 | [DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator](https://arxiv.org/abs/2612.06298) | Video Generation and Understanding: Video Diffusion; Efficient AI | DDMD-V distills a discrete video diffusion model into a one-step generator that produces coherent 49-frame videos with near-teacher quality and substantially lower inference cost. | 8 | 8 |

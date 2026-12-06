@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**234 papers total**
+**235 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [Beyond Trial-and-Error: A Geospatial-Guided Active Reasoning Framework for Robust Aerial Vision-and-Language Navigation](https://arxiv.org/abs/2610.41446) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | GeoReasoner improves zero-shot aerial vision-and-language navigation by using geospatial priors, active exploration, and consistency checks instead of reactive trial-and-error search. | 8 | 7 |
 | 2026-12-03 | [World as Interface: Unlocking Frontier Agents for Embodied Navigation through Interactive 3D Worlds](https://arxiv.org/abs/2612.05553) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | 3DWorld-Nav lets pretrained agents inspect and act through a persistent reconstructed 3D world, improving embodied navigation without navigation-specific training. | 8 | 8 |
 | 2026-12-03 | [NavBrain-VLN: A Self-Evolving and Collaborative System for Vision-Language Navigation](https://arxiv.org/abs/2612.05398) | Embodied AI: Vision-Language Navigation | NavBrain-VLN combines self-evolving training with optional VLM-assisted corrections to improve continuous indoor vision-language navigation. | 9 | 7 |
 | 2026-12-03 | [Compass 1: Towards Open-World and Persistent Embodied Navigation from Monocular RGB Videos](https://arxiv.org/abs/2611.12087) | Embodied AI: Vision-Language Navigation, Robot Navigation; Adaptation and Memory: Embodied Memory | Compass 1 enables persistent, long-horizon embodied navigation by combining language, video generation, and nearly two minutes of visual memory for open-world environments. | 9 | 8 |

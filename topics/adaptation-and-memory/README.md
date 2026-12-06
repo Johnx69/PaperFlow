@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Adaptation and Memory
 
-**2089 papers total**
+**2092 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning](https://arxiv.org/abs/2612.03534) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | LongContextVLA enables robots to reason over hundreds to thousands of past images in real time, improving long-horizon task performance. | 9 | 8 |
+| 2026-12-05 | [KnitNet: Learning to Search at Inference Time for Exact RNA Inverse Design](https://arxiv.org/abs/2611.33812) | Adaptation and Memory: Test-Time Learning | KnitNet uses verifier-guided, inference-time search to efficiently find RNA sequences that exactly fold into target structures. | 5 | 7 |
+| 2026-12-05 | [SPARK: Self-Correcting Embodied Memory via Physical Re-Observation](https://arxiv.org/abs/2611.00344) | Adaptation and Memory: Embodied Memory | SPARK improves embodied RAG memory by using semantic criticism, targeted re-observation, and selective merging to correct errors across episodes. | 8 | 7 |
 | 2026-12-04 | [Epistemically Gated Chrono-Topological Visual Memory for Physical-World Multimodal Reasoning](https://arxiv.org/abs/2612.01396) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Embodied Memory | An epistemically gated visual-memory framework improves MLLM reasoning about occluded, out-of-view, and temporally changing physical environments by combining structured retrieval, conflict verification, and calibration. | 7 | 8 |
 | 2026-12-04 | [Mode Dynamics: A Framework for Neural Network Learning](https://arxiv.org/abs/2610.40143) | Adaptation and Memory | Mode Dynamics links collective patterns in neural-network parameter updates to their evolving effects on model behavior, showing that a few leading modes often explain substantial output change. | 6 | 8 |
 | 2026-12-03 | [Agentic Geometric Perception](https://arxiv.org/abs/2612.06322) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Test-Time Learning | Agentic Geometric Perception lets an AI coding agent dynamically construct per-sample inference programs for 3D vision tasks, substantially improving performance without task-specific training. | 8 | 9 |

@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied Memory
 
-**440 papers total**
+**442 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning](https://arxiv.org/abs/2612.03534) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | LongContextVLA enables robots to reason over hundreds to thousands of past images in real time, improving long-horizon task performance. | 9 | 8 |
+| 2026-12-05 | [SPARK: Self-Correcting Embodied Memory via Physical Re-Observation](https://arxiv.org/abs/2611.00344) | Adaptation and Memory: Embodied Memory | SPARK improves embodied RAG memory by using semantic criticism, targeted re-observation, and selective merging to correct errors across episodes. | 8 | 7 |
 | 2026-12-04 | [Epistemically Gated Chrono-Topological Visual Memory for Physical-World Multimodal Reasoning](https://arxiv.org/abs/2612.01396) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Embodied Memory | An epistemically gated visual-memory framework improves MLLM reasoning about occluded, out-of-view, and temporally changing physical environments by combining structured retrieval, conflict verification, and calibration. | 7 | 8 |
 | 2026-12-03 | [S$^2$Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models](https://arxiv.org/abs/2612.06133) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | S$^2$Mem equips vision-language-action robots with decision-relevant visual memory, substantially improving long-horizon manipulation by retaining and using fleeting past cues. | 9 | 8 |
 | 2026-12-03 | [Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots](https://arxiv.org/abs/2612.05701) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Continual and Online Learning, Embodied Memory | LoEI is a six-level framework and evaluation roadmap for measuring how robots acquire, retain, and autonomously improve capabilities during deployment. | 7 | 7 |

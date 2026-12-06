@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Language Foundation Models
 
-**3827 papers total**
+**3831 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [Can Small Language Models Be Fine-Tuned to Reliably Reason about Cardinal Directions?](https://arxiv.org/abs/2611.41807) | Multimodal Foundation Models: Spatial Intelligence; Language Foundation Models: Large Language Models | A 1-billion-parameter language model can achieve reliable cardinal-direction reasoning when fine-tuned on a carefully curated dataset targeting the necessary syntactic patterns. | 8 | 8 |
+| 2026-12-05 | [HyperRepair: Recovering Forgotten General Capabilities of Fine-Tuned Language Models](https://arxiv.org/abs/2610.41147) | Language Foundation Models: Large Language Models | HyperRepair restores general capabilities weakened by fine-tuning while preserving domain specialization using an inference-only, hypernetwork-generated repair module. | 5 | 7 |
+| 2026-12-05 | [Latent Path Exploration via Potential-Guided Subtrajectory Balance](https://arxiv.org/abs/2610.40283) | Language Foundation Models: Large Language Models | SubLAT guides stochastic latent reasoning toward useful solution paths by combining relative answer potentials with Subtrajectory Balance. | 5 | 7 |
+| 2026-12-05 | [Two Birds with One Stone: Skill-Augmented Generation via Unified Retrieval and Utilization](https://arxiv.org/abs/2610.38204) | Language Foundation Models: Large Language Models | Skill-Uni jointly trains an LLM to retrieve and use external skills, improving skill-augmented task solving across five benchmarks. | 5 | 6 |
 | 2026-12-04 | [Enhancing sLLM Translation for the Construction Domain via Fine-tuning and Retrieval-Augmented Generation](https://arxiv.org/abs/2611.40458) | Language Foundation Models: LLM Memory | A small language model paired with retrieval-augmented generation improves Korean–English translation of construction terminology, especially for safety-critical terms, without updating model parameters. | 6 | 5 |
 | 2026-12-04 | [MoTA: Moment-Tilted Attention for Looped Transformers](https://arxiv.org/abs/2611.39477) | Language Foundation Models: Large Language Models | MoTA improves looped Transformers by explicitly targeting the next attention retrieval through moment matching, yielding consistent pretraining and reasoning gains. | 6 | 6 |
 | 2026-12-04 | [DolphinRouting: Cluster-Level Binary Routing for Disaggregated LLM Inference Serving](https://arxiv.org/abs/2610.40292) | Efficient AI; Language Foundation Models | DolphinRouting improves disaggregated LLM serving by learning cluster-level local-versus-remote prefill routing from end-to-end SLO feedback. | 7 | 6 |

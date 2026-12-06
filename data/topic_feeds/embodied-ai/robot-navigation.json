@@ -1,6 +1,249 @@
 {
   "days": [
     {
+      "date": "2026-12-05",
+      "paper_count": 1,
+      "papers": [
+        {
+          "abstract": "End-to-end autonomous driving increasingly relies on Transformer architectures, yet their growing parameter count and inference cost remain major obstacles to real-time deployment. We investigate whether looped Transformers, which reuse a small set of blocks across computation steps, can reduce model size and inference cost without sacrificing driving performance. Taking a strong Transformer-based driving architecture as our testbed, we systematically introduce looping into its perception, trajectory generation, and trajectory scoring modules. We find that looping is effective for perception and trajectory generation, reducing model size and computation while retaining competitive driving performance. Surprisingly, the same strategy does not help the trajectory scorer and slightly lowers driving performance. This asymmetry may reflect the nature of the underlying computation: perception and trajectory generation iteratively refine representations, whereas scoring involves several different judgments that a single shared block may not serve equally well. We further find that directly adapting a pretrained vision backbone to a looped architecture yields worse driving performance than distilling it first. We therefore adopt a two-stage training strategy: first distilling pretrained DINOv2 features into the looped encoder, then adapting it to driving with lightweight LoRA parameters while keeping the distilled backbone frozen. Together, these findings lead to LoopDrive, a compact end-to-end driving architecture with selectively looped Transformers that achieves a better model-size-compute-performance trade-off. Beyond model compression, our study reveals that the benefit of looping depends on each module's computational role, providing a practical principle for designing compact autonomous driving models.",
+          "arxiv_id": "2612.06316",
+          "arxiv_url": "https://arxiv.org/abs/2612.06316",
+          "authors": [
+            "Haodi Weng",
+            "Bohan Li",
+            "Tong Zhao",
+            "Dongcheng Luo",
+            "Zhenxin Diao",
+            "Xiwu Chen",
+            "Feiyang Tan",
+            "Hangning Zhou",
+            "Hao Zhao"
+          ],
+          "bullets": [
+            "Targets the size and inference-cost challenges of Transformer-based autonomous driving.",
+            "Applies looping to perception and trajectory generation, where it reduces computation and model size without sacrificing competitive driving performance.",
+            "Finds looping is ineffective for trajectory scoring and slightly harms performance, likely because scoring requires diverse judgments.",
+            "Uses two-stage training: distillation of pretrained DINOv2 features into the looped encoder, followed by LoRA-based driving adaptation with the backbone frozen.",
+            "Shows that selective looping improves the model-size–compute–performance trade-off and offers a design principle for compact driving systems."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Overview of LoopDrive. LoopDrive loops DrivoR’s perception encoder and trajectory decoder. Left: the full pipeline. In the top row, patch tokens from each camera image and the corresponding camera registers pass through five blocks distilled from a pretrained ViT. All five blocks are adapted with LoRA, with their distilled weights kept frozen. The first and last blocks are applied once, while the middle three are applied repeatedly. The registers are then projected into the scene tokens S. In the bottom row, the ego status is added to the trajectory queries to form z0. One decoder block, applied Ktraj times, refines them with S as keys and values and decodes them into candidate trajectories. The scorer scores the detached candidates, and the highest-scoring one is executed. Right: one loop step inside a looped block. The top row shows encoder Blocks 2–4, and the bottom row shows the decoder block. The loop steps split [0, 1] into consecutive intervals. At step k, every sub-layer output and the block output are scaled channel-wise by α, computed from its interval (tk, tk+1).",
+              "figure_id": "figure-2-14",
+              "figure_number": "2",
+              "height": 413,
+              "image_path": "figures/2612.06316/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1020
+            },
+            {
+              "caption": "Figure 4. Loop count versus accuracy. Left: navval PDMS as the number of encoder loops (top, decoder fixed at 8) or decoder loops (bottom, encoder fixed at 10) is varied at test time; the red dot marks the default. Right: the front-camera feature map of the looped encoder (PCA of the patch tokens, with the R2 to the DINOv2 features) and the trajectory (red) against the human trajectory (blue dashed) for three scenes, with the scene PDMS in the corner. “1 loop per block” means 5 total encoder loops.",
+              "figure_id": "figure-4-13",
+              "figure_number": "4",
+              "height": 458,
+              "image_path": "figures/2612.06316/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1025
+            },
+            {
+              "caption": "Figure 3. Choosing and distilling the looped encoder. Left: looped structures, each distilled from DINOv2 ViT-S for one ImageNet epoch with the same recipe. Bars on the left show the ViT layers covered by each block; a block covering n layers is looped n times, and grey blocks are applied once. ImageNet linear probe: top-1 accuracy of a linear classifier trained on 100 images per class (dashed line: teacher under the same protocol). Right: our structure after full distillation, at different encoder loop counts (GFLOPs per sample of the encoder alone, without driving LoRA, below each count), probed frozen at the camera resolution with a linear classifier trained on the full ImageNet training set and a linear segmentation head on ADE20k; the star and dashed line mark the teacher (12 layers, 340 GFLOPs). R2: token-wise R2 of the final patch tokens with respect to the teacher on navval scenes.",
+              "figure_id": "figure-3-2",
+              "figure_number": "3",
+              "height": 275,
+              "image_path": "figures/2612.06316/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1016
+            },
+            {
+              "caption": "Figure 5. Patch features after driving training. Top: PCA of the final front-camera patch tokens, with patch R2 to the DINOv2 teacher. Middle and bottom: vehicle and drivable-area probe maps (ground truth on the left, AUC below).",
+              "figure_id": "figure-5-15",
+              "figure_number": "5",
+              "height": 1162,
+              "image_path": "figures/2612.06316/figure-004.webp",
+              "kind": "figure",
+              "page": 19,
+              "width": 1012
+            },
+            {
+              "caption": "Figure 6. Hard navval scenes. Candidates are colored by PDMS; the bold line is the scorer’s selection. Every candidate of the untied decoder scores 0, while LoopDrive keeps a few candidates that stay on the road.",
+              "figure_id": "figure-6-19",
+              "figure_number": "6",
+              "height": 679,
+              "image_path": "figures/2612.06316/figure-005.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 492
+            },
+            {
+              "caption": "Figure 7. Per-epoch navhard-two-stage evaluation with 134k SimScale samples. (a) EPDMS; the star marks the best epoch. (b) Stage-1 score and Stage-2 score with and without the official weights. (c) Relative parameter change and share of Stage-2 weight moved between consecutive epochs; dotted: learning rate.",
+              "figure_id": "figure-7-12",
+              "figure_number": "7",
+              "height": 566,
+              "image_path": "figures/2612.06316/figure-006.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 482
+            },
+            {
+              "caption": "Table 3. NAVSIM-v2 navhard-two-stage, scored with EPDMS after the official metric fix; larger is better. No/Yes indicates training without/with extra data. For overall EPDMS, bold and underlined values denote the best and second-best results within each data group, respectively. Params and GFLOPs are from the cited papers or DrivoR [60], or measured by us with the official code and input resolution; † marks GFLOPs measured by us. Further methods are in Sec. H.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 303,
+              "image_path": "figures/2612.06316/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1036
+            },
+            {
+              "caption": "Table 11. NAVSIM-v2 navhard-two-stage, scored with EPDMS after the official metric fix; extending Tab. 3. Rows of methods whose own papers predate the fix (GTRS, ZTRS, SimScale) use the re-evaluated values reported by DrivoR [60]. Gray entries are shown for reference; LoopDrive is highlighted. Params and GFLOPs are from the cited papers or DrivoR [60], or measured by us with the official code and input resolution; † marks GFLOPs measured by us; one multiply-add counts as one FLOP and attention matrices are excluded; – denotes not reported. ‡The amount of SimScale data used is not specified in [151] or its released code.",
+              "figure_id": "table-11-6",
+              "figure_number": "11",
+              "height": 682,
+              "image_path": "figures/2612.06316/table-008.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 1040
+            },
+            {
+              "caption": "Table 4. Model efficiency and quality. Parameter count, forwardpass compute, latency, and peak inference memory, measured in fp32 with batch size one on a single PPU. †: GFLOPs measured by us. PDMS is evaluated on NAVSIM-v1 with trainval training.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 177,
+              "image_path": "figures/2612.06316/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table 10. NAVSIM-v1 on navtest, extending Tab. 1(a). C: camera; L: LiDAR. Gray entries are shown for reference; LoopDrive is highlighted. Params and GFLOPs are from the cited papers or DrivoR [60], or measured by us with the official code and input resolution; † marks GFLOPs measured by us; one multiply-add counts as one FLOP and attention matrices are excluded; – denotes not reported. ‡The amount of SimScale data used is not specified in [151] or its released code.",
+              "figure_id": "table-10-3",
+              "figure_number": "10",
+              "height": 692,
+              "image_path": "figures/2612.06316/table-010.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 1036
+            },
+            {
+              "caption": "Table 2. Closed-loop evaluation on HUGSIM [156]. Zeroshot generalization of LoopDrive trained on NAVSIM-v1 trainval. Scores are per-difficulty and average route completion (RC) and HD-Score. Bold and underlined values denote the highest and second-highest scores in each column, respectively.",
+              "figure_id": "table-2-1",
+              "figure_number": "2",
+              "height": 158,
+              "image_path": "figures/2612.06316/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 12. Candidate pools before the scorer on navval (64 candidates per scene). Both models use the looped encoder and differ only in the trajectory decoder.",
+              "figure_id": "table-12-7",
+              "figure_number": "12",
+              "height": 219,
+              "image_path": "figures/2612.06316/table-012.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 496
+            },
+            {
+              "caption": "Table 14. Longer training on navval (PDMS). Each model is evaluated after 10 and 20 epochs of training. LoopDrive is highlighted; other rows are the variants of Tab. 5.",
+              "figure_id": "table-14-11",
+              "figure_number": "14",
+              "height": 225,
+              "image_path": "figures/2612.06316/table-013.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 408
+            },
+            {
+              "caption": "Table 6. Sub-score weights for PDMS and EPDMS.",
+              "figure_id": "table-6-17",
+              "figure_number": "6",
+              "height": 333,
+              "image_path": "figures/2612.06316/table-014.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 466
+            },
+            {
+              "caption": "Table 8. Linear probes after driving training. We report vehicle average precision (AP), drivable-area AUC, and trajectory average displacement error (ADE, in meters). The first row uses only ego velocity and driving command.",
+              "figure_id": "table-8-8",
+              "figure_number": "8",
+              "height": 197,
+              "image_path": "figures/2612.06316/table-015.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 442
+            },
+            {
+              "caption": "Table 9. Scorer predictions on a shared candidate pool. Looped: one block applied 8 times; untied: 4 independent blocks. Both rate the same 64 LoopDrive candidates per scene. Zero: scenes whose selected trajectory scores zero. NC–TTC: withinscene AUROC; EP: within-scene Spearman correlation (both ×100). Comfort is omitted: 99.9% of candidates are comfortable.",
+              "figure_id": "table-9-18",
+              "figure_number": "9",
+              "height": 174,
+              "image_path": "figures/2612.06316/table-016.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 496
+            },
+            {
+              "caption": "Table 15. Paired comparison on navhard-two-stage with 134k SimScale samples. Stage 2 is the weighted Stage-2 score. The EPDMS difference is split into three terms that sum to the total.",
+              "figure_id": "table-15-10",
+              "figure_number": "15",
+              "height": 229,
+              "image_path": "figures/2612.06316/table-017.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 416
+            },
+            {
+              "caption": "Table 7. Inference weights for trajectory selection. LoopDrive and DrivoR use the same weights.",
+              "figure_id": "table-7-16",
+              "figure_number": "7",
+              "height": 94,
+              "image_path": "figures/2612.06316/table-018.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 481
+            },
+            {
+              "caption": "Table 13. Four versions of LoopDrive from one training run. All versions have 21M parameters and use 8 decoder loops; they differ in the number of encoder block applications Kenc. NAVSIM-v1: PDMS on navtest; NAVSIM-v2: EPDMS on navhard-two-stage.",
+              "figure_id": "table-13-9",
+              "figure_number": "13",
+              "height": 163,
+              "image_path": "figures/2612.06316/table-019.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 744
+            }
+          ],
+          "first_seen_at": "2026-12-05T21:00:00-05:00",
+          "hero_figure": "figures/2612.06316/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.06316",
+          "relevance": 8,
+          "selection_reason": "End-to-end autonomous driving with looped transformers; fits robot navigation and learned planning.",
+          "summary_status": "generated",
+          "title": "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers",
+          "tldr": "LoopDrive selectively reuses Transformer blocks to shrink end-to-end driving models while preserving competitive performance, with gains depending on the module.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "robot-navigation"
+              ],
+              "topic_id": "embodied-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "paper_count": 1,
       "papers": [
@@ -70474,171 +70717,10 @@
             "cs.RO",
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2: FPD design. A primitive-start token triggers a prediction block layout determined by the primitive type and the preceding tool calling. By adapting the prediction block to each primitive’s structure, VFlash supports different spatial formats and lengths without requiring token-level agreement with the VLM.",
-              "figure_id": "figure-2-13",
-              "figure_number": "2",
-              "height": 315,
-              "image_path": "figures/2611.08449/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 981
-            },
-            {
-              "caption": "Figure 4: VFlash latency across different downstream tasks on Jetson Thor, DGX Spark and H100.",
-              "figure_id": "figure-4-7",
-              "figure_number": "4",
-              "height": 243,
-              "image_path": "figures/2611.08449/figure-002.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 974
-            },
-            {
-              "caption": "Figure 3: LIBERO family. Average success (%) of the same PIv3 head conditioned on a frozen Qwen3-VL-4B (Baseline), on our VLM’s states up to the generated subtask (w/o Visual Primitives), and on the full visual plan (VFlash).",
-              "figure_id": "figure-3-11",
-              "figure_number": "3",
-              "height": 301,
-              "image_path": "figures/2611.08449/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 639
-            },
-            {
-              "caption": "Figure 5:Waymo planning latency on H100 (ms, batch size one). AR, DFlash, and VFlash share the VLM, primitive, and action head and differ only in the decoder. Qwen-Drive-1.0 is measured on the same hardware; the Fast-dDrive value is from its paper and its AR baseline is not the AR bar shown here.",
-              "figure_id": "figure-5-15",
-              "figure_number": "5",
-              "height": 299,
-              "image_path": "figures/2611.08449/figure-004.webp",
-              "kind": "figure",
-              "page": 24,
-              "width": 389
-            },
-            {
-              "caption": "Table 8: Autonomous driving results on NAVSIM (left) and the Waymo test split (right). RL indicates reinforcement learning; ↑ / ↓ denote higher / lower is better.",
-              "figure_id": "table-8-16",
-              "figure_number": "8",
-              "height": 290,
-              "image_path": "figures/2611.08449/table-005.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 983
-            },
-            {
-              "caption": "Table 4: Open-loop 3D robot trajectory prediction. ADE and FDE in meters (↓); SR@5 and SR@10 are the fraction of waypoints within 5 cm and 10 cm (↑). The three variants differ in what the model generate (3D only, 2D+3D) and whether wrist-camera views were added in training. All groups are evaluated with the same single-view inputs. Bold marks the best value per column.",
-              "figure_id": "table-4-1",
-              "figure_number": "4",
-              "height": 220,
-              "image_path": "figures/2611.08449/table-006.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 983
-            },
-            {
-              "caption": "Table 5: 3D point motion forecasting on PointMotionBench. VFlash uses MolmoMotion-AR (Zhang et al., 2026a) as its target. VFlash achieves approximately 25× faster single-rollout generation than AR (Appendix F.3). ADE/FDE are in meters (↓); Frames and Text indicate observation history and language input. Bold and underline mark the best and second-best values.",
-              "figure_id": "table-5-6",
-              "figure_number": "5",
-              "height": 275,
-              "image_path": "figures/2611.08449/table-007.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 983
-            },
-            {
-              "caption": "Table 2: Open-loop 2D trajectory prediction. DFD, HD, and RMSE in normalized image coordinates (↓). Reference rows are taken from prior work; Baseline (AR) and VFlash share the same 4B target and differ only in the decoder. Bold and underline mark the best and second-best values.",
-              "figure_id": "table-2-3",
-              "figure_number": "2",
-              "height": 325,
-              "image_path": "figures/2611.08449/table-008.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 533
-            },
-            {
-              "caption": "Table 6: MolmoSpaces manipulation results. Baseline and VFlash share the sameWAM; Baseline keeps its original text encoder, VFlash replaces it with our VLM and conditions on the generated plan. Bold marks the best value per column.",
-              "figure_id": "table-6-10",
-              "figure_number": "6",
-              "height": 284,
-              "image_path": "figures/2611.08449/table-009.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 537
-            },
-            {
-              "caption": "Table 3: Category-conditioned box generation. F1 (%, ↑) and boxes per second (BPS, ↑). Direct accepts every schema-valid box without verification; AR fallback regenerates boxes rejected by the spatial-confidence guard with constrained AR (Appendix F.4). BPS is measured separately on each dataset.",
-              "figure_id": "table-3-2",
-              "figure_number": "3",
-              "height": 254,
-              "image_path": "figures/2611.08449/table-010.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 425
-            },
-            {
-              "caption": "Table 7: All variants use the sameWAMwith different decoders, primitive types, or conditioning features. Baseline uses WAM’s original text encoder. Q, S, T, and I denote the VLM hidden features for the question, subtask, trajectory, and image tokens. Image context baseline uses VFlash to decode subtask.",
-              "figure_id": "table-7-9",
-              "figure_number": "7",
-              "height": 200,
-              "image_path": "figures/2611.08449/table-011.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 421
-            },
-            {
-              "caption": "Table 1: Primitive layouts. Each block begins with the start token 𝑎0. 𝑃 denotes the number of points; (𝑢, 𝑣) and (𝑥, 𝑦, 𝑧) denote image-plane and metric coordinates in special tokens.",
-              "figure_id": "table-1-12",
-              "figure_number": "1",
-              "height": 132,
-              "image_path": "figures/2611.08449/table-012.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 454
-            },
-            {
-              "caption": "Table 9: Primitive specifications for our base VLM. 𝑃 is the number of waypoints per arm or vehicle. Block length includes the start token and all delimiters. Dual-arm blocks repeat the single-arm layout for the left and then the right arm, with left/right replacing single in the start tokens.",
-              "figure_id": "table-9-8",
-              "figure_number": "9",
-              "height": 230,
-              "image_path": "figures/2611.08449/table-013.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 629
-            },
-            {
-              "caption": "Table 11: Per-step latency by stage (ms). Batch size one, FP16 VLM engines. Action is WAN encoder plus DiT for MolmoSpaces and the ReCogDrive DiT (ten DDIM steps) or the Qwen-Drive planner for driving. Within each task and device, vision, prefill, and action means are shared across AR, DFlash, and VFlash and shown once; decoding is profiled separately and for VFlash includes the target prefill over the accepted primitive. Total is the sum of stage means. Qwen-Drive-1.0 is measured end to end on its own stack (Appendix E.1); Fast-dDrive is reported by its paper without a stage split.",
-              "figure_id": "table-11-4",
-              "figure_number": "11",
-              "height": 845,
-              "image_path": "figures/2611.08449/table-014.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 637
-            },
-            {
-              "caption": "Table 12: Decoding statistics on MolmoSpaces (Thor). Tokens committed per target pass, passes per request, and per-pass cost of the drafter and target. The output is 88.75 tokens on average: about 36 of text and tool call, then the 54-token primitive. VFlash’s text stage uses the same verified blocks as DFlash; the fused tool-call JSON is excluded from its committed count. DFlash’s decoding time in Table 11 additionally includes a final padding forward that completes the feature sequence (58.5ms on Thor, 54.5 on Spark, 11.2 on H100); for VFlash this work is folded into the target prefill over the primitive.",
-              "figure_id": "table-12-5",
-              "figure_number": "12",
-              "height": 269,
-              "image_path": "figures/2611.08449/table-015.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 983
-            },
-            {
-              "caption": "Table 10: Task adaptation budgets. AR columns describe full target fine-tuning; draft columns describe drafter training on the frozen target. Batch is the number of examples per draft update.",
-              "figure_id": "table-10-14",
-              "figure_number": "10",
-              "height": 207,
-              "image_path": "figures/2611.08449/table-016.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 779
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.08449/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.08449",
           "relevance": 8,
@@ -70679,81 +70761,10 @@
             "cs.CV",
             "cs.AR"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 1. PACE-NAS overview. Training cost is in estimated H200 GPU-hours, relative to one full training run of EdgeFlowNet (1×); S and L mark the two retrained subnets.",
-              "figure_id": "figure-1-7",
-              "figure_number": "1",
-              "height": 227,
-              "image_path": "figures/2611.08147/figure-001.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 520
-            },
-            {
-              "caption": "Fig. 2. MCUFlowNet backbone and configuration space. ×1, ×2, or ×3 gives the number of residual blocks, and 3 × 3-dil combines a stride-2 3 × 3 convolution with a dilation-2 3× 3 convolution. Insets (a) and (b) detail ECA and the global broadcast gate.",
-              "figure_id": "figure-2-6",
-              "figure_number": "2",
-              "height": 329,
-              "image_path": "figures/2611.08147/figure-002.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 1064
-            },
-            {
-              "caption": "Fig. 3. Per-stage Vela profiles of the seed-42 INT8 baseline and restructured models (Table I) at 160 × 208: peak SRAM (top) and estimated cycles including memory access (bottom). Restructuring lowers the peak by 18% and moves it from the output head to final flow upsampling, leaving spare SRAM in the early stages. Stage names follow Fig. 2.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 332,
-              "image_path": "figures/2611.08147/figure-003.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 450
-            },
-            {
-              "caption": "TABLE III INT8 MODELS ON GROVE VISION AI V2 AT 160× 208. SRAM: VELA-ESTIMATED PEAK. SR AND COLL.: SUCCESS RATE AND COLLISIONS PER TRIAL OVER THE SAME 194 SIMULATED TRIALS FOR EVERY MODEL, AT 2 m/s.",
-              "figure_id": "table-III-3",
-              "figure_number": "III",
-              "height": 152,
-              "image_path": "figures/2611.08147/table-004.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 529
-            },
-            {
-              "caption": "TABLE IV INT8 SEGMENTATION ON GROVE VISION AI V2 AT 160× 320 (500 CITYSCAPES VALIDATION IMAGES; MEAN OVER THREE SEEDS, ± SD FOR MIOU); ALL MODELS PEAK AT 1350 KiB.",
-              "figure_id": "table-IV-4",
-              "figure_number": "IV",
-              "height": 136,
-              "image_path": "figures/2611.08147/table-005.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 362
-            },
-            {
-              "caption": "TABLE I DECODER ABLATION ON EDGEFLOWNET TRAINED ON FC2 AND FT3D AT 352× 480: FP32 SINTEL FINAL EPE (MEAN ± SD, THREE SEEDS) AND VELA ESTIMATES AT 172× 224.",
-              "figure_id": "table-I-1",
-              "figure_number": "I",
-              "height": 137,
-              "image_path": "figures/2611.08147/table-006.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 464
-            },
-            {
-              "caption": "TABLE II FP32 OPTICAL FLOW MODELS ON THE FINAL PASS OF THE MPI-SINTEL TRAINING SET AT 416× 1024. ITERATION COUNTS ARE IN PARENTHESES.",
-              "figure_id": "table-II-5",
-              "figure_number": "II",
-              "height": 109,
-              "image_path": "figures/2611.08147/table-007.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 529
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.08147/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2611.08147",
           "relevance": 6,
@@ -70792,61 +70803,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 3. One occupancy opening climbs the hierarchy of Fig. 2, whose leaves have side b = 5 and whose super-tiles aggregate g = 2 children. (a) On child T2, a newly free cell decreases occupancy adjacency at its neighbors, and RepairClosure shortens paths to the perimeter so that those decreases leave as ∆ST2 on BT2 . (b) Super-tile U1 receives that summary through φT2→U1 together with a newly passable seam, after which RepairClosure writes ∆SU1 on BU1 . (c) Super-tile U5 applies the same interface step to its 10×10 children U1, . . . , U4, where φU1→U5 plants ∆SU1 and RepairClosure writes ∆SU5 on BU5 .",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 227,
-              "image_path": "figures/2611.08139/figure-001.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 1052
-            },
-            {
-              "caption": "Fig. 2. Fixed-boundary spatial hierarchy. (a) Base tile T (b = 5) stores intra-tile closure CT on all cells and exposes summary ST on perimeter BT . (b) Super-tile U (g = 2) aggregates child boundaries into VU : interior cells are condensed into summaries STi , dark blue perimeter cells form exposed parent ports BU , and light blue cells are interior seams where gold arrows mark passable cross-child edges.",
-              "figure_id": "figure-2-5",
-              "figure_number": "2",
-              "height": 208,
-              "image_path": "figures/2611.08139/figure-002.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 505
-            },
-            {
-              "caption": "Fig. 1. We tested H-TRIP in simulation, where lidar-equipped robot teams of different sizes explored occupancy grids of different side lengths. The panels show three representative frames from these runs. The yellow lattice is the leaf-tile partition, cyan markers are active frontiers, and colored polylines are assigned open tours.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 166,
-              "image_path": "figures/2611.08139/figure-003.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 512
-            },
-            {
-              "caption": "Table I. Evaluation maps from the MovingAI open-source set [22]",
-              "figure_id": "table-I-3",
-              "figure_number": "I",
-              "height": 193,
-              "image_path": "figures/2611.08139/table-004.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 514
-            },
-            {
-              "caption": "Table II. Median query time for 25 viewpoints on a fully revealed map. Index is the size of the H-TRIP index. Break-even is the number of batches that recover the full-build cost against k×BFS.",
-              "figure_id": "table-II-4",
-              "figure_number": "II",
-              "height": 142,
-              "image_path": "figures/2611.08139/table-005.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 454
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.08139/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.08139",
           "relevance": 7,
@@ -70883,301 +70843,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 16: Rain scene overview (nuScenes scene-0441). Left: front camera image showing wet road, reflections, and rain droplets. Right: LiDAR BEV coloured by height; the intersection geometry and parked vehicles are clearly visible despite rain-induced noise in the point cloud.",
-              "figure_id": "figure-16-1",
-              "figure_number": "16",
-              "height": 386,
-              "image_path": "figures/2611.08128/figure-001.webp",
-              "kind": "figure",
-              "page": 25,
-              "width": 826
-            },
-            {
-              "caption": "Figure 1: Overview of FreeOcc. Previous sweeps are encoded into BEV, fused by a continuoustime temporal aggregator, propagated to future ego frames by SE(2) warping, and decoded by the Discriminative Occupancy Decoder plus the Physics-Aware Continuous Flow Matching. The final prediction blends both paths using decoder uncertainty.",
-              "figure_id": "figure-1-8",
-              "figure_number": "1",
-              "height": 211,
-              "image_path": "figures/2611.08128/figure-002.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 829
-            },
-            {
-              "caption": "Figure 3: 4D occupancy forecasting on nuScenes(sample 1720) in BEV and 3D views across six horizons. FreeOcc-E is compared against OccWorld and ViDAR; more qualitative examples are given in Section D.",
-              "figure_id": "figure-3-27",
-              "figure_number": "3",
-              "height": 573,
-              "image_path": "figures/2611.08128/figure-003.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 826
-            },
-            {
-              "caption": "Figure 2: Ego-aware future propagator. At each horizon, the warped BEV—obtained via SE(2) ego-motion alignment—is explicitly added to the residual scene dynamics predicted by a ConvGRU and a residual projector.",
-              "figure_id": "figure-2-17",
-              "figure_number": "2",
-              "height": 318,
-              "image_path": "figures/2611.08128/figure-004.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 748
-            },
-            {
-              "caption": "Figure 10: Zero-shot SemanticKITTI predictions (sample 2070). BEV and 3D occupancy predictions from a nuScenes-trained model evaluated on SemanticKITTI, comparing FreeOcc-E against OccWorld and ViDAR. Despite domain differences (64-beam LiDAR, different driving context, no fine-tuning), FreeOcc-E preserves road-level structure and major obstacles. The denser 64-beam input provides richer geometric detail than nuScenes’s 32-beam data, and FreeOcc adapts without retraining, an advantage of operating on raw 3D geometry rather than appearance-dependent features.",
-              "figure_id": "figure-10-4",
-              "figure_number": "10",
-              "height": 598,
-              "image_path": "figures/2611.08128/figure-005.webp",
-              "kind": "figure",
-              "page": 21,
-              "width": 826
-            },
-            {
-              "caption": "Figure 6: Long-horizon comparison at τ=6 (3.0 s, nuScenes sample 3380). Ground Truth, OccWorld, FreeOcc-D, and FreeOcc-E are shown in paired BEV and 3D views. At 3.0 s, OccWorld exhibits boundary blur and noise around moving objects. FreeOcc-D slightly over-predicts occupancy, whereas FreeOcc-E preserves sharper boundaries and cleaner free space.",
-              "figure_id": "figure-6-20",
-              "figure_number": "6",
-              "height": 500,
-              "image_path": "figures/2611.08128/figure-006.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 826
-            },
-            {
-              "caption": "Figure 5: Temporal evolution of GT vs. FreeOcc-E (nuScenes sample 1730). Top row: groundtruth occupancy at τ=2 (1.0 s), τ=4 (2.0 s), and τ=6 (3.0 s), each shown as BEV (left) and 3D voxel rendering (right). Bottom row: corresponding FreeOcc-E predictions. Agreement is strongest at short horizons. By τ=6, the main discrepancies appear in the far field and around dynamic actors, while large static structures remain well preserved.",
-              "figure_id": "figure-5-19",
-              "figure_number": "5",
-              "height": 260,
-              "image_path": "figures/2611.08128/figure-007.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 826
-            },
-            {
-              "caption": "Figure 11: Additional zero-shot SemanticKITTI scene (sample 1080) and noise suppression analysis. Top: 3D occupancy predictions at the maximum forecasting horizon (τ = 6, 3.0s), comparing our model variants (FreeOcc-D, -G, -E) against Ground Truth. Bottom: BEV temporal evolution at τ = 3 and τ = 6. Road geometry, vegetation boundaries, and building walls are consistently captured, reinforcing the cross-domain robustness reported in Table 4.",
-              "figure_id": "figure-11-6",
-              "figure_number": "11",
-              "height": 763,
-              "image_path": "figures/2611.08128/figure-008.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 826
-            },
-            {
-              "caption": "Figure 7: 3D voxel-level uncertainty across prediction horizons (scene-0274, τ=1 to τ=6). Each panel renders occupied voxels coloured by the decoder’s predicted aleatoric uncertainty ŝv; cool tones indicate low uncertainty and warm tones indicate high. At short horizons, uncertainty is concentrated near dynamic actors and occupancy boundaries. As the horizon increases, uncertainty expands into the far field and intensifies around moving objects. By τ=6 (3.0 s), most remaining structures are assigned substantially higher uncertainty. This behaviour is consistent with the ensemble design in Section 3.7, which assigns more weight to the ODE path where decoder confidence weakens.",
-              "figure_id": "figure-7-9",
-              "figure_number": "7",
-              "height": 572,
-              "image_path": "figures/2611.08128/figure-009.webp",
-              "kind": "figure",
-              "page": 18,
-              "width": 829
-            },
-            {
-              "caption": "Figure 4: BEV visualization of 4D occupancy forecasting (additional scene, sample 0970). Columns span τ=1 to τ=6, comparing FreeOcc against OccWorld and ViDAR on a dense urban scene with multiple interacting vehicles. FreeOcc-E preserves scene layout and object extent more faithfully over the full 3.0 s horizon, whereas OccWorld and ViDAR drift more noticeably after τ=3.",
-              "figure_id": "figure-4-29",
-              "figure_number": "4",
-              "height": 836,
-              "image_path": "figures/2611.08128/figure-010.webp",
-              "kind": "figure",
-              "page": 16,
-              "width": 826
-            },
-            {
-              "caption": "Figure 8: Noise suppression analysis (nuScenes sample 1290). Paired BEV and 3D views highlighting hallucinated occupancy at long prediction horizons between FreeOcc-D and FreeOcc-E. FreeOcc-E clears vacated space more effectively while preserving plausible future object positions.",
-              "figure_id": "figure-8-18",
-              "figure_number": "8",
-              "height": 1198,
-              "image_path": "figures/2611.08128/figure-011.webp",
-              "kind": "figure",
-              "page": 19,
-              "width": 582
-            },
-            {
-              "caption": "Figure 12: Robustness on nuScenes (τ = 4, 2.0s, sample 2500). Occupancy predictions under ideal and imperfect sensor conditions. FreeOcc-E retains its predictions under severe temporal perturbations, while OccWorld and ViDAR break into fragments and hallucinated clusters when temporal input is degraded.",
-              "figure_id": "figure-12-10",
-              "figure_number": "12",
-              "height": 564,
-              "image_path": "figures/2611.08128/figure-012.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 826
-            },
-            {
-              "caption": "Figure 13: Cross-domain robustness on SemanticKITTI (τ = 4, 2.0s, sample 2090). Zero-shot predictions under ideal (top two rows) and imperfect (bottom two rows) sensor conditions. The cross-domain robustness gap compounds both the sensor-domain shift (nuScenes→SemanticKITTI) and the temporal perturbation, yet FreeOcc-E retains recognisable road and object geometry in both cases, while OccWorld and ViDAR suffer severe structural collapse.",
-              "figure_id": "figure-13-11",
-              "figure_number": "13",
-              "height": 519,
-              "image_path": "figures/2611.08128/figure-013.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 829
-            },
-            {
-              "caption": "Figure 14: Robustness on nuScenes at τ=6 (3.0 s, sample 1600). Long-horizon predictions under ideal (top) and imperfect (bottom) sensor conditions. At the maximum forecasting horizon, OccWorld and ViDAR dissolve into discontiguous fragments, whereas FreeOcc-E preserves the road layout and principal object silhouettes. The gap between ideal and imperfect rows is noticeably smaller for FreeOcc-E than for OccWorld or ViDAR, consistent with the quantitative retention rate in Table 5.",
-              "figure_id": "figure-14-25",
-              "figure_number": "14",
-              "height": 550,
-              "image_path": "figures/2611.08128/figure-014.webp",
-              "kind": "figure",
-              "page": 24,
-              "width": 826
-            },
-            {
-              "caption": "Figure 15: Cross-domain robustness on SemanticKITTI at τ=6 (3.0 s, sample 2090). The most challenging evaluation setting: simultaneous cross-domain transfer, long-horizon prediction, and degraded sensor input. FreeOcc-E still recovers the overall road layout and major object boundaries, whereas OccWorld and ViDAR suffer near-complete structural collapse.",
-              "figure_id": "figure-15-24",
-              "figure_number": "15",
-              "height": 511,
-              "image_path": "figures/2611.08128/figure-015.webp",
-              "kind": "figure",
-              "page": 24,
-              "width": 826
-            },
-            {
-              "caption": "Figure 9: BEV uncertainty evolution (nuScenes scene-0220, τ=1 to τ=6). Each panel shows the BEV occupancy coloured by the predicted aleatoric uncertainty ŝv at horizon τ . Cool colours (cyan/green) indicate low uncertainty; warm colours (orange/red) indicate high uncertainty. Uncertainty increases with horizon and concentrates on dynamic objects and far-field voxels. Similar behaviour appears in Figure 7.",
-              "figure_id": "figure-9-28",
-              "figure_number": "9",
-              "height": 162,
-              "image_path": "figures/2611.08128/figure-016.webp",
-              "kind": "figure",
-              "page": 20,
-              "width": 826
-            },
-            {
-              "caption": "Table 1: 3D Geometry Forecasting on nuScenes. Evaluated via Near Field Chamfer Distance (NFCD, m) ↓, L1 Depth Error (m) ↓, and Absolute Relative Error (AbsRel, %) ↓.",
-              "figure_id": "table-1-5",
-              "figure_number": "1",
-              "height": 277,
-              "image_path": "figures/2611.08128/table-017.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 804
-            },
-            {
-              "caption": "Table 5: Robustness to sensor temporal imperfections on nuScenes. The imperfect setting adds severe timestamp jitter and 30% history-frame dropout. All metrics are voxel-based.",
-              "figure_id": "table-5-7",
-              "figure_number": "5",
-              "height": 352,
-              "image_path": "figures/2611.08128/table-018.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 598
-            },
-            {
-              "caption": "Table 6: Ablation study on nuScenes validation. Metrics are voxel-based. The results demonstrate that explicit geometric decoupling and physics-aware regularization are the primary drivers of forecasting quality.",
-              "figure_id": "table-6-3",
-              "figure_number": "6",
-              "height": 563,
-              "image_path": "figures/2611.08128/table-019.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 690
-            },
-            {
-              "caption": "Table 2: 4D Occupancy Forecasting on nuScenes. Evaluated via Class-Agnostic 3D Voxel mIoU (%) ↑.",
-              "figure_id": "table-2-16",
-              "figure_number": "2",
-              "height": 236,
-              "image_path": "figures/2611.08128/table-020.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 762
-            },
-            {
-              "caption": "Table 4: Zero-shot transfer from nuScenes to SemanticKITTI (no fine-tuning). We report metrics across short-term and long-term horizons to assess structural preservation under distribution shift.",
-              "figure_id": "table-4-26",
-              "figure_number": "4",
-              "height": 224,
-              "image_path": "figures/2611.08128/table-021.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 722
-            },
-            {
-              "caption": "Table 3: Efficiency comparison on nuScenes. We evaluate the parameter count and inference speed of our three variants: D (Decoder-only), G (Generation-only), and E (Ensemble) against representative baselines. All measurements are conducted on a single NVIDIA RTX 4090.",
-              "figure_id": "table-3-15",
-              "figure_number": "3",
-              "height": 183,
-              "image_path": "figures/2611.08128/table-022.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 522
-            },
-            {
-              "caption": "Table 10: Information-matched warp baselines versus FreeOcc on nuScenes.",
-              "figure_id": "table-10-23",
-              "figure_number": "10",
-              "height": 150,
-              "image_path": "figures/2611.08128/table-023.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 518
-            },
-            {
-              "caption": "Table 11: Static and dynamic mIoU on nuScenes.",
-              "figure_id": "table-11-12",
-              "figure_number": "11",
-              "height": 108,
-              "image_path": "figures/2611.08128/table-024.webp",
-              "kind": "table",
-              "page": 28,
-              "width": 722
-            },
-            {
-              "caption": "Table 7: Inference latency on rain sequence (nuScenes scene-0441, 40 keyframes). Both FreeOcc variants maintain stable latency indistinguishable from dry-weather conditions. FreeOcc-E’s worstcase is still 1.4× faster than our OccWorld run under ideal conditions.",
-              "figure_id": "table-7-2",
-              "figure_number": "7",
-              "height": 120,
-              "image_path": "figures/2611.08128/table-025.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 522
-            },
-            {
-              "caption": "Table 13: Isolating the modality from the forecasting modules (6-horizon average on nuScenes).",
-              "figure_id": "table-13-13",
-              "figure_number": "13",
-              "height": 111,
-              "image_path": "figures/2611.08128/table-026.webp",
-              "kind": "table",
-              "page": 28,
-              "width": 514
-            },
-            {
-              "caption": "Table 12: Comparison with SparseWorld-TC on our metrics ({1, 2, 3} s horizons).",
-              "figure_id": "table-12-14",
-              "figure_number": "12",
-              "height": 108,
-              "image_path": "figures/2611.08128/table-027.webp",
-              "kind": "table",
-              "page": 28,
-              "width": 510
-            },
-            {
-              "caption": "Table 9: FreeOcc-E with a self-predicted trajectory (no future information).",
-              "figure_id": "table-9-22",
-              "figure_number": "9",
-              "height": 110,
-              "image_path": "figures/2611.08128/table-028.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 436
-            },
-            {
-              "caption": "Table 8: FreeOcc-E mIoU under injected future-trajectory error on nuScenes.",
-              "figure_id": "table-8-21",
-              "figure_number": "8",
-              "height": 67,
-              "image_path": "figures/2611.08128/table-029.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 582
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.08128/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.08128",
           "relevance": 8,
@@ -71223,111 +70892,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2. Overview of the training framework. Motion preprocessing (right) retargets human demonstrations and physically refines them into robot reference rollouts with kinematic, height-scan, and dynamic information. Terrain-indexed adversarial supervision compares reference and policy motion windows to provide a routed style reward. Geometric hand–knee candidates (bottom) guide precontact placement, while contact evaluation and state transitions determine support and retention terms. Task, style, and support rewards are combined with the weights in Eq. 1 for actor–critic training. The actor and critic use gated expert networks, distinct from the discriminator heads. At deployment, only the actor and its observation-processing modules are retained; privileged geometry, reference motions, discriminators, and the critic remain in training.",
-              "figure_id": "figure-2-6",
-              "figure_number": "2",
-              "height": 348,
-              "image_path": "figures/2611.08056/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1048
-            },
-            {
-              "caption": "Fig. 5. Qualitative support comparison. Top: w/o Stage 3; bottom: Ours. Each row combines a simulation contact close-up (left) and hardware traversal snapshots (right). Red circles in the upper row highlight handcontact regions near the platform edge. The comparison illustrates support adaptation rather than a measured contact-force or stability margin.",
-              "figure_id": "figure-5-3",
-              "figure_number": "5",
-              "height": 263,
-              "image_path": "figures/2611.08056/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 508
-            },
-            {
-              "caption": "Fig. 4. Supplementary evidence for terrain–skill correspondence. Top: a simulation montage of sequential obstacle traversal. Middle: joint-angle DTW distances (rad) to the High, Mid, and Low references. Bottom: lowestdistance intervals, with the dominant sequence High→Mid→Low. The interval labels identify reference matches rather than independently measured terrain boundaries.",
-              "figure_id": "figure-4-2",
-              "figure_number": "4",
-              "height": 263,
-              "image_path": "figures/2611.08056/figure-003.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 487
-            },
-            {
-              "caption": "Fig. 6. Supplementary real-world hybrid traversal sequence. Snapshots are ordered from left to right, top to bottom, with timestamps relative to t0. The two rows show different obstacle-crossing maneuvers within the same trial, illustrating terrain-dependent skill switching by a single perceptionconditioned policy without external skill-selection commands.",
-              "figure_id": "figure-6-7",
-              "figure_number": "6",
-              "height": 204,
-              "image_path": "figures/2611.08056/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 506
-            },
-            {
-              "caption": "Fig. 3. Support Candidate mechanism (schematic, not to scale). (a) The frame’s open center is excluded from support surfaces. (b) Footprint compatibility and approximate 3-D ellipsoidal reachability filter candidate sets; the dashed ellipse illustrates a projection. Filled circles with rectangles denote valid candidate footprints, a cross denotes edge rejection, and an open circle denotes an unreachable candidate. (c) Predicted endpoints receive weighted attraction to valid candidates. (d) Actual contact quality is queried at the measured endpoint, with contact, candidate-availability and phase gates. The requested band width is 0.55 m; the native horizontal top is approximately 0.45 m wide.",
-              "figure_id": "figure-3-9",
-              "figure_number": "3",
-              "height": 429,
-              "image_path": "figures/2611.08056/figure-005.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 464
-            },
-            {
-              "caption": "TABLE III COMPLETE-TRAVERSAL SUCCESS (%): 2,048 EPISODES PER CONDITION. LOW/MID/HIGH FOLLOW TABLE I. HYBRID REQUIRES ALL THREE OBSTACLES WITHOUT RESETS; OOD HEIGHTS LIE 1–3 CM OUTSIDE THE CORRESPONDING TRAINING RANGES.",
-              "figure_id": "table-III-1",
-              "figure_number": "III",
-              "height": 171,
-              "image_path": "figures/2611.08056/table-006.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 502
-            },
-            {
-              "caption": "TABLE I REFERENCE POOLS. S/W: STANDING/FORWARD WALKING; T/L/B: TURNING/LATERAL/ BACKWARD WALKING. LOW/MID/HIGH LABEL TERRAIN-ASSOCIATED TRAVERSAL REFERENCES.",
-              "figure_id": "table-I-8",
-              "figure_number": "I",
-              "height": 130,
-              "image_path": "figures/2611.08056/table-007.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 450
-            },
-            {
-              "caption": "TABLE IV SUCCESS RATES FOR SUPPORT-ADAPTATION ABLATIONS (%).",
-              "figure_id": "table-IV-4",
-              "figure_number": "IV",
-              "height": 131,
-              "image_path": "figures/2611.08056/table-008.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 475
-            },
-            {
-              "caption": "TABLE V REAL-WORLD TRAVERSAL RESULTS (SUCCESSES/ATTEMPTS).",
-              "figure_id": "table-V-5",
-              "figure_number": "V",
-              "height": 69,
-              "image_path": "figures/2611.08056/table-009.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 414
-            },
-            {
-              "caption": "TABLE II TRAINING CONFIGURATION SHARED BY THE FORMAL COMPARISONS.",
-              "figure_id": "table-II-10",
-              "figure_number": "II",
-              "height": 36,
-              "image_path": "figures/2611.08056/table-010.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 510
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.08056/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.08056",
           "relevance": 9,
@@ -71365,91 +70933,10 @@
             "cs.RO",
             "cs.SE"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2: The architecture of the surrogate model.",
-              "figure_id": "figure-2-8",
-              "figure_number": "2",
-              "height": 260,
-              "image_path": "figures/2611.08012/figure-001.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 949
-            },
-            {
-              "caption": "Fig. 3: The flight missions, path segments, and segment-placement zones for transformation to the canonical mission.",
-              "figure_id": "figure-3-1",
-              "figure_number": "3",
-              "height": 300,
-              "image_path": "figures/2611.08012/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 1035
-            },
-            {
-              "caption": "Fig. 1: A segment of an arbitrary mission path is transformed to the canonical mission representation. The segmentplacement zone is chosen in the arbitrary mission frame such that when transformed between representations, it always remains inside the designated obstacle-placement area.",
-              "figure_id": "figure-1-4",
-              "figure_number": "1",
-              "height": 183,
-              "image_path": "figures/2611.08012/figure-003.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 520
-            },
-            {
-              "caption": "TABLE III: Benchmark results for the 2024 evaluation. Each entry reports the number of test cases (critical test cases) or the score (score rank).",
-              "figure_id": "table-III-5",
-              "figure_number": "III",
-              "height": 384,
-              "image_path": "figures/2611.08012/table-004.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 1066
-            },
-            {
-              "caption": "TABLE IV: Benchmark results for the 2025 evaluation. Each entry reports test cases (critical test cases) or a failure/diversity score (rank).",
-              "figure_id": "table-IV-6",
-              "figure_number": "IV",
-              "height": 279,
-              "image_path": "figures/2611.08012/table-005.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 1076
-            },
-            {
-              "caption": "TABLE II: Test case outcomes and hit rates across benchmark years and flight missions.",
-              "figure_id": "table-II-7",
-              "figure_number": "II",
-              "height": 202,
-              "image_path": "figures/2611.08012/table-006.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 694
-            },
-            {
-              "caption": "TABLE V: Benchmark results for the 2026 evaluation. Each entry reports test cases (critical test cases) or a failure/diversity score (rank).",
-              "figure_id": "table-V-3",
-              "figure_number": "V",
-              "height": 165,
-              "image_path": "figures/2611.08012/table-007.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 1076
-            },
-            {
-              "caption": "TABLE I: Surrogate Model Prediction Error",
-              "figure_id": "table-I-2",
-              "figure_number": "I",
-              "height": 98,
-              "image_path": "figures/2611.08012/table-008.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 196
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.08012/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.08012",
           "relevance": 8,
@@ -71490,211 +70977,10 @@
             "cs.CV",
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Overview of the proposed training pipeline. In Stage 1, we adapt a pretrained VLM into a VLA policy through supervised learning, grounding agent-centric visual observations and structured navigation context to executable motion-skill actions. In Stage 2, we further refine the policy with dual world models, which teaches the agent action–outcome knowledge by comparing plausible candidate actions according to their predicted social, semantic, and goal-directed consequences.",
-              "figure_id": "figure-1-15",
-              "figure_number": "1",
-              "height": 288,
-              "image_path": "figures/2611.07730/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 826
-            },
-            {
-              "caption": "Figure 2: Overview of the training and evaluation scenes. We use six scenes in our experiments: Students003, ETH_Hotel, Zara01, ETH, ETH_Hallway, and ETH_Intersection.",
-              "figure_id": "figure-2-1",
-              "figure_number": "2",
-              "height": 135,
-              "image_path": "figures/2611.07730/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 829
-            },
-            {
-              "caption": "Figure 7: User study results for motion quality, naturalness, and smoothness. Bars show participant-level mean ratings. Brackets mark Holm-corrected paired Wilcoxon signed-rank tests comparing our method against each baseline (* p < .05, ** p < .01).",
-              "figure_id": "figure-7-11",
-              "figure_number": "7",
-              "height": 277,
-              "image_path": "figures/2611.07730/figure-003.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 829
-            },
-            {
-              "caption": "Figure 4: Real trajectory clips and nearest-anchor reconstructions. We randomly sample 20 trajectory clips and visualize each real trajectory against its nearest anchor reconstruction from the K = 100 vocabulary. Blue solid lines denote real trajectory clips, and red dashed lines denote anchor reconstructions. The examples show that the 100-anchor vocabulary preserves the main direction, scale, and endpoint tendency of short-horizon pedestrian motion, supporting its use as a compact discrete action space.",
-              "figure_id": "figure-4-12",
-              "figure_number": "4",
-              "height": 665,
-              "image_path": "figures/2611.07730/figure-004.webp",
-              "kind": "figure",
-              "page": 18,
-              "width": 826
-            },
-            {
-              "caption": "Figure 12: Narrow-alley interaction with an approaching vehicle. Blue highlights indicate collision-prone trajectories produced by existing methods and the ablated variant, while green highlights show the collision-free trajectory produced by our method.",
-              "figure_id": "figure-12-18",
-              "figure_number": "12",
-              "height": 357,
-              "image_path": "figures/2611.07730/figure-005.webp",
-              "kind": "figure",
-              "page": 27,
-              "width": 826
-            },
-            {
-              "caption": "Figure 10: Additional qualitative comparison on group-coherent navigation. We compare CCP, CEDRL, GBM, and our method in a representative group-navigation scene. Each row shows a later timestep in the same rollout, and trajectory traces indicate recent motion over the previous 60 frames. The highlighted regions show representative failure modes of the baseline methods, including group separation, collision with a vehicle, and excessive group spread that causes group members to move into road regions. By contrast, our method maintains a more compact and coherent relation among group members while avoiding vehicles and road regions, producing trajectories that better preserve group-level motion and scene compliance.",
-              "figure_id": "figure-10-4",
-              "figure_number": "10",
-              "height": 273,
-              "image_path": "figures/2611.07730/figure-006.webp",
-              "kind": "figure",
-              "page": 26,
-              "width": 823
-            },
-            {
-              "caption": "Figure 3: Crosswalk navigation comparison. We compare CCP, CEDRL, GBM, and our method in a road-crossing scene with a marked pedestrian crosswalk. Red curves show each agent’s trajectory over the previous 60 frames. Blue boxes mark frames where the baselines leave the crosswalk and traverse road regions directly, indicating limited use of semantic scene cues. Our method, by contrast, remains on the crosswalk throughout the crossing, producing semantically compliant and pedestrian-like behavior. All trajectories are generated by the respective policies. In the second frame of ours, the agent moves along the crosswalk edge to avoid an oncoming pedestrian while staying on the crosswalk.",
-              "figure_id": "figure-3-9",
-              "figure_number": "3",
-              "height": 221,
-              "image_path": "figures/2611.07730/figure-007.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 826
-            },
-            {
-              "caption": "Figure 11: Qualitative ablation on the dual world models. We compare our full method with the variant without the dual world models in a representative closed-loop navigation scene; time runs from left to right. Without the dual world models, the agent shows typical failure cases such as less anticipatory interaction behavior, unstable trajectory adjustment, or reduced compliance with scene semantics. In contrast, the full model, refined with world-model-predicted consequences, produces more stable, safe, and scene-aware trajectories.",
-              "figure_id": "figure-11-3",
-              "figure_number": "11",
-              "height": 137,
-              "image_path": "figures/2611.07730/figure-008.webp",
-              "kind": "figure",
-              "page": 26,
-              "width": 826
-            },
-            {
-              "caption": "Figure 13: Screenshot of the Google Form used for the user study. The study was administered through Google Forms. Participants watched anonymized rollout videos and answered three 7-point Likert-scale questions evaluating motion quality, naturalness, and smoothness.",
-              "figure_id": "figure-13-10",
-              "figure_number": "13",
-              "height": 1252,
-              "image_path": "figures/2611.07730/figure-009.webp",
-              "kind": "figure",
-              "page": 29,
-              "width": 706
-            },
-            {
-              "caption": "Table 3: Comparison with simpler pipelines and an online world-model planner. Trajectory predictors are combined with an MPC planner [33]. Results are averaged over the five held-out evaluation scenarios; per-scene results are in Appendix M. Higher is better for GSR, while lower is better for SRVR and GD. OnlineWM runs both world models at every decision; bold marks the best result among the remaining methods.",
-              "figure_id": "table-3-20",
-              "figure_number": "3",
-              "height": 211,
-              "image_path": "figures/2611.07730/table-010.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 827
-            },
-            {
-              "caption": "Table 10: Per-scene comparison with simpler pipelines and an online world-model planner. Trajectory predictors are combined with an MPC planner [33]. Higher is better for GSR, while lower is better for SRVR and GD. Bold marks the best result in each scene among methods other than OnlineWM.",
-              "figure_id": "table-10-13",
-              "figure_number": "10",
-              "height": 907,
-              "image_path": "figures/2611.07730/table-011.webp",
-              "kind": "table",
-              "page": 28,
-              "width": 830
-            },
-            {
-              "caption": "Table 4: Segmentation classes used by the Semantic Transition World Model. Each class is identified by a semantic tag and a fixed Hex color code. The score role describes how the class is treated by the semantic-validity score in Appendix B.",
-              "figure_id": "table-4-17",
-              "figure_number": "4",
-              "height": 684,
-              "image_path": "figures/2611.07730/table-012.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 814
-            },
-            {
-              "caption": "Table 1: Closed-loop results on five held-out evaluation scenarios. Higher is better for GSR, while lower is better for SRVR and GD.",
-              "figure_id": "table-1-8",
-              "figure_number": "1",
-              "height": 528,
-              "image_path": "figures/2611.07730/table-013.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 827
-            },
-            {
-              "caption": "Table 2: Ablation study on five held-out evaluation scenarios. Higher is better for GSR, while lower is better for SRVR and GD.",
-              "figure_id": "table-2-14",
-              "figure_number": "2",
-              "height": 855,
-              "image_path": "figures/2611.07730/table-014.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 827
-            },
-            {
-              "caption": "Table 9: Anchor-selection prompt template. The prompt asks the policy to choose the safest and most natural anchor for crowd simulation based on the current image, ego state, goal, nearby agents, and nearby dynamic objects.",
-              "figure_id": "table-9-2",
-              "figure_number": "9",
-              "height": 510,
-              "image_path": "figures/2611.07730/table-015.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 814
-            },
-            {
-              "caption": "Table 11: Input ablation on five held-out evaluation scenarios. State only removes the visual input; Vision only removes the hand-crafted state features except the goal. Higher is better for GSR, while lower is better for SRVR and GD.",
-              "figure_id": "table-11-6",
-              "figure_number": "11",
-              "height": 419,
-              "image_path": "figures/2611.07730/table-016.webp",
-              "kind": "table",
-              "page": 30,
-              "width": 827
-            },
-            {
-              "caption": "Table 5: Semantic prediction performance. Class-aware test metrics for the Semantic Transition World Model.",
-              "figure_id": "table-5-16",
-              "figure_number": "5",
-              "height": 86,
-              "image_path": "figures/2611.07730/table-017.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 828
-            },
-            {
-              "caption": "Table 8: World model and VLA compute and runtime. Runtime is measured per candidate for the world models and per decision for the deployed policy.",
-              "figure_id": "table-8-19",
-              "figure_number": "8",
-              "height": 109,
-              "image_path": "figures/2611.07730/table-018.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 828
-            },
-            {
-              "caption": "Table 7: Motion fidelity on held-out trajectories. ADE and FDE (in meters) compare generated trajectories against reference human trajectories. Lower is better for both metrics; bold and underline mark the best and second-best results. Values are reported with 95% confidence intervals.",
-              "figure_id": "table-7-5",
-              "figure_number": "7",
-              "height": 234,
-              "image_path": "figures/2611.07730/table-019.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 828
-            },
-            {
-              "caption": "Table 12: ETH/UCY forecasting benchmark (ADE/FDE in meters, lower is better). Trajectron++ numbers are those after the evaluation bug fix [43].",
-              "figure_id": "table-12-7",
-              "figure_number": "12",
-              "height": 211,
-              "image_path": "figures/2611.07730/table-020.webp",
-              "kind": "table",
-              "page": 30,
-              "width": 831
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.07730/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.07730",
           "relevance": 9,
@@ -71738,81 +71024,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2. Overview of the proposed VIO-based framework. Onboard sensors feed the VIO algorithm, whose quality is continuously monitored to trigger active marking through either ground pebble deposition or wall drawing. The VIO sparse visual information is then used to build a map, on which the navigation framework in [23] generates trajectories continuously tracked by the autopilot, closing the control loop with the sensing units.",
-              "figure_id": "figure-2-4",
-              "figure_number": "2",
-              "height": 368,
-              "image_path": "figures/2611.07687/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1052
-            },
-            {
-              "caption": "Fig. 4. (Top) Experimental setup replicating the corridor scenario in Sec. IV-A.3. (Bottom) The UAV is equipped with two sponge end-effectors for wall drawing and a bottom-mounted, PWM-controlled box for releasing pebbles on demand.",
-              "figure_id": "figure-4-3",
-              "figure_number": "4",
-              "height": 568,
-              "image_path": "figures/2611.07687/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 512
-            },
-            {
-              "caption": "Fig. 3. Simulated scenarios: a long corridor/tunnel, a sewer shaft, and an open indoor space with sparse obstacles.",
-              "figure_id": "figure-3-7",
-              "figure_number": "3",
-              "height": 452,
-              "image_path": "figures/2611.07687/figure-003.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 512
-            },
-            {
-              "caption": "Fig. 1. Conceptual illustration of VIO drift mitigation through on-demand visual feature creation. Left: repetitive structures and insufficient visual texture can degrade VIO and increase localization drift. Centre: the UAV introduces additional visual features by releasing objects onto the ground or marking accessible walls. Right: the added features provide new visual constraints, supporting recovery of VIO estimation quality and limiting further drift accumulation.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 291,
-              "image_path": "figures/2611.07687/figure-004.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 512
-            },
-            {
-              "caption": "TABLE III CORRIDOR SCENARIO POSITION ERRORS [M].",
-              "figure_id": "table-III-2",
-              "figure_number": "III",
-              "height": 369,
-              "image_path": "figures/2611.07687/table-005.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 512
-            },
-            {
-              "caption": "TABLE II OPEN SPACE SCENARIO POSITION ERRORS [M].",
-              "figure_id": "table-II-6",
-              "figure_number": "II",
-              "height": 234,
-              "image_path": "figures/2611.07687/table-006.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 508
-            },
-            {
-              "caption": "TABLE I SEWER SCENARIO POSITION ERRORS [M].",
-              "figure_id": "table-I-5",
-              "figure_number": "I",
-              "height": 235,
-              "image_path": "figures/2611.07687/table-007.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 491
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.07687/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.07687",
           "relevance": 8,
@@ -71851,91 +71066,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Overview of the proposed LMGN. The policy fuses grasp-guided reachability features, point-cloud observations, object pose, and proprioception, then uses a geometry-aligned hierarchical MoE policy to select stage-specific expert routes for base motion, end-effector adjustment, and gripper control.",
-              "figure_id": "figure-1-5",
-              "figure_number": "1",
-              "height": 365,
-              "image_path": "figures/2611.07515/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1027
-            },
-            {
-              "caption": "Figure 3: Weight curves of the high-level expert routes in HMoE and some snapshots during a representative episode.",
-              "figure_id": "figure-3-4",
-              "figure_number": "3",
-              "height": 283,
-              "image_path": "figures/2611.07515/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 500
-            },
-            {
-              "caption": "Table 5: GraspSR (%) of component-wise ablation methods in joint optimization for different objects.",
-              "figure_id": "table-5-2",
-              "figure_number": "5",
-              "height": 189,
-              "image_path": "figures/2611.07515/table-003.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 484
-            },
-            {
-              "caption": "Table 4: GazeSR (%) of component-wise ablation methods in joint optimization for different objects.",
-              "figure_id": "table-4-1",
-              "figure_number": "4",
-              "height": 189,
-              "image_path": "figures/2611.07515/table-004.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 479
-            },
-            {
-              "caption": "Table 1: Comparative results with SOTA methods on Habitat. “-\" indicates no reported data in the original paper.",
-              "figure_id": "table-1-7",
-              "figure_number": "1",
-              "height": 142,
-              "image_path": "figures/2611.07515/table-005.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 442
-            },
-            {
-              "caption": "Table 2: GazeSR (%) results of ablation study for different objects on Isaac Gym.",
-              "figure_id": "table-2-8",
-              "figure_number": "2",
-              "height": 206,
-              "image_path": "figures/2611.07515/table-006.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 450
-            },
-            {
-              "caption": "Table 3: GraspSR (%) results of ablation study for different objects on Isaac Gym.",
-              "figure_id": "table-3-6",
-              "figure_number": "3",
-              "height": 208,
-              "image_path": "figures/2611.07515/table-007.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 440
-            },
-            {
-              "caption": "Table 6: Success rates (%) for unseen objects.",
-              "figure_id": "table-6-3",
-              "figure_number": "6",
-              "height": 121,
-              "image_path": "figures/2611.07515/table-008.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 306
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.07515/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.07515",
           "relevance": 8,
@@ -71977,151 +71111,10 @@
             "cs.RO",
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2: MessyNav: A framework for zero-shot open-world interactive navigation. MessyNav consists of an Affordance Reasoner that infers object interactability from an RGB image using a VLM to evaluate both robot-centric physical feasibility and object-centric interaction safety. For example, it will label a cart with a laptop as non-interactive while labeling a wheeled crate with a bin as interactive. Given the object affordance labels, a Task Planner then sequences manipulation and navigation actions from an open-language skill library containing a simple set of motion primitives (pick up, swipe left, swipe right) and a LiDAR-based navigation stack (move to) that we find can tackle a wide range of interactive navigation scenarios. Finally, the generated plan is executed by grounding object references in 3D coordinates using VLM keypoint identification, semantic segmentation, and depth-based deprojection.",
-              "figure_id": "figure-2-10",
-              "figure_number": "2",
-              "height": 344,
-              "image_path": "figures/2611.07417/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 829
-            },
-            {
-              "caption": "Figure 4: Explicit affordance reasoning improves context-dependent task planning. In this scene, a suitcase supporting a stack of books is inherently unstable, while the black cart holding a single book can be safely cleared. [Left] MessyNav reasons about affordances before planning, correctly labeling the suitcase as non-interactive and the cart as interactive, and swiping the cart aside to clear the path. [Middle] vlm-planner-only plans directly from the image without an explicit affordance stage and incorrectly decides to swipe the unstable suitcase. [Right] closed-set-planner assigns fixed category-level affordances that misclassify the suitcase as interactive, leading to an unsafe plan.",
-              "figure_id": "figure-4-6",
-              "figure_number": "4",
-              "height": 374,
-              "image_path": "figures/2611.07417/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 826
-            },
-            {
-              "caption": "Figure 5: Qualitative Results across Environments. We deploy MessyNav in varied settings to test its zero-shot capability. The robot successfully reasons about affordances and executes interactions across different lighting conditions, environments, and object types.",
-              "figure_id": "figure-5-9",
-              "figure_number": "5",
-              "height": 339,
-              "image_path": "figures/2611.07417/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 826
-            },
-            {
-              "caption": "Figure 7: Example Open-Vocabulary Keypoint Detection. We use gemini-2.5-pro [36] to detect keypoints of objects specified by the task planner through language queries.",
-              "figure_id": "figure-7-13",
-              "figure_number": "7",
-              "height": 377,
-              "image_path": "figures/2611.07417/figure-004.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 664
-            },
-            {
-              "caption": "Figure 6: Hardware: We deploy on the TidyBot++ holonomic mobile manipulator [18] with two cameras and a LiDAR for perception. An onboard laptop runs the autonomy stack.",
-              "figure_id": "figure-6-7",
-              "figure_number": "6",
-              "height": 379,
-              "image_path": "figures/2611.07417/figure-005.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 498
-            },
-            {
-              "caption": "Figure 9: MessyNav’s failure breakdown compared to the strongest baseline. Sankey diagrams of trial outcomes for MessyNav (left) and vlm-planner-only (right) over 15 real-world trials. MessyNav succeeds on 10/15 trials versus 6/15 for vlm-planner-only. While most of vlm-planner-only’s failures are planning failures in which vlm-planner-only decides to interact with non-interactive objects (7 of 9), MessyNav reduces these to 2, showcasing the importance of explicit affordance reasoning.",
-              "figure_id": "figure-9-8",
-              "figure_number": "9",
-              "height": 256,
-              "image_path": "figures/2611.07417/figure-006.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 829
-            },
-            {
-              "caption": "Figure 3: MessyNav reasons about context, not just object category. In this cluttered scene, closed-set-oracle assigns affordances by category alone, misclassifying the rolling cart as interactive (ignoring the glassware it carries) and the suitcase as interactive (ignoring its fragile sticker). In contrast, MessyNav reasons at the instance level. It treats the cart and the glass stemware as a single fragile unit and reads the sticker on the suitcase as a contextual cue, correctly labeling both as non-interactive.",
-              "figure_id": "figure-3-3",
-              "figure_number": "3",
-              "height": 223,
-              "image_path": "figures/2611.07417/figure-007.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 826
-            },
-            {
-              "caption": "Table 3: Scaled-Up Offline Planning Results. We evaluate high-level planning performance across 55 real-world scenes in 5 environments, with 15 repeated trials per scene, assuming perfect low-level execution. MessyNav outperforms the strongest baseline from the real-world evaluation overall and under well-lit conditions, while nighttime remains challenging for both methods.",
-              "figure_id": "table-3-14",
-              "figure_number": "3",
-              "height": 144,
-              "image_path": "figures/2611.07417/table-008.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 640
-            },
-            {
-              "caption": "Table 2: Real-World Interactive Navigation Results. MessyNav achieves the highest success rate across 15 real-world scenes. Success requires reaching the goal without any unsafe interactions. ∗Execution time (excluding VLM queries) averaged across successful trials.",
-              "figure_id": "table-2-2",
-              "figure_number": "2",
-              "height": 160,
-              "image_path": "figures/2611.07417/table-009.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 472
-            },
-            {
-              "caption": "Table 1: Affordance Reasoning Results. MessyNav outperforms geometric and closed-set baselines, highlighting the importance of context-dependent affordance reasoning.",
-              "figure_id": "table-1-1",
-              "figure_number": "1",
-              "height": 160,
-              "image_path": "figures/2611.07417/table-010.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 342
-            },
-            {
-              "caption": "Table 8: Real-World Navigation Scenarios. To evaluate open-world interactive navigation, we test in a bedroom and conference room environments while deliberately varying objects, contexts, and required interactions across trials. The scenes also contain furniture (e.g., couch, bed, drawers, meeting tables) as fixed non-interactive obstacles. Additional objects are listed and marked as interactive (I) or non-interactive (N).",
-              "figure_id": "table-8-5",
-              "figure_number": "8",
-              "height": 369,
-              "image_path": "figures/2611.07417/table-011.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 834
-            },
-            {
-              "caption": "Table 6: Example Context Variations in Affordance Reasoning Evaluation Set. The same object type is marked as interactive (I) or non-interactive (N) depending on context.",
-              "figure_id": "table-6-12",
-              "figure_number": "6",
-              "height": 317,
-              "image_path": "figures/2611.07417/table-012.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 552
-            },
-            {
-              "caption": "Table 5: Composition of the Affordance Reasoning Benchmark. Our benchmark spans diverse environments, lighting, clutter, and obstacle sizes.",
-              "figure_id": "table-5-11",
-              "figure_number": "5",
-              "height": 234,
-              "image_path": "figures/2611.07417/table-013.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 472
-            },
-            {
-              "caption": "Table 7: Affordance Reasoning Comparison. Number of objects with correctly classified interactivity. Simple cases contain objects in their default state, while Complex cases involve contextdependent configurations (e.g., cart with fragile items, table with vase, suitcase with caution tape).",
-              "figure_id": "table-7-4",
-              "figure_number": "7",
-              "height": 130,
-              "image_path": "figures/2611.07417/table-014.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 506
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2611.07417/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.07417",
           "relevance": 8,
@@ -72163,131 +71156,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 4: Our mobile manipulator setup. The system consists of a Universal Robots UR10 arm mounted on a Clearpath Robotics Ridgeback omnidirectional base. Two synchronized Orbbec Femto Bolt RGB-D cameras are installed, with one mounted on the base and the other mounted on the hand. An onboard laptop runs all the perception, planning and control algorithms.",
-              "figure_id": "figure-4-2",
-              "figure_number": "4",
-              "height": 393,
-              "image_path": "figures/2610.29964/figure-001.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 512
-            },
-            {
-              "caption": "Fig. 1: A snapshot of the proposed active perception and navigation framework for high-degree-of-freedom (DoF) mobile manipulators in action. Equipped with a hand camera, the robot operates in cluttered, semi-static environments. It uses its kinematic redundancy to reposition the camera around obstacles and observe uncertain or occluded regions near its navigation path. See the multimedia attachment or online videos6 for demonstrations.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 373,
-              "image_path": "figures/2610.29964/figure-002.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 520
-            },
-            {
-              "caption": "Fig. 7: Bird’s-eye-view 3D reconstruction results in the real-world static-scene benchmark. Rows correspond to Scene 1–3. Green, yellow, and red indicate true positives, false negatives, and false positives, respectively. The proposed method recovers more occupied voxels in blind and path-critical regions.",
-              "figure_id": "figure-7-11",
-              "figure_number": "7",
-              "height": 412,
-              "image_path": "figures/2610.29964/figure-003.webp",
-              "kind": "figure",
-              "page": 12,
-              "width": 1023
-            },
-            {
-              "caption": "Fig. 8: Task-dependent map entropy along executed paths in the real-world static-scene benchmark. Left: boxplots over the three loops in each scene. Right: representative top-down views with trajectories colored by the local entropy. Lower values indicate lower entropy in the regions traversed by the robot.",
-              "figure_id": "figure-8-8",
-              "figure_number": "8",
-              "height": 651,
-              "image_path": "figures/2610.29964/figure-004.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 1072
-            },
-            {
-              "caption": "Fig. 5: Detailed schematic of the proposed active perception module.",
-              "figure_id": "figure-5-9",
-              "figure_number": "5",
-              "height": 404,
-              "image_path": "figures/2610.29964/figure-005.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 784
-            },
-            {
-              "caption": "Fig. 6: Real-world static-scene benchmark. Left: Scene 1 Easy Loops. Middle: Scene 2 Hard L-Shaped Walls. Right: Scene 3 Hard Office Scene. The scenes progress from open loops to sharper turns and cluttered occlusions, where hidden hazards near the waypoints make active map maintenance important.",
-              "figure_id": "figure-6-3",
-              "figure_number": "6",
-              "height": 274,
-              "image_path": "figures/2610.29964/figure-006.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 1064
-            },
-            {
-              "caption": "Fig. 12: Real-world long-term scene-change experiment over four visits. In each visit, the robot re-enters the room with the maintained object map, acquires new observations near the shelf, updates the map, and replans according to the current shelf position, switching between the outside and inner routes.",
-              "figure_id": "figure-12-12",
-              "figure_number": "12",
-              "height": 901,
-              "image_path": "figures/2610.29964/figure-007.webp",
-              "kind": "figure",
-              "page": 16,
-              "width": 1020
-            },
-            {
-              "caption": "Fig. 9: Safety margin in the real-world static-scene benchmark. Boxplots show the point-cloud clearance proxy over all loop executions. The dashed red line marks zero clearance under this proxy, corresponding to a near-contact configuration. Larger positive values indicate greater estimated clearance, especially in the hard turning scenes.",
-              "figure_id": "figure-9-6",
-              "figure_number": "9",
-              "height": 270,
-              "image_path": "figures/2610.29964/figure-008.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 1063
-            },
-            {
-              "caption": "Fig. 11: Consistency belief and task-dependent map entropy for two representative box regions in the controlled scene-change simulation shown in Fig. 10. Vertical dashed lines mark loop boundaries, and shaded regions indicate intervals when the robot is away from the boxes and receives no observations of them. Each box changes primarily when its side of the corridor is displaced.",
-              "figure_id": "figure-11-4",
-              "figure_number": "11",
-              "height": 584,
-              "image_path": "figures/2610.29964/figure-009.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 529
-            },
-            {
-              "caption": "Fig. 10: Controlled Isaac Sim scene-change experiment. The red curves are the executed base trajectories, and the blue arrows show the sampled hand camera headings. After one row of boxes is shifted, the hand camera redirects toward that side to acquire additional observations.",
-              "figure_id": "figure-10-5",
-              "figure_number": "10",
-              "height": 180,
-              "image_path": "figures/2610.29964/figure-010.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 524
-            },
-            {
-              "caption": "TABLE I: Quantitative mapping results from the real-world static-scene benchmark. The signed improvement compares ours with the best baseline: ours minus baseline for precision and recall, and baseline minus ours for FPR; positive values favor ours.",
-              "figure_id": "table-I-10",
-              "figure_number": "I",
-              "height": 320,
-              "image_path": "figures/2610.29964/table-011.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 523
-            },
-            {
-              "caption": "TABLE II: Completion percentage across nine sequential loop executions per method: three loops in each of three scenes.",
-              "figure_id": "table-II-7",
-              "figure_number": "II",
-              "height": 108,
-              "image_path": "figures/2610.29964/table-012.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 290
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2610.29964/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2610.29964",
           "relevance": 9,
@@ -72328,81 +71200,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 1. System Overview of the proposed ColoACT for Autonomous Navigation of the Bevel-Gear-Based Endoscopic Robot. (a) Framework Overview: The framework integrates a multi-cue perception module (RGB, relative depth, and pseudo-elevation, RGB-D-E) with an ACT-based control policy. Left: ot = [Irgbt , Dt, Et] is formed using Depth Anything V2-Base for relative depth and Scharr gradients for pseudo-elevation. Right: The policy predicts an action chunk at:t+k−1, which is synthesized via Temporal Ensembling to generate smooth actuation commands at (vt,ωt). (vt,ωt) represents the normalized linear velocity and angular velocity. (b) The actual navigation of the BGER in the porcine colon. (c) The assembled BGER, with dimensions of 24 × 20 × 34 mm. (d) The overall design of the BGER. (e) Transmission System Design of the BGER.",
-              "figure_id": "figure-1-2",
-              "figure_number": "1",
-              "height": 572,
-              "image_path": "figures/2610.01258/figure-001.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 1052
-            },
-            {
-              "caption": "Fig. 2. Visualization and Stability Analysis. (a) Multi-Cue inputs: RGB, relative depth, and pseudo-elevation map. (b) Temporal standard deviation heatmaps (N = 50); the red line marks the sampling row. (c) Dynamic consistency sequence showing stable feature evolution. Cross-sectional profiles at the sampling row of (d) Depth and (e) Elevation. Black lines denote the mean signal, while yellow clusters show raw noise distribution, confirming spatial peak localization.",
-              "figure_id": "figure-2-4",
-              "figure_number": "2",
-              "height": 422,
-              "image_path": "figures/2610.01258/figure-002.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1054
-            },
-            {
-              "caption": "Fig. 3. Validation of autonomous navigation in ex-vivo porcine colon. Experiment in (a) Straight colon and (b) Curved colon. The movement of the BGER under weak texture conditions using (c) RGB-D-E based BC and (d) ColoACT policy. Inset photo shows the inside texture of the colon, Scale bar: 5 mm. The normalized linear velocity of (e) RGB-D-E based BC policy and (f) ColoACT policy when facing the weak texture.",
-              "figure_id": "figure-3-7",
-              "figure_number": "3",
-              "height": 731,
-              "image_path": "figures/2610.01258/figure-003.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 512
-            },
-            {
-              "caption": "Fig. 6. Semantic and attention analysis of policy behavior. (a) t-SNE visualization of the latent space, colored by normalized angular velocity, showing a structured and continuous manifold aligned with steering intent. (b-d) Example observations: RGB image, depth map, and pseudo-elevation cue. (e) Grad-CAM visualization of the visual backbone highlights attention concentrated on the navigable lumen region and relevant anatomical boundaries during turning.",
-              "figure_id": "figure-6-3",
-              "figure_number": "6",
-              "height": 714,
-              "image_path": "figures/2610.01258/figure-004.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 512
-            },
-            {
-              "caption": "Fig. 4. Experiment of ColoACT in complex colon, (a) 90° turns / doublebend and (b) triple-bend, Scale bar: 5 mm. The normalized angular velocity of the following (c) 90° turns / Double-bend and (d) Triple-bend colons.",
-              "figure_id": "figure-4-1",
-              "figure_number": "4",
-              "height": 668,
-              "image_path": "figures/2610.01258/figure-005.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 512
-            },
-            {
-              "caption": "TABLE I SUCCESS RATE OF THE EX-VIVO EXPERIMENT (%)",
-              "figure_id": "table-I-5",
-              "figure_number": "I",
-              "height": 83,
-              "image_path": "figures/2610.01258/table-006.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 512
-            },
-            {
-              "caption": "TABLE II THE NORMALIZED ANGULAR JERK OF RGB-D-E BASED BC POLICY AND COLOACT POLICY IN BOTH STRAIGHT AND CURVED PORCINE COLON (a.u.)",
-              "figure_id": "table-II-6",
-              "figure_number": "II",
-              "height": 63,
-              "image_path": "figures/2610.01258/table-007.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 512
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2610.01258/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2610.01258",
           "relevance": 8,
@@ -72439,111 +71240,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2: System architecture of the proposed framework. The CPU manages geometric planning and mapping, while the GPU evaluates the candidate tree in depth order, parallelizing nodes and rays within each depth level and storing the resulting depth buffers for descendant evaluation.",
-              "figure_id": "figure-2-5",
-              "figure_number": "2",
-              "height": 269,
-              "image_path": "figures/2609.40297/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 473
-            },
-            {
-              "caption": "Fig. 4: Mean information gain as a function of branch depth (a), and its ratio to the exact marginal gain (b). Curves show gall from the exact CPU hash map implementation and the proposed GPU depth buffer method, with gsp and gabs.",
-              "figure_id": "figure-4-9",
-              "figure_number": "4",
-              "height": 225,
-              "image_path": "figures/2609.40297/figure-002.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 512
-            },
-            {
-              "caption": "Fig. 5: Comparison of remaining unexplored volume obtained with RH-NBVP and AEP using absolute and marginal gain in school (a), large maze (b), and multi-story (c) environments.",
-              "figure_id": "figure-5-6",
-              "figure_number": "5",
-              "height": 260,
-              "image_path": "figures/2609.40297/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 1044
-            },
-            {
-              "caption": "Fig. 1: Reconstruction of the Patio environment after 150 s using AEP with absolute gain (a) and marginal gain (b).",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 542,
-              "image_path": "figures/2609.40297/figure-004.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 475
-            },
-            {
-              "caption": "Fig. 3: Marginal gain calculation using depth buffers in 2D. Top left: candidate branch of the planning tree shown by the black path, with the candidate viewpoint in orange, its ancestors in blue, and their fields of view. Top right: depth buffer of an ancestor viewpoint, where each ray stores the cameraframe z-depth of the first occupied voxel. Bottom left: depth buffers of the ancestor viewpoints and the projected raycast of the candidate viewpoint. Bottom right: projection of the candidate rays into the ancestor depth buffers, identifying observed segments (red) and newly visible segments (green).",
-              "figure_id": "figure-3-8",
-              "figure_number": "3",
-              "height": 393,
-              "image_path": "figures/2609.40297/figure-005.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 483
-            },
-            {
-              "caption": "Fig. 6: Large-maze reconstruction after 15 min with RHNBVP using absolute (a) and marginal gain (b).",
-              "figure_id": "figure-6-7",
-              "figure_number": "6",
-              "height": 237,
-              "image_path": "figures/2609.40297/figure-006.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 512
-            },
-            {
-              "caption": "TABLE II: Gain evaluation time per replanning iteration [ms], averaged over 10 iterations. Speed-up is the CPU/GPU marginal gain ratio. The resolution factor is the mean increase in evaluation time when reducing vsize from 0.2m to 0.1m.",
-              "figure_id": "table-II-3",
-              "figure_number": "II",
-              "height": 327,
-              "image_path": "figures/2609.40297/table-007.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 952
-            },
-            {
-              "caption": "TABLE III: Effect of tree size in the school environment. A/M denote absolute and marginal gain.",
-              "figure_id": "table-III-2",
-              "figure_number": "III",
-              "height": 371,
-              "image_path": "figures/2609.40297/table-008.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 456
-            },
-            {
-              "caption": "TABLE I: Main simulation parameters.",
-              "figure_id": "table-I-10",
-              "figure_number": "I",
-              "height": 158,
-              "image_path": "figures/2609.40297/table-009.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 512
-            },
-            {
-              "caption": "TABLE IV: Effect of the execution horizon in the large maze. A/M denote absolute and marginal gain.",
-              "figure_id": "table-IV-4",
-              "figure_number": "IV",
-              "height": 167,
-              "image_path": "figures/2609.40297/table-010.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 471
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2609.40297/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2609.40297",
           "relevance": 8,
@@ -72580,111 +71280,10 @@
             "cs.RO",
             "cs.HC"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2. Hardware and materials used across our studies. Participants wear a marker-equipped helmet tracked by the OptiTrack motion-capture system, while an overhead Insta360 camera records the interaction with consent. Room dividers form the walls of the hallway, and an easel pad at each end serves as a task station where the participant places the colored stickers. The robot is the Hello Robot Stretch 2. An action shot is shown in Fig. 1.",
-              "figure_id": "figure-2-8",
-              "figure_number": "2",
-              "height": 258,
-              "image_path": "figures/2609.40158/figure-001.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 785
-            },
-            {
-              "caption": "Fig. 1. An instance from our study of legible motion for social robot navigation in a hallway. The participant performs a mock inspection task, repeatedly traversing the hallway to place colored stickers on the easel pad at each end, while the Hello Robot Stretch 2 moves in the opposite direction. Each traversal produces a head-on encounter (yellow arrows) in which the participant and robot must coordinate to pass within the constrained space; across trials the robot executes different legible-motion strategies.",
-              "figure_id": "figure-1-5",
-              "figure_number": "1",
-              "height": 245,
-              "image_path": "figures/2609.40158/figure-002.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 827
-            },
-            {
-              "caption": "Fig. 3. Estimated marginal means (EMMs) with 95% CI for Human Average Acceleration (𝑚/𝑠2), L1 (Likert Scale 1-7), Mental Demand (1-21), and Physical Demand (1-21). Significant pairwise differences are indicated by bars with asterisks: *** 𝑝 < .001, ** 𝑝 < .01, * 𝑝 < .05",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 269,
-              "image_path": "figures/2609.40158/figure-003.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 824
-            },
-            {
-              "caption": "Fig. 5. Experimental setup illustrating the distraction condition. A participant listens to an audio passage through earbuds and answers comprehension questions on a phone while walking in the hallway. Divided attention leads the participant to veer closer to the robot, perceive a potential collision, and adjust their path.",
-              "figure_id": "figure-5-3",
-              "figure_number": "5",
-              "height": 429,
-              "image_path": "figures/2609.40158/figure-004.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 827
-            },
-            {
-              "caption": "Fig. 6. Scatter plot showing participant-level differences in Human AA (NL–SM) against mean walking speed under distraction and no distraction. Each point represents one participant. Positive values indicate lower Human AA and less abrupt velocity changes under SM. Dashed vertical lines mark the pooled 25th, 50th, and 75th walking-speed percentiles used in the exploratory analysis. SM improved motion smoothness over NL in both distraction and no-distraction conditions (𝑝 < .05), though the SM–NL difference did not vary significantly between distraction levels.",
-              "figure_id": "figure-6-7",
-              "figure_number": "6",
-              "height": 446,
-              "image_path": "figures/2609.40158/figure-005.webp",
-              "kind": "figure",
-              "page": 18,
-              "width": 815
-            },
-            {
-              "caption": "Fig. 4. Trajectory density maps of the robot (blue contours) and users (orange heatmaps) under five motion strategies. GL produces narrow, endpoint-directed paths with no side preference. PL spreads robot density evenly across both sides, reflecting random passing choices. DPL shifts density adaptively opposite to the predominant human flow, showing context-aware side selection. SM generates the widest and earliest sideward deviations, using angular momentum to reinforce the emerging passing side. NL has narrower trajectories shaped only by collision avoidance.",
-              "figure_id": "figure-4-1",
-              "figure_number": "4",
-              "height": 235,
-              "image_path": "figures/2609.40158/figure-006.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 781
-            },
-            {
-              "caption": "Table 2. Estimated means (EMMs, 95% CI) of RoSAS Competence and Discomfort ratings for navigation algorithms. Different letters indicate significant pairwise differences (𝑝 < .05), with comparisons adjusted using the Benjamini–Hochberg (BH) method. No letters indicate no significant pairwise comparisons. Overall, the adaptive passing-side strategies (SM, DPL) were rated most competent, and DPL also elicited the lowest discomfort, whereas goal-based legibility (GL) was rated worst on both.",
-              "figure_id": "table-2-10",
-              "figure_number": "2",
-              "height": 177,
-              "image_path": "figures/2609.40158/table-007.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 444
-            },
-            {
-              "caption": "Table 3. Estimated marginal means (EMMs, 95% CI) of conflict-resolution time and robot responsibility (𝑅robot) by algorithm. Different superscript letters within a column indicate significant pairwise differences (𝑝 < .05), adjusted using the Benjamini–Hochberg (BH) method. The passing-side strategies (SM, DPL, PL) resolve conflicts markedly earlier and take a larger share of the avoidance than goal-based legibility (GL) and the non-legible baseline (NL).",
-              "figure_id": "table-3-4",
-              "figure_number": "3",
-              "height": 179,
-              "image_path": "figures/2609.40158/table-008.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 577
-            },
-            {
-              "caption": "Table 4. Estimated marginal means (EMMs) of Human AA by algorithm. Values are reported as mean [95% CI].",
-              "figure_id": "table-4-9",
-              "figure_number": "4",
-              "height": 106,
-              "image_path": "figures/2609.40158/table-009.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 302
-            },
-            {
-              "caption": "Table 1. Selected parameters governing intent expression in the navigation controllers. Each controller was tuned separately to balance goal progress and collision avoidance while producing its intended navigation behavior.",
-              "figure_id": "table-1-6",
-              "figure_number": "1",
-              "height": 42,
-              "image_path": "figures/2609.40158/table-010.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 827
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-05T21:00:00-05:00",
-          "hero_figure": "figures/2609.40158/hero.webp",
+          "hero_figure": null,
           "novelty": 5,
           "pdf_url": "https://arxiv.org/pdf/2609.40158",
           "relevance": 8,
@@ -100075,5 +98674,5 @@
   "schema_version": 1,
   "subtopic_id": "robot-navigation",
   "topic_id": "embodied-ai",
-  "total_paper_count": 1102
+  "total_paper_count": 1103
 }

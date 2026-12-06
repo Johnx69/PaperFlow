@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**372 papers total**
+**373 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [Nexus-VLA: Bridging Human and Robot Experiences via a Shared Hierarchical Semantic Latent Space](https://arxiv.org/abs/2610.42021) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos | Nexus-VLA transfers manipulation knowledge from human videos to robots by jointly learning a hierarchical shared semantic representation for continuous action generation. | 9 | 8 |
 | 2026-12-04 | [PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation](https://arxiv.org/abs/2612.02329) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Diffusion | PhysGenHOI generates more physically consistent hand–object interaction videos by conditioning video synthesis on simulated object responses and fitted hand motions. | 7 | 8 |
 | 2026-12-03 | [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297) | Embodied AI: Robot Navigation, Learning from Human Videos | RoboLINE enables humanoid robots to navigate safely to destinations while timely orienting toward active speakers in dynamic, multi-person environments. | 9 | 8 |
 | 2026-12-03 | [Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients](https://arxiv.org/abs/2612.06199) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Interactive World Models | Toccata uses learned, contact-aware world-model gradients to efficiently train a generalist policy for dexterous hand-object tracking. | 9 | 9 |

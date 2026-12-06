@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Test-Time Learning
 
-**882 papers total**
+**883 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [KnitNet: Learning to Search at Inference Time for Exact RNA Inverse Design](https://arxiv.org/abs/2611.33812) | Adaptation and Memory: Test-Time Learning | KnitNet uses verifier-guided, inference-time search to efficiently find RNA sequences that exactly fold into target structures. | 5 | 7 |
 | 2026-12-03 | [Agentic Geometric Perception](https://arxiv.org/abs/2612.06322) | Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Test-Time Learning | Agentic Geometric Perception lets an AI coding agent dynamically construct per-sample inference programs for 3D vision tasks, substantially improving performance without task-specific training. | 8 | 9 |
 | 2026-12-03 | [Learning to Learn Experiential Knowledge](https://arxiv.org/abs/2612.06319) | Adaptation and Memory: Test-Time Learning, Continual and Online Learning; Language Foundation Models: LLM Memory | NoteTaker learns to update a persistent notebook from downstream task rewards, enabling language models to accumulate reusable experience and substantially improve on later tasks. | 8 | 8 |
 | 2026-12-03 | [CAMP: Selection-Free Test-Time Out-of-Distribution Detection with Vision-Language Models](https://arxiv.org/abs/2612.06022) | Adaptation and Memory: Test-Time Learning | CAMP improves test-time OOD detection with vision-language models by using all test-stream samples and a covariance-adjusted mean-difference projection, avoiding biased sample selection. | 6 | 7 |

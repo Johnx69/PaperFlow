@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Navigation
 
-**1102 papers total**
+**1103 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers](https://arxiv.org/abs/2612.06316) | Embodied AI: Robot Navigation | LoopDrive selectively reuses Transformer blocks to shrink end-to-end driving models while preserving competitive performance, with gains depending on the module. | 8 | 6 |
 | 2026-12-04 | [Which Configuration Can Do the Job? Certified Capability Prediction for Modular Robots That Split and Merge](https://arxiv.org/abs/2611.41702) | Embodied AI: Robot Navigation, Robot Learning and Manipulation | Certified capability prediction uses a single 12-second test drive, learned module-state estimates, physics simulation, and calibrated safety margins to safely predict which split or merged robot configurations can perform a job. | 7 | 7 |
 | 2026-12-03 | [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297) | Embodied AI: Robot Navigation, Learning from Human Videos | RoboLINE enables humanoid robots to navigate safely to destinations while timely orienting toward active speakers in dynamic, multi-person environments. | 9 | 8 |
 | 2026-12-03 | [DisasterWorld: A Benchmark for Survivor Search in Immediate Post-Disaster Response](https://arxiv.org/abs/2612.06219) | Embodied AI: Robot Navigation | DisasterWorld is a procedurally generated benchmark for evaluating robot teams searching for survivors in realistic, hazardous post-disaster environments. | 6 | 6 |

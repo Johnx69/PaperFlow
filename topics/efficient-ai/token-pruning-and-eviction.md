@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Token Pruning and Eviction
 
-**552 papers total**
+**553 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing](https://arxiv.org/abs/2612.06310) | Efficient AI: Token Pruning and Eviction | DnA accelerates video editing by exploiting the greater redundancy of source tokens, preserving visual quality while reducing computation by up to 10× in FLOPs. | 7 | 7 |
 | 2026-12-04 | [Let LiDAR Decide Where to Look: Geometry-Measured Token Selection for Efficient Sparse Latent World Models](https://arxiv.org/abs/2610.40935) | World Models: Latent Action Models, Video World Models; Efficient AI: Token Pruning and Eviction | GATS uses LiDAR/radar geometry to select only driving-relevant image tokens before visual encoding, reducing computation by up to 18× while improving planning performance over dense processing. | 8 | 8 |
 | 2026-12-03 | [Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning](https://arxiv.org/abs/2612.06293) | Video Generation and Understanding: Video Understanding; Efficient AI: Token Pruning and Eviction | Object-centric video reasoning improves when VLMs retain not only object patches but also their surrounding “halo” tokens, enabling HaloTok to halve visual tokens without significant performance loss. | 8 | 8 |
 | 2026-12-03 | [RSPrune: Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs](https://arxiv.org/abs/2612.06109) | Multimodal Foundation Models: Multimodal Large Language Models; Efficient AI: Token Pruning and Eviction | RSPrune enables efficient ultra-high-resolution remote-sensing MLLM inference by pruning visual tokens at an intermediate ViT layer while preserving task-relevant context. | 8 | 7 |

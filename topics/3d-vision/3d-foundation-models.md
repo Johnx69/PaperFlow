@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Foundation Models
 
-**495 papers total**
+**497 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [World As a Program: Programmable Spatial Reasoning for Multimodal LLMs](https://arxiv.org/abs/2611.40532) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | WRAP turns ordinary videos into programmable 3D scene states that enable multimodal LLMs to perform more reliable spatial reasoning and scene editing. | 9 | 9 |
+| 2026-12-05 | [Entity3R: An End-to-End Entity-Aware Geometric Foundation Model](https://arxiv.org/abs/2611.35909) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | Entity3R is an end-to-end 3D/4D foundation model that efficiently predicts consistent entity masks and scene geometry without hyperparameter-sensitive clustering. | 8 | 7 |
 | 2026-12-03 | [Point Clustering Encoders](https://arxiv.org/abs/2612.06017) | 3D Vision: 3D Foundation Models; Efficient AI: Token Pruning and Eviction | Point Clustering Encoders replace decoder-heavy 3D backbones with a minimal, decoder-free encoder that learns hierarchical point-cloud supertokens for transferable representations. | 7 | 8 |
 | 2026-12-03 | [Reason the Scene, Reconstruct the Space, Render the Unseen: TinkerCube for Spatial Intelligence](https://arxiv.org/abs/2612.06016) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | TinkerCube unifies language-based spatial reasoning, 3D reconstruction, camera control, and novel-view generation in one coordinated multimodal model. | 9 | 8 |
 | 2026-12-03 | [RNDP-MAE: Multi-scale Contrastive 3D Representation Learning from Point Clouds and RGB-D Images with Masked Autoencoders](https://arxiv.org/abs/2612.05486) | 3D Vision: 3D Foundation Models | RNDP-MAE improves self-supervised 3D representation learning by combining multi-scale point clouds with RGB-D images through semantic masking, reconstruction, and contrastive cross-modal alignment. | 8 | 7 |

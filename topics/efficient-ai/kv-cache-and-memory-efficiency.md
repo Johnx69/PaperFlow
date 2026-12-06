@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # KV Cache and Memory Efficiency
 
-**835 papers total**
+**838 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [EcoVid: Efficient Code to Video with a Token-Saving and Geometry-Aware Agent Harness](https://arxiv.org/abs/2611.40472) | Multimodal Foundation Models: Spatial Intelligence; Efficient AI: KV Cache and Memory Efficiency | EcoVid makes code-generated explainer videos faster and cheaper by automating timing, layout checking, and agent-context management. | 4 | 5 |
+| 2026-12-05 | [Revisiting Compact Streaming Video Memory: Preserving Both Past and Present](https://arxiv.org/abs/2611.38573) | Video Generation and Understanding: Video Understanding; Efficient AI: KV Cache and Memory Efficiency | StreamLoG is a compact, training-free streaming-video memory that preserves past states while limiting their interference with current-state understanding. | 6 | 6 |
+| 2026-12-05 | [SACQ: Structure-Aware Codebook Quantization for Ultra-Low-Bit Vision-Language-Action Models](https://arxiv.org/abs/2610.41408) | Embodied AI: Vision-Language-Action; Efficient AI: KV Cache and Memory Efficiency | SACQ enables ultra-low-bit VLA deployment by quantizing weights according to model structure and their impact on robot actions. | 8 | 7 |
 | 2026-12-04 | [UFMF: Radar-Guided Kinematic Priors for Real-Time 4D Occupancy Forecasting](https://arxiv.org/abs/2610.40947) | World Models: Latent Action Models, Video World Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | UFMF enables real-time 4D occupancy forecasting by combining an efficient temporal model with radar-guided motion and geometric priors. | 8 | 7 |
 | 2026-12-04 | [AquaProbe: Efficient Adaptation of Frozen Vision Models for Underwater Images](https://arxiv.org/abs/2610.40900) | Efficient AI: KV Cache and Memory Efficiency | AquaProbe improves underwater segmentation by measuring where domain shifts emerge in a frozen vision encoder and allocating LoRA capacity accordingly. | 6 | 7 |
 | 2026-12-03 | [LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration](https://arxiv.org/abs/2612.06318) | Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | LiteCa sharply reduces diffusion feature-cache memory by compressing AdaLN parameters while preserving or improving generation quality and speed. | 8 | 9 |

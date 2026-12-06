@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language-Action
 
-**1311 papers total**
+**1315 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-05 | [LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning](https://arxiv.org/abs/2612.03534) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | LongContextVLA enables robots to reason over hundreds to thousands of past images in real time, improving long-horizon task performance. | 9 | 8 |
+| 2026-12-05 | [AIRoA MoMa: A Fleet-Scale Platform for Mobile-Manipulation Data Collection, Conversion, and VLA Pre-Training](https://arxiv.org/abs/2611.40310) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | AIRoA MoMa is a fleet-scale platform for collecting, structuring, converting, and using mobile-manipulation teleoperation data for VLA pre-training and task-specific fine-tuning. | 8 | 6 |
+| 2026-12-05 | [Nexus-VLA: Bridging Human and Robot Experiences via a Shared Hierarchical Semantic Latent Space](https://arxiv.org/abs/2610.42021) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos | Nexus-VLA transfers manipulation knowledge from human videos to robots by jointly learning a hierarchical shared semantic representation for continuous action generation. | 9 | 8 |
+| 2026-12-05 | [SACQ: Structure-Aware Codebook Quantization for Ultra-Low-Bit Vision-Language-Action Models](https://arxiv.org/abs/2610.41408) | Embodied AI: Vision-Language-Action; Efficient AI: KV Cache and Memory Efficiency | SACQ enables ultra-low-bit VLA deployment by quantizing weights according to model structure and their impact on robot actions. | 8 | 7 |
 | 2026-12-04 | [When Action History Overrides Vision: Understanding and Mitigating Late-Layer Copying in Multimodal Game Agents](https://arxiv.org/abs/2612.05412) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Video Generation and Understanding: Video Understanding | Late-layer attention heads can override current vision with stale action history in VLA game agents, but targeted LoRA adapters substantially reduce this behavior and improve control. | 8 | 7 |
 | 2026-12-04 | [Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents](https://arxiv.org/abs/2612.05002) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | ManipISA enables low-cost LLM-based robot agents to perform competitive manipulation through explicit action semantics, execution monitoring, and closed-loop replanning. | 9 | 7 |
 | 2026-12-04 | [Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents](https://arxiv.org/abs/2612.00978) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | Kairos 3.2 scales steerability-focused world-action pretraining to improve reliable, instruction-following robot control across granularities and embodiments. | 9 | 8 |
