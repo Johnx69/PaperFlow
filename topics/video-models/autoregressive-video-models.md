@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**102 papers total**
+**104 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-06 | [Timeline as Interface: Unified Text--Motion Generation and Understanding with Temporal Precision](https://arxiv.org/abs/2612.06805) | Embodied AI: Robot Navigation, Robot Learning and Manipulation; Video Generation and Understanding: Autoregressive Video Models | TiMo uses a textual timeline to unify time-controlled motion generation and free-form temporal motion understanding in one model. | 7 | 8 |
+| 2026-12-06 | [Visual Autoregressive Modeling Through Online Multi-Scale Preference Optimization for Low-Level Image Perception](https://arxiv.org/abs/2612.06785) | Embodied AI: Robot Learning and Manipulation; Video Generation and Understanding: Autoregressive Video Models | Perception-VAR adapts visual autoregressive modeling for efficient multi-task robotic perception by combining multi-scale semantic conditioning with online preference optimization. | 8 | 8 |
 | 2026-12-03 | [DLL: Deep Latent Learning via Layer-Wise Latent Supervision](https://arxiv.org/abs/2612.05195) | World Models: Video World Models; Video Generation and Understanding: Autoregressive Video Models | Deep Latent Learning improves autoregressive prediction by supervising both observable targets and their contextualized deep-layer representations. | 5 | 7 |
 | 2026-12-03 | [What to Cache for Consistent Autoregressive Video Generation](https://arxiv.org/abs/2612.04959) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | SedimentKV improves long-horizon autoregressive video consistency by preserving broadly distributed, low-drift middle-history KV states in a bounded cache. | 8 | 7 |
 | 2026-12-02 | [Native Autoregressive Few-step Video Diffusion Model](https://arxiv.org/abs/2612.04334) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | A native autoregressive video diffusion pipeline enables high-quality few-step generation without bidirectional pretraining or score-model distillation. | 8 | 8 |

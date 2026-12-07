@@ -1,6 +1,588 @@
 {
   "days": [
     {
+      "date": "2026-12-06",
+      "paper_count": 2,
+      "papers": [
+        {
+          "abstract": "Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access. We present MiniMax Sparse Attention 2 (MSA2), which is co-designed with these hardware constraints. The Main Branch introduces a shared-KV MQA with expanded query heads and larger head dimensions, which elevates arithmetic intensity, amortizes softmax exponential costs, and enables fine-grained block selection. The Index Branch scores blocks by a simple maximum over multi-head logits using only low-precision matrix multiplications and max reductions, and compresses its keys with a learned softmax pooling. A 2-layer lookahead further feeds each indexer from earlier hidden states, moving index scoring and KV loading off the critical path and enabling full KV-cache offloading during decoding. On the systems side, we develop highly efficient kernels for sparse attention, Top-k selection, and the KL loss that achieve high hardware utilization. For training, our context-parallel system, MagiSparse, balances causal workloads and overlaps mask-aware, hierarchical KV communication with computation at low compute-unit cost. Deployed in every attention layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by 4 times over MiniMax-M3 and achieves 4.48 times and 8.00 times the sparse attention TFLOP/s of MSA in FP8 prefill and decoding.",
+          "arxiv_id": "2612.07395",
+          "arxiv_url": "https://arxiv.org/abs/2612.07395",
+          "authors": [
+            "Xunhao Lai, Vito Zhang, Yufeng Yang, Weiqi Xu, Xiaoyu He, Xiaolong Li, Yanxi Wu, Haichao Zhu, Qingliang Zhang, Da Chen, Zihang Ma, Xingyi Han, Yulong Ao, Songquan Zhu, Jinkai Hu, Zhaowu Pan, Zekun Li, Jiayao Li, Ziyao Ren, Simin Xiong, Jingkai Zhou, Haohai Sun, Pengyu Zhao"
+          ],
+          "bullets": [
+            "Targets the gap between lower theoretical FLOPs and real end-to-end GPU efficiency in sparse attention.",
+            "Uses a shared-KV multi-query main branch, expanded query heads, and fine-grained block selection to increase arithmetic intensity and reduce softmax overhead.",
+            "Employs a low-precision index branch with max-based block scoring, learned key pooling, and 2-layer lookahead to hide indexing and KV-loading costs.",
+            "Introduces optimized sparse-attention, Top-k, and KL-loss kernels plus MagiSparse for balanced, communication-overlapped context-parallel training.",
+            "In MiniMax-M4, reports 4× lower per-token, per-layer KV cache than M3 and 4.48×/8.00× the sparse-attention TFLOP/s of MSA for FP8 prefill/decoding."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 12 | MSA2 sparse attention backward. (a) Backward pipeline. (b) Fake accumulator layout for vectorized atomic updates on four FP32 elements and postprocessing that restores the original layout. 𝑃 denotes normalized probabilities, 𝛿 = rowsum(𝑂 ⊙ 𝑑𝑂), and 𝐶𝐴, 𝐶𝐵 are transposed KV-gradient accumulators.",
+              "figure_id": "figure-12-4",
+              "figure_number": "12",
+              "height": 559,
+              "image_path": "figures/2612.07395/figure-001.webp",
+              "kind": "figure",
+              "page": 25,
+              "width": 956
+            },
+            {
+              "caption": "Figure 2 | Multi-head Index Branch KL training with shared LSE normalization. (a) Against the same detached Main Branch teacher 𝑝ℎ, per-head KL (Ldistill) normalizes each head with 𝐿ℎ, whereas shared LSE (Ldistill +Lhead) shares one 𝐿 across concatenated heads. (b) Per-head logit biases flip the maximum after softmax; shared 𝐿 keeps both rankings consistent.",
+              "figure_id": "figure-2-1",
+              "figure_number": "2",
+              "height": 361,
+              "image_path": "figures/2612.07395/figure-002.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 957
+            },
+            {
+              "caption": "Figure 4 | Decoding timeline of layer 𝑛 with an offloaded KV cache. (a) Without lookahead, indexing and KV loading sit on the critical path. (b) With 2-layer lookahead (from the pre-MoE state of layer 𝑛 − 2), both overlap with preceding layers.",
+              "figure_id": "figure-4-6",
+              "figure_number": "4",
+              "height": 413,
+              "image_path": "figures/2612.07395/figure-003.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 944
+            },
+            {
+              "caption": "Figure 11 | MSA2 sparse attention forward pipeline. Softmax overlaps with MMA, with output correction scheduled separately. 𝑃 and 𝑈 denote the unnormalized weights and output accumulator; 𝛼 is the softmax scale, and 𝑚, ℓ, 𝑟 are the row-wise normalization reference, denominator, and rescaling factor.",
+              "figure_id": "figure-11-32",
+              "figure_number": "11",
+              "height": 212,
+              "image_path": "figures/2612.07395/figure-004.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 954
+            },
+            {
+              "caption": "Figure 6 | Training dynamics when switching a large-scale model to layer lookahead (𝑚 = 2, pre-MoE) at 14.5K iterations (vertical dotted line): (a) LM loss; (b) global gradient norm; (c) RULER-32K and RULER-128K multi-key (MK) retrieval accuracy.",
+              "figure_id": "figure-6-28",
+              "figure_number": "6",
+              "height": 276,
+              "image_path": "figures/2612.07395/figure-005.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 970
+            },
+            {
+              "caption": "Figure 19 | Schematic of the prefix-cache hit rate ℎ versus the number of cached tokens 𝐾. On the capacity-bound side, increasing 𝐾 raises ℎ sharply; on the diminishing-returns side, ℎ saturates at the cold-miss ceiling ℎ∞ and further KV compression adds few hits while putting model quality at risk.",
+              "figure_id": "figure-19-22",
+              "figure_number": "19",
+              "height": 384,
+              "image_path": "figures/2612.07395/figure-006.webp",
+              "kind": "figure",
+              "page": 36,
+              "width": 623
+            },
+            {
+              "caption": "Figure 7 | Layerwise statistics of the Index Branch: (a) normalized within-block indexer entropy; (b) score recall with original keys (Baseline) and uniform average pooling (AvgPool); (c) entropy versus recall change (AvgPool minus Baseline).",
+              "figure_id": "figure-7-25",
+              "figure_number": "7",
+              "height": 319,
+              "image_path": "figures/2612.07395/figure-007.webp",
+              "kind": "figure",
+              "page": 19,
+              "width": 956
+            },
+            {
+              "caption": "Figure 8 | Index-key compression via Softmax Pool and window-level KL training (𝐶 = 4). (a) Within each 4-token window, AvgPool dilutes salient keys, whereas Softmax Pool uses a probe 𝒒 to preserve window scores at 4× smaller cache. (b) Excluding the local block to prevent leakage, the detached Main Branch teacher pools after softmax to supervise the compressed student via window-level KL. where 𝐿 = log( 1 𝐻𝐼 ∑𝐻𝐼 𝑟=1 exp(𝐿𝑟) ) is the shared log-normalizer computed from the per-head window normalizers 𝐿ℎ = log∑ W𝑔⊆S exp( ?̄?ℎ,𝑔). Substituting 𝑃ℎ,𝑔 and 𝑃ℎ,𝑔 into the KL loss of Equation 12 aligns the compressed indexer with the Main Branch at the window level.",
+              "figure_id": "figure-8-37",
+              "figure_number": "8",
+              "height": 369,
+              "image_path": "figures/2612.07395/figure-008.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 951
+            },
+            {
+              "caption": "Figure 9 | Training dynamics when switching to 4× Softmax Pool compression (vertical dotted line at 0B tokens; pre-switch trajectory shown on the left): (a) LM loss; (b) global gradient norm.",
+              "figure_id": "figure-9-7",
+              "figure_number": "9",
+              "height": 266,
+              "image_path": "figures/2612.07395/figure-009.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 777
+            },
+            {
+              "caption": "Figure 14 | Balanced context-parallel partitioning with shared-prefix KV. (a) CP0 and CP1 each receive 360 query tokens and 45,180 valid causal query–key pairs. (b) CP1 packs four query chunks and locates their shared KV starts via fragment_indices (hatching: prefix reused by 𝑐0 and 𝑐1; squares/dots: KV starts and representative causal endpoints).",
+              "figure_id": "figure-14-19",
+              "figure_number": "14",
+              "height": 603,
+              "image_path": "figures/2612.07395/figure-010.webp",
+              "kind": "figure",
+              "page": 28,
+              "width": 938
+            },
+            {
+              "caption": "Figure 3 | Effect of the cross-head LSE regularizer Lhead on large-scale training stability over 100B training tokens. (a) Index LSE versus log causal length ln 𝑛 at Layers 24 and 48, where 𝑛 is the number of visible keys, showing severe drift after 100B tokens without Lhead. (b) RULER-32K MK, VT, and QA accuracy with and without Lhead.",
+              "figure_id": "figure-3-15",
+              "figure_number": "3",
+              "height": 254,
+              "image_path": "figures/2612.07395/figure-011.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 973
+            },
+            {
+              "caption": "Figure 5 | Training-free cross-layer observations across lookahead distances: (a) cross-layer Top-𝑘 overlap overlaplayer(𝑛, 𝑚) (𝑚 ∈ {1, 2, 3, 4}) by query-history length; (b) cosine similarity sim(𝑛, 𝑚) between 𝒙𝑛 and candidate state 𝒙𝑛−𝑚; (c) lookahead Top-𝑘 overlap overlaplookahead(𝑛, 𝑚) using layer 𝑛’s Index Branch.",
+              "figure_id": "figure-5-40",
+              "figure_number": "5",
+              "height": 241,
+              "image_path": "figures/2612.07395/figure-012.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 947
+            },
+            {
+              "caption": "Figure 28 | Window-boundary analysis for Softmax Pool on a single prompt (L12/H1) with frozen pre-compression keys. Left: raw index logits and Phase-0 pooling weights (target key in red). Right: shifting the four-token window moves the target key across positions 1–4, altering neighboring tokens and the pooled logit.",
+              "figure_id": "figure-28-24",
+              "figure_number": "28",
+              "height": 425,
+              "image_path": "figures/2612.07395/figure-013.webp",
+              "kind": "figure",
+              "page": 49,
+              "width": 955
+            },
+            {
+              "caption": "Figure 23 | Pairwise mean Top-𝑘 overlap between layer 𝑎 and layer 𝑏 across query-history lengths in prefill (top) and decode (bottom). Darker colors indicate higher overlap.",
+              "figure_id": "figure-23-30",
+              "figure_number": "23",
+              "height": 420,
+              "image_path": "figures/2612.07395/figure-014.webp",
+              "kind": "figure",
+              "page": 44,
+              "width": 916
+            },
+            {
+              "caption": "Figure 15 | Communication–computation overlap between the Index Branch and Main Branch in MagiSparse: (a) forward pass overlapping index and Main KV exchanges with projections and index scoring; (b) backward pass with core-attention recomputation overlapping KV exchanges and gradient reductions with branch backward computation.",
+              "figure_id": "figure-15-11",
+              "figure_number": "15",
+              "height": 392,
+              "image_path": "figures/2612.07395/figure-015.webp",
+              "kind": "figure",
+              "page": 29,
+              "width": 948
+            },
+            {
+              "caption": "Figure 24 | Mean cross-layer Top-𝑘 overlap overlaplayer(𝑛, 𝑚) as a function of query-history length for layer spans 𝑚 ∈ {1, 2, 3, 4} in (a) prefill and (b) decode.",
+              "figure_id": "figure-24-17",
+              "figure_number": "24",
+              "height": 359,
+              "image_path": "figures/2612.07395/figure-016.webp",
+              "kind": "figure",
+              "page": 45,
+              "width": 938
+            },
+            {
+              "caption": "Figure 17 | Per-rank KV communication volume under CP = 64 comparing Full KV set, Varlen causal mask, and Top-𝑘 idx union (mean and P10–P90 over all layers and 1,000 512K packing microbatches). Relative to Full KV set, Varlen causal mask and Top-𝑘 idx union reduce volume by 68.7% and 79.6%, respectively.",
+              "figure_id": "figure-17-10",
+              "figure_number": "17",
+              "height": 361,
+              "image_path": "figures/2612.07395/figure-017.webp",
+              "kind": "figure",
+              "page": 30,
+              "width": 932
+            },
+            {
+              "caption": "Figure 18 | Inter-node KV sent by each CP rank for one 512K packing microbatch from training, under direct (orange), 2-stage hierarchical (blue), and 3-stage hierarchical (green) exchange (0–60K magnified 4×). Dashed lines mark the per-rank maximums of this microbatch, dotted lines separate the eight nodes of the CP group, and across 1,000 microbatches, the average per-rank maximums are 266.9K, 51.4K, and 39.2K.",
+              "figure_id": "figure-18-9",
+              "figure_number": "18",
+              "height": 343,
+              "image_path": "figures/2612.07395/figure-018.webp",
+              "kind": "figure",
+              "page": 30,
+              "width": 960
+            },
+            {
+              "caption": "Figure 29 | Mechanism and compression-ratio scaling of intra-block K-means clustering on RULER Multi-Key (MK): (a) cluster-size distribution across all clusters, visible block winners, and competitive Top-𝑘 winners (4× compression); (b) layerwise share of small clusters (size 1–2) along the selection path; (c) training-free RULER-32K MK accuracy across 2×, 4×, 8× compression for AvgPool and FPS L2 K-means.",
+              "figure_id": "figure-29-26",
+              "figure_number": "29",
+              "height": 323,
+              "image_path": "figures/2612.07395/figure-019.webp",
+              "kind": "figure",
+              "page": 51,
+              "width": 978
+            },
+            {
+              "caption": "Figure 16 | Visible-KV coverage of the per-rank Top-𝑘 union in short contexts. (a) Causal Top-𝑘 map on one CP rank (dark: forced sink/local blocks; light: indexer selections). (b) Fraction of visible KV blocks covered vs. chunk end position on 200 24K samples (lines: 68-layer mean; bands: P10–P90 across layers).",
+              "figure_id": "figure-16-12",
+              "figure_number": "16",
+              "height": 315,
+              "image_path": "figures/2612.07395/figure-020.webp",
+              "kind": "figure",
+              "page": 29,
+              "width": 977
+            },
+            {
+              "caption": "Figure 25 | Top-𝑘 selection overlap across query tokens for query spans {1, 2, 4, 8}: (a) layerwise mean Top-𝑘 overlap; (b) mean Top-𝑘 overlap as a function of anchor query-history length.",
+              "figure_id": "figure-25-18",
+              "figure_number": "25",
+              "height": 321,
+              "image_path": "figures/2612.07395/figure-021.webp",
+              "kind": "figure",
+              "page": 45,
+              "width": 951
+            },
+            {
+              "caption": "Figure 26 | Construction of the 128K phase-diagnostic NIAH benchmark. Concatenated four-token records (“key : value .”) are shifted by 0–7 tokens across fixed four-token windows, sweeping the target key (Manual) through all four window positions twice.",
+              "figure_id": "figure-26-39",
+              "figure_number": "26",
+              "height": 291,
+              "image_path": "figures/2612.07395/figure-022.webp",
+              "kind": "figure",
+              "page": 48,
+              "width": 969
+            },
+            {
+              "caption": "Figure 20 | LM-loss differences on a small-scale ablation model with 𝑑ℎ = 128 against cumulative training tokens, relative to shared KV without correction, averaged over 100-step windows: three corrections of the query–output alignment, and separate KV at the same cache for reference. Negative values are better.",
+              "figure_id": "figure-20-5",
+              "figure_number": "20",
+              "height": 368,
+              "image_path": "figures/2612.07395/figure-023.webp",
+              "kind": "figure",
+              "page": 38,
+              "width": 479
+            },
+            {
+              "caption": "Figure 10 | Long-context evaluations across 256K and 512K benchmarks when switching to 4× Softmax Pool compression (vertical dotted line at 0B tokens; pre-switch baseline shown on the left): (a) RULER-256K average; (b) RULER-512K average; (c) LongBio-512K; (d) MRCR-512K.",
+              "figure_id": "figure-10-8",
+              "figure_number": "10",
+              "height": 253,
+              "image_path": "figures/2612.07395/figure-024.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 923
+            },
+            {
+              "caption": "Figure 21 | VO-RoPE numerical precision. (a) Single-pair BF16 round-trip error of the small coordinate (×10−3), measured vs. analytical prediction. (b) Full attention: measured vs. predicted per-pair relative error (dotted: rotary-free value). (c) GPU kernels: last-token gradient (𝑑𝒄 𝑗) relative error vs. pair imbalance 𝜌 in BF16 and MXFP8.",
+              "figure_id": "figure-21-13",
+              "figure_number": "21",
+              "height": 272,
+              "image_path": "figures/2612.07395/figure-025.webp",
+              "kind": "figure",
+              "page": 39,
+              "width": 976
+            },
+            {
+              "caption": "Figure 27 | Phase-diagnostic retrieval accuracy at 128K context. Both MSA2 (4× Softmax Pool) and Qwen3.8-Flash-Next (4× AvgPool, under its own tokenizer) exhibit four-token periodic fluctuations under fixed-window compression.",
+              "figure_id": "figure-27-38",
+              "figure_number": "27",
+              "height": 268,
+              "image_path": "figures/2612.07395/figure-026.webp",
+              "kind": "figure",
+              "page": 48,
+              "width": 984
+            },
+            {
+              "caption": "Figure 22 | Accuracy of the closed-form LSE estimator in nats on a 68-layer checkpoint over 128Ktoken prompts. (a) Estimation error vs. query position across four layer groups (shaded bands: spread across heads and prompts). (b) Error distribution over all layers, heads, and positions. (c) Per-layer bias and RMSE.",
+              "figure_id": "figure-22-3",
+              "figure_number": "22",
+              "height": 254,
+              "image_path": "figures/2612.07395/figure-027.webp",
+              "kind": "figure",
+              "page": 43,
+              "width": 894
+            },
+            {
+              "caption": "Table 1 | Ablations of head dimension and intra-layer KV sharing on a small-scale model under matched compute, activated parameters, and KV cache (512 elements per token and layer): 𝑑ℎ = 128 (𝐻𝑞 = 64; 𝐻𝑘𝑣 = 2 separate vs. 4 shared) and 𝑑ℎ = 256 (𝐻𝑞 = 32; 𝐻𝑘𝑣 = 1 separate vs. 2 shared). The best value within each head dimension is in bold.",
+              "figure_id": "table-1-21",
+              "figure_number": "1",
+              "height": 360,
+              "image_path": "figures/2612.07395/table-028.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 825
+            },
+            {
+              "caption": "Table 2 | Comparison of VO-RoPE and the rotary-free value on a small-scale ablation model with 𝐻𝑞 = 128 query heads and one shared 256-dimensional key-value vector, trained for 300B tokens. The best value in each row is in bold.",
+              "figure_id": "table-2-33",
+              "figure_number": "2",
+              "height": 323,
+              "image_path": "figures/2612.07395/table-029.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 875
+            },
+            {
+              "caption": "Table 4 | End-to-end comparison between exact per-head LSE normalization and exp-free raw-logit Max-Max scoring on a small-scale ablation model trained at a 32K context length. The best value in each row is in bold.",
+              "figure_id": "table-4-14",
+              "figure_number": "4",
+              "height": 323,
+              "image_path": "figures/2612.07395/table-030.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 711
+            },
+            {
+              "caption": "Table 8 | Intra-layer vs. cross-layer KV sharing on a small-scale model (𝑑ℎ = 256, 𝐻𝑞 = 32, 512 KV elements per token and layer, matched compute and activated parameters). Separate KV (𝐻𝑘𝑣 = 1) and Shared KV (𝐻𝑘𝑣 = 2) from Table 1 are compared against 2-layer Layer Share (2 separate KV heads per group), with and without 1-SWA. The best value in each row is in bold.",
+              "figure_id": "table-8-31",
+              "figure_number": "8",
+              "height": 325,
+              "image_path": "figures/2612.07395/table-031.webp",
+              "kind": "table",
+              "page": 41,
+              "width": 900
+            },
+            {
+              "caption": "Table 9 | End-to-end comparison between exact per-head LSE normalization and the learned log-linear LSE estimator on a small-scale ablation model trained at a 32K context length. The best value in each row is in bold.",
+              "figure_id": "table-9-2",
+              "figure_number": "9",
+              "height": 326,
+              "image_path": "figures/2612.07395/table-032.webp",
+              "kind": "table",
+              "page": 43,
+              "width": 713
+            },
+            {
+              "caption": "Table 3 | Effect of omitting per-head LSEℎ normalization on Top-𝑘 block selection across representative shallow, middle, and deep layers on 128K-token prompts, evaluated over the 128 blocks per query. Score recall measures the Main Branch oracle attention mass captured by I (With LSE) and Î (Raw Max-Max), and block change rate measures the fraction of blocks in I not retained in Î, both overall and within specific rank intervals.",
+              "figure_id": "table-3-20",
+              "figure_number": "3",
+              "height": 274,
+              "image_path": "figures/2612.07395/table-033.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 700
+            },
+            {
+              "caption": "Table 5 | Training-free quality ablation of lookahead distance candidates on a large-scale model. The best value in each column is in bold.",
+              "figure_id": "table-5-27",
+              "figure_number": "5",
+              "height": 175,
+              "image_path": "figures/2612.07395/table-034.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 804
+            },
+            {
+              "caption": "Table 12 | Training-free compression across 2×, 4×, and 8× ratios on a 32K holdout suite (685 prompts: 100 each on RULER-32K MK, MQ, CWE, QA1, QA2, and 32K-truncated HELMET HotpotQA; 85 on NQ; equal-weight macro average; same pretrained checkpoint as Figure 29c). Bold marks the higher score within each compression ratio.",
+              "figure_id": "table-12-35",
+              "figure_number": "12",
+              "height": 262,
+              "image_path": "figures/2612.07395/table-035.webp",
+              "kind": "table",
+              "page": 52,
+              "width": 812
+            },
+            {
+              "caption": "Table 6 | Indexer prefill time and its share of total prefill time across history lengths in our large-scale model, measured with a 16K-token input chunk before index-key compression.",
+              "figure_id": "table-6-16",
+              "figure_number": "6",
+              "height": 127,
+              "image_path": "figures/2612.07395/table-036.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 737
+            },
+            {
+              "caption": "Table 11 | Single-token-key NIAH accuracy with selected indexer layers left uncompressed (800 prompts, 128K context). The top five layers ranked by 𝑆𝑛 = Δ+𝑛 +Δ−𝑛 are left uncompressed at inference time.",
+              "figure_id": "table-11-23",
+              "figure_number": "11",
+              "height": 215,
+              "image_path": "figures/2612.07395/table-037.webp",
+              "kind": "table",
+              "page": 49,
+              "width": 983
+            },
+            {
+              "caption": "Table 7 | Training-free 4× compression exact-match accuracy on RULER-24K across 500 examples per task, with Softmax Pool initialized from the calibration query mean.",
+              "figure_id": "table-7-36",
+              "figure_number": "7",
+              "height": 102,
+              "image_path": "figures/2612.07395/table-038.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 787
+            },
+            {
+              "caption": "Table 13 | Training-free 4× compression comparison on RULER-24K (exact match; 500 examples per task).",
+              "figure_id": "table-13-34",
+              "figure_number": "13",
+              "height": 129,
+              "image_path": "figures/2612.07395/table-039.webp",
+              "kind": "table",
+              "page": 52,
+              "width": 939
+            },
+            {
+              "caption": "Table 10 | Training-free RULER-32Kmulti-key retrieval accuracy (%) on large-scale checkpoints trained with Estimated LSE, comparing Estimated LSE against raw-logit Max-Max scoring (𝛼ℎ = 𝛽ℎ = 0) at inference. The best value in each row is in bold.",
+              "figure_id": "table-10-29",
+              "figure_number": "10",
+              "height": 103,
+              "image_path": "figures/2612.07395/table-040.webp",
+              "kind": "table",
+              "page": 44,
+              "width": 587
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07395/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.07395",
+          "relevance": 9,
+          "selection_reason": "Hardware-efficient sparse attention with KV-cache reduction and long-context modeling for a frontier LLM.",
+          "summary_status": "generated",
+          "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+          "tldr": "MSA2 co-designs sparse attention algorithms and GPU kernels to deliver efficient long-context modeling with substantially higher hardware utilization and a 4× smaller KV cache.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models",
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Long-context evaluations often treat token length as a proxy for capacity, although equal-length contexts can differ in predictive information and evidence structure. Using standard conditional mutual information, denoted Contextual Predictive Information (CPI), we separate the Bayes log-loss benefit of context from a model-specific utilization gap. The exact Contextual Information Frontier (CIF) is the descriptive, resource-conditioned zero-gain surface where incremental CPI equals the incremental gap; a separately fitted model predicts held-out gaps. We find that (i) hidden-representation differential entropy is not identifiable from model behavior under invertible reparameterizations; (ii) at fixed CPI, higher evidence order and answer-like distractors increase the utilization gap, with effects attenuated but not eliminated by model scale; and (iii) evidence-structure variables predict held-out gaps better than context length or comparably parameterized task descriptors. In the primary one-bit-CPI comparison, increasing jointly necessary XOR shares from one to eight raised the gap by .64 bits for a 20M-parameter model and .33 bits for a 310M-parameter model. The held-out estimator reduced RMSE by 63\\% relative to length alone and 46\\% relative to a matched raw task-descriptor baseline. Natural-carrier experiments reproduced the controlled trends, external tasks provided directional evidence only because their CPI and evidence order were unobserved. Thus CPI bounds available benefit, while evidence structure and resources shape how much finite models realize.",
+          "arxiv_id": "2612.07339",
+          "arxiv_url": "https://arxiv.org/abs/2612.07339",
+          "authors": [
+            "Shu Zhou, Jinman Leng, Yufei Song, Xin Wang, Tao Fan, Hao Wang"
+          ],
+          "bullets": [
+            "CPI measures the Bayes log-loss benefit available from context, while the utilization gap captures how much a finite model fails to realize.",
+            "At fixed CPI, higher-order evidence and answer-like distractors increase the utilization gap, though larger models reduce it.",
+            "In a one-bit-CPI comparison, increasing jointly necessary XOR shares from 1 to 8 raised the gap by 0.64 bits for a 20M-parameter model and 0.33 bits for a 310M-parameter model.",
+            "Evidence-structure variables predicted held-out gaps better than context length, reducing RMSE by 63% versus length alone and 46% versus a matched task-descriptor baseline.",
+            "Hidden-representation differential entropy cannot be inferred from model behavior because invertible reparameterizations leave behavior unchanged."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 4: Natural-language validation and intervention. Bars show complete-sample means; error bars are 95% task-cell/examplebootstrap intervals. Panels compare (A) evidence order at equal CPI, (B) distractor type at equal length, (C) evidence-selection methods, and (D) external benchmark scores.",
+              "figure_id": "figure-4-4",
+              "figure_number": "4",
+              "height": 410,
+              "image_path": "figures/2612.07339/figure-001.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1043
+            },
+            {
+              "caption": "Figure 2: Orthogonal control of information and evidence order. Points and bars show means across three seeds; error bars are 95% model/seed/example-bootstrap intervals. Panels vary (A) CPI at fixed length and structure, (B) evidence order at fixed CPI, and (C) distractor type at fixed CPI and order.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 395,
+              "image_path": "figures/2612.07339/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1043
+            },
+            {
+              "caption": "Figure 3: Observed boundary and nested held-out prediction. (A–B) Measured incremental gain over evidence order and nuisance load for two model scales; the black contour is the descriptive Fθ. (C) Outer-fold predictions after all tuning in grouped inner folds; brackets give 95% hierarchical-bootstrap RMSE intervals.",
+              "figure_id": "figure-3-2",
+              "figure_number": "3",
+              "height": 386,
+              "image_path": "figures/2612.07339/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1044
+            },
+            {
+              "caption": "Figure 1: The Contextual Information Frontier. (A) Equal-length contexts vary in evidence structure. (B) Context helps when incremental CPI ∆B exceeds the incremental utilization gap ∆A; equality defines the descriptive zero-gain boundary. (C) Evidence structure and resources support a held-out estimator of that boundary.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 460,
+              "image_path": "figures/2612.07339/figure-004.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1040
+            },
+            {
+              "caption": "Table 4: Held-out contextual-gain prediction. Entries report outer-fold RMSE; brackets in the mean column are 95% hierarchical-bootstrap intervals. Family and architecture columns hold out the entire target group.",
+              "figure_id": "table-4-5",
+              "figure_number": "4",
+              "height": 127,
+              "image_path": "figures/2612.07339/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 498
+            },
+            {
+              "caption": "Table 2: Summary of experimental configurations and held-out protocols.",
+              "figure_id": "table-2-8",
+              "figure_number": "2",
+              "height": 412,
+              "image_path": "figures/2612.07339/table-006.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1044
+            },
+            {
+              "caption": "Table 3: Prespecified contrasts and interactions. Endpoint rows report paireddz; interaction rows report standardizedβ. Replicates are training seeds except for the 4B intervention, which uses three fixed evaluation shards.",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 194,
+              "image_path": "figures/2612.07339/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1048
+            },
+            {
+              "caption": "Table 1: Theory experiment map. B and the Bayes loss are exact on generated tasks; G and A are behavioral; Kϵ, Sϵ, N are predeclared utilization-gap predictors.",
+              "figure_id": "table-1-7",
+              "figure_number": "1",
+              "height": 317,
+              "image_path": "figures/2612.07339/table-008.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 470
+            },
+            {
+              "caption": "Table 5: Behavior-preserving hidden reparameterization. Invertible maps are applied before a compensating LM head; entropy is reported per coordinate and effective rank is computed from the hidden covariance.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 93,
+              "image_path": "figures/2612.07339/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07339/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.07339",
+          "relevance": 7,
+          "selection_reason": "Analyzes the utilization gap in long-context language models by examining evidence structure and predictive information.",
+          "summary_status": "generated",
+          "title": "Equal Predictive Information, Unequal Context Utilization: Evidence Structure in Long-Context Language Models",
+          "tldr": "Context length alone poorly predicts how much useful information long-context language models extract: evidence structure and model resources strongly shape utilization.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-03",
       "paper_count": 1,
       "papers": [
@@ -18529,5 +19111,5 @@
   "schema_version": 1,
   "subtopic_id": "long-context-models",
   "topic_id": "language-foundation-models",
-  "total_paper_count": 205
+  "total_paper_count": 207
 }

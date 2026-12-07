@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**373 papers total**
+**378 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-06 | [ForeSITe: Forecasting Spatial Interactions with Time](https://arxiv.org/abs/2612.07720) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Understanding | ForeSITe forecasts when, where, and how people will interact with objects by jointly modeling temporal interaction stages, localization, and body pose. | 6 | 6 |
+| 2026-12-06 | [EgoNavFlow: Generative Egocentric Forecasting for Indoor Wayfinding](https://arxiv.org/abs/2612.07645) | Embodied AI: Learning from Human Videos | EgoNavFlow forecasts multiple plausible future head movements for indoor wayfinding by combining egocentric video, gaze, and head-pose history with conditional flow matching. | 6 | 7 |
+| 2026-12-06 | [STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning](https://arxiv.org/abs/2612.07222) | Embodied AI: Learning from Human Videos | STIER reconstructs wearer-hand motion from egocentric stereo video, improving 3D accuracy and robot-learning performance over monocular approaches. | 8 | 7 |
+| 2026-12-06 | [AutoStageRL: From Human Video to Long-Horizon Loco-Manipulation Across Embodiments](https://arxiv.org/abs/2612.06980) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | AutoStageRL uses one human video and a robot description to automatically train long-horizon loco-manipulation policies across different robot embodiments. | 9 | 8 |
+| 2026-12-06 | [GazeWAM: Intent-Aware Egocentric World Action Models](https://arxiv.org/abs/2612.06653) | Embodied AI: Learning from Human Videos | GazeWAM uses natural gaze alongside egocentric video and motion to infer intent and forecast a person’s next actions, video, and movements. | 9 | 9 |
 | 2026-12-05 | [Nexus-VLA: Bridging Human and Robot Experiences via a Shared Hierarchical Semantic Latent Space](https://arxiv.org/abs/2610.42021) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos | Nexus-VLA transfers manipulation knowledge from human videos to robots by jointly learning a hierarchical shared semantic representation for continuous action generation. | 9 | 8 |
 | 2026-12-04 | [PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation](https://arxiv.org/abs/2612.02329) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Diffusion | PhysGenHOI generates more physically consistent hand–object interaction videos by conditioning video synthesis on simulated object responses and fitted hand motions. | 7 | 8 |
 | 2026-12-03 | [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297) | Embodied AI: Robot Navigation, Learning from Human Videos | RoboLINE enables humanoid robots to navigate safely to destinations while timely orienting toward active speakers in dynamic, multi-person environments. | 9 | 8 |

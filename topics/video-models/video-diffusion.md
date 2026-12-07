@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**531 papers total**
+**536 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-06 | [CodeV: Taming Video Generation via Agentic Coding](https://arxiv.org/abs/2612.07890) | Video Generation and Understanding: Video Diffusion | CodeV combines agent-generated spatiotemporal code proxies with diffusion video synthesis to improve fine-grained control, motion, and scene consistency under complex constraints. | 8 | 8 |
+| 2026-12-06 | [DeltaSR: Spiking Video Upscaling with Online Alertness Tuning](https://arxiv.org/abs/2612.07397) | Video Generation and Understanding: Video Diffusion | DeltaSR is a causal spiking video super-resolution model that adaptively reduces computation on mostly static streams while maintaining competitive reconstruction quality. | 7 | 6 |
+| 2026-12-06 | [Likelihood Is Not Sample Quality: Correcting Generative Model Scores for Local Entropy across Text, Images, and Proteins](https://arxiv.org/abs/2612.07252) | Video Generation and Understanding: Video Diffusion | Raw likelihood can misjudge generative sample quality because it favors low-entropy regions; an entropy-corrected score provides a more reliable quality measure. | 4 | 7 |
+| 2026-12-06 | [OmniStage: Directable Video Generation by Routing Unaligned Appearance References to Coarse 3D Geometry](https://arxiv.org/abs/2612.06925) | Video Generation and Understanding: Video Diffusion | OmniStage enables directable video generation by routing independently supplied, unaligned appearance references to coarse 3D scene instances within a single controllable video diffusion model. | 7 | 8 |
+| 2026-12-06 | [CanvasDrift: Ultra-High-Resolution Generation with Few-Step Diffusion Models via Cross-Scale Self-Verification](https://arxiv.org/abs/2612.06508) | Video Generation and Understanding: Video Diffusion | CanvasDrift enables training-free 4K image and video generation in four diffusion steps by verifying and integrating coarse global structure with fine local details. | 5 | 7 |
 | 2026-12-05 | [Diffutoon-2: Toon Shading with Video Diffusion Models](https://arxiv.org/abs/2611.30945) | Video Generation and Understanding: Video Diffusion | Diffutoon-2 enables reference-free photorealistic-to-anime video toon shading using frozen video diffusion guided by reconstructed animation cues. | 7 | 6 |
 | 2026-12-04 | [PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation](https://arxiv.org/abs/2612.02329) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Diffusion | PhysGenHOI generates more physically consistent hand–object interaction videos by conditioning video synthesis on simulated object responses and fitted hand motions. | 7 | 8 |
 | 2026-12-03 | [LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration](https://arxiv.org/abs/2612.06318) | Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | LiteCa sharply reduces diffusion feature-cache memory by compressing AdaLN parameters while preserving or improving generation quality and speed. | 8 | 9 |

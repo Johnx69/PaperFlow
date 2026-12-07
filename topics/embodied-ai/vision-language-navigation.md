@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**235 papers total**
+**237 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-06 | [Which Errors Change the Stop? Exact Stopping Diagnostics for Vision-and-Language Navigation](https://arxiv.org/abs/2612.07064) | Embodied AI: Vision-Language Navigation | An exact per-episode audit shows that VLN stopping failures are driven mainly by retrieval and scale errors, with no single global calibration reliably stopping all episodes. | 8 | 7 |
+| 2026-12-06 | [How Far Can We Compress? On the Limits of KV Caching for Vision-and-Language Navigation](https://arxiv.org/abs/2612.06975) | Embodied AI: Vision-Language Navigation; Efficient AI: KV Cache and Memory Efficiency | Operation-specific signals improve vision-language navigation KV-cache compression, enabling roughly 18× visual-KV compression while preserving near-uncompressed navigation success. | 8 | 8 |
 | 2026-12-05 | [Beyond Trial-and-Error: A Geospatial-Guided Active Reasoning Framework for Robust Aerial Vision-and-Language Navigation](https://arxiv.org/abs/2610.41446) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | GeoReasoner improves zero-shot aerial vision-and-language navigation by using geospatial priors, active exploration, and consistency checks instead of reactive trial-and-error search. | 8 | 7 |
 | 2026-12-03 | [World as Interface: Unlocking Frontier Agents for Embodied Navigation through Interactive 3D Worlds](https://arxiv.org/abs/2612.05553) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | 3DWorld-Nav lets pretrained agents inspect and act through a persistent reconstructed 3D world, improving embodied navigation without navigation-specific training. | 8 | 8 |
 | 2026-12-03 | [NavBrain-VLN: A Self-Evolving and Collaborative System for Vision-Language Navigation](https://arxiv.org/abs/2612.05398) | Embodied AI: Vision-Language Navigation | NavBrain-VLN combines self-evolving training with optional VLM-assisted corrections to improve continuous indoor vision-language navigation. | 9 | 7 |

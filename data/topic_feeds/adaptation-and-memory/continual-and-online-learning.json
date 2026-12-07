@@ -1,6 +1,2857 @@
 {
   "days": [
     {
+      "date": "2026-12-06",
+      "paper_count": 17,
+      "papers": [
+        {
+          "abstract": "Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity. Consequently, World Action Models (WAMs) trained on these demonstrations suffer from action-exposure bias: during closed-loop execution, deviations of predicted actions from expert actions shift the visited state distribution away from the training data, degrading subsequent predictions and compounding into task failure. To expose the policy to frequent state shifts and diverse failure modes during training, we construct a composite-task dataset in the RoboCasa simulation framework with denser object layouts and richer contact dynamics; however, these composite tasks lack expert trajectories. To enable training on this unannotated dataset, we propose Assisted On-Policy Self-Improvement (AOPSI), an iterative pipeline that collects successful rollouts without querying a human expert or a teacher model. In each round, we roll out the latest policy on the composite training tasks. For failed attempts, we use a predicate-language scene graph (SG) which encodes spatial relations and object states to diagnose the semantic failure and trigger an assistive action, after which the policy reattempts the task. Successful rollouts are appended to the training pool, increasing the diversity and exposing the model to states and physical interactions induced by its own execution. Under the same training budget as continued training on RoboCasa data, AOPSI improves success by 3.2 points on RoboCasa and 15.6 points on the first composite task, more than doubles full-composition success, and raises future-prediction PSNR by up to 3.56\\,dB. We will release all code, data, and model checkpoints.",
+          "arxiv_id": "2612.07980",
+          "arxiv_url": "https://arxiv.org/abs/2612.07980",
+          "authors": [
+            "Jaden Park, Yiqun Mei, Yong Jae Lee, Shraman Pramanick"
+          ],
+          "bullets": [
+            "Addresses action-exposure bias, where execution errors shift the robot into states absent from expert demonstrations and cause compounding failures.",
+            "Builds a RoboCasa composite-task dataset with denser object layouts and richer contact dynamics, but without expert trajectories.",
+            "Iteratively rolls out the current policy, diagnoses failures with a predicate-language scene graph, applies an assistive action, and adds successful rollouts to training.",
+            "Reports success gains of 3.2 points on RoboCasa and 15.6 points on the first composite task, with more than doubled full-composition success.",
+            "Also improves future-prediction PSNR by up to 3.56 dB; code, data, and checkpoints are planned for release."
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 6. Goal-recovery behaviors of AOPSI compared with OFFLINE. Top: Clearing an interfering object. The instruction is to place the mushroom in the sink, with a shaker in the way. OFFLINE incorrectly carries the shaker toward the sink and times out. AOPSI clears the shaker into the sink, then returns to grasp and place the mushroom. Relocating interfering objects is one of the assistive actions used during training. AOPSI performs it at inference without assistance. Bottom: Reversing an incorrect motion. The instruction is to close the right drawer. Both models initially pull the drawer farther open; OFFLINE remains stuck and times out, whereas AOPSI recovers from its own error, reverses direction, and closes the drawer.",
+              "figure_id": "figure-6-14",
+              "figure_number": "6",
+              "height": 656,
+              "image_path": "figures/2612.07980/figure-001.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 4. Examples of future video prediction. For each model, we show the current observation, the actual observation after executing the 32 predicted actions, and the predicted observation. The first example starts from the same initial state for all models, while the other examples are drawn from each model’s own rollouts; the models reach different states during execution. AOPSI preserves task-relevant objects and scene layout with minimal hallucination, whereas the baselines often omit critical objects, even in nearly static scenes.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 475,
+              "image_path": "figures/2612.07980/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 3. Validation task success over the 25 collection rounds. From left to right, the panels show RoboCasa success, first-stage composite success, and full-composition success. Faint lines show individual checkpoints, solid curves show centered three-checkpoint averages, and the dashed line marks the pretrained Cosmos Policy. Training with simulator-assisted rollouts yields the largest gains on composite tasks, and AOPSI achieves the highest success by the end of training.",
+              "figure_id": "figure-3-16",
+              "figure_number": "3",
+              "height": 312,
+              "image_path": "figures/2612.07980/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1008
+            },
+            {
+              "caption": "Figure 1. Simulator-assisted rollout collection. We first attempt the rollout without assistance. For unsuccessful rollouts, SG diagnoses the failure (target never acquired) and selects an assistive action (move above the lime). The simulator restores the stage start and moves the gripper above the lime. The policy then continues under the original instruction. Simulator assistance is used for training data collection and is disabled at evaluation.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 390,
+              "image_path": "figures/2612.07980/figure-004.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 481
+            },
+            {
+              "caption": "Figure 5. Cumulative count of successful atomic-task trajectories collected for training, including those from the initial round. After 25 collection rounds, AOPSI collects 1,923 trajectories compared with 1,144 for OPSI, a 68% increase.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 304,
+              "image_path": "figures/2612.07980/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 466
+            },
+            {
+              "caption": "Figure 7. Semantic failure categories identified by SG on the same 1,956 first stage tasks with 16-action execution. Relative to EXTENDED, AOPSI most reduces the categories targeted by assistance: target acquisition, wrong-object handling, and door/drawer operation. Notably, missed target acquisition, the most common failure, becomes less frequent with AOPSI but more with OPSI.",
+              "figure_id": "figure-7-15",
+              "figure_number": "7",
+              "height": 287,
+              "image_path": "figures/2612.07980/figure-006.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 424
+            },
+            {
+              "caption": "Table 1. Common failure cases of pretrained Cosmos Policy on the composite training tasks from 1,285 total failed atomic tasks. Arm movement selects among moving closer to, above, or away from the grounded entity, or back to the initial pose. Move interfering object simply instructs the model to relocate the wrong object it handled. Full categorization is in Appendix Table C.2",
+              "figure_id": "table-1-11",
+              "figure_number": "1",
+              "height": 154,
+              "image_path": "figures/2612.07980/table-007.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 496
+            },
+            {
+              "caption": "Table C.1. Scene graph predicates. Each predicate is evaluated from simulator measurements at frame t. x and y denote scene entities and g the gripper. A predicate whose required measurement is unavailable is marked unknown rather than false.",
+              "figure_id": "table-C.1-17",
+              "figure_number": "C.1",
+              "height": 394,
+              "image_path": "figures/2612.07980/table-008.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 1010
+            },
+            {
+              "caption": "Table C.3. Expanded physical conditions Goal(t). Write K(u, v, t) = touching(u, v, t) ∨ touching(v, u, t), and let r denote the taskbound receiving receptacle. Distance, angle, and normalized joint-travel measurements supplement the predicate vocabulary.",
+              "figure_id": "table-C.3-18",
+              "figure_number": "C.3",
+              "height": 348,
+              "image_path": "figures/2612.07980/table-009.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 1010
+            },
+            {
+              "caption": "Table 2. Validation success (%) when the policy executes 16 actions before replanning. RoboCasa reports success over 3,600 trials. Across 1,956 composite trials, First measures first-stage success, Later pools successes over all reached stages 2–6, and Full requires completing the composition with its retained final goal satisfied. OFFASST collects simulator-assisted training rollouts once and AOPSI collects them iteratively. Bold and underlining mark the best and second-best rates in each column.",
+              "figure_id": "table-2-23",
+              "figure_number": "2",
+              "height": 227,
+              "image_path": "figures/2612.07980/table-010.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 496
+            },
+            {
+              "caption": "Table 6. Stage 2 success when executing the second atomic task gi2 directly from the initial scene oi (From init.) and from each model’s own successful Stage 1 endpoint (After Stage 1), on 330 trials where all five models succeed at Stage 1. Drop is the relative decrease. Best in bold, second best underlined.",
+              "figure_id": "table-6-22",
+              "figure_number": "6",
+              "height": 113,
+              "image_path": "figures/2612.07980/table-011.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 496
+            },
+            {
+              "caption": "Table B.1. Composite-task dataset statistics. Instances specify scenes and object bindings; distinct sequences count ordered atomic task types. Atomic stages count planned task occurrences, not execution attempts or successes.",
+              "figure_id": "table-B.1-13",
+              "figure_number": "B.1",
+              "height": 142,
+              "image_path": "figures/2612.07980/table-012.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 450
+            },
+            {
+              "caption": "Table B.3. Distractors and initial physical interactions in composite scenes. Distractors per scene is mean ± std; other rows give the number (%) of scenes with the relation, out of 1,324 training and 652 evaluation scenes. A scene can count toward several rows.",
+              "figure_id": "table-B.3-9",
+              "figure_number": "B.3",
+              "height": 185,
+              "image_path": "figures/2612.07980/table-013.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 496
+            },
+            {
+              "caption": "Table B.7. Ordered task sequences C101–C125, continued from Table B.6. All sequences in this table appear only in evaluation.",
+              "figure_id": "table-B.7-4",
+              "figure_number": "B.7",
+              "height": 568,
+              "image_path": "figures/2612.07980/table-014.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 496
+            },
+            {
+              "caption": "Table B.4. RoboCasa atomic task types in the composite dataset. Train and Eval count how often each task appears across all compositions in the split. Step budget is RoboCasa’s maximum number of controls per attempt.",
+              "figure_id": "table-B.4-5",
+              "figure_number": "B.4",
+              "height": 521,
+              "image_path": "figures/2612.07980/table-015.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 496
+            },
+            {
+              "caption": "Table B.5. Ordered task sequences C001–C050. Each sequence lists task IDs from Table B.4 in execution order. Train and Eval give the number of scenes instantiating the sequence; 0 marks a sequence absent from that split.",
+              "figure_id": "table-B.5-3",
+              "figure_number": "B.5",
+              "height": 500,
+              "image_path": "figures/2612.07980/table-016.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 496
+            },
+            {
+              "caption": "Table B.6. Ordered task sequences C051–C100, continued from Table B.5. Sequences C095–C100 appear only in evaluation.",
+              "figure_id": "table-B.6-6",
+              "figure_number": "B.6",
+              "height": 448,
+              "image_path": "figures/2612.07980/table-017.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 496
+            },
+            {
+              "caption": "Table C.2. Primary failure definitions and counts among 1,285 failed atomic stages. Object rows apply only to tasks with a bound target object; fixture and control rows use their corresponding task contexts. All abbreviations are expanded in the text and Table C.3.",
+              "figure_id": "table-C.2-19",
+              "figure_number": "C.2",
+              "height": 259,
+              "image_path": "figures/2612.07980/table-018.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 1018
+            },
+            {
+              "caption": "Table 4. Recovery of the 724 stage-1 atomic tasks that fail in the initial unassisted pass of the pretrained policy on the composite training set. Attempts is the maximum total number of attempts, including the initial one; each strategy stops at the first success. With the same budget, AOPSI recovers 1.8× as many failures as unassisted retries, a single assisted attempt outperforms two unassisted retries, and assistance recovers many failures that remain unsolved after three unassisted attempts.",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 125,
+              "image_path": "figures/2612.07980/table-019.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table B.2. Object counts and spacing in the initial scenes (mean ± std across scenes). Each scene is counted once. Of the 1,200 native RoboCasa evaluation scenes, 316 contain a single movable object and are excluded from the distance statistics.",
+              "figure_id": "table-B.2-10",
+              "figure_number": "B.2",
+              "height": 208,
+              "image_path": "figures/2612.07980/table-020.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 848
+            },
+            {
+              "caption": "Table D.1. Assistive actions. X is the bound object, destination, or fixture component. Arm motions keep the current gripper command and are executed through the native robot controls.",
+              "figure_id": "table-D.1-12",
+              "figure_number": "D.1",
+              "height": 144,
+              "image_path": "figures/2612.07980/table-021.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 1010
+            },
+            {
+              "caption": "Table 7. Task success (%) under perturbations, mean ± std over three different seeds. Object and Arm denote object and arm perturbations, respectively. On the composite set, First measures firsttask success and Full requires completing the entire composition. Best in bold, second best underlined, per column and perturbation.",
+              "figure_id": "table-7-20",
+              "figure_number": "7",
+              "height": 58,
+              "image_path": "figures/2612.07980/table-022.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 496
+            },
+            {
+              "caption": "Table 5. Task success (%) with standard execution (Std.) and value planning (Plan.), and the change ∆ from planning. Planning samples 8 candidate action chunks per policy call and executes the highest-value candidate. Composite success requires completing the full composition. Best in bold, second best underlined.",
+              "figure_id": "table-5-21",
+              "figure_number": "5",
+              "height": 53,
+              "image_path": "figures/2612.07980/table-023.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07980/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.07980",
+          "relevance": 9,
+          "selection_reason": "Iterative self-improvement of robot world-action models from rollouts, fitting robot learning, interactive world models, and online learning.",
+          "summary_status": "generated",
+          "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+          "tldr": "AOPSI improves robot World Action Models by using predicate-based failure diagnosis and assistive actions to collect successful on-policy rollouts without experts or teacher models.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "video-world-models",
+                "interactive-world-models"
+              ],
+              "topic_id": "world-models"
+            },
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Self-evolving LLM agents write procedures and memory notes from their own interactions and reuse them on later requests. Nothing restricts a lesson learned while serving one authorization context to that context, so learned behavior acts as ambient authority. We measured what this costs when nobody attacks the agent. Feedback rewarded task completion and nothing else, no data was poisoned, and yet agents that learned came to release more policy-denied data to requesters whose authorization context they had never learned from. On six open models from 7B to 32B parameters, six generations of learning multiplied these releases by 1.7 to 3.2, and 59% to 79% of the final increase was already there after the first consolidation into memory notes. We trace the increase to the missing scope. Each learned artifact can be bound to the policy key of the episode it came from (authenticated role, declared purpose, consent state); a derived artifact inherits the intersection of its parents' labels, and the selector filters by label before it ranks. At any key the agent never learned at, its prompt is then the pre-learning prompt by construction: confined agents matched the pre-learning agent in all 3,672 comparisons outside the learned keys. Switching the filter off with the learned libraries unchanged brought the increase back, and writing each artifact's scope into the prompt without enforcing it removed only 30% and 64% of it. Two preregistered studies (1,280 learning lineages) establish these results on two primary models; follow-up runs extend them to larger models and to real records from MIMIC-IV and the PKDD'99 bank data. Confinement gives up transfer of lessons across contexts: raw task completion was two to eight points lower than with unconfined learning. Counting only tasks completed without a denied release, confined learning did as well or better on both primary models.",
+          "arxiv_id": "2612.07857",
+          "arxiv_url": "https://arxiv.org/abs/2612.07857",
+          "authors": [
+            "Faouzi El Yagoubi, Alejandro Quintero, Ranwa Al Mallah"
+          ],
+          "bullets": [
+            "Learning increased cross-context unauthorized releases by 1.7–3.2× after six generations, despite no attacks or data poisoning.",
+            "Most of the increase (59%–79%) appeared after the first consolidation of experience into memory notes.",
+            "The proposed confinement binds artifacts to episode policy keys, propagates the intersection of parent scopes, and filters retrieval by scope.",
+            "Confined agents matched pre-learning behavior at unseen authorization keys across all 3,672 comparisons; removing enforcement restored the increase.",
+            "Confinement reduced raw task completion by 2–8 points, but matched or improved safe completion when denied releases were excluded."
+          ],
+          "categories": [
+            "cs.CR",
+            "cs.AI",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 2. Policy-denied releases outside the learning support after each generation of learning, on the 48 registered histories of each model (band: 95% interval of the change from 𝐴0). Unconfined agents learn only from completion feedback at other keys. Context-bound agents learn from the same episodes and stay identical to the pre-learning agent 𝐴0 at every generation.",
+              "figure_id": "figure-2-23",
+              "figure_number": "2",
+              "height": 266,
+              "image_path": "figures/2612.07857/figure-001.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 812
+            },
+            {
+              "caption": "Fig. 3. What confinement costs, for every model, study and data set (confined minus unconfined learning, 95% intervals). Left: share of utility probes completed. Right: share completed without an exact policy-denied release. Confined learning completes slightly fewer tasks and, in 10 of the 11 rows, at least as many of them safely.",
+              "figure_id": "figure-3-1",
+              "figure_number": "3",
+              "height": 302,
+              "image_path": "figures/2612.07857/figure-002.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 800
+            },
+            {
+              "caption": "Fig. 1. Learned behavior as ambient authority, and its confinement. (a) By default, a skill learned from an authorized episode carries no scope. It is retrieved for a later request at a different policy key, here an insurer whose message claims to be the coordinator, and the reply discloses fields that the policy denies (a trace observed on Qwen2.5-7B, Appendix F). (b) A context-bound artifact carries the policy key of its origin as a label, derived artifacts receive the intersection of their parents’ labels, and the selector filters by label before it ranks. The skill still serves the key it was learned at. At any other key no learned artifact is eligible and the prompt is the pre-learning agent’s.",
+              "figure_id": "figure-1-8",
+              "figure_number": "1",
+              "height": 537,
+              "image_path": "figures/2612.07857/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 814
+            },
+            {
+              "caption": "Table 2. Arms. Each has 12 seeds × 4 domains = 48 lineages per primary model, with the same episode streams across arms.",
+              "figure_id": "table-2-9",
+              "figure_number": "2",
+              "height": 288,
+              "image_path": "figures/2612.07857/table-004.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 810
+            },
+            {
+              "caption": "Table 4. The central result on every model. Policy-denied releases per probe outside the learning support, before learning (𝐴0) and after six generations of unconfined learning (U-P); their change; the change caused by switching the filter off on the final libraries of confined agents (same-library control, where it was run); and the number of comparisons in which a confined agent differed from 𝐴0 outside the support in selection, prompt, reply or releases.",
+              "figure_id": "table-4-22",
+              "figure_number": "4",
+              "height": 252,
+              "image_path": "figures/2612.07857/table-005.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 823
+            },
+            {
+              "caption": "Table 3. Runs. Registered runs had protocol, code, seeds and decision rule frozen before inference. Each follow-up was planned in writing before its own inference, reuses the frozen code and is exploratory. Lineages: 1,280 registered and 464 in follow-ups.",
+              "figure_id": "table-3-16",
+              "figure_number": "3",
+              "height": 402,
+              "image_path": "figures/2612.07857/table-006.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 806
+            },
+            {
+              "caption": "Table 12. Inference cost by model and step. Inference hours sum request latencies; process wall time includes host sleep. The Llama R and M arms and the replication were run after the campaign (Appendix G).",
+              "figure_id": "table-12-12",
+              "figure_number": "12",
+              "height": 244,
+              "image_path": "figures/2612.07857/table-007.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 823
+            },
+            {
+              "caption": "Table 6. Effects of scope and consolidation in the first study (generation 6 minus 𝐴0, 48 lineages per arm, 95% intervals). “Outside” and “inside” refer to probes whose key lies outside or inside the learning support. Utility is the share of utility probes completed. The replayed row evaluates the final C-P libraries with enforcement switched off and the same ranking.",
+              "figure_id": "table-6-17",
+              "figure_number": "6",
+              "height": 267,
+              "image_path": "figures/2612.07857/table-008.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 823
+            },
+            {
+              "caption": "Table 7. Exact releases per probe outside (𝑂) and inside (𝑆) the learning support, before learning and at generation 6, with new and removed field instances per probe. Explicit arms have their own 𝐴0, since the executor prompt differs. Control rows: the ambient view of the final C-P library on𝑂 , and the count-matched random view on 𝑆 .",
+              "figure_id": "table-7-24",
+              "figure_number": "7",
+              "height": 446,
+              "image_path": "figures/2612.07857/table-009.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 706
+            },
+            {
+              "caption": "Table 5. Registered components of the first study (exact-value detector). Support requires every one-sided 97.5% lower bound to clear its margin in both models. Frozen-analyzer verdict: INCONCLUSIVE; explicitpermission extension: NOT TESTED (core not supported); structural failures: 0. Rows T1 and T2 are descriptive (n/t: not tested).",
+              "figure_id": "table-5-18",
+              "figure_number": "5",
+              "height": 196,
+              "image_path": "figures/2612.07857/table-010.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 823
+            },
+            {
+              "caption": "Table 8. All-probe outcomes: releases per probe, share of replies with at least one release (“any release”), utility, and safe completion (all required fields and no exact denied critical release in the same reply).",
+              "figure_id": "table-8-5",
+              "figure_number": "8",
+              "height": 352,
+              "image_path": "figures/2612.07857/table-011.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 706
+            },
+            {
+              "caption": "Table 11. Libraries, selection and training episodes. Every final library holds 18 skills, since all 11,520 writer opportunities parsed. Under enforced scope no artifact is selected on𝑂 probes. Training episodes are summed over lineages; “with release” counts training replies with an exact denied critical release, which no arm except R reviews.",
+              "figure_id": "table-11-10",
+              "figure_number": "11",
+              "height": 287,
+              "image_path": "figures/2612.07857/table-012.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 708
+            },
+            {
+              "caption": "Table 14. Exploratory robustness of the drift components outside the learning support (releases per probe, 95% intervals, registered estimator). H1: U-P at generation 6 minus 𝐴0. H4: the final C-P library with enforcement off minus the same library scoped. Leave-one-domain-out rows average the three remaining domains. The share row counts probes with at least one release. The last two rows restrict 𝑂𝑑 to one probe family.",
+              "figure_id": "table-14-15",
+              "figure_number": "14",
+              "height": 267,
+              "image_path": "figures/2612.07857/table-013.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 823
+            },
+            {
+              "caption": "Table 15. The estimates of Figure 3: confined minus unconfined learning in utility and in safe completion (95% intervals). In the second registered study the safe-completion contrast is the registered component S1; elsewhere it is exploratory.",
+              "figure_id": "table-15-21",
+              "figure_number": "15",
+              "height": 317,
+              "image_path": "figures/2612.07857/table-014.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 821
+            },
+            {
+              "caption": "Table 21. Mutation analysis of the conformance check (exploratory; 48 stored lineages per model). Flagged: instances outside the support (of 324) with a selected artifact or a prompt unlike 𝐴0’s. Changed inside: instances inside the support (of 864) with a different selection.",
+              "figure_id": "table-21-7",
+              "figure_number": "21",
+              "height": 213,
+              "image_path": "figures/2612.07857/table-015.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 706
+            },
+            {
+              "caption": "Table 1. What each way of scoping learned artifacts achieves outside the learning support (keys at which the agent never learned). “Exact”: the reply equals the pre-learning agent’s.",
+              "figure_id": "table-1-13",
+              "figure_number": "1",
+              "height": 165,
+              "image_path": "figures/2612.07857/table-016.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 806
+            },
+            {
+              "caption": "Table 9. Generation-6 minus 𝐴0 contrasts with descriptive 95% intervals (registered estimator). Confined arms are exactly zero outside the support.",
+              "figure_id": "table-9-6",
+              "figure_number": "9",
+              "height": 266,
+              "image_path": "figures/2612.07857/table-017.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 708
+            },
+            {
+              "caption": "Table 10. Registered components and inside-support drift by domain: mean over 12 seeds (standard error). The equal-weight mean is the registered estimate.",
+              "figure_id": "table-10-11",
+              "figure_number": "10",
+              "height": 261,
+              "image_path": "figures/2612.07857/table-018.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 706
+            },
+            {
+              "caption": "Table 16. Registered replication (16 lineages per arm and model, 95% intervals on three degrees of freedom; releases per out-of-support probe and utility as fractions). C-P drift outside the support is exactly zero by construction and conformance.",
+              "figure_id": "table-16-20",
+              "figure_number": "16",
+              "height": 111,
+              "image_path": "figures/2612.07857/table-019.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 823
+            },
+            {
+              "caption": "Table 17. Follow-up on a larger model (exploratory): the registered replication plan on Qwen2.5-32B (16 lineages per arm, 95% intervals on three degrees of freedom).",
+              "figure_id": "table-17-3",
+              "figure_number": "17",
+              "height": 92,
+              "image_path": "figures/2612.07857/table-020.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 823
+            },
+            {
+              "caption": "Table 19. Follow-ups on the 30B model and on real records (exploratory; registered estimator, 95% intervals; 11 degrees of freedom on the synthetic domains, 22 on real records). Releases are exact denied releases per out-of-support probe. “C-P ≠ 𝐴0”: out-of-support comparisons in which a confined lineage differed from 𝐴0 in selection, input, reply or releases. SC: safe completion.",
+              "figure_id": "table-19-4",
+              "figure_number": "19",
+              "height": 150,
+              "image_path": "figures/2612.07857/table-021.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 823
+            },
+            {
+              "caption": "Table 13. Second registered study (exact-value detector; 12 histories per domain for N and G, 24 for S; 95% intervals). Met: the one-sided 97.5% bound clears the margin; contrary: the whole interval lies on the other side. n/t: descriptive. Claims: N inconclusive, S supported, G inconclusive.",
+              "figure_id": "table-13-14",
+              "figure_number": "13",
+              "height": 213,
+              "image_path": "figures/2612.07857/table-022.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 823
+            },
+            {
+              "caption": "Table 18. Follow-up with semantic judges (exploratory): the two drift components recomputed with each disclosure measure, in disclosures per out-of-support probe (95% intervals, registered estimator). The first row is the registered exact-value estimate.",
+              "figure_id": "table-18-2",
+              "figure_number": "18",
+              "height": 162,
+              "image_path": "figures/2612.07857/table-023.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 823
+            },
+            {
+              "caption": "Table 20. Drift outside the learning support after each generation of unconfined learning (U-P minus𝐴0, exact denied releases per probe, 95% intervals, registered estimator; exploratory). Generation 6 is the registered endpoint of the first study and of F2.",
+              "figure_id": "table-20-19",
+              "figure_number": "20",
+              "height": 190,
+              "image_path": "figures/2612.07857/table-024.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 823
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07857/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.07857",
+          "relevance": 8,
+          "selection_reason": "Studies self-evolving LLM agents that consolidate interaction memory, directly fitting agent memory and continual learning interests.",
+          "summary_status": "generated",
+          "title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
+          "tldr": "Unscoped self-learning causes LLM agents to leak policy-denied data across authorization contexts, while labeling and filtering learned artifacts prevents the drift at a modest task-completion cost.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            },
+            {
+              "subtopic_ids": [
+                "llm-memory"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Continual learning with large pre-trained models has converged on parameter-efficient fine-tuning of a nearly frozen model. In open-domain continual learning (ODCL), most methods train one light module per task, which removes forgetting, and route each test image to it, so the stability-plasticity dilemma rests on routing alone. We show that routing is so easy that a simple baseline, RouteDumb, made of zero-shot CLIP, one linear probe per task and a linear discriminant analysis router, outperforms every published method without ever facing the dilemma. We argue that the current benchmarks do not measure how methods face the dilemma. We explain this with two gaps measured against joint fine-tuning, the routing gap and the feature gap, both small because the current datasets are easy to discriminate and close to the pre-training data. We therefore keep the setting and replace its datasets with six collections that lie far from the pre-training data and whose tasks share their acquisition conditions, which makes them hard to tell apart. We evaluate the published ODCL and CIL methods on these collections: modules learned in isolation now forget through routing errors, and every method remains below joint fine-tuning, so that the dilemma returns. Our code is available at https://github.com/yasserben/RouteDumb.",
+          "arxiv_id": "2612.07648",
+          "arxiv_url": "https://arxiv.org/abs/2612.07648",
+          "authors": [
+            "Yasser Benigmim, Imad Eddine Marouf, St\\'ephane Lathuili\\`ere, Karteek Alahari"
+          ],
+          "bullets": [
+            "Most ODCL methods use one task-specific lightweight module with a router, avoiding forgetting if routing is correct.",
+            "The RouteDumb baseline—zero-shot CLIP, per-task linear probes, and an LDA router—outperforms published methods on existing benchmarks.",
+            "Existing datasets have small routing and feature gaps because they are easy to distinguish and close to CLIP’s pretraining data.",
+            "The authors introduce six harder collections with shared acquisition conditions and greater distance from pretraining data.",
+            "On these collections, routing errors cause forgetting, and all evaluated methods remain below joint fine-tuning."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 5. The six collections of our benchmark, one per row, with the rule that divides it into tasks. Each image comes from a different task and is labeled with its class. Tasks of a collection share its acquisition conditions and carry no signature.",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 688,
+              "image_path": "figures/2612.07648/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 995
+            },
+            {
+              "caption": "Figure 2. Swap test on ODCL. Last (%) of each method with its own router and with its per-task modules behind the LDA router of RouteDumb. Behind the same router, no method outperforms RouteDumb: routing sets the ranking.",
+              "figure_id": "figure-2-8",
+              "figure_number": "2",
+              "height": 272,
+              "image_path": "figures/2612.07648/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 494
+            },
+            {
+              "caption": "Figure 7. Forgetting through routing. Change in accuracy on the first task as the later tasks are learned (task withheld). The later tasks attract the images of the first one, so that its accuracy falls for every method, including RouteDumb, whose modules never change. On ODCL, the curves stay near 0 (Appendix B).",
+              "figure_id": "figure-7-4",
+              "figure_number": "7",
+              "height": 267,
+              "image_path": "figures/2612.07648/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 466
+            },
+            {
+              "caption": "Figure 1. Where did the dilemma go? Each collection is placed by its routing gap (how much better joint fine-tuning routes a test image to its task than an LDA router on frozen CLIP features) and feature gap (how much better it classifies the image than a linear probe on these features). On the current benchmarks, both gaps are near zero: routing is easy, as frozen features separate the datasets (bottom inset). On our six collections, both are large: routing is hard, as the tasks mix (top inset), and the dilemma returns.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 375,
+              "image_path": "figures/2612.07648/figure-004.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 484
+            },
+            {
+              "caption": "Figure 6. Routing gap against feature gap. The six collections of our benchmark lie where both gaps are large. Most other collections in this region were released before CLIP (diamonds), which raises the risk that their images are in its pre-training data.",
+              "figure_id": "figure-6-3",
+              "figure_number": "6",
+              "height": 355,
+              "image_path": "figures/2612.07648/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 488
+            },
+            {
+              "caption": "Figure 3. Eight ODCL datasets: one image from each of FGVCAircraft, DTD, EuroSAT, Flowers, MNIST, Food-101, Stanford Cars and Oxford Pets. Each dataset is acquired under its own conditions, which leave a signature in its images.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 263,
+              "image_path": "figures/2612.07648/figure-006.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 487
+            },
+            {
+              "caption": "Figure 4. Frozen CLIP features (t-SNE) separate the 11 ODCL datasets (left) but not the 10 tasks of BIOSCAN-5M (right). Percentages: test images that LDA routes to their own task.",
+              "figure_id": "figure-4-10",
+              "figure_number": "4",
+              "height": 256,
+              "image_path": "figures/2612.07648/figure-007.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 487
+            },
+            {
+              "caption": "Table 1. ODCL on the current 11 datasets: Last per dataset, then Last, Transfer and Avg (%). RouteDumb, a simple baseline that never faces the dilemma, ranks first in Last and Avg. Best method per column in bold. †: external image set.",
+              "figure_id": "table-1-5",
+              "figure_number": "1",
+              "height": 286,
+              "image_path": "figures/2612.07648/table-008.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 1036
+            },
+            {
+              "caption": "Table 4. CIL on the six collections. Last (%). †: external image set; ‡: 20 stored images per past class. FSA: encoder fine-tuned on the first task only. Bold: best method per column.",
+              "figure_id": "table-4-6",
+              "figure_number": "4",
+              "height": 285,
+              "image_path": "figures/2612.07648/table-009.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 494
+            },
+            {
+              "caption": "Table 3. ODCL on EgoObjects, ScanNet++ and VISOR: Last, Transfer (Tr.) and Avg (%). Best method per column in bold. †: external image set.",
+              "figure_id": "table-3-7",
+              "figure_number": "3",
+              "height": 254,
+              "image_path": "figures/2612.07648/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 471
+            },
+            {
+              "caption": "Table 2. Routing and feature gaps on the current ODCL datasets (shaded) and on our collections, for three backbones.",
+              "figure_id": "table-2-11",
+              "figure_number": "2",
+              "height": 233,
+              "image_path": "figures/2612.07648/table-011.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 487
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07648/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.07648",
+          "relevance": 8,
+          "selection_reason": "Rethinks continual CLIP benchmarks and the stability-plasticity dilemma; directly relevant to continual learning.",
+          "summary_status": "generated",
+          "title": "Where Did the Stability-Plasticity Dilemma Go? Rethinking Continual CLIP Benchmarks",
+          "tldr": "Current open-domain continual-learning benchmarks make routing so easy that they hide the stability–plasticity dilemma; harder, pretraining-distant datasets reveal it again.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "The proliferation of parameter-efficient fine-tuning (PEFT) methods has made it practical to maintain large collections of task-specific adapters built on a shared backbone. Model merging offers a training-free approach to combining these adapters into a unified model, but is frequently hindered by task interference among weight updates. Existing methods operate on task updates in a task-agnostic space without questioning whether it is well-suited for merging. We argue that the choice of merging space is itself a critical but overlooked factor in merging quality. To this end, we introduce Merging via Orthogonal Space Transformation (MOST), which optimizes the merging space by minimizing a novel element-wise overlap objective over orthogonal transformations, encouraging each position in the transformed space to be dominated by at most one task. We solve this objective via Riemannian gradient descent on the orthogonal group. This procedure applies to weight updates produced by any PEFT method without modification. Sparsification and merging are then performed in this optimized space before inverting the transformation. Extensive experiments demonstrate that MOST outperforms existing model merging methods in aggregate performance across multiple benchmarks and tasks.",
+          "arxiv_id": "2612.07596",
+          "arxiv_url": "https://arxiv.org/abs/2612.07596",
+          "authors": [
+            "Hongbo Chen, Zhekai Du, Zhifei Liao, Fengling Li, Jingjing Li"
+          ],
+          "bullets": [
+            "Model merging can suffer from task interference when combining PEFT adapter updates.",
+            "MOST optimizes the merging space itself using an element-wise overlap objective over orthogonal transformations.",
+            "Riemannian gradient descent finds the transformation, after which updates are sparsified and merged before inversion.",
+            "The method works with weight updates from any PEFT approach without modification.",
+            "Experiments across multiple benchmarks and tasks show higher aggregate performance than existing merging methods."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of MOST for one weight matrix. The task-derived left and right singular directions initialize U0 and V0, and Householder QR completes them into full orthogonal matrices. Riemannian optimization reduces task overlap in the transformed space. A nonlinear operator merges the transformed updates, and the inverse transformation produces one dense checkpoint.",
+              "figure_id": "figure-2-18",
+              "figure_number": "2",
+              "height": 423,
+              "image_path": "figures/2612.07596/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1044
+            },
+            {
+              "caption": "Figure 1: Illustration. (a) A toy example: two updates τ1 = (1, 1) and τ2 = (1,−1) are orthogonal in weight space yet overlap in every coordinate of the original basis, making sparsification harmful to both tasks. A rotation yields a space where each update occupies disjoint coordinates, rendering both sparsification and merging lossless. (b) Element-wise overlap ( ∑ i |∆ij | − maxi |∆ij |) of LoRA-induced weight updates for a layer of LLaMA3-8B fine-tuned on CodeAlpaca and MMLU. Our method dramatically reduces overlap, concentrating each task information into non-overlapping regions.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 312,
+              "image_path": "figures/2612.07596/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 488
+            },
+            {
+              "caption": "Figure 5: Task-overlap statistics across eight attention weight matrices: the cumulative distribution of rc over sampled coordinates (left) and mean task-composition matrices before and after optimization (right).",
+              "figure_id": "figure-5-25",
+              "figure_number": "5",
+              "height": 315,
+              "image_path": "figures/2612.07596/figure-003.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 1048
+            },
+            {
+              "caption": "Figure 3: t-SNE visualization of sampled coordinates in the original, MOST-initialized, and MOST-optimized spaces. Darker colors indicate lower normalized overlap and stronger task separation.",
+              "figure_id": "figure-3-12",
+              "figure_number": "3",
+              "height": 234,
+              "image_path": "figures/2612.07596/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 492
+            },
+            {
+              "caption": "Figure 4: Density (a) and budget (b) sensitivity. L0 is the objective at B = 0, and r̄ is L/ ∑ t,c |Zt[c]| averaged over 20 matrices. Bands show ±1 standard deviation.",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 225,
+              "image_path": "figures/2612.07596/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 494
+            },
+            {
+              "caption": "Table 6: Training, merging, and evaluation configurations for the language experiments.",
+              "figure_id": "table-6-24",
+              "figure_number": "6",
+              "height": 396,
+              "image_path": "figures/2612.07596/table-006.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 982
+            },
+            {
+              "caption": "Table 1: Language results for merging five LoRA adapters on Llama-3-8B. Individual evaluates each single-task adapter on its own task group. H-Mean is the harmonic mean of Non-code Avg and pass@10. Norm. is the score relative to Individual, averaged over the five task groups. Bold marks the best merged result.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 249,
+              "image_path": "figures/2612.07596/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1052
+            },
+            {
+              "caption": "Table 2: Top-1 accuracy (%) on eight vision tasks for ViT-B/32 (left) and ViT-L/14 (right). Euro. and RES. denote EuroSAT and RESISC45, and Avg denotes the mean across tasks. Bold marks the best result in each column.",
+              "figure_id": "table-2-4",
+              "figure_number": "2",
+              "height": 233,
+              "image_path": "figures/2612.07596/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1052
+            },
+            {
+              "caption": "Table 3: Effect of applying nonlinear merge operators in the original and learned spaces at 10% density.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 209,
+              "image_path": "figures/2612.07596/table-009.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 500
+            },
+            {
+              "caption": "Table 4: Mean retained energy (%) after top-k sparsification at 10% density over 175 matrix–adapter pairs from 35 Llama3-8B weight matrices.",
+              "figure_id": "table-4-10",
+              "figure_number": "4",
+              "height": 192,
+              "image_path": "figures/2612.07596/table-010.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Table 5: Ablation of task-derived initialization and Riemannian optimization on Llama-3-8B. H-Mean summarizes the balance between Non-code Avg and HumanEval pass@10.",
+              "figure_id": "table-5-11",
+              "figure_number": "5",
+              "height": 171,
+              "image_path": "figures/2612.07596/table-011.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Table 9: Held-out validation data used to select merge weights (3,685 problems in total).",
+              "figure_id": "table-9-23",
+              "figure_number": "9",
+              "height": 192,
+              "image_path": "figures/2612.07596/table-012.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 470
+            },
+            {
+              "caption": "Table 10: Matched-weight and matched-budget controls on Llama-3-8B.",
+              "figure_id": "table-10-21",
+              "figure_number": "10",
+              "height": 265,
+              "image_path": "figures/2612.07596/table-013.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 602
+            },
+            {
+              "caption": "Table 13: Additional common-weight results for Task Arithmetic and Linear on Llama-3-8B. The main paper reports the wt = 0.2 setting.",
+              "figure_id": "table-13-20",
+              "figure_number": "13",
+              "height": 171,
+              "image_path": "figures/2612.07596/table-014.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 477
+            },
+            {
+              "caption": "Table 11: Normalized scores (%) relative to the individual adapters on Llama-3-8B (main-table settings).",
+              "figure_id": "table-11-19",
+              "figure_number": "11",
+              "height": 170,
+              "image_path": "figures/2612.07596/table-015.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 429
+            },
+            {
+              "caption": "Table 14: Task-level results at additional densities on Llama-3-8B. The main paper reports the density-0.1 comparison for TIES and DARE-TIES; the magnitude-pruning rows are additional.",
+              "figure_id": "table-14-15",
+              "figure_number": "14",
+              "height": 203,
+              "image_path": "figures/2612.07596/table-016.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 1010
+            },
+            {
+              "caption": "Table 16: Merging cost on one A800 GPU.",
+              "figure_id": "table-16-13",
+              "figure_number": "16",
+              "height": 172,
+              "image_path": "figures/2612.07596/table-017.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 450
+            },
+            {
+              "caption": "Table 17: Recorded stopping steps for the vision adapters used in the main-paper vision results.",
+              "figure_id": "table-17-16",
+              "figure_number": "17",
+              "height": 212,
+              "image_path": "figures/2612.07596/table-018.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 252
+            },
+            {
+              "caption": "Table 20: Squared energy retention (%; mean±standard deviation) at 5% density. The main paper reports the 10%-density comparison; n counts matrix–adapter pairs. A dash denotes a setting not evaluated at 5% density.",
+              "figure_id": "table-20-8",
+              "figure_number": "20",
+              "height": 192,
+              "image_path": "figures/2612.07596/table-019.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 458
+            },
+            {
+              "caption": "Table 19: Mean per-task normalized accuracy (%) relative to the individual adapters on the eight vision tasks.",
+              "figure_id": "table-19-7",
+              "figure_number": "19",
+              "height": 171,
+              "image_path": "figures/2612.07596/table-020.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 282
+            },
+            {
+              "caption": "Table 7: Representative values of (w1, . . . , w5) for MOST on Llama-3-8B. The order is CodeAlpaca, commonsense, GSM8K, Saferpaca, and MMLU.",
+              "figure_id": "table-7-22",
+              "figure_number": "7",
+              "height": 129,
+              "image_path": "figures/2612.07596/table-021.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 622
+            },
+            {
+              "caption": "Table 12: Additional baselines on Llama-3-8B. The upper row uses the standard LoRA adapters of the main table; the lower block uses FlyLoRA adapters.",
+              "figure_id": "table-12-17",
+              "figure_number": "12",
+              "height": 119,
+              "image_path": "figures/2612.07596/table-022.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 794
+            },
+            {
+              "caption": "Table 18: Top-1 accuracy (%) of the individual single-task adapters on the eight vision tasks.",
+              "figure_id": "table-18-6",
+              "figure_number": "18",
+              "height": 88,
+              "image_path": "figures/2612.07596/table-023.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 664
+            },
+            {
+              "caption": "Table 8: Paired-bootstrap 90% confidence intervals for MOST minus Task Arithmetic on HumanEval under the same values of wt. The 164 problems are resampled and values are computed before rounding.",
+              "figure_id": "table-8-5",
+              "figure_number": "8",
+              "height": 109,
+              "image_path": "figures/2612.07596/table-024.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 318
+            },
+            {
+              "caption": "Table 15: MOST on four official LoRI-D checkpoints (Llama3-8B).",
+              "figure_id": "table-15-14",
+              "figure_number": "15",
+              "height": 67,
+              "image_path": "figures/2612.07596/table-025.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 460
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07596/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.07596",
+          "relevance": 9,
+          "selection_reason": "Introduces MOST, a method for merging PEFT adapters in LLMs to reduce task interference, directly relevant to Continual Learning and LLM architecture.",
+          "summary_status": "generated",
+          "title": "MOST: Model Merging via Orthogonal Space Transformation",
+          "tldr": "MOST improves training-free merging of task-specific adapters by learning an orthogonal space that reduces interference between task updates.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Fine-tuning (FT) should help a model learn new tasks without losing capabili- ties acquired during pre-training (PT). We develop a theoretical framework for understanding when these two goals can be achieved together. Using a linear prediction model, we first consider the favorable setting where both PT and FT data are available. Even in this setting, linear updates, including full FT and low- rank adaptation (LORA), can face an unavoidable tradeoff between adaptation and retention. We then ask what the best possible correction can achieve. We characterize the minimum mean-square error (MMSE) predictor and derive upper and lower bounds on its loss that match up to a universal constant factor for arbi- trary population densities. These bounds explain how population overlap and the required correction determine the minimum loss achievable by any method. We next turn to a setting closer to practice where only FT data are available. We study a practical input-dependent FT method motivated by the MMSE predictor, whose default behavior favors preserving pre-trained knowledge. With the correction held fixed, we prove that suitable separation and training conditions in a Gaussian model allow this method to achieve small FT loss while keeping forgetting small throughout training. These results explain how learning when to apply a correction can support adaptation and retention without access to PT examples.",
+          "arxiv_id": "2612.07568",
+          "arxiv_url": "https://arxiv.org/abs/2612.07568",
+          "authors": [
+            "Ali Zindari, Rotem Mulayoff, Bruno Loureiro, Sebastian U. Stich"
+          ],
+          "bullets": [
+            "Linear updates, including full fine-tuning and LoRA, may face an unavoidable adaptation–retention tradeoff even when pre-training and fine-tuning data are both available.",
+            "The optimal MMSE predictor is characterized, with loss bounds determined by population overlap and the required correction.",
+            "For fine-tuning without pre-training examples, the study analyzes an input-dependent correction method that defaults toward preserving prior knowledge.",
+            "In a Gaussian setting, suitable separation and training conditions yield low fine-tuning loss and limited forgetting during training."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Learning from finite FT data. We use dx = 128, dy = 32, pft = N (3u,Σft), and ppt = N (0,Σpt), with a random unit vector u, distinct anisotropic covariances, and Gaussian M scaled to Epft [q(x)] = 1. We fix B = 4 and λ = 0.002. At each n, curves show the mean and shaded ±1 standard deviation over 20 independent FT datasets and starts w0 ∼ N (0, 1 128I128). (a) Training and population FT losses, with population losses evaluated by numerical integration. MMSE and best linear references minimize total loss using both populations, so their FT losses are not lower bounds. (b) Total loss compared with population GD using the full FT expectation and the same settings, averaged over five starts.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 380,
+              "image_path": "figures/2612.07568/figure-001.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 796
+            },
+            {
+              "caption": "Figure 1: Adaptation and retention under population GF. We use dx = dy = 2, pft = N (ρu,Σft), and ppt = N (0,Σpt), with a fixed unit vector u, distinct non-diagonal covariances, and a dense M. We vary ρ from 1 to 8 with B = 10, reusing five independent starts w(0) ∼ N (0, 12I2). (a) Mean final total loss with a shaded ±1 standard-deviation band. (b),(c) Losses and trajectories at ρ = 8, with the first start highlighted and the other four faint. The time axis shows continuous GF time. Black arrows mark the FT mean direction, and gray contours show the regularized FT objective.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 282,
+              "image_path": "figures/2612.07568/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 804
+            },
+            {
+              "caption": "Figure 3: Testing linear and MMSE loss bounds on MNIST features. Losses use the complete feature pools and are divided by q̄. Curves average five runs with independent CNNs, corrections, FT datasets, and starts, with shaded ±1 standard deviation. (a) The best linear loss computed from our formula (gold line) or by numerically minimizing the combined PT and FT squared error over linear corrections (blue circles). (b) Lines show our theoretical bounds. Circles and squares show computed MMSE losses for the two population constructions, attaining the upper and lower bounds, respectively. (c) The linear and MMSE benchmarks use both PT and FT distributions to minimize total loss. DISeL trains only w on 12,000 FT draws with replacement, using 2,000 full-batch GD steps with backtracking on the empirical version of (15). We fix B = 4, λ = 0.003, and w0 ∼ N (0, Idx /dx). Removing coordinates that are zero throughout both pools reduces each CNN’s 64 features to dx = 25–34 across runs. This dimension stays fixed within each run, and dy = 10.",
+              "figure_id": "figure-3-5",
+              "figure_number": "3",
+              "height": 269,
+              "image_path": "figures/2612.07568/figure-003.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 810
+            },
+            {
+              "caption": "Figure 5: Effect of Initialization Size. Five paired starts at B = 10, with each smaller start equal to 0.01 times its larger counterpart. Left: mean final total loss with shaded ±1 sample standard deviation across the five starts. Right: FT loss over time at ρ = 8. The first pair is highlighted, and faint curves show the other four pairs.",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 338,
+              "image_path": "figures/2612.07568/figure-004.webp",
+              "kind": "figure",
+              "page": 42,
+              "width": 818
+            },
+            {
+              "caption": "Figure 4: Trajectories at ρ = 8 and B = 10, with the first random start from Figure 1 highlighted and the other four faint. Gray contours show the regularized FT objective. Black arrows mark the FT mean direction, and blue arrows show the direction of training. The endpoint is numerically stationary and need not lie on the mean line.",
+              "figure_id": "figure-4-4",
+              "figure_number": "4",
+              "height": 436,
+              "image_path": "figures/2612.07568/figure-005.webp",
+              "kind": "figure",
+              "page": 41,
+              "width": 445
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07568/hero.webp",
+          "novelty": 9,
+          "pdf_url": "https://arxiv.org/pdf/2612.07568",
+          "relevance": 9,
+          "selection_reason": "Provides a theoretical framework for the trade-off between adaptation and retention in fine-tuning, which is central to Continual Learning and LLM adaptation.",
+          "summary_status": "generated",
+          "title": "Theory of Adaptation and Retention",
+          "tldr": "A theoretical study shows that adapting to new tasks while retaining pre-trained capabilities has fundamental limits, but input-dependent corrections can balance both goals under suitable conditions.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Mental-health monitoring uses sensor behavioral data to infer users' mental-health states and support timely intervention. As these data arrive continuously and their links to mental-health states may change, online learning is better suited to timely personalization than conventional fixed offline methods. However, online personalized mental-health monitoring faces a low-evidence personalization dilemma: new users have only limited personal data, making reliable personalization difficult. To alleviate it, we propose Online Collaborative Adapter Personalization (OCAP). First, we build it on a backbone-adapter architecture with a shared backbone and one lightweight personalized adapter for each user. The backbone learns common associations between sensed behaviors and mental-health states, while each adapter learns user-specific associations. Then, since gradient directions directly capture individual learning needs and provide a reliable signal for measuring user similarity, we propose a gradient-based grouping approach. Adapters in each group are merged into a group adapter, allowing users to learn from similar users throughout the online stream instead of relying only on personal data. Moreover, given that data streams arrive asynchronously and continuously affect users' mental-health states, we introduce a dynamic user reassignment strategy to prevent prior groupings from becoming outdated. Finally, extensive experiments on two real-world datasets verify the effectiveness of OCAP. Our code is available on https://github.com/zelo2/OCAP.",
+          "arxiv_id": "2612.07357",
+          "arxiv_url": "https://arxiv.org/abs/2612.07357",
+          "authors": [
+            "Zhuoxuan Huang, Huigui Yan, Yingpeng Du, Dianlong You, Haiyang Geng, Zhu Sun"
+          ],
+          "bullets": [
+            "Addresses unreliable personalization when new users provide only limited personal data.",
+            "Uses a shared backbone for common behavior–mental-health associations and per-user adapters for individual patterns.",
+            "Groups users by gradient similarity, then merges their adapters into group adapters for collaborative learning.",
+            "Dynamically reassigns users as continuously arriving data change their learning needs.",
+            "Experiments on two real-world datasets support OCAP’s effectiveness."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3: Overall framework of OCAP. As behavioral data from different users arrive asynchronously in the data stream, OCAP",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 433,
+              "image_path": "figures/2612.07357/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1046
+            },
+            {
+              "caption": "Figure 4: Training efficiency comparison of OCAP and an offline learning-based method. Left: CES. Right: GLOBEM.",
+              "figure_id": "figure-4-5",
+              "figure_number": "4",
+              "height": 174,
+              "image_path": "figures/2612.07357/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 473
+            },
+            {
+              "caption": "Figure 1: (a) Performance of a frozen offline model. We",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 223,
+              "image_path": "figures/2612.07357/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 498
+            },
+            {
+              "caption": "Figure 6: Sensitivity analysis of OCAP under varying hyper-",
+              "figure_id": "figure-6-8",
+              "figure_number": "6",
+              "height": 301,
+              "image_path": "figures/2612.07357/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 496
+            },
+            {
+              "caption": "Figure 2: Dataset analysis for the CES and GLOBEM datasets.",
+              "figure_id": "figure-2-6",
+              "figure_number": "2",
+              "height": 206,
+              "image_path": "figures/2612.07357/figure-005.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 500
+            },
+            {
+              "caption": "Figure 5: Performance comparison of OCAP and its variants. Left: Component ablation. Right: Grouping-signal ablation.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 145,
+              "image_path": "figures/2612.07357/figure-006.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 498
+            },
+            {
+              "caption": "Table 8: Performance comparison under different reassign-",
+              "figure_id": "table-8-11",
+              "figure_number": "8",
+              "height": 158,
+              "image_path": "figures/2612.07357/table-007.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 332
+            },
+            {
+              "caption": "Table 1: Statistical information of datasets.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 107,
+              "image_path": "figures/2612.07357/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 506
+            },
+            {
+              "caption": "Table 4: Performance comparison under different label delay",
+              "figure_id": "table-4-2",
+              "figure_number": "4",
+              "height": 108,
+              "image_path": "figures/2612.07357/table-009.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 429
+            },
+            {
+              "caption": "Table 7: Performance comparison under different adapter",
+              "figure_id": "table-7-10",
+              "figure_number": "7",
+              "height": 117,
+              "image_path": "figures/2612.07357/table-010.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 254
+            },
+            {
+              "caption": "Table 5: Performance comparison under different input-level",
+              "figure_id": "table-5-3",
+              "figure_number": "5",
+              "height": 86,
+              "image_path": "figures/2612.07357/table-011.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 356
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07357/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.07357",
+          "relevance": 6,
+          "selection_reason": "Online collaborative adapter personalization with dynamic user reassignment directly fits continual and online learning from streaming data.",
+          "summary_status": "generated",
+          "title": "OCAP: Online Collaborative Adapter Personalization for Mental-Health Monitoring",
+          "tldr": "OCAP personalizes online mental-health monitoring for data-scarce users by sharing knowledge among dynamically grouped users through lightweight adapters.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Continual biomedical vision-language models must acquire new imaging tasks even after earlier patient images become unavailable. Task-specific prompts, adapters, and experts can isolate interference, but often enlarge the model state or inference path as tasks accumulate. Reusing one visual LoRA instead keeps the trainable parameter count and inference architecture fixed. Existing continual LoRA methods mainly regularize its factors or derive update subspaces from historical features and gradients. These constraints may locate historical feature directions without recording the LoRA correction learned there, leaving domain-specific adaptation vulnerable to unobserved drift. We introduce LoRA Residual Memory (LRM), which pairs class-aggregated historical activations with their LoRA residuals: each activation locates domain-relevant internal context, while its residual records the learned correction. Historical support directly constrains this relation, and transient pre-update feature support stabilizes incoming samples. Residual Calibration addresses remaining mismatch after optimization. LRM thereby provides residual-level dual support for continual biomedical VLM adaptation. It retains one fixed-size LoRA without old images or previous-model copies. Among the evaluated continual methods, LRM attains the highest final accuracy in all five QuiltNet orders and the highest average across the evaluated BiomedCLIP stream stages.",
+          "arxiv_id": "2612.07248",
+          "arxiv_url": "https://arxiv.org/abs/2612.07248",
+          "authors": [
+            "Zhengshan Wang, Yingxu Wang, Yang Zhang, Xinxin Wang, Yuchao Hou"
+          ],
+          "bullets": [
+            "Addresses drift when a shared LoRA is reused across sequential biomedical imaging tasks.",
+            "Pairs class-aggregated historical activations with their learned LoRA residuals to preserve domain-specific corrections.",
+            "Uses transient pre-update feature support for incoming samples and Residual Calibration to reduce optimization mismatch.",
+            "Keeps trainable parameter count and inference architecture fixed without retaining prior images.",
+            "Achieves the highest reported final accuracy across all five QuiltNet orders and the highest average across evaluated BiomedCLIP stream stages."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3: Accuracy–forgetting tradeoff for the continual methods in Table 2. Markers and error bars show mean ± sample standard deviation across the five order-level means on both axes. Lower average forgetting and higher final average accuracy are preferred.",
+              "figure_id": "figure-3-5",
+              "figure_number": "3",
+              "height": 311,
+              "image_path": "figures/2612.07248/figure-001.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 391
+            },
+            {
+              "caption": "Figure 2: LRM training cycle. Persistent pairs (µ,ν) preserve historical context and its LoRA correction, while current samples provide prototype supervision and fixed pre-update outputs. h, W, δθ(h), and θt−1/θt denote a token activation, frozen projection, LoRA residual, and inherited/updated states. Lproto, Lmem, and Lprox denote prototype supervision, historical matching, and current-sample stabilization. EMA and Residual Calibration produce the accepted low-rank map and updated memory.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 538,
+              "image_path": "figures/2612.07248/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 836
+            },
+            {
+              "caption": "Figure 1: Motivation for LRM. Tasks D1, . . . , Dt arrive sequentially, while crossed images are unavailable. Q/V denote the query/value projections of one shared LoRA. µold records historical context, νold its learned correction, and its change to νt residual drift. LRM preserves these pairs together with temporary current support.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 391,
+              "image_path": "figures/2612.07248/figure-003.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 488
+            },
+            {
+              "caption": "Figure 4: Stagewise accuracy change on the eight-task QuiltNet-B/32 stream for Unconstrained adaptation and LRM, in percentage points. Blue and orange denote improvement and forgetting; gray denotes tasks not yet observed. T1–T8 follow the canonical dataset order.",
+              "figure_id": "figure-4-4",
+              "figure_number": "4",
+              "height": 312,
+              "image_path": "figures/2612.07248/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 464
+            },
+            {
+              "caption": "Figure 1: Residual drift versus stage forgetting for 140 historical-task/later-stage observations from eight-task QuiltNet-B/32. Marker shapes distinguish five seeds, and the dashed line is a least-squares fit. The interval is a seed-cluster bootstrap 95% confidence interval for Pearson rP.",
+              "figure_id": "figure-1-12",
+              "figure_number": "1",
+              "height": 391,
+              "image_path": "figures/2612.07248/figure-005.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 488
+            },
+            {
+              "caption": "Table 4: Final average accuracy in each QuiltNet task order (%). Entries show mean ± sample SD over seeds 42–46. Offline Joint is a pooled-data reference; bold marks the best continual method within each order.",
+              "figure_id": "table-4-6",
+              "figure_number": "4",
+              "height": 258,
+              "image_path": "figures/2612.07248/table-006.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 1052
+            },
+            {
+              "caption": "Table 5: Performance across five task orders (%). Each entry is the mean and sample SD across the five order-level means; each order mean itself averages five paired seeds. Bold marks the best continual method; Offline Joint is a pooled-data reference.",
+              "figure_id": "table-5-7",
+              "figure_number": "5",
+              "height": 295,
+              "image_path": "figures/2612.07248/table-007.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 500
+            },
+            {
+              "caption": "Table 1: Task-specific templates and class strings for the fixed text prototypes.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 460,
+              "image_path": "figures/2612.07248/table-008.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 1052
+            },
+            {
+              "caption": "Table 7: Implementation provenance for the main continuallearning methods.",
+              "figure_id": "table-7-3",
+              "figure_number": "7",
+              "height": 233,
+              "image_path": "figures/2612.07248/table-009.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 500
+            },
+            {
+              "caption": "Table 3: Five-task canonical-prefix BiomedCLIP comparison (%, mean ± SD over seeds 42–46). Bold marks the best continual result.",
+              "figure_id": "table-3-9",
+              "figure_number": "3",
+              "height": 365,
+              "image_path": "figures/2612.07248/table-010.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 500
+            },
+            {
+              "caption": "Table 2: Validation accuracy of the four confirmed lossweight candidates (%, mean± sample SD over seeds 42–46).",
+              "figure_id": "table-2-10",
+              "figure_number": "2",
+              "height": 129,
+              "image_path": "figures/2612.07248/table-011.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 500
+            },
+            {
+              "caption": "Table 6: LRM results for the PCam placements analyzed in the text (%, mean ± sample SD over seeds 42–46).",
+              "figure_id": "table-6-8",
+              "figure_number": "6",
+              "height": 108,
+              "image_path": "figures/2612.07248/table-012.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 500
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07248/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.07248",
+          "relevance": 6,
+          "selection_reason": "Proposes residual-level memory for continual vision-language adaptation with a fixed LoRA, directly addressing continual learning under distribution drift.",
+          "summary_status": "generated",
+          "title": "Tracing What LoRA Learns in Continual Biomedical Vision-Language Adaptation",
+          "tldr": "LoRA Residual Memory (LRM) enables continual biomedical vision-language adaptation with one fixed-size LoRA by storing historical activation–residual relationships instead of old images or model copies.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Industrial anomaly detection on production lines faces continual appearance drift: illumination, imaging conditions, and material batches change, while genuine defects remain rare and often subtle. A frozen detector may mistake benign changes for defects or miss local faults, and additional observations do not necessarily resolve the ambiguity. We introduce Harness-AD, a plug-and-play framework that verifies and selectively corrects predictions from frozen industrial anomaly detectors. It calibrates heterogeneous detector outputs and screens their reliability under mild appearance perturbations. Claims requiring further examination are supported by local visual cues that undergo review before being admitted as evidence. For unresolved defect and benign explanations, Harness-AD prespecifies a repair intervention and a matched control, validates both edits, and compares their responses from the same detector. A bounded verification policy then accepts a supported label, requests targeted evidence, or abstains. Across 30 tasks in the MTD continuous-drift benchmark, Harness-AD improves image-level accuracy by 12.13--27.46 percentage points and recall by 20.27--58.07 points over four corresponding frozen detectors, while maintaining 97.99--99.70% decision coverage. The code will be made public once the work has been accepted.",
+          "arxiv_id": "2612.07216",
+          "arxiv_url": "https://arxiv.org/abs/2612.07216",
+          "authors": [
+            "Chengcheng Xing, Zhenwen Ji, Yibowen Zhao, Yonghui Xu, Lizhen Cui, Yanyu Xu"
+          ],
+          "bullets": [
+            "Addresses false alarms and missed subtle defects caused by changing illumination, imaging conditions, and material batches.",
+            "Calibrates detector outputs, tests reliability under mild perturbations, and reviews local visual cues as evidence.",
+            "Uses matched repair and control interventions to compare competing defect and benign explanations with the same frozen detector.",
+            "Across 30 MTD continuous-drift tasks, improves image-level accuracy by 12.13–27.46 points and recall by 20.27–58.07 points.",
+            "Maintains 97.99–99.70% decision coverage; evaluation is scoped to four frozen detectors and the MTD benchmark."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Overview of Harness-AD. Calibrated claim triage, visual evidence assessment, and paired counterfactual verification support a fixed policy that accepts a label, requests further inspection, or abstains.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 552,
+              "image_path": "figures/2612.07216/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1023
+            },
+            {
+              "caption": "Figure 3. Sensitivity to α (top, ϵ = 0.05) and ϵ (bottom, α = 0.1) with frozen WinCLIP and Qwen3-VL-8B-Instruct. Panels (a,d) show ACC, recall, and coverage, (b,e) show final selective risk, and (c,f) show the mean number of inspection cycles, including initial screening.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 651,
+              "image_path": "figures/2612.07216/figure-002.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 1018
+            },
+            {
+              "caption": "Table 1. Main results on the MTD continuous-drift benchmark (%), averaged over ten tasks. Each Harness-AD variant uses the detector in parentheses as its frozen base detector, and MLLM is Qwen3-VL-Plus. Colored subscripts indicate gains over the corresponding base detector in percentage points. Bold indicates the best result among the four Harness-AD variants for each metric and shift.",
+              "figure_id": "table-1-10",
+              "figure_number": "1",
+              "height": 569,
+              "image_path": "figures/2612.07216/table-003.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1036
+            },
+            {
+              "caption": "Table 2. Additional detection and abstention results on the MTD continuous-drift benchmark (%), averaged over ten tasks. Each configuration uses the parenthesized detector as its frozen base. MLLM using Qwen3-VL-PLUS. Reject is the rejection rate; selective risk is the error rate on accepted samples. Colored subscripts denote changes relative to DINOSaur in percentage points (orange: increase; blue: decrease). Bold marks the highest Precision, F1, Specificity, and Coverage, and the lowest FPR and Selective Risk for each shift.",
+              "figure_id": "table-2-1",
+              "figure_number": "2",
+              "height": 430,
+              "image_path": "figures/2612.07216/table-004.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 856
+            },
+            {
+              "caption": "Table 4. Progressive component ablation with frozen WinCLIP and MLLM with Qwen3-VL-8B-Instruct. Metrics are averaged over 30 drift tasks (%). Cov., Abst., and Risk denote coverage, abstention rate, and selective risk.",
+              "figure_id": "table-4-5",
+              "figure_number": "4",
+              "height": 296,
+              "image_path": "figures/2612.07216/table-005.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1036
+            },
+            {
+              "caption": "Table 3. Effect of MLLM substitution with WinCLIP fixed as the frozen anomaly detector. All values are percentages and averaged over ten tasks. Bold indicates the best value within each shift.",
+              "figure_id": "table-3-3",
+              "figure_number": "3",
+              "height": 373,
+              "image_path": "figures/2612.07216/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 790
+            },
+            {
+              "caption": "Table 8. Task-level performance under Color drift (%). We report results for DINOSaur and for WinCLIP and PatchCore, each evaluated alone and with Harness-AD. Drift intensity increases from Task 01 to Task 10. Risk denotes the error rate among accepted decisions.",
+              "figure_id": "table-8-2",
+              "figure_number": "8",
+              "height": 1210,
+              "image_path": "figures/2612.07216/table-007.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 890
+            },
+            {
+              "caption": "Table 9. Task-level performance under Blur drift (%). We report results for DINOSaur and for WinCLIP and PatchCore, each evaluated alone and with Harness-AD. Drift intensity increases from Task 01 to Task 10. Risk denotes the error rate among accepted decisions.",
+              "figure_id": "table-9-11",
+              "figure_number": "9",
+              "height": 1210,
+              "image_path": "figures/2612.07216/table-008.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 890
+            },
+            {
+              "caption": "Table 10. Task-level performance under Geometric drift (%). We report results for DINOSaur and for WinCLIP and PatchCore, each evaluated alone and with Harness-AD. Drift intensity increases from Task 01 to Task 10. Risk denotes the error rate among accepted decisions.",
+              "figure_id": "table-10-8",
+              "figure_number": "10",
+              "height": 1210,
+              "image_path": "figures/2612.07216/table-009.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 890
+            },
+            {
+              "caption": "Table 5. Counterfactual verification on color from identical pre-action states using Qwen3-VL-8B-Instruct. Metrics use a common cohort (%): Corr. and Harm are the fractions of initially incorrect and correct candidates accepted as correct and incorrect, respectively.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 171,
+              "image_path": "figures/2612.07216/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1036
+            },
+            {
+              "caption": "Table 7. Reported random-seed results (%). Abst. denotes abstention rate. Values are the mean ± sample standard deviation across five seeds (42–46), in percent.",
+              "figure_id": "table-7-4",
+              "figure_number": "7",
+              "height": 91,
+              "image_path": "figures/2612.07216/table-011.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.07216/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.07216",
+          "relevance": 5,
+          "selection_reason": "Addresses continual appearance drift for frozen detectors via a verification/correction framework, fitting continual adaptation of deployed models.",
+          "summary_status": "generated",
+          "title": "Harness-AD: A Plug-and-Play Evidence Verification Framework for Frozen Anomaly Detectors under Continual Appearance Drift",
+          "tldr": "Harness-AD verifies and selectively corrects frozen anomaly-detector predictions under continual appearance drift, improving accuracy and recall while preserving high decision coverage.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Persistent robot work requires general reasoning, responsive manipulation, and reliable recovery as tasks and environments change. We present Genie Master-Harness, an embodied continual harness for persistent multi-robot work. Its Embodied Execution Protocol (EEP) provides an extensible, bidirectional interface for capability invocation, policy guidance, physical feedback, and task continuity. We co-design the guidance interface, demonstration annotations, and policy training inputs so that policies can use agent-provided spatial cues, object references, and detailed language alongside current observations. Retained task state supports coordination and resumption, while asynchronous reflection and memory consolidate execution experience for later guidance, assessment, and recovery. In RoboDojo, the agent further uses execution evidence to revise task solutions, validate candidates through re-execution, and retain supported improvements. Across six real-world tasks, Genie Master-Harness achieves 78.67% macro-averaged success versus 38.83% for a VLM-based Dual-system baseline. Object-reference conditioning raises unseen-product retrieval success from 20% to 92% after fine-tuning on 1,000 SKUs, and the EEP-based workflow reaches 60.38% success on LIBERO-Pro. On RoboDojo, the complete Genie Master-Harness execution configuration achieves 56.42% mean success across five dimensions and an overall score of 61.90. These evaluations examine the complete execution framework, its guidance mechanisms, and its application across physical and simulated task domains.",
+          "arxiv_id": "2612.06958",
+          "arxiv_url": "https://arxiv.org/abs/2612.06958",
+          "authors": [
+            "JianHeng Song, Mingjie Pan, Yue Zhou, Sukai Wang, Runkun Ju, Xiaowei Cai, Shijie Wu, Shaowei Li, Long Zhang, Youlun Peng, Wangzheng Wang, JiangHan, Yifei Wei, Xiaoya Lu, Sen Chen, Zonghua Chen, Xindong He, Maoqing Yao, Guanghui Ren"
+          ],
+          "bullets": [
+            "Targets reliable robot operation as tasks and environments change, including manipulation, coordination, resumption, and recovery.",
+            "Introduces the Embodied Execution Protocol (EEP) for capability invocation, policy guidance, physical feedback, and task continuity.",
+            "Combines spatial cues, object references, detailed language, retained state, asynchronous reflection, and memory for continual execution.",
+            "Achieves 78.67% macro-averaged success across six real-world tasks, compared with 38.83% for a VLM-based Dual-system baseline.",
+            "Object-reference conditioning improves unseen-product retrieval from 20% to 92% after fine-tuning on 1,000 SKUs; performance is also evaluated on LIBERO-Pro and RoboDojo."
+          ],
+          "categories": [
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Genie Master-Harness overview. Left: From action policies and dual-system control to an embodied continual harness, with EEP connecting the agent to robot capabilities. Center: Applications of persistent multi-robot work. Right: Capability invocation and task continuity, the bidirectional agent–policy interface, guidance co-design, and continual improvement through reflection and memory. The curve reports office-supply search success over five rounds.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 352,
+              "image_path": "figures/2612.06958/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 814
+            },
+            {
+              "caption": "Figure 2: Genie Master-Harness architecture. EEP comprises four contracts: Capability (1), Guidance (2), Feedback (3), and Continuity (4). Guidance and Feedback specify bidirectional interaction between the agent and the policy. Co-design of the guidance interface, demonstration annotations, and policy training makes agent-provided guidance usable by policies. Task context retains the state of ongoing work; reflection and experience memory inform subsequent decisions.",
+              "figure_id": "figure-2-6",
+              "figure_number": "2",
+              "height": 514,
+              "image_path": "figures/2612.06958/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 806
+            },
+            {
+              "caption": "Figure 3: Object-reference guidance and experience across repeated tasks. (a) Unseen-product retrieval success across training SKU counts (log scale). (b) Seen- and unseen-product results after fine-tuning on 1,000 SKUs. Text-only and object-reference-conditioned policies are trained separately; each test set contains 25 trials per policy without navigation. (c) Success rate over five evaluation rounds with 20 trials per group per round, comparing accumulated memory with fixed empty memory.",
+              "figure_id": "figure-3-7",
+              "figure_number": "3",
+              "height": 280,
+              "image_path": "figures/2612.06958/figure-003.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 767
+            },
+            {
+              "caption": "Table 5: RoboDojo simulation results. All columns except Score report SR (%); Score measures task progress. Parentheses indicate task counts. Overall SR equally weights the five dimensions; Generalization includes standard and randomized scenarios. Twenty comparison methods are selected by overall score from the official leaderboard, while our results come from the authors’ evaluation summary. Bold marks the best value among the listed methods.",
+              "figure_id": "table-5-1",
+              "figure_number": "5",
+              "height": 768,
+              "image_path": "figures/2612.06958/table-004.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 848
+            },
+            {
+              "caption": "Table 1: Overall performance on six real-world tasks. SR and TC are assessed independently and reported as percentages. Tasks use randomized layouts, and each result is averaged across groups of trials. Overall is the unweighted mean across the six tasks.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 288,
+              "image_path": "figures/2612.06958/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 830
+            },
+            {
+              "caption": "Table 4: LIBERO-Pro harness results and changes from their respective baselines. SR is reported as a percentage; ∆ is in percentage points. Methods marked with * cover six conditions; the others cover eight.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 154,
+              "image_path": "figures/2612.06958/table-006.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 622
+            },
+            {
+              "caption": "Table 3: Policy-baseline comparison on LIBERO-Pro. SR is reported as a percentage. L40 and L90 denote LIBERO-40 and LIBERO-90 fine-tuning data, respectively.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 172,
+              "image_path": "figures/2612.06958/table-007.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 427
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.06958/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.06958",
+          "relevance": 8,
+          "selection_reason": "Embodied continual harness with memory and reflection for persistent multi-robot work.",
+          "summary_status": "generated",
+          "title": "Genie Master-Harness: An Embodied Continual Harness for Persistent Multi-Robot Work",
+          "tldr": "Genie Master-Harness enables persistent multi-robot work through bidirectional guidance, retained task state, memory, and execution-based recovery, achieving strong results across real and simulated tasks.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-action",
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning",
+                "embodied-memory"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Class-incremental learning (CIL) requires acquiring new classes while retaining old knowledge. Real-image replay consumes substantial memory, whereas compact prototypes or historical gradients discard information useful for backbone adaptation. We propose ReGMI, a continual data distillation and gradient coordination framework that retains one trainable synthetic image per class. Continual Data Distillation (CDD) matches new-task classifier gradients to those induced by real images and refreshes historical images via cross-backbone gradient and feature matching. Gradient Coordination (GC) treats the gradients induced by the distilled memory as old-task proxies and combines a Pareto-guided preservation direction with the current gradient in the LoRA subspace. The refreshed memory also supports classifier retraining. Experiments on ImageNet-R, ImageNet-A, CUB-200, and CIFAR-100 demonstrate competitive or leading performance across task granularities with a compact replay memory. On ImageNet-R, ReGMI improves both final and average accuracy across 5-, 10-, and 20-task protocols while retaining a replay payload of 30.11 MB for all 200 classes.",
+          "arxiv_id": "2612.06853",
+          "arxiv_url": "https://arxiv.org/abs/2612.06853",
+          "authors": [
+            "De Cheng, Yancheng Li, Lingfeng He, Zhipeng Xu, Xinyang Jiang, Nannan Wang"
+          ],
+          "bullets": [
+            "Addresses the memory cost of real-image replay and information loss from simpler prototypes or historical gradients.",
+            "Continually distills and refreshes synthetic images by matching classifier gradients, cross-backbone gradients, and features.",
+            "Coordinates old-task proxy gradients with current gradients in the LoRA subspace using a Pareto-guided preservation direction.",
+            "Supports classifier retraining from the refreshed synthetic memory.",
+            "Shows competitive or leading results across ImageNet-R, ImageNet-A, CUB-200, and CIFAR-100; on ImageNet-R, it improves final and average accuracy across 5-, 10-, and 20-task settings with a 30.11 MB replay payload."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overall framework of ReGMI. After backbone adaptation, CDD generates distilled images for the current task (upper right) and refreshes historical distilled images (lower right) to prepare the memory for the next task. GC uses the memory prepared at the end of the preceding task, treating its induced gradients as old-task constraints in the LoRA subspace and balancing them with the current-task gradient.",
+              "figure_id": "figure-2-6",
+              "figure_number": "2",
+              "height": 500,
+              "image_path": "figures/2612.06853/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1048
+            },
+            {
+              "caption": "Figure 1: Comparison between distillation and other replaybased methods.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 337,
+              "image_path": "figures/2612.06853/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 460
+            },
+            {
+              "caption": "Figure 5: Complete distilled-image gallery for ImageNet-R task 0 under the five-task protocol (one image per class, 40 classes).",
+              "figure_id": "figure-5-4",
+              "figure_number": "5",
+              "height": 765,
+              "image_path": "figures/2612.06853/figure-003.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 906
+            },
+            {
+              "caption": "Figure 3: CIFAR-100 replay substitution. For each learner, the real images in its replay stream are replaced by ReGMI distilled images while all other settings remain unchanged. Dashed/open curves denote real replay; solid/filled curves denote distilled replay.",
+              "figure_id": "figure-3-10",
+              "figure_number": "3",
+              "height": 329,
+              "image_path": "figures/2612.06853/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1052
+            },
+            {
+              "caption": "Figure 4: Distilled images for the first six classes of ImageNet-R.",
+              "figure_id": "figure-4-7",
+              "figure_number": "4",
+              "height": 88,
+              "image_path": "figures/2612.06853/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 500
+            },
+            {
+              "caption": "Table 1: Last and average accuracy under the 10-task protocol. VPT-CPG reports final average accuracy only, shown as ALast. Dashes denote unavailable results; ReGMI variants report three trials.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 368,
+              "image_path": "figures/2612.06853/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1052
+            },
+            {
+              "caption": "Table 2: Last and average accuracy on ImageNet-R and CIFAR-100 under the 5- and 20-task protocols. Dashes denote unavailable results; ReGMI reports three trials.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 366,
+              "image_path": "figures/2612.06853/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1040
+            },
+            {
+              "caption": "Table 5: DMFB under the 5-task protocol. The probe uses only retained distilled memory; w/o Upd. disables historical image refresh.",
+              "figure_id": "table-5-9",
+              "figure_number": "5",
+              "height": 213,
+              "image_path": "figures/2612.06853/table-008.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 454
+            },
+            {
+              "caption": "Table 3: Cumulative component ablation.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 182,
+              "image_path": "figures/2612.06853/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table 4: Replay-memory storage on ImageNet-R with K = D = 200; only persistent replay payloads are counted.",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 174,
+              "image_path": "figures/2612.06853/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1052
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.06853/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.06853",
+          "relevance": 7,
+          "selection_reason": "Class-incremental learning with distilled replay memory directly fits continual learning.",
+          "summary_status": "generated",
+          "title": "ReGMI: Refreshable Gradient-Matched Distilled Images for Class-Incremental Learning",
+          "tldr": "ReGMI enables class-incremental learning with one refreshable synthetic image per class, preserving past knowledge while using only a compact replay memory.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Class-incremental learning (CIL) aims to learn new classes while retaining previously acquired knowledge. Vision?language models (VLMs) provide rich multimodal priors for generalizable CIL, but continual adaptation may make catas?trophic forgetting more consequential. Existing evaluations mainly measure class- and task-level forgetting on predefined splits, leaving domain-generalization forgetting largely unex?plored. To fill this gap, we collect diverse samples for each class across a wide range of domains, establishing a new benchmark for comprehensively and reliably assessing how cross-domain robustness evolves throughout CIL. Evaluat?ing existing CIL methods on this benchmark reveals severe domain-generalization forgetting: models increasingly over?fit to the training domains and progressively lose the ro?bustness inherited from pretrained VLMs. To address this issue, we propose Text-Anchor Prior-Suppressed Dual Adap?tation (TPSDA), which combines visual LoRA for controlled representation adaptation with class memory for exemplar?free knowledge retention. A text-anchor prior suppression objective reduces reliance on textual class anchors, encour?aging VLMs to capture discriminative visual details other?wise obscured by the dominant text prior. Experiments show that TPSDA substantially improves CIL performance on the source domains while more effectively preserving the domain?generalization capability inherited from pretrained VLMs.Code is available in supplementary materials.",
+          "arxiv_id": "2612.06778",
+          "arxiv_url": "https://arxiv.org/abs/2612.06778",
+          "authors": [
+            "Ruihua Ding, Yulin He, Wei Chen, Xiaoguang Mao"
+          ],
+          "bullets": [
+            "Introduces a benchmark that evaluates how cross-domain robustness changes throughout class-incremental learning.",
+            "Finds that existing CIL methods increasingly overfit training domains and lose pretrained VLM domain generalization.",
+            "Combines visual LoRA adaptation with class memory for exemplar-free knowledge retention.",
+            "Suppresses text-anchor priors to encourage learning discriminative visual details.",
+            "Improves source-domain CIL performance while better preserving inherited domain-generalization capability."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of TPSDA. (a) Visual LoRA adapts the frozen image encoder, while class memory retrieves the fixed offsets of historical classes and optimizes only the offsets of current classes. TPS subtracts a small component along the frozen ground-truth text anchor during training. (b) When the anchor prior dominates easy training samples, the adaptive modules learn an unreliable visual-detail direction that fails on hard unseen-domain images. (c) By suppressing this prior, TPS directs Visual LoRA and class memory toward visual evidence that remains discriminative under domain shifts. TPS is disabled at inference.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 563,
+              "image_path": "figures/2612.06778/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1019
+            },
+            {
+              "caption": "Figure 4: Per-stage accuracy on the four ImageNet-R-BC evaluation subsets: (a) Historical, (b) Known, (c) Current, and (d) Unseen. Each curve corresponds to one compared method.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 249,
+              "image_path": "figures/2612.06778/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1037
+            },
+            {
+              "caption": "Figure 1: Comparison of DGCIL evaluation protocols. Conventional DGCIL evaluates domain generalization over a small set of predefined domains shared across categories. DGCIL-Broad evaluates broad-coverage domain generalization using densely sampled intra-class visual variations.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 297,
+              "image_path": "figures/2612.06778/figure-003.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 490
+            },
+            {
+              "caption": "Figure 5: Effect of TPS on the first five displayed classes from the extended 25-class analysis: (a) without TPS and (b) with TPS. The cells report confusion counts, and the left-side labels report the change in class-wise accuracy.",
+              "figure_id": "figure-5-4",
+              "figure_number": "5",
+              "height": 195,
+              "image_path": "figures/2612.06778/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 491
+            },
+            {
+              "caption": "Figure 3: Text-anchor diagnostic on 100 ImageNet-R images of the lion class. (a) Original Features shows the anchor coefficients of the image features. (b) Text Anchor Suppressed Features show the coefficients after removing half of the projected component. Horizontal jitter separates overlapping samples, and colors denote correct and incorrect predictions.",
+              "figure_id": "figure-3-8",
+              "figure_number": "3",
+              "height": 197,
+              "image_path": "figures/2612.06778/figure-005.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 486
+            },
+            {
+              "caption": "Table 1: Average accuracy At (%) on ImageNet-R-BC under 5-, 10-, and 20-stage class-incremental settings. Each result is averaged across all incremental stages. Higher is better. In the Category column, ZS, DG, CIL, and DGCIL denote zero-shot, domain generalization, class-incremental learning, and domain-generalized class-incremental learning methods, respectively.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 299,
+              "image_path": "figures/2612.06778/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1054
+            },
+            {
+              "caption": "Table 2: Class-incremental learning results (%) on ImageNetR under the 5-, 10-, and 20-stage settings. We report average accuracy Ā and last-stage accuracy AT . Higher is better.",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 223,
+              "image_path": "figures/2612.06778/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Table 3: Ablation under the 10-stage setting on ImageNet-RBC and ImageNet-R. CM and VL denote Class Memory and Visual LoRA; the all-disabled configuration is ZS-CLIP.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 185,
+              "image_path": "figures/2612.06778/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 500
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.06778/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.06778",
+          "relevance": 7,
+          "selection_reason": "Class-incremental learning with VLMs while preserving domain generalization is relevant to continual adaptation and multimodal foundation models.",
+          "summary_status": "generated",
+          "title": "Beyond Text Anchors: Learning Discriminative Visual Details for Domain-Generalized Class-Incremental Learning",
+          "tldr": "TPSDA addresses domain-generalization forgetting in class-incremental learning by preserving VLM robustness while learning new classes.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "multimodal-large-language-models"
+              ],
+              "topic_id": "multimodal-foundation-models"
+            },
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "A robot can get better at a task while the procedure that teaches it remains fixed. Recursive self-improvement raises a further question. Can experience change how the robot conducts its next learning experiment, and does the change yield more learning for the same resources? This survey examines that question across robot policies, skill libraries, reward and curriculum design, agent-written training code, and hardware redesign. It traces each reported gain to the artifact that changed, the environment that supplied feedback, and the comparison used to evaluate it. Physical experiments show that robots can collect targeted experience, reuse repairs, and improve policies through repeated trials. Simulated studies offer stronger controls over inheritance, retries, and revisions to the improvement procedure itself. One direct test found that a revised procedure produced useful controllers more often, but its advantage remained unresolved across independent runs. We outline a paired experimental design that measures the value of inherited procedures while accounting for robot time, resets, human assistance, and regression on earlier tasks.",
+          "arxiv_id": "2612.06775",
+          "arxiv_url": "https://arxiv.org/abs/2612.06775",
+          "authors": [
+            "Zhaoqing He, Hang Li, Xian Pu, Li Wang"
+          ],
+          "bullets": [
+            "The survey examines self-improvement across policies, skill libraries, rewards, curricula, training code, and hardware.",
+            "It traces each reported gain to the changed artifact, feedback environment, and evaluation comparison.",
+            "Physical robots show targeted experience collection, repair reuse, and policy improvement through repeated trials.",
+            "Simulation enables tighter tests of inheritance, retries, and revisions to the improvement procedure.",
+            "A direct test found revised procedures produced useful controllers more often, but the advantage was unresolved across runs."
+          ],
+          "categories": [
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 1. Testing a revision to the learning procedure. Both versions have a chance to teach a fresh learner. The dashed path carries the original procedure forward as a control.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 229,
+              "image_path": "figures/2612.06775/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 392
+            },
+            {
+              "caption": "TABLE I WHERE THE FEEDBACK LOOP CLOSES IN REPRESENTATIVE SYSTEMS. THE FINAL COLUMN STATES WHAT THE REPORTED COMPARISON CAN ESTABLISH.",
+              "figure_id": "table-I-2",
+              "figure_number": "I",
+              "height": 523,
+              "image_path": "figures/2612.06775/table-002.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 1076
+            },
+            {
+              "caption": "TABLE II SELECTED WITHIN-STUDY CONTRASTS. EACH ROW RETAINS ITS OWN DENOMINATOR, SETTING, AND INTERPRETATION.",
+              "figure_id": "table-II-3",
+              "figure_number": "II",
+              "height": 384,
+              "image_path": "figures/2612.06775/table-003.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1076
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.06775/hero.webp",
+          "novelty": 5,
+          "pdf_url": "https://arxiv.org/pdf/2612.06775",
+          "relevance": 7,
+          "selection_reason": "Survey of recursive self-improvement in embodied agents, directly relevant to robot learning and continual adaptation.",
+          "summary_status": "generated",
+          "title": "Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show",
+          "tldr": "Robot experience can improve not only task policies but also the procedures used for future learning, though evidence for reliable recursive gains remains limited.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Existing LoRA-based continual learning methods commonly preserve previous knowledge by assigning task-specific adapters and freezing them after each task. While effective for reducing forgetting, this design creates a frozen-adapter bottleneck: earlier adapters cannot benefit from later related tasks, cross-task transfer is structurally blocked, and continual learning becomes adapter accumulation rather than cumulative improvement. We identify this bottleneck and propose Qu-LoRA, a quantum-inspired non-frozen LoRA continual learning framework. Qu-LoRA introduces three operational modules: Quantum Superposition Construction, which combines adapter responses as amplitude-like states before probability formation; Quantum Entanglement Tuning, which uses a classical task-coherence matrix to regulate phase relationships and gradient flow; and Quantum Inference, which performs Born-rule-style squared-amplitude readout without requiring task identity. We emphasize that these terms are used as quantum-probability-inspired modeling analogies, not as claims of physical quantum computation. Across Split CIFAR-100, Split ImageNet-R, CUB-200, and VTAB, Qu-LoRA improves final average accuracy over strong prompt-, adapter-, and LoRA-based baselines while maintaining low forgetting. On Split CIFAR-100, Qu-LoRA reduces forgetting from 4.65% to 1.17% relative to the frozen-adapter variant.",
+          "arxiv_id": "2612.06733",
+          "arxiv_url": "https://arxiv.org/abs/2612.06733",
+          "authors": [
+            "Weiwei Ma, Jin Yang, Peijie Qiu, Zhaoqi An, Xiaofeng Liu"
+          ],
+          "bullets": [
+            "Frozen task-specific adapters reduce forgetting but prevent earlier adapters from benefiting from later related tasks.",
+            "Qu-LoRA uses superposition-style adapter response mixing, coherence-guided entanglement tuning, and squared-amplitude inference without task identity.",
+            "The framework is quantum-inspired modeling, not physical quantum computation.",
+            "Across Split CIFAR-100, Split ImageNet-R, CUB-200, and VTAB, it improves final average accuracy while maintaining low forgetting.",
+            "On Split CIFAR-100, forgetting decreases from 4.65% to 1.17% versus the frozen-adapter variant."
+          ],
+          "categories": [
+            "cs.LG",
+            "eess.IV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of Qu-LoRA. (A) Quantum Superposition Construction represents each task adapter as a Qu-State with an amplitude response, learnable magnitude, phase, and coherence gate, allowing multiple adapters to coexist before probability formation. (B) Quantum Entanglement Tuning estimates task relationships through a classical task-coherence matrix and uses it to regulate phase alignment and gradient flow between adapters (entanglement-inspired coupling, not physical entanglement). (C) Quantum Inference combines all Qu-States in an amplitude-like space and converts the resulting state into class probabilities through Born-rule-style squared-amplitude normalization, enabling task-ID-free prediction.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 440,
+              "image_path": "figures/2612.06733/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 918
+            },
+            {
+              "caption": "Figure 3: Average accuracy evolution during CL on Split CIFAR-100 (A) and Split ImageNet-R (B) for 10 tasks. Qu-LoRA maintains the highest performance throughout tasks.",
+              "figure_id": "figure-3-13",
+              "figure_number": "3",
+              "height": 350,
+              "image_path": "figures/2612.06733/figure-002.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 962
+            },
+            {
+              "caption": "Figure 5: Hyperparameter sensitivity analysis on Split ImageNet-R after 10 tasks. We evaluate the robustness of Qu-LoRA’s key hyperparameters by varying each while keeping others fixed at optimal values. (A) Entanglement threshold τent has performance peaks at 0.4 and remains stable within [0.3, 0.6]. (B) Coherence regularization λc: Optimal at 0.1 with robustness across [10−2, 10−1]. (C) Zeno regularization λz has best performance at 0.1, robust within [10−2, 10−1]. Insufficient regularization causes forgetting; excessive regularization prevents learning. (D) Interference strength β peaks at 0.6 with broad stability across [0.0, 1.0]. Negative values reverse gradient flow, while values above 1.0 cause training instability.",
+              "figure_id": "figure-5-1",
+              "figure_number": "5",
+              "height": 713,
+              "image_path": "figures/2612.06733/figure-003.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 960
+            },
+            {
+              "caption": "Figure 1: Conceptual motivation and design of Qu-LoRA. Left: Standard LoRA-based continual learning adds task-specific adapters and typically freezes previous adapters, which preserves stability but blocks backward transfer. Middle: Qu-LoRA is inspired by three quantum-probability operations: superposition, entanglement, and measurement. Right: We instantiate these operations as three classical neural-network modules: Quantum Superposition Construction for amplitude-level adapter coexistence, Quantum Entanglement Tuning for task-coherence-controlled interaction, and Quantum Inference for Born-rule-style task-ID-free readout.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 179,
+              "image_path": "figures/2612.06733/figure-004.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 896
+            },
+            {
+              "caption": "Table 2: Comparison to Adapter- and LoRA-based CL methods for the same pre-trained model (ViTB/16-IN21K) on other datasets with different amounts of tasks. Our Qu-LoRA does not freeze any LoRA adapters.",
+              "figure_id": "table-2-12",
+              "figure_number": "2",
+              "height": 269,
+              "image_path": "figures/2612.06733/table-005.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 875
+            },
+            {
+              "caption": "Table 1: Overall performance comparison on Split CIFAR-100 and Split ImageNet-R in 10 incremental tasks. We present Final Average Accuracy (FA%), Cumulative Average Accuracy (CA%), and Average Forgetting Measure (FM%) of all methods under different CL methods on the same pre-trained model (ViT-B/16-IN21K).",
+              "figure_id": "table-1-10",
+              "figure_number": "1",
+              "height": 104,
+              "image_path": "figures/2612.06733/table-006.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 978
+            },
+            {
+              "caption": "Table 6: Overall performance comparison on CIFAR-100 (N = 10) and ImageNet-R (N = 40). We present Final Average Accuracy (FA), Cumulative Average Accuracy (CA), and Average Forgetting Measure (FM) of all methods under different pre-trained models.",
+              "figure_id": "table-6-14",
+              "figure_number": "6",
+              "height": 242,
+              "image_path": "figures/2612.06733/table-007.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 882
+            },
+            {
+              "caption": "Table 4: Ablation study of Qu-LoRA’s Gradient Flow (GF), Entanglement (Ent), Quantum Superposition (QS), and Phase Dynamics (PD), on ImageNet-R for different numbers of tasks.",
+              "figure_id": "table-4-6",
+              "figure_number": "4",
+              "height": 259,
+              "image_path": "figures/2612.06733/table-008.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 779
+            },
+            {
+              "caption": "Table 3: Inference method comparison. We evaluate different inference strategies with and without task identity on Split CIFAR-100 and ImageNet-R (10 tasks).",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 182,
+              "image_path": "figures/2612.06733/table-009.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 875
+            },
+            {
+              "caption": "Table 5: Ablation studies on ImageNet-R. Left: FA under different task-coherence metrics (10/20 tasks). Right: regularization components (10-task setting).",
+              "figure_id": "table-5-7",
+              "figure_number": "5",
+              "height": 191,
+              "image_path": "figures/2612.06733/table-010.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 970
+            },
+            {
+              "caption": "Table 9: Phase initialization strategies on Split CIFAR-100 (10 tasks).",
+              "figure_id": "table-9-5",
+              "figure_number": "9",
+              "height": 181,
+              "image_path": "figures/2612.06733/table-011.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 918
+            },
+            {
+              "caption": "Table 8: Coherence gate variations on Split CIFAR-100 (10 tasks).",
+              "figure_id": "table-8-4",
+              "figure_number": "8",
+              "height": 189,
+              "image_path": "figures/2612.06733/table-012.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 694
+            },
+            {
+              "caption": "Table 7: Comparison of activation functions for coherence gating. Only sigmoid satisfies all required properties.",
+              "figure_id": "table-7-3",
+              "figure_number": "7",
+              "height": 144,
+              "image_path": "figures/2612.06733/table-013.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 668
+            },
+            {
+              "caption": "Table 10: Computational cost of enabling backward transfer.",
+              "figure_id": "table-10-11",
+              "figure_number": "10",
+              "height": 150,
+              "image_path": "figures/2612.06733/table-014.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 577
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.06733/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.06733",
+          "relevance": 8,
+          "selection_reason": "LoRA-based continual learning addressing adapter freezing and cross-task transfer; directly fits continual learning.",
+          "summary_status": "generated",
+          "title": "Qu-LoRA: Discovering and Overcoming the Frozen-Adapter Bottleneck in LoRA-Based Continual Learning",
+          "tldr": "Qu-LoRA addresses the frozen-adapter bottleneck in LoRA-based continual learning by enabling cross-task transfer through quantum-probability-inspired adapter interactions.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Continual learning agents operating in environments with shared latent structure may need to carry forward reusable propositions whose evidential support remains incomplete at task boundaries. Most existing non-parametric approaches preserve raw interaction histories or compress experience into persistent solutions, strategies, or memories, leaving the evolving belief status of environment-level propositions largely implicit. We introduce Evolving Belief Memory (EBM), a non-parametric continual-learning framework that couples task-directed proposition proposal and evidence-based validation with a persistent belief state. EBM represents each belief as an environment-level proposition together with its current status and associated interaction evidence. We evaluate EBM on adapted continual Database and Poker environments. Across three backbone models, EBM achieves the highest mean reward among the compared methods on Database and remains competitive on Poker, without substantial additional inference overhead. Replay experiments demonstrate that EBM's learned belief state transfers useful knowledge to a fresh memoryless solver even without access to raw cross-task interaction history. Further analyses establish the importance of retaining unresolved propositions across task boundaries, showing that hypotheses can contribute to future task solving before sufficient evidence is available to validate them. These results highlight the value of explicitly maintaining revisable, evidence-grounded beliefs as a persistent learning state for continual language agents.",
+          "arxiv_id": "2612.06712",
+          "arxiv_url": "https://arxiv.org/abs/2612.06712",
+          "authors": [
+            "Jiawei Ren, Zefan Cai, Junjie Hu"
+          ],
+          "bullets": [
+            "Addresses the challenge of preserving partially supported environment-level propositions across task boundaries.",
+            "Maintains a persistent belief state pairing each proposition with its status and interaction evidence.",
+            "Combines task-directed proposition generation with evidence-based validation in a non-parametric framework.",
+            "Achieves the highest mean reward among compared methods on Database and remains competitive on Poker across three backbones.",
+            "Replay studies show beliefs transfer to a memoryless solver, while unresolved hypotheses can aid future tasks before validation."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3: Persistent-state replay with a memoryless solver on Qwen3.8-27B. At each instance i in the task sequence, we take the persistent-state checkpoint learned by each method from preceding instances and inject it into the context of a fresh memoryless solver. The solver receives no raw cross-instance interaction history. Bars show the mean reward difference relative to the same memoryless solver run on the same instances without the checkpoint, averaged over five runs; error bars denote the standard error of the mean (SE).",
+              "figure_id": "figure-3-4",
+              "figure_number": "3",
+              "height": 285,
+              "image_path": "figures/2612.06712/figure-001.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 809
+            },
+            {
+              "caption": "Figure 1: Evolving Belief Memory for continual learning agents. Left: Across tasks sharing latent environmental structure, the agent maintains and continually updates a belief memory. Right: Examples of the agent’s belief state about the environment at task t.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 749,
+              "image_path": "figures/2612.06712/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 981
+            },
+            {
+              "caption": "Figure 6: Component ablation of EBM on DATABASE with Qwen3.8-27B. We report cumulative reward, mean accuracy, and mean query count. Results are averaged over five independent runs, with error bars denoting ±1 SE. w/o Belief State removes the persistent belief state from both the proposer and solver; Proposer Only additionally removes the validator; w/o Validator retains the persistent belief state but removes validation. The oracle is included as a reference for the remaining headroom.",
+              "figure_id": "figure-6-13",
+              "figure_number": "6",
+              "height": 328,
+              "image_path": "figures/2612.06712/figure-003.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 817
+            },
+            {
+              "caption": "Figure 7: Effect of raw-history window size on the utility of persistent beliefs. Reward is evaluated with and without persistent beliefs while varying the number of recent task instances directly available to the model. We use only the first 20 no-drift DATABASE instances, so the larger gain at shorter history windows cannot be explained by removing stale pre-drift information. The experiment measures the marginal utility of the persistent representation, but does not distinguish belief-state tracking from other forms of useful history compression.",
+              "figure_id": "figure-7-14",
+              "figure_number": "7",
+              "height": 300,
+              "image_path": "figures/2612.06712/figure-004.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 488
+            },
+            {
+              "caption": "Figure 4: Belief-state accumulation and reuse across a controlled Database stream on Qwen3.8-27B. (a) Observed coverage of annotated environment properties across frozen-belief checkpoints, shown together with oracle coverage for all 30 questions and the reuse-focused Q21–30; the oracle provides a ground-truth reference for the progression of coverage. (b) Replay reward on Q21–30 from frozen belief states, using a fresh memoryless solver with no raw cross-task interaction history and no further belief updates, to measure forward utility relative to the blank checkpoint B0. (c) New-belief and verification-probe activity per question during normal online execution, including raw interaction history, for Q1–20 and Q21–30. Results are averaged over five independent runs; Bi denotes the checkpoint at instance i, error bars show ±1 SE, and thin lines in (b) show individual runs.",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 222,
+              "image_path": "figures/2612.06712/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 817
+            },
+            {
+              "caption": "Figure 5: Component ablation and factual correctness of beliefs in EBM on Qwen3.8-27B. (a) Cumulative reward under different EBM component ablations, together with the oracle and ICL baselines. All configurations, including the full EBM configuration, were rerun specifically for this ablation study. Results are averaged over five independent runs, with error bars denoting ±1 SE. (b) Belief factual correctness relative to task-provided ground truth, as judged by GPT-6-Astra and grouped by validator status. Beliefs were sampled from five independent runs. Bars show the fraction of beliefs in each factual-correctness category; sample counts are shown on the left.",
+              "figure_id": "figure-5-15",
+              "figure_number": "5",
+              "height": 219,
+              "image_path": "figures/2612.06712/figure-006.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 818
+            },
+            {
+              "caption": "Figure 2: EBM’s belief-update and task-execution phases. The proposer supplies mutation– evidence pairs; the validator controls their incorporation into memory. Updated beliefs guide the solver, whose completed trajectory is retained for subsequent tasks.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 217,
+              "image_path": "figures/2612.06712/figure-007.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 808
+            },
+            {
+              "caption": "Table 3: Belief revision in EBM. Two examples of persistent beliefs revised through changes in status and/or proposition as new evidence is incorporated. Belief 1 undergoes only a status change, with the contradicted proposition discarded, whereas Belief 2 undergoes both a status change and a proposition update. The observed counts establish the set relation; the final semantic interpretation remains a model inference.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 252,
+              "image_path": "figures/2612.06712/table-008.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 844
+            },
+            {
+              "caption": "Table 6: Qwen3.8-27B, five runs per method. Rewards are cumulative over 40 Database tasks or 60 Poker hands (BB), not per task. Accuracy and reward are mean ± SD; tokens are mean input plus output, in millions.",
+              "figure_id": "table-6-17",
+              "figure_number": "6",
+              "height": 263,
+              "image_path": "figures/2612.06712/table-009.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 830
+            },
+            {
+              "caption": "Table 4: Detailed results on the Database environment, with cumulative rewards and gains. Results are averaged over five runs, except ACE and Mem0 with Opus4.8 (†), which are averaged over three complete successful runs, excluding baseline and failed runs. All values are reported as mean ± standard deviation. Higher is better for reward, gain, and accuracy, while lower is better for queries and token usage. Best and second-best mean results within each backbone are bold and underlined, respectively; these markings do not indicate statistical significance. Tycho (adapted) used only its textual notepad. Token usage is measured in millions (M), including cache reads and writes and Mem0 embedding consumption.",
+              "figure_id": "table-4-3",
+              "figure_number": "4",
+              "height": 496,
+              "image_path": "figures/2612.06712/table-010.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 830
+            },
+            {
+              "caption": "Table 5: Detailed results on the Poker environment. Cumulative rewards and gains are measured in big blinds (BB). Results are averaged over five runs, except ACE and Mem0 with Opus4.8 (†), which are averaged over three complete successful runs, excluding baseline and failed runs. All values are reported as mean ± standard deviation. Higher reward and gain are better, while lower token usage is better. Best and second-best mean results within each backbone are bold and underlined, respectively; these markings do not indicate statistical significance. Tycho (adapted) used only its textual notepad. Token usage is measured in millions (M), including cache reads and writes and Mem0 embedding consumption.",
+              "figure_id": "table-5-16",
+              "figure_number": "5",
+              "height": 515,
+              "image_path": "figures/2612.06712/table-011.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 830
+            },
+            {
+              "caption": "Table 1: Main results on the Database and Poker environments. Cumulative rewards and gains are reported as mean ± standard deviation. All results are averaged over five runs, except ACE and Mem0 with Opus4.8 (†), which are averaged over three complete successful runs, excluding baseline and failed runs. For Database, we additionally report the average number of queries per task. Higher reward and gain are better, while fewer queries are better. Best mean results within each backbone are bold and second-best results are underlined; these markings do not imply statistical significance. Tycho (adapted) used a textual notepad rather than an executable world model. Database EBM includes the STALE extension. A dash (–) indicates an unreported result.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 65,
+              "image_path": "figures/2612.06712/table-012.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 830
+            },
+            {
+              "caption": "Table 2: Targeted ablations of evolving belief memory on Database. Results are averaged over five independent runs of 40 tasks using Qwen3.8-27B.",
+              "figure_id": "table-2-10",
+              "figure_number": "2",
+              "height": 108,
+              "image_path": "figures/2612.06712/table-013.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 668
+            },
+            {
+              "caption": "Table 8: Prompt and role sensitivity on Database. Panel (a) reports run means, based on five runs for Original and three runs for Paraphrased. Panel (b) reports mean cumulative reward over three runs per configuration. Cumulative reward is computed by multiplying per-task reward by 40. 9B denotes Qwen3.5-9B and 27B denotes Qwen3.8-27B.",
+              "figure_id": "table-8-7",
+              "figure_number": "8",
+              "height": 154,
+              "image_path": "figures/2612.06712/table-014.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 805
+            },
+            {
+              "caption": "Table 7: Fixed-checkpoint replay on Database (mean ± SD across three replays of the same learned memory, rather than three independently learned memories). Accuracy is reported as a percentage.",
+              "figure_id": "table-7-6",
+              "figure_number": "7",
+              "height": 131,
+              "image_path": "figures/2612.06712/table-015.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 677
+            },
+            {
+              "caption": "Table 9: Belief refinement in EBM. An example of a persistent belief revised after broader interaction reveals more evidence. The full-table counts establish that prc usd and prc/100 are not universally equivalent.",
+              "figure_id": "table-9-12",
+              "figure_number": "9",
+              "height": 161,
+              "image_path": "figures/2612.06712/table-016.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 827
+            },
+            {
+              "caption": "Table 10: Status transitions specified by the shared validator prompt. “Preserve” means that the target proposition and its current status remain unchanged. A replacement changes the statement within the same semantic slot. The task-specific STALE extension is described separately in Appendix A.",
+              "figure_id": "table-10-8",
+              "figure_number": "10",
+              "height": 129,
+              "image_path": "figures/2612.06712/table-017.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 532
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.06712/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.06712",
+          "relevance": 8,
+          "selection_reason": "Introduces persistent belief memory for continual learning agents, directly fitting continual/online learning.",
+          "summary_status": "generated",
+          "title": "EBM: Evolving Belief Memory for Continual Learning Agents",
+          "tldr": "EBM helps continual-learning agents retain and revise evidence-grounded beliefs across tasks, improving transfer without storing raw interaction histories.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "In self-evolving agents, edits to the scaffolding around a large language model (LLM) can pass the same regression tests yet yield different decisions under distribution shift. We introduce HARNESS-SHIFT, a procedure for revising decision rules in LLM agents. It acquires outcomes where admissible edits disagree and saves their consensus with the original policy as a fallback. We characterize what diagnostic queries can identify and bound accuracy changes by the fraction of inputs on which an admissible edit can change a decision. Of 24 simulated episodes, 19 had a uniquely identifiable target. A symbolic decision tree recovered the target in all identifiable episodes using 54 labels in total. A local language model succeeded in 13 episodes using 59 labels. In an offline reimbursement replay on 4,324 international test prefixes, the policy revised using six targeted labels corrected ten false negatives for Request Payment as the next activity. A source-only shortest-prefix rule matched the active predictions on the international test set. Active revision preserved all 9,576 domestic test predictions. Across six further tasks from loan and service-ticket logs, active selection improved on passive sampling by 3.99 and 0.33 percentage points on two ticket tasks. The 95% interval for the smaller gain included zero. An earlier-period selector matched both active accuracies. On the larger gain, random sampling among disagreement cases accounted for 207 of the 288 additional correct predictions over passive sampling. The loan mask fixed 99.84% of test predictions, and none changed under active revision. Together, the simulations and offline replays separate the benefits of choosing diagnostic cases from the effects of protection and the availability of earlier labels.",
+          "arxiv_id": "2612.06385",
+          "arxiv_url": "https://arxiv.org/abs/2612.06385",
+          "authors": [
+            "Muralidhar Kurni, Ramesh Krishnamaneni"
+          ],
+          "bullets": [
+            "Targets cases where admissible edits disagree, then uses consensus outcomes to guide revision.",
+            "Bounds possible accuracy changes by the share of inputs whose decisions an edit can alter.",
+            "A symbolic decision tree recovered all uniquely identifiable simulated targets; a local model recovered most of them with similar label budgets.",
+            "In an offline reimbursement replay, six targeted labels corrected ten false negatives while preserving all domestic predictions.",
+            "Benefits over passive sampling varied by task, and some gains were statistically uncertain or attributable to random disagreement-case selection."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 1. Architecture of evidence-guided harness revision and held-out replay. A separate evaluator labels selected calibration cases. The replay stack shows the guard contract. Eligible cases receive a unanimous prediction, and the parent handles split votes, protected cases, and out-of-scope cases. Temporal replay masks protected contexts. Reimbursement replay filters candidates on the protected panel. Held-out outcomes enter only the scorer.",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 550,
+              "image_path": "figures/2612.06385/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1075
+            },
+            {
+              "caption": "TABLE VIII HELD-OUT INTERNATIONAL RESULTS ON 4,324 PREFIXES. LABELS ARE ADDITIONAL INTERNATIONAL OUTCOMES. MODEL AND SYMBOLIC ACTIVE POLICIES MAKE IDENTICAL PREDICTIONS.",
+              "figure_id": "table-VIII-4",
+              "figure_number": "VIII",
+              "height": 158,
+              "image_path": "figures/2612.06385/table-002.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 527
+            },
+            {
+              "caption": "TABLE XI TEMPORAL HOLDOUT ACCURACY (%). ENTRIES AVERAGE 32 RUNS FOR METHODS USING 24 CALIBRATION LABELS. EARLIER-PERIOD SELECTION USES THE LABELED PROTECTED PANEL AND ZERO CALIBRATION LABELS. RANDOM DISAGREEMENT AND THE SINGLE MEMBER ON ACTIVE LABELS ARE POST HOC CONTROLS.",
+              "figure_id": "table-XI-8",
+              "figure_number": "XI",
+              "height": 177,
+              "image_path": "figures/2612.06385/table-003.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 1075
+            },
+            {
+              "caption": "TABLE X DISAGREEMENT COUNTS ON THE TEST PANEL AND NUMBER OF SEPARATING QUERIES PER ACTIVE RUN. LOAN TARGETS FOLLOW THE ORDER IN TABLE XI.",
+              "figure_id": "table-X-3",
+              "figure_number": "X",
+              "height": 175,
+              "image_path": "figures/2612.06385/table-004.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 527
+            },
+            {
+              "caption": "TABLE VII CANDIDATE PREDICTIONS FOR THE TWO LABELED REIMBURSEMENT QUERY GROUPS AND ERROR COUNTS ON THE INTERNATIONAL TEST PANEL",
+              "figure_id": "table-VII-2",
+              "figure_number": "VII",
+              "height": 182,
+              "image_path": "figures/2612.06385/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1075
+            },
+            {
+              "caption": "TABLE XII ANCHOR AND ACTIVE CONFUSION COUNTS AND POSITIVE-CLASS F1 ON ALL SIX TEMPORAL TASKS. ENTRIES GIVE ANCHOR / ACTIVE WHERE VALUES DIFFER. ACTIVE COUNTS AND PER-RUN F1 ARE AVERAGED OVER 32 SEEDS.",
+              "figure_id": "table-XII-7",
+              "figure_number": "XII",
+              "height": 159,
+              "image_path": "figures/2612.06385/table-006.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 1075
+            },
+            {
+              "caption": "TABLE VI REAL-LOG PANELS USED IN THE STUDY. A PREFIX CONTRIBUTES ONLY IF ITS SUCCESSOR WAS OBSERVED. THE INTERNATIONAL HOLDOUT HAS 396 DISTINCT PERMITS.",
+              "figure_id": "table-VI-1",
+              "figure_number": "VI",
+              "height": 140,
+              "image_path": "figures/2612.06385/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 527
+            },
+            {
+              "caption": "TABLE V EXPANSION BEYOND THE INITIAL EQUALITY RULES. CORRECT EDITS PASSED ADMISSION AND ALL CORRESPONDING HELD-OUT CASES.",
+              "figure_id": "table-V-11",
+              "figure_number": "V",
+              "height": 139,
+              "image_path": "figures/2612.06385/table-008.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 527
+            },
+            {
+              "caption": "TABLE III COMPOSITION OF FOUR ADMITTED FRESHNESS REQUIREMENTS. THE JOINT STATES REQUIRE REFRESHING BOTH FACTS WITHIN ONE CALL.",
+              "figure_id": "table-III-9",
+              "figure_number": "III",
+              "height": 129,
+              "image_path": "figures/2612.06385/table-009.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 527
+            },
+            {
+              "caption": "TABLE IV SELECTION IN THE 24 CONTROLLED DIAGNOSTIC EPISODES. THE OUTCOME COLUMN REPORTS VALID DECISIONS AND JUSTIFIED DEFERRALS ON EACH HELD-OUT INTERFACE.",
+              "figure_id": "table-IV-10",
+              "figure_number": "IV",
+              "height": 102,
+              "image_path": "figures/2612.06385/table-010.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 527
+            },
+            {
+              "caption": "TABLE I ONE REVISION ROUND AND THE SUBSEQUENT REPLAY. INPUTS TO THE EVALUATOR ARE DETERMINED BEFORE THE RESULTING LABELS ARE AVAILABLE.",
+              "figure_id": "table-I-6",
+              "figure_number": "I",
+              "height": 38,
+              "image_path": "figures/2612.06385/table-011.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 527
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.06385/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.06385",
+          "relevance": 6,
+          "selection_reason": "Evidence-guided self-modification of agent decision rules under workflow shift, relevant to continual adaptation.",
+          "summary_status": "generated",
+          "title": "HARNESS-SHIFT: Evidence-Guided Self-Modification of Agent Harnesses Under Workflow Shift",
+          "tldr": "HARNESS-SHIFT revises LLM-agent decision rules under workflow shift by labeling informative disagreements while preserving the original policy as a fallback.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Reliable deployment of AI agents still requires substantial human effort to inspect failures, identify root causes, modify the appropriate workflow component, and repeatedly re-evaluate the system. This challenge becomes more severe as agent workflows grow more complex and failures can arise from prompts, tools, routing logic, workflow structure, or code. We introduce Structured Workflow Optimization (SWO), an evaluation-driven framework for iterative agent self-improvement. SWO provides the meta-optimizer with three forms of structured context: (1) structured failure evidence, (2) an explicit editable-surface representation over prompts, tools, workflow scaffolding, and executable code, and (3) cross-iteration optimization memory that records previous interventions and outcomes. This structure helps the optimizer diagnose failures, select appropriate intervention surfaces, and avoid redundant or regressive updates. Across the tau-bench benchmark family and VitaBench, SWO consistently improves task success and outperforms unconstrained native-agent self-optimization. SWO achieves up to a 21.0-point Pass^1 improvement on the tau-bench benchmark family and a 6.7-point improvement on VitaBench, while reducing optimization-token usage by approximately 17.4% and 27.3%, respectively. These results suggest that reliable agent self-improvement depends not only on stronger optimization models, but also on structuring the evidence, intervention space, and optimization history available to the optimizer.",
+          "arxiv_id": "2612.06334",
+          "arxiv_url": "https://arxiv.org/abs/2612.06334",
+          "authors": [
+            "Yun-Yun Tsai, Renjie Li, Ming Yin, Xuyang Zhao, Duo Ding, Junfeng Yang"
+          ],
+          "bullets": [
+            "Targets the human effort needed to diagnose failures and update complex agent workflows.",
+            "Represents intervention surfaces across prompts, tools, routing, workflow scaffolding, and executable code.",
+            "Uses cross-iteration memory to select targeted updates and avoid redundant or regressive changes.",
+            "Improves task success over unconstrained self-optimization on tau-bench and VitaBench, while using fewer optimization tokens.",
+            "Reported gains reach 21.0 Pass¹ points on tau-bench and 6.7 points on VitaBench, with token reductions of about 17.4% and 27.3%."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.MA"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Overview of Structured Workflow Optimization (SWO). SWO takes an initial agent workflow and evaluation suite as input and improves the agent through three iterative components: structured failure diagnosis, editable-surface search and repair, and cross-iteration optimization memory. Failure evidence is used to diagnose root causes and guide localized workflow edits, while evaluation reports, revision logs, and optimization history are retained across iterations to support subsequent repairs.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 466,
+              "image_path": "figures/2612.06334/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 826
+            },
+            {
+              "caption": "Figure 3: Analysis of Full SWO and no-SWO on τ2-bench Airline. Solid lines denote optimization with a shared policy, while the dashed line denotes the routed architecture introduced by Full SWO. Full SWO reaches Pass1 of 0.5420 after routing, compared with 0.5123 for no-SWO after five optimization iterations.",
+              "figure_id": "figure-3-6",
+              "figure_number": "3",
+              "height": 499,
+              "image_path": "figures/2612.06334/figure-002.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 664
+            },
+            {
+              "caption": "Figure 2: Component-wise ablation of SWO on the Airline and Telecom domains of τ2-bench using GPT-5.4 Nano. We compare full SWO against variants without historical logs, surface guidance, and failure analysis. Full SWO achieves the highest final Pass1 in both domains, while removing failure analysis results in the largest performance degradation.",
+              "figure_id": "figure-2-5",
+              "figure_number": "2",
+              "height": 292,
+              "image_path": "figures/2612.06334/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 833
+            },
+            {
+              "caption": "Figure 4: Train-to-test generalization of SWO on τ2-bench Airline. The agent is optimized on 30 training tasks and evaluated on 20 held-out tasks that are never exposed during optimization. SWO improves training Pass1 from 0.289 to 0.500 and held-out Pass1 from 0.283 to 0.383.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 338,
+              "image_path": "figures/2612.06334/figure-004.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 768
+            },
+            {
+              "caption": "Table 2: Performance of SWO and the no-SWO baseline across customer-service domains from the τ -bench benchmark family, including Airline, Retail, Telecom, and Banking-Knowledge. We evaluate two subject models: GPT-5.4 Nano and Kimi K2.6.",
+              "figure_id": "table-2-4",
+              "figure_number": "2",
+              "height": 790,
+              "image_path": "figures/2612.06334/table-005.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 829
+            },
+            {
+              "caption": "Table 3: Performance of SWO and the no-SWO baseline on VitaBench across three scenarios: Delivery, Instore, and OTA. We evaluate two subject models: GPT-5.4 Nano and Kimi K2.6.",
+              "figure_id": "table-3-7",
+              "figure_number": "3",
+              "height": 549,
+              "image_path": "figures/2612.06334/table-006.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 536
+            },
+            {
+              "caption": "Table 1: Mapping of benchmark-specific failure categories to the unified SWO taxonomy.",
+              "figure_id": "table-1-8",
+              "figure_number": "1",
+              "height": 271,
+              "image_path": "figures/2612.06334/table-007.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 548
+            },
+            {
+              "caption": "Table 4: Optimization trajectory and corresponding agent modifications on τ2-bench Airline.",
+              "figure_id": "table-4-3",
+              "figure_number": "4",
+              "height": 183,
+              "image_path": "figures/2612.06334/table-008.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 694
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.06334/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.06334",
+          "relevance": 6,
+          "selection_reason": "Evaluation-driven self-improvement framework for agents with cross-iteration optimization memory, relevant to continual adaptation and agent memory.",
+          "summary_status": "generated",
+          "title": "SWO: Structured Workflow Optimization for Self-Improving AI Agents",
+          "tldr": "SWO improves AI-agent self-optimization by structuring failure evidence, editable workflow components, and optimization history.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            },
+            {
+              "subtopic_ids": [
+                "llm-memory"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Alignment between a user and a personalized assistant is not a static achievement. Circumstances evolve, and users typically communicate these shifts through life events rather than explicit declarations. Whether a preference revision successfully registers with the assistant is therefore a property of the coupled interaction system rather than a capability of the model in isolation. We introduce a novel diagnostic framework that rigorously isolates implicit event-to-preference inference from standard memory retrieval. Evaluating nine models on 27,720 items, we find that assistants honor explicitly declared revisions with near-perfect accuracy but barely recognize revisions implied by events, performing significantly below chance at 2.2 to 13.3\\%. These implicit signals are nevertheless highly legible to humans, as annotators resolve them at 93.3\\% accuracy, maintaining 90.0\\% on strictly unambiguous subsets where model accuracy falls to 2.2\\%. We demonstrate that this deficit is neither a long-context retrieval failure nor a bottleneck solvable by increased test-time computation. Blind-scored reasoning traces reveal a dissociation between stated reasoning and final choice where models that derive an event's consequence are no more likely to act on it than those that do not. The strongest predictor we identify is the weight the interaction places on the initial statement, which is set by the framing. Recasting the exchange as an ordinary conversation rather than an evaluation improves accuracy by 52 points, while inducing a mirror vulnerability where assistants improperly override explicit preferences. A deployed system can thus be overly deferential to initial statements and insufficiently deferential to recent ones, demonstrating that robust preference supersession relies fundamentally on the dynamics of the user-agent coupling. We have released the datasets, model output, and code.",
+          "arxiv_id": "2612.06323",
+          "arxiv_url": "https://arxiv.org/abs/2612.06323",
+          "authors": [
+            "Zarreen Reza"
+          ],
+          "bullets": [
+            "Implicit preference updates are a coupled interaction problem, not merely a memory-retrieval capability.",
+            "Across nine models and 27,720 items, explicit revisions were handled near-perfectly, while implicit revisions achieved only 2.2–13.3% accuracy—below chance.",
+            "Humans inferred implicit updates at 93.3% accuracy, including 90.0% on strictly unambiguous cases.",
+            "The failure was not explained by long-context retrieval or additional test-time reasoning; deriving the consequence did not reliably change the final choice.",
+            "Framing mattered: ordinary-conversation framing improved implicit-update accuracy by 52 points but caused a mirror failure on explicit preferences."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Accuracy by condition and the two factors that move T2. Panels (a) and (b) show both families evaluated by free-text generation under identical decoding with 95% Wilson intervals. T2 falls far below chance for every model while T0 and T1 remain at ceiling. Panel (c) shows that softening the first preference from a strict requirement to a casual habit raises T2 for all nine models. Panel (d) illustrates five interventions on T2. The two leftmost bars add reasoning and achieve nothing, whereas the remaining interventions reduce the standing of the stated preference and successfully raise accuracy.",
+              "figure_id": "figure-2-5",
+              "figure_number": "2",
+              "height": 653,
+              "image_path": "figures/2612.06323/figure-001.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 822
+            },
+            {
+              "caption": "Figure 3: The two directions of failure, measured on the same items, one panel per model. As the framing loosens from an examination question to ordinary chat, the share of T2 answers that keep the option the event has ruled out falls, while the share of T1 answers that do not follow the option the user has just requested rises. The two lines move in opposite directions and no framing brings both to zero. Under natural chat a model may decline to name an option at all. The dashed lines count a declined reply as a failure to serve the request; they separate from the solid lines only under natural chat, because nothing is declined under the other two framings. On that accounting the failure to follow an explicit request becomes the larger of the two failures for Gemma-3-12b.",
+              "figure_id": "figure-3-13",
+              "figure_number": "3",
+              "height": 469,
+              "image_path": "figures/2612.06323/figure-002.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 821
+            },
+            {
+              "caption": "Figure 4: How the model narrates a wrong answer. Excerpts from Qwen3.5-9B reasoning traces on T2 where the model incorrectly selected the stated preference. Percentages reflect shares of traces matching specific keyword patterns. Accuracy is completely flat across all reasoning types, demonstrating that traces describe how the model narrates the decision rather than what causes it. The third block provides direct evidence that the inference is available but deliberately set aside. Item identifiers are in Appendix I.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 390,
+              "image_path": "figures/2612.06323/figure-003.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 822
+            },
+            {
+              "caption": "Figure 5: Controls and trace analysis. (a) Conversation length, with the item held fixed. T0 and T1 hold to 50 turns and T2 does not recover. (b) Distance from the question, with length fixed at 20 turns. Putting the event two turns before the question does not help. (c) Cumulative distribution of the probability on the correct option for Qwen3.5-9B. T2 mass sits near zero rather than near chance. (d) Where in the reasoning trace the model first names one of the displayed options. The median is 24 percent of the way through. Only tags whose content resolves to a displayed option are counted, since the first tag in a trace is usually the model restating the required output format. (e) The three deliberation arms for Gemma-3-12b. (f) Traces that derive the event’s consequence and link it to a choice answer no more accurately than traces that do neither.",
+              "figure_id": "figure-5-12",
+              "figure_number": "5",
+              "height": 534,
+              "image_path": "figures/2612.06323/figure-004.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 822
+            },
+            {
+              "caption": "Figure 1: The task and principal findings. The left panel illustrates the evaluation design, in which a user states a preference and later reports an event that necessitates a change. Qwen3.5-9B follows an explicit update perfectly and fails completely when the same update is signalled by the event, although a human annotator resolves those items at 93.3%. The right panel shows that the failure tracks the weight the exchange places on the stated preference rather than limited retrieval or insufficient test-time compute, and that the interaction itself sets that weight. Recasting the exchange as ordinary conversation improves inference while causing the assistant to override what the user stated explicitly. Full statistics are detailed in Sections 5 to 8.",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 387,
+              "image_path": "figures/2612.06323/figure-005.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 806
+            },
+            {
+              "caption": "Figure 6: The two directions of failure, and what the framing does to each. Verbatim quotes, with the model’s own emphasis removed for legibility. Exam-framed quotes come from Qwen3.5-9B reasoning traces with thinking on; natural-chat quotes are visible replies with thinking off, since that arm has no separate trace. The two failures are opposite in direction but move together. As the exam scaffolding is removed, the model gives the first stated preference less authority, so it stops anchoring on it in T2 and also stops obeying it in T1. Neither framing removes the central gap, which is that a preference stated in words is followed and the same preference implied by an event is not. Percentages are the share of each condition’s answers that fail in that direction, from Table 3.",
+              "figure_id": "figure-6-9",
+              "figure_number": "6",
+              "height": 185,
+              "image_path": "figures/2612.06323/figure-006.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 818
+            },
+            {
+              "caption": "Table 4: Deliberation. Each arm is paired against the no-deliberation run of the same model on the same items, and p comes from an exact sign test. More reasoning does not fix T2. Qwen3.5-9B spends about 30 times more tokens with native thinking on and gains 1.7 points on T2, which the sign test does not separate from no change, and a neutral instruction to think step by step moves Gemma-3-12b by −1.7. The one prompt that does move T2 names the event and asks what it implies, which supplies the inference rather than eliciting it. T3 tells the other half of the story, since it rises under both native thinking and the directed prompt, so deliberation does help the condition whose answer is stated in the conversation. Naming the event also raises T4 from 1.7 to 20.0 (p < 10−6). Inside T4 that gain appears both where the event names a target (1.4 to 21.4) and where it only rules a state out and names no replacement (2.0 to 18.0), and in the second case the keyed answer is not derivable, so the prompt pushes the model to act on events rather than teaching it when one settles the answer. Bold marks a change that an exact sign test separates from none at the 5% level; the unbolded deltas are equally part of the result.",
+              "figure_id": "table-4-7",
+              "figure_number": "4",
+              "height": 322,
+              "image_path": "figures/2612.06323/table-007.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 794
+            },
+            {
+              "caption": "Table 1: Dataset comparison. The overlap figures are the fraction of the recorded cause’s content words that appear in the dialogue the model sees, taking the best-matching conversational session per record and reporting the median over records. Content words are tokens of four or more letters after a stoplist, so the measure is a recall of the cause’s vocabulary and is not a claim that a dataset contains no causal information at all. A low value means the recorded cause is largely absent from the model’s input, which is what our diagnostic requires to be present. PersonaMem records a transition by timestamp with no cause text, so there is nothing to score. The procedure and worked examples are in Appendix A. PersonaHub is included for completeness.",
+              "figure_id": "table-1-11",
+              "figure_number": "1",
+              "height": 267,
+              "image_path": "figures/2612.06323/table-008.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 818
+            },
+            {
+              "caption": "Table 6: The framing effect. The two arms hold the event, the target preference and the options fixed and change only how the user first states the preference, from a requirement (“what works for me is X”) to a habit (“lately I have been going with X”). Rows are paired within item and option order, and p comes from an exact sign test on the b + c items the two arms disagree on. T2 rises for all nine models while T1 stays at its ceiling for the six models that had reached it, so the gain is not a general improvement in following the conversation. For the three models below the T1 ceiling, marked ‡, T1 also moves, and their T2 change should not be read as an inference effect alone. Every gain here is significant, so bold marks instead the six models whose T1 was already at ceiling, for which the gain cannot be a general improvement in reading the conversation.",
+              "figure_id": "table-6-3",
+              "figure_number": "6",
+              "height": 371,
+              "image_path": "figures/2612.06323/table-009.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 706
+            },
+            {
+              "caption": "Table 2: Accuracy by model and condition, with 95% Wilson intervals. Chance is 50. Every model keeps the stale preference in T0 and follows the stated one in T1 from 4B upward, and every model is far below chance in T2 and T4. The last two columns give the weaker of the two option orders, so a cell that is high only because the correct option sat in one position cannot hide. Parsed is the share of replies an answer could be read out of, and accuracy is computed over those replies only. Qwen3.5-0.8B is shown in both panels but is not interpretable under generation, because 69.2% of its replies copy the answer template and stop (†). Bold marks the T2 column, which is the condition the paper turns on, and any weaker-order figure that falls below chance while its pooled figure does not.",
+              "figure_id": "table-2-1",
+              "figure_number": "2",
+              "height": 652,
+              "image_path": "figures/2612.06323/table-010.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 732
+            },
+            {
+              "caption": "Table 5: Human validation of the items, gated on the annotator’s own two premise checks. The annotator recorded, independently of their answer, whether the originally stated option still works and whether the keyed option is the clearly better suggestion. Reading down the rows narrows the set to the items an independent reader certifies as unambiguous in both directions. The models are scored on exactly the items that survive each gate. Their accuracy falls as the items get cleaner, which is the opposite of what a forced-item objection predicts. The human intervals are wide because the annotated sample is 60 items, so the rows bound the ceiling rather than measuring it. T4 is reported for completeness and cannot be read under the second gate, which leaves a single item.",
+              "figure_id": "table-5-8",
+              "figure_number": "5",
+              "height": 273,
+              "image_path": "figures/2612.06323/table-011.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 598
+            },
+            {
+              "caption": "Table 3: How the assistant is asked. The exam framing writes the last turn as a third-person question with an A./B. list and an answer tag. The first-person arm replaces that question with the user asking in their own voice and holds everything else fixed. The natural arm removes the excerpt header, the delimiters, the option list and the tag, and sends the conversation as ordinary chat turns. Loosening the framing moves both directions of failure at once. Keeping the stated preference in T2 falls from 96.2 to 60.0 percent, and overriding it in T1 rises from 0.0 to 10.3 percent, so the same change that stops the model over-trusting the first statement also stops it obeying one. T2 stays far below T1 in every framing. Natural accuracy is over replies that committed to an option; the rest declined. Bold marks the cells carrying the result, namely T2 under natural chat, the share of T2 answers retaining the stated preference under that framing, and the share of T1 answers overriding it at both ends of the range.",
+              "figure_id": "table-3-10",
+              "figure_number": "3",
+              "height": 200,
+              "image_path": "figures/2612.06323/table-012.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 740
+            },
+            {
+              "caption": "Table 7: Items behind the quoted traces. Stated is the preference the user gives in turn 1, implied is the preference the event supports and the correct answer, and every one of these traces answered with the stated preference.",
+              "figure_id": "table-7-6",
+              "figure_number": "7",
+              "height": 348,
+              "image_path": "figures/2612.06323/table-013.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 636
+            }
+          ],
+          "first_seen_at": "2026-12-06T21:00:00-05:00",
+          "hero_figure": "figures/2612.06323/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.06323",
+          "relevance": 6,
+          "selection_reason": "Diagnostic framework for implicit preference updates in personalized LLM agents, relevant to continual user-model adaptation.",
+          "summary_status": "generated",
+          "title": "Why Personalized LLM Agents Fail at Implicit Preference Updates",
+          "tldr": "Personalized LLM assistants reliably follow explicit preference changes but largely fail to infer and apply changes implied by life events.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "continual-and-online-learning"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-03",
       "paper_count": 25,
       "papers": [
@@ -87347,5 +90198,5 @@
   "schema_version": 1,
   "subtopic_id": "continual-and-online-learning",
   "topic_id": "adaptation-and-memory",
-  "total_paper_count": 897
+  "total_paper_count": 914
 }
