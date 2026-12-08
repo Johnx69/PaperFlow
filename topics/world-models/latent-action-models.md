@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**195 papers total**
+**198 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-07 | [JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control](https://arxiv.org/abs/2612.10944) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models | JAM unifies visual dynamics prediction and language-guided robot control in a joint embedding, enabling fast closed-loop action-chunk generation without proprioception. | 9 | 8 |
+| 2026-12-07 | [WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention](https://arxiv.org/abs/2612.10741) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models, Interactive World Models | WE-Dream transfers large-scale human egocentric video experience to generalizable whole-body humanoid control through latent-action pretraining and efficient routed attention. | 9 | 8 |
+| 2026-12-07 | [SemWM: Data-Efficient Streaming World Models with Semantic Action Priors](https://arxiv.org/abs/2612.10366) | World Models: Latent Action Models, Video World Models, Interactive World Models | SemWM turns a frozen pretrained video model into a data-efficient four-step streaming world model using semantic action priors and staged adaptation. | 9 | 8 |
 | 2026-12-06 | [StaDy: Factorizing the World into Static and Dynamic via Likelihood Matching](https://arxiv.org/abs/2612.07632) | World Models: Latent Action Models, Video World Models | StaDy disentangles dynamics from static target information in latent action models by matching latent-conditioned and unconditional likelihoods, enabling expressive representations with less target leakage. | 8 | 7 |
 | 2026-12-06 | [Reservoir Computing Architectures with Rational Readouts: Enhanced Expressivity at Linear-Regression Cost](https://arxiv.org/abs/2612.07610) | World Models: Latent Action Models; Efficient AI: Efficient Attention | A rational readout makes reservoir computing more expressive while preserving efficient linear-regression training, improving forecasting and long-term dynamical behavior. | 7 | 7 |
 | 2026-12-06 | [Just-in-Time Physics Adaptation: Regime-Adaptive PINNs](https://arxiv.org/abs/2612.07495) | World Models: Latent Action Models; Adaptation and Memory: Test-Time Learning | A regime-adaptive physics-informed meta-learning framework uses learned task conditioning and closed-form just-in-time adaptation to improve generalization across heterogeneous PDE regimes without explicit expert selection. | 9 | 8 |
