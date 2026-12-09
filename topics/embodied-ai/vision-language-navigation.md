@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**253 papers total**
+**256 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-08 | [Height-Aware World Modeling for Continuous Vision-and-Language Navigation](https://arxiv.org/abs/2612.13264) | Embodied AI: Vision-Language Navigation; World Models: Latent Action Models | HAWM treats camera-height changes as embodied actions and uses latent world modeling to improve VLN-CE robustness across varying sensor heights. | 9 | 8 |
+| 2026-12-08 | [AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.12981) | Embodied AI: Vision-Language Navigation; World Models: Interactive World Models | AeroWAM enables reliable long-horizon aerial vision-language navigation by combining progress-aware temporal memory, action generation, and termination prediction. | 9 | 8 |
+| 2026-12-08 | [Can Large Language Models Pilot UAVs? A Capability-Boundary Study](https://arxiv.org/abs/2612.11870) | Embodied AI: Vision-Language Navigation, Robot Navigation | Language models can reason about UAV missions but currently fail at the fast, clearance-critical navigation needed to pilot them end to end. | 7 | 6 |
 | 2026-12-07 | [STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory](https://arxiv.org/abs/2612.11683) | Embodied AI: Vision-Language Navigation; Adaptation and Memory: Embodied Memory | STEMFly improves UAV vision-language navigation by jointly grounding multimodal sensors, modeling diverse temporal observations, and using episodic memory. | 8 | 7 |
 | 2026-12-07 | [GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation](https://arxiv.org/abs/2612.11564) | Embodied AI: Vision-Language Navigation, Robot Navigation, Learning from Human Videos | GEAR-Nav adapts a pretrained vision-language-action model to goal-conditioned navigation using unlabeled egocentric videos and geometric waypoint refinement, achieving strong simulated and real-world navigation without robot demonstrations or inference-time scene reconstruction. | 9 | 8 |
 | 2026-12-07 | [NavRelay: Knowing When to Switch Skills in Compositional Navigation](https://arxiv.org/abs/2612.10984) | Embodied AI: Vision-Language Navigation; Adaptation and Memory: Embodied Memory | NavRelay improves compositional navigation by coordinating skill switches with progress checks and shared memory across handoffs. | 7 | 6 |

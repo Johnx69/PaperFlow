@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**110 papers total**
+**113 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-08 | [Improving Hybrid Attention for Efficient Autoregressive Video Generation](https://arxiv.org/abs/2612.13428) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | VHA and DLS make autoregressive video generation more memory- and compute-efficient while preserving quality under substantial attention-layer replacement. | 9 | 8 |
+| 2026-12-08 | [Atlas: Autoregressive View Synthesis from Reconstruction to Generation](https://arxiv.org/abs/2612.12474) | 3D Vision: 3D Foundation Models; Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Atlas unifies 3D reconstruction and generation as framewise autoregressive view synthesis, producing consistent world views from varying amounts of input. | 9 | 8 |
+| 2026-12-08 | [ARMem: Autoregressive Latent Memory for Streaming Video Generation](https://arxiv.org/abs/2612.12341) | Video Generation and Understanding: Autoregressive Video Models | ARMem enables long-horizon streaming video generation with compact memory that evolves alongside newly generated content instead of remaining static. | 8 | 7 |
 | 2026-12-07 | [Factor Forcing: Distillation Beyond Teacher Matching for Streaming Talking Avatars](https://arxiv.org/abs/2612.10571) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Factor Forcing distills streaming talking-avatar models with explicit lip-sync and identity supervision, using latent proxies to avoid costly video decoding. | 7 | 7 |
 | 2026-12-07 | [Source Motion Forcing for Trajectory-Consistent Causal Video Generation](https://arxiv.org/abs/2612.10325) | World Models: Video World Models; Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Source Motion Forcing directly supervises cached history representations to improve trajectory consistency in causal video generation without adding inference cost. | 8 | 8 |
 | 2026-12-07 | [Global Time, Local Blocks: Generating Minute-Long Videos from Action Schedules](https://arxiv.org/abs/2612.10133) | Video Generation and Understanding: Autoregressive Video Models | TimeWeave generates minute-long videos that follow timed, overlapping action schedules while maintaining scene and participant consistency. | 8 | 8 |

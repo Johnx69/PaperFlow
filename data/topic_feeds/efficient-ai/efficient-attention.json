@@ -1,6 +1,2174 @@
 {
   "days": [
     {
+      "date": "2026-12-08",
+      "paper_count": 11,
+      "papers": [
+        {
+          "abstract": "Modern video generators built on multimodal diffusion transformers (MMDiTs), such as H3, rely on multimodal attention to flexibly handle text-to-video, image-to-video, and video-to-video generation within a single model. In video editing, however, such full bidirectional attention poses two challenges: target video frames depend on future video frames, preventing streaming, and attention cost grows quadratically with video length, slowing down editing. To address these challenges, we propose F$^2$Edit, a framework toward real-time streaming video editing. Unlike prior methods that typically add source features to target features at corresponding spatial positions, F$^2$Edit at its core leverages a sparse attention mechanism, where each target frame attends only to its corresponding source frame and a bounded window of target key-value tokens. This design achieves the best of three worlds: (1) it removes dependencies on future tokens, enabling streaming without a separate teacher-forcing or self-forcing stage; (2) it makes attention complexity linear in video length, bringing editing toward real time; and (3) attending to the entire corresponding source frame supports a wider range of edits, including changes to spatial layout. Moreover, to further speed up editing, we introduce an edit-region head that identifies the regions to edit after the first denoising step, so that subsequent steps process only the tokens in those regions, and refine the editor by preference optimization on its own samples. Experiments demonstrate that F$^2$Edit achieves editing quality comparable to that of offline editing and, in streaming mode, runs end to end at 2.4 FPS on two A100 GPUs and 24 FPS on eight B200 GPUs.",
+          "arxiv_id": "2612.13358",
+          "arxiv_url": "https://arxiv.org/abs/2612.13358",
+          "authors": [
+            "Zhonghao Dai, Yunfeng Wu, Songhua Liu"
+          ],
+          "bullets": [
+            "Addresses future-frame dependencies and quadratic attention costs in multimodal diffusion video editing.",
+            "Each target frame attends to its corresponding source frame and a bounded window of target tokens, enabling streaming and linear video-length scaling.",
+            "An edit-region head restricts later denoising steps to predicted edit areas for additional speedup.",
+            "Preference optimization on self-generated samples further refines the editor.",
+            "Reports 2.4 FPS on two A100 GPUs and 24 FPS on eight B200 GPUs in streaming mode, with quality comparable to offline editing."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3. Overview of F2Edit in streaming. The source arrives in chunks of 17 frames. In the sparse attention, the conditions Sc and C never read the target, so their keys and values are exact and computed once. Each target frame reads its own source frame, the instruction and a window of target frames; keys and values are reused for the stable rows of the current chunk (outside the edit region, recorded at step 2) and for the memory of frame 0 and chunk c−1, while older chunks are evicted and future chunks are never read. After step 1, the edit-region head, the latent change and the region changed in c−1 select the active rows; steps 1 and 2 compute all rows, steps 3 and 4 only the active ones, and stable rows keep the source. The decoded chunk is composited with the source, and the clean chunk is committed once to the memory. Top right: target tokens computed per step of a sparse chunk (median 33% at steps 3 and 4 over the sparse chunks of STI-204, which are 41% of the chunks after the first). Example: “Close the dog’s mouth and retract its tongue”.",
+              "figure_id": "figure-3-10",
+              "figure_number": "3",
+              "height": 356,
+              "image_path": "figures/2612.13358/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1025
+            },
+            {
+              "caption": "Figure 5. Streaming editors on structural edits (STI-204, selected examples, native pixels with the same crop for every method in a row). F2Edit tilts the lamp, straightens the skater and closes the laptop, whereas the streaming baselines leave the source unchanged, re-render the scene or distort the geometry, as JoyAI-Video-Edit does by bending the lamp post. Smaller outputs are shown as the 1280×720 files used for scoring.",
+              "figure_id": "figure-5-1",
+              "figure_number": "5",
+              "height": 439,
+              "image_path": "figures/2612.13358/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1022
+            },
+            {
+              "caption": "Figure 6. Structural edits on struct39, real delivered frames at 0.8 s and 2.6 s with the same crop in each row. In the blind review F2Edit completes as many edits as PDD, and the three rows are edits that only F2Edit completes.",
+              "figure_id": "figure-6-2",
+              "figure_number": "6",
+              "height": 261,
+              "image_path": "figures/2612.13358/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 4. Target attention offline and in streaming, over latent frames in chunks of five. Offline, the softmax window spans the neighboring chunks and the first and last frames are anchors. In streaming, the window covers only the current and previous chunk and the first frame is the only anchor, so no target frame reads the future. Each target frame also reads its own source frame and the instruction.",
+              "figure_id": "figure-4-11",
+              "figure_number": "4",
+              "height": 318,
+              "image_path": "figures/2612.13358/figure-004.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 463
+            },
+            {
+              "caption": "Figure 8. Memory keeps chunks continuous (“Close the open wooden door on the left side of the hallway”, frames 15 to 18 around the first chunk boundary, native pixels). Without memory, the door is still half open in chunk 1 and closes abruptly in chunk 2 (seam ratio 6.1 at this boundary); with memory it stays closed across the boundary (1.0).",
+              "figure_id": "figure-8-8",
+              "figure_number": "8",
+              "height": 279,
+              "image_path": "figures/2612.13358/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 483
+            },
+            {
+              "caption": "Figure 7. Completed edits against speed on STI-204. Speed is steady-state frames per DiT second; the streaming baselines run on one A100 at their own resolution, F2Edit on two A100 GPUs and, with the same weights, on eight B200 GPUs.",
+              "figure_id": "figure-7-9",
+              "figure_number": "7",
+              "height": 230,
+              "image_path": "figures/2612.13358/figure-006.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 474
+            },
+            {
+              "caption": "Figure 2. Position-wise source addition keeps the source layout. For tie the two white drawstrings on the pants into a neat bow (struct39, 1.6 s), Kiwi-Edit [39], a Wan-based editor that adds encoded source latents to the target tokens, leaves the strings hanging as in the source, whereas F2Edit ties them into a bow. Each output is cropped at its own decoded resolution.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 196,
+              "image_path": "figures/2612.13358/figure-007.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 496
+            },
+            {
+              "caption": "Table 3. Streaming latency of the final lossless code at native resolution (medians over eight STI clips). A100: tensor parallelism; B200: sequence parallelism. Pipelined: DiT on seven GPUs and the VAE on the eighth, run concurrently, without the hand-off between GPUs. †Estimated as the slower stage with the VAE on separate GPUs; not measured, since both A100 GPUs run the DiT.",
+              "figure_id": "table-3-4",
+              "figure_number": "3",
+              "height": 219,
+              "image_path": "figures/2612.13358/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 437
+            },
+            {
+              "caption": "Table 1. Offline and streaming editing at native resolution. STI-204: Qwen3.8 judge score (1–5) and clips scoring at least 3. Metrics: CLIP-T (frame–target-caption similarity, CLIP ViT-L/14 [65]) and frame-to-frame CLIP-F and DINO-F (DINOv2-base [59]) consistency (×100); StreamDiffusionV2 and StreamV2V are prompted with the target captions. DiT time (denoising network only) on two A100 GPUs with tensor parallelism for F2Edit (streaming: median over eight STI clips in a clean run of the final code; offline: median over STI with the earlier implementation) and medians over STI on one A100 for PDD and the streaming baselines, each at its own resolution (smaller outputs are upsampled to 1280×720 before scoring): first is the time until the first edited frame, the instruction and first chunk of 17 frames for streaming and the whole clip for offline editing; s/chunk is the time per following chunk of 17 frames; FPS counts output frames per DiT second, in the steady state for streaming and over the whole clip for offline editing. The baselines use their own chunk sizes for s/chunk (JoyAI-Video-Edit 8, SANA-Streaming 24, LiveEdit 12, StreamDiffusionV2 4, StreamV2V 1 frame; first chunks 1 and 9 frames for JoyAI-Video-Edit and LiveEdit). Bold: columns where F2Edit is best within its group. ‡30.6 on eight B200 GPUs (Tab. 3). n/a: not applicable to offline editing. Baseline settings: Sec. S5.",
+              "figure_id": "table-1-5",
+              "figure_number": "1",
+              "height": 282,
+              "image_path": "figures/2612.13358/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1036
+            },
+            {
+              "caption": "Table 2. Completed edits by type on STI-204. Clips scoring at least 3 per edit type (pose, shape, expression, rotation and position). Bold: edit types where F2Edit is best within its group.",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 243,
+              "image_path": "figures/2612.13358/table-010.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 375
+            },
+            {
+              "caption": "Table 4. Streaming ablation on a fixed third of STI-204 (68 clips), set before these runs. Seam: ratio of the frame difference across chunk boundaries to the median difference within chunks, averaged over clips (1: no seam). Seam>1.5: share of clips with a visible seam. Without the first-frame anchor, a chunk reads only the previous chunk. 8 steps, no RAVEN: our eight-step sampling without the streaming adapter.",
+              "figure_id": "table-4-7",
+              "figure_number": "4",
+              "height": 197,
+              "image_path": "figures/2612.13358/table-011.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 462
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.13358/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.13358",
+          "relevance": 8,
+          "selection_reason": "Sparse-attention streaming video editing for diffusion transformers with token-region pruning; directly fits video diffusion and efficient attention.",
+          "summary_status": "generated",
+          "title": "Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3",
+          "tldr": "F²Edit enables streaming video editing by combining sparse causal attention with region-focused denoising, achieving offline-comparable quality and real-time performance on reported hardware.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Attention keeps a key and a value for every token; fixed-state models work at constant cost per token but recall less. How much of attention's gain from distant context, its far-context gain, is exact recall of repeated text, and where does the rest come from? Here we show that, in the models we measured, far context helps mainly through a few keys per head, not exact repeats. Exact recall recovers a minority of the far-context gain in the five models where we measured it. In Gemma-3-1B, exact recall costs constant work per token but recovers only 12\\% of the gain on prose and 38\\% on code. The few far keys per head with the highest attention scores recover most of the gain in the seven models where we measured them. In four of these, an index that returns keys in proportion to the square root of the length recovers nearly all of their share with sub-linear work over the lengths tested. On exact key-value retrieval at 128K tokens, both kept much less of full attention's accuracy in two of three models. We prove in Lean that, for uniformly random values, no bounded memory escapes forgetting.",
+          "arxiv_id": "2612.13325",
+          "arxiv_url": "https://arxiv.org/abs/2612.13325",
+          "authors": [
+            "Jinhua Wang, Leo Brunswic, Biswa Sengupta"
+          ],
+          "bullets": [
+            "Exact recall explains only a minority of attention’s far-context gain: 12% on prose and 38% on code in Gemma-3-1B.",
+            "A few high-attention-score keys per head recover most of the far-context gain across the models studied.",
+            "A square-root-length index achieves nearly all of that key-based benefit with sub-linear work over tested context lengths.",
+            "On 128K-token exact key-value retrieval, tested alternatives retained much less of full attention’s accuracy in two of three models.",
+            "A Lean proof shows that uniformly random values cannot be retained perfectly with bounded memory."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: In the models shown, far context helps mainly through a few keys per head, not exact repeats. Markers give the share on prose (circles) and code (squares), with 95% intervals from 2,000 document resamples; oracle-ranked keys are those with the highest attention scores.",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 384,
+              "image_path": "figures/2612.13325/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 818
+            },
+            {
+              "caption": "Figure 5: Forgetting. (a) Simulated memories on random bits: excess recall over chance against the lag, where it exceeds three standard errors; the dashed line has slope −1/2. (b) Exact recall of one stored pair against its distance from the query in two pretrained models; the dotted line marks Mistral-7B’s window.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 313,
+              "image_path": "figures/2612.13325/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 811
+            },
+            {
+              "caption": "Figure 3: Exact recall is cheap but misses most. (a) Gemma-3-1B: share kept with B slots, measured and predicted. (b) Recall of 16 stored pairs; unmeasured cells absent. (c) The exact index’s share by size: Gemma-3 on a subset of the test documents (grey: Gemma-3-1B on all) and Ministral-3-8BBase at 32K.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 313,
+              "image_path": "figures/2612.13325/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 818
+            },
+            {
+              "caption": "Figure 4: A few far keys per head carry the far-context gain. (a) Gemma-3-1B’s gain recovered by the oracle’s k far keys per head, against the exact index (orange). (b) IVF-PQ’s share of the oracle’s share at a square-root budget. (c) Fitted exponents of key-scoring work. Bars: 95% intervals.",
+              "figure_id": "figure-4-5",
+              "figure_number": "4",
+              "height": 309,
+              "image_path": "figures/2612.13325/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 814
+            },
+            {
+              "caption": "Figure 6: Key-value recall in pretrained models. (a) Exact recall of 16 stored pairs against context length (gemma-3-12b was not tested with 16 pairs); open markers: the 64K cells of the models with sliding-window layers, where our software stack failed. (b) The largest recovered information of each model over the grid against its state bits at that cell (markers as in a; gemma-3-12b recovered no positive information in its cells); the line marks one recovered bit per state bit; the star is the verified pointer index at 64K tokens.",
+              "figure_id": "figure-6-2",
+              "figure_number": "6",
+              "height": 389,
+              "image_path": "figures/2612.13325/figure-005.webp",
+              "kind": "figure",
+              "page": 38,
+              "width": 821
+            },
+            {
+              "caption": "Figure 8: Forgetting curves. (a) Simulated streaming memories on random bits: excess recall over chance against the lag, for lags where it exceeds three standard errors; the dashed line has slope −1/2. (b) Exact recall of one stored pair against the number of tokens between the pair and its query, in two pretrained models; the dotted line marks Mistral-7B’s window of 4,096 tokens.",
+              "figure_id": "figure-8-13",
+              "figure_number": "8",
+              "height": 382,
+              "image_path": "figures/2612.13325/figure-006.webp",
+              "kind": "figure",
+              "page": 41,
+              "width": 820
+            },
+            {
+              "caption": "Figure 7: Re-use of cached keys falls with the lag, closer to a power law than to an exponential, and is higher after many past uses than after one, in all 14 model-domain cells (12 documents each). (a) Probability that a key is attended again within 256 queries; coloured: power-law fits, grey: exponential fits, both weighting each octave bin of the lag by its number of observations. (b) The same, against the number of past uses, at lags 256–1,023.",
+              "figure_id": "figure-7-8",
+              "figure_number": "7",
+              "height": 316,
+              "image_path": "figures/2612.13325/figure-007.webp",
+              "kind": "figure",
+              "page": 40,
+              "width": 807
+            },
+            {
+              "caption": "Figure 2: The verified pointer index never returns a wrong context; it only forgets. (a) The key “on the” hashes to a slot that points to its latest earlier position; the two tokens there match, so the index proposes “mat”. (b) A later key took the slot, so the index proposes nothing.",
+              "figure_id": "figure-2-6",
+              "figure_number": "2",
+              "height": 225,
+              "image_path": "figures/2612.13325/figure-008.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 798
+            },
+            {
+              "caption": "Figure 9: Every Gemma configuration with a registered prediction replicated above our registered rule of 1.6 (new 27B runs: no prediction); the 4B direction and Ministral-3-3B value predictions failed. Points: mean slopes of the held-out KL against the gain under test-time learning, with 95% t-intervals over repeated runs; dashed line: the rule, 1.6; dotted line: the second-order slope, 2.",
+              "figure_id": "figure-9-12",
+              "figure_number": "9",
+              "height": 354,
+              "image_path": "figures/2612.13325/figure-009.webp",
+              "kind": "figure",
+              "page": 44,
+              "width": 518
+            },
+            {
+              "caption": "Table 3: As Table 2, for the three registered repetitions: Gemma-3-4B on the same documents, Gemma-3-1B on the next 48 documents per domain, and Gemma-4-26B-A4B on the same documents in its own tokens. The start share is measured in both domains here.",
+              "figure_id": "table-3-10",
+              "figure_number": "3",
+              "height": 273,
+              "image_path": "figures/2612.13325/table-010.webp",
+              "kind": "table",
+              "page": 32,
+              "width": 826
+            },
+            {
+              "caption": "Table 7: State bits after a context of N tokens, measured from the cache each model returned (G: 109 bits).",
+              "figure_id": "table-7-3",
+              "figure_number": "7",
+              "height": 171,
+              "image_path": "figures/2612.13325/table-011.webp",
+              "kind": "table",
+              "page": 53,
+              "width": 468
+            },
+            {
+              "caption": "Table 1: Statements of the paper and the Lean theorems that prove them.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 1098,
+              "image_path": "figures/2612.13325/table-012.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 822
+            },
+            {
+              "caption": "Table 6: Exact key-value retrieval in the 10 informative cells: shares of full attention’s correct answers (accuracy) against shares of its gain in the answers’ gold log-probability (loss), for sparse attention at every position (A) or only at the question and answer (B). The loss shares are descriptive, in a form computed after the data.",
+              "figure_id": "table-6-16",
+              "figure_number": "6",
+              "height": 778,
+              "image_path": "figures/2612.13325/table-013.webp",
+              "kind": "table",
+              "page": 48,
+              "width": 830
+            },
+            {
+              "caption": "Table 4: Exact recall of key-value pairs (fraction of queried values; range over the numbers of stored pairs K tested at each context length N ), state bits after a context of 64K tokens, and the largest recovered information over the grid divided by the state bits at that cell (Appendix J gives the state bits at every length). fail†: every prompt in these cells had more than 216 = 65,536 tokens, and our software stack failed for the models with sliding-window layers (text); the cells do not measure the models. ∗At 16K tokens. The index’s state is given for Ministral-3-8B’s tokens. G: 109 bits; M: 106 bits; n/t: not tested. In the grid, gemma-3-12b was tested only at 64K tokens, where our software stack failed; it is not shown.",
+              "figure_id": "table-4-14",
+              "figure_number": "4",
+              "height": 221,
+              "image_path": "figures/2612.13325/table-014.webp",
+              "kind": "table",
+              "page": 37,
+              "width": 826
+            },
+            {
+              "caption": "Table 2: The far-context gain G at W = 1,024 and the gain of each octave of distance [ℓ, 2ℓ), in nats per token, at positions beyond 16,384 tokens, with 95% bootstrap intervals over 48 documents per model and domain. The column ≥ 214 holds the gain from all distances beyond 16,384 tokens; γ is the exponent of a power law fitted to the five ranges; the last column is the share of the gain beyond 16,384 tokens that hiding the first 1,024 tokens of the document removes (not measured for Ministral-3-8B on code).",
+              "figure_id": "table-2-11",
+              "figure_number": "2",
+              "height": 206,
+              "image_path": "figures/2612.13325/table-015.webp",
+              "kind": "table",
+              "page": 32,
+              "width": 829
+            },
+            {
+              "caption": "Table 5: The two cells that decide the registered verdict: exact key-value retrieval at 131,072 tokens, 32 questions, sparse attention at every position. A share is the arm’s correct answers over full attention’s (the window answers none).",
+              "figure_id": "table-5-15",
+              "figure_number": "5",
+              "height": 87,
+              "image_path": "figures/2612.13325/table-016.webp",
+              "kind": "table",
+              "page": 48,
+              "width": 632
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.13325/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.13325",
+          "relevance": 7,
+          "selection_reason": "Analyzes exact recall cost and proposes efficient attention/memory mechanisms for long context.",
+          "summary_status": "generated",
+          "title": "What exact recall costs, and what it misses",
+          "tldr": "Far-context benefits in attention mostly come from a few highly relevant keys rather than exact repetition, while bounded-memory models inevitably forget information.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Scaling attention-based forecasting models to high-dimensional multivariate time series often comes at the cost of cross-channel interactions. Many existing efficient architectures avoid the quadratic cost of dense attention by restricting communication to compressed representations or removing multivariate interactions altogether. We introduce Native Sparse Time Attention, which enables fine-grained interactions while scaling linearly in the number of channels for fixed sparsity budgets. This efficiency exposes a tunable accuracy-compute frontier and enables longer contexts, which can improve forecasting performance under memory constraints.",
+          "arxiv_id": "2612.13030",
+          "arxiv_url": "https://arxiv.org/abs/2612.13030",
+          "authors": [
+            "Balthazar Courvoisier, Tristan Cazenave"
+          ],
+          "bullets": [
+            "Addresses the loss of multivariate interactions in efficient attention-based forecasting models.",
+            "Uses native sparse temporal attention to preserve fine-grained channel communication.",
+            "Scales linearly with the number of channels under fixed sparsity budgets.",
+            "Supports longer context windows within memory constraints, potentially improving forecasts.",
+            "The abstract does not report specific datasets or quantitative results."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of the Native Sparse Time Attention mechanism, visually inspired by Yuan et al. (2025). Left: the three parallel attention branches. Right: Corresponding attention patterns, with green indicating computed attention scores and white indicating skipped interactions.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 483,
+              "image_path": "figures/2612.13030/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 826
+            },
+            {
+              "caption": "Figure 3: Overview of the hierarchical patch and channel selection mechanism.",
+              "figure_id": "figure-3-14",
+              "figure_number": "3",
+              "height": 339,
+              "image_path": "figures/2612.13030/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 664
+            },
+            {
+              "caption": "Figure 5: Accuracy–efficiency trade-off on the Traffic dataset (C = 862, P = 7). Coloured markers denote configurations of NSTA (ours), with colour encoding the channel budget kc and marker shape encoding the patch budget kp. White markers denote the benchmarks models.",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 277,
+              "image_path": "figures/2612.13030/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 631
+            },
+            {
+              "caption": "Figure 7: Accuracy–efficiency trade-off on the Traffic dataset (C = 862, P = 7). Coloured markers denote configurations of NSTA (ours), with colour encoding the channel budget kc and marker shape encoding the patch budget kp. White markers denote the benchmarks models. On Traffic (C = 862, Figure 7), the best NSTA configurations reach MSE ≈ 0.3447 at 30–37 attention GFLOPs, matching Timer-XL (0.3452 at ≈ 87 GFLOPs) at roughly one third of the attention cost.",
+              "figure_id": "figure-7-22",
+              "figure_number": "7",
+              "height": 283,
+              "image_path": "figures/2612.13030/figure-004.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 645
+            },
+            {
+              "caption": "Figure 6: Layer-wise branch contributions on Traffic and Global Temperature.",
+              "figure_id": "figure-6-8",
+              "figure_number": "6",
+              "height": 224,
+              "image_path": "figures/2612.13030/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 658
+            },
+            {
+              "caption": "Figure 1: Left: forecasting MSE on Traffic (C = 862) at fixed budgets kp = 4, kc = 32. Right: speedup by stage at C = 862. Sparsification costs little accuracy while reducing wall-clock cost.",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 246,
+              "image_path": "figures/2612.13030/figure-006.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 563
+            },
+            {
+              "caption": "Figure 8: Accuracy–efficiency trade-off on the GTWSF-Temp dataset (C = 3850, P = 2). Accuracy improves monotonically with the channel budget kc, tracing a controllable operating curve rather than an interior optimum.",
+              "figure_id": "figure-8-21",
+              "figure_number": "8",
+              "height": 290,
+              "image_path": "figures/2612.13030/figure-007.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 651
+            },
+            {
+              "caption": "Figure 10: Forecasting MSE as a function of the channel retrieval budget kc across kp ∈ {1, . . . , 7}. Performance depends only weakly on kp and exhibits a non-monotonic trade-off with kc.",
+              "figure_id": "figure-10-18",
+              "figure_number": "10",
+              "height": 310,
+              "image_path": "figures/2612.13030/figure-008.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 388
+            },
+            {
+              "caption": "Figure 9: Forecasting MSE as a function of the channel retrieval budget kc for kp ∈ {1, 2}. Increasing kc consistently improves accuracy, while the effect of kp is comparatively small.",
+              "figure_id": "figure-9-17",
+              "figure_number": "9",
+              "height": 310,
+              "image_path": "figures/2612.13030/figure-009.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 381
+            },
+            {
+              "caption": "Figure 4: Empirical scaling with the number of input channels C. From left to right: inference latency, forward+backward latency, and incremental peak allocated memory for Time Attention and NSTA. OOM denotes configurations exceeding available device memory.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 213,
+              "image_path": "figures/2612.13030/figure-010.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 817
+            },
+            {
+              "caption": "Figure 11: Attention maps for the three branches on ETTh1 dataset.",
+              "figure_id": "figure-11-11",
+              "figure_number": "11",
+              "height": 717,
+              "image_path": "figures/2612.13030/figure-011.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 263
+            },
+            {
+              "caption": "Table 8: Full multivariate forecasting results. We perform rolling forecasts with a single model trained on each dataset, using a lookback length of 672 and prediction horizons in {96, 192, 336, 720}.",
+              "figure_id": "table-8-4",
+              "figure_number": "8",
+              "height": 887,
+              "image_path": "figures/2612.13030/table-012.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 818
+            },
+            {
+              "caption": "Table 5: Dataset descriptions. Dim. is the number of channels C. Length gives the number of time points in the (train, validation, test) splits. Setting gives the input→output lengths.",
+              "figure_id": "table-5-19",
+              "figure_number": "5",
+              "height": 253,
+              "image_path": "figures/2612.13030/table-013.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 846
+            },
+            {
+              "caption": "Table 6: Model and optimisation configurations. L is the number of Transformer blocks, D the residual width, dk the per-head dimension, H the number of heads, Psize the patch size, and LR the initial learning rate. These follow Liu et al. (2025) and are shared by NSTA and dense Time Attention.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 192,
+              "image_path": "figures/2612.13030/table-014.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 586
+            },
+            {
+              "caption": "Table 9: Ablation of the NSTA branches. Results are mean ± standard deviation over three runs; lower is better. Lookback window is 672 for Solar, Weather and Traffic and 48 for GTWSF-Temp. Selection branches use kp = 4, kc = 32 on Traffic, Solar and Weather datasets and kp = 3 and kc = 256 for GTWSF-Temp.",
+              "figure_id": "table-9-15",
+              "figure_number": "9",
+              "height": 279,
+              "image_path": "figures/2612.13030/table-015.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 472
+            },
+            {
+              "caption": "Table 10: Ablation study on the selection strategy. Results are reported as mean ± standard deviation across runs. Lower is better. Lookback is 672 for Traffic and ECL, 168 for GTWSF-Temp.",
+              "figure_id": "table-10-16",
+              "figure_number": "10",
+              "height": 165,
+              "image_path": "figures/2612.13030/table-016.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 556
+            },
+            {
+              "caption": "Table 3: Multivariate long-term forecasting under the Timer-XL one-for-all setting (Liu et al., 2025). MSE and MAE are averaged over prediction horizons with input length 672. NSTA uses kp = 4 and kc = 32 for all datasets. Full horizon-specific results are reported in Table 8.",
+              "figure_id": "table-3-3",
+              "figure_number": "3",
+              "height": 222,
+              "image_path": "figures/2612.13030/table-017.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 818
+            },
+            {
+              "caption": "Table 2: Attention-score complexity of representative interaction strategies. Projection and feedforward costs are omitted; NSTA assumes retrieval budgets fixed independently of C.",
+              "figure_id": "table-2-20",
+              "figure_number": "2",
+              "height": 172,
+              "image_path": "figures/2612.13030/table-018.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 795
+            },
+            {
+              "caption": "Table 1: Cross-channel attention design space.",
+              "figure_id": "table-1-6",
+              "figure_number": "1",
+              "height": 158,
+              "image_path": "figures/2612.13030/table-019.webp",
+              "kind": "table",
+              "page": 2,
+              "width": 602
+            },
+            {
+              "caption": "Table 4: GTWSF-Temp (C = 3850). NSTA uses kp = 3, kc = 256. Time Attention exceeds device memory at lookback 168. Mean ± std over three seeds.",
+              "figure_id": "table-4-7",
+              "figure_number": "4",
+              "height": 119,
+              "image_path": "figures/2612.13030/table-020.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 560
+            },
+            {
+              "caption": "Table 11: Effect of the selection-branch routing prior on Traffic Dataset. Each entry is the mean over the {96, 192, 336, 720} rolling horizons, averaged over three seeds. ∆ is the paired MSE improvement from enabling the bias. All configurations use kp = 4 and lookback 672.",
+              "figure_id": "table-11-10",
+              "figure_number": "11",
+              "height": 181,
+              "image_path": "figures/2612.13030/table-021.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 686
+            },
+            {
+              "caption": "Table 7: Retrieval budgets by experiment.",
+              "figure_id": "table-7-12",
+              "figure_number": "7",
+              "height": 36,
+              "image_path": "figures/2612.13030/table-022.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 850
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.13030/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.13030",
+          "relevance": 8,
+          "selection_reason": "Proposes Native Sparse Time Attention for high-dimensional multivariate forecasting. This is a significant contribution to efficient attention mechanisms and temporal reasoning in time series.",
+          "summary_status": "generated",
+          "title": "Native Sparse Time Attention for High-Dimensional Multivariate Forecasting",
+          "tldr": "Native Sparse Time Attention enables fine-grained cross-channel interactions with linear channel scaling, offering a tunable accuracy–compute tradeoff for high-dimensional forecasting.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-understanding"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Under a fixed budget of higher-precision attention calls, which denoising steps should receive them? We introduce Trajectory-Aware Precision Scheduling (TAPS), a training-free method for FP4 attention in video diffusion transformers. An exact terminal-error decomposition and a state-conditioned propagation bound show that placements with the same immediate attention-error norm can leave different final latents: the relevant quantity is the projection of the schedule-induced displacement onto the anchor-to-reference direction after all later denoising updates. TAPS therefore completes denoising for each candidate, compares the final latent with a matched BF16 trajectory, and builds a two-stage schedule by freezing the first placement and selecting a downstream increment. The schedule is then shared across prompts. On 128 paired Wan2.1-1.3B inputs, TAPS-Plus recovers 77.0% of the VBench Avg5 gap between an FP4 anchor and BF16 attention. At the same budget, scoring over completed trajectories lowers mean normalized terminal error from 0.2048 to 0.2023 relative to a one-transition baseline. The Wan2.1-1.3B schedule transfers to Wan2.1-14B, and independent construction on HunyuanVideo-1.5 raises Avg5 from 0.7707 to 0.7832.",
+          "arxiv_id": "2612.13017",
+          "arxiv_url": "https://arxiv.org/abs/2612.13017",
+          "authors": [
+            "Jingru Li, Zhi Chen"
+          ],
+          "bullets": [
+            "Problem: Attention precision must be allocated across denoising steps under a fixed high-precision budget.",
+            "Method: Complete candidate denoising trajectories, compare them with matched BF16 references, and select a two-stage schedule based on propagated terminal-latent error.",
+            "Contribution: Uses trajectory-aware, state-conditioned error rather than immediate attention-error magnitude; the resulting schedule is shared across prompts.",
+            "Results: TAPS-Plus recovers 77.0% of the VBench Avg5 gap between FP4 and BF16 attention on 128 Wan2.1-1.3B input pairs.",
+            "Scope: A schedule transfers from Wan2.1-1.3B to 14B, while independent construction improves HunyuanVideo-1.5 Avg5 from 0.7707 to 0.7832."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Executed attention assignments across the 50 Wan denoising steps. Each column is one step; the lower strip in each pair represents 29 identically routed blocks. All 30 blocks use BF16 at the two boundaries. In the middle region, block 0 uses the 8-bit tier (INT8 QK⊤, FP8 P V ). Plus and the one-transition baseline upgrade the same number of execution–block positions and differ only at the edges of their second placements.",
+              "figure_id": "figure-1-11",
+              "figure_number": "1",
+              "height": 366,
+              "image_path": "figures/2612.13017/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 974
+            },
+            {
+              "caption": "Figure 5: Matched crops from frame 40 of two Wan2.1-1.3B videos. Columns, left to right: FP4 anchor, TAPS-Lite, one-transition baseline, TAPS-Plus, and BF16 attention. Rows: unit 102 (woman exercising at home) and unit 51 (hermit crab on a wooden surface). On unit 102, the Plus gain over the FP4 anchor is 0.01707 Avg5 (panel median 0.01699). On unit 51, Plus and the one-transition baseline differ by less than 0.000002 Avg5.",
+              "figure_id": "figure-5-25",
+              "figure_number": "5",
+              "height": 364,
+              "image_path": "figures/2612.13017/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 902
+            },
+            {
+              "caption": "Figure 2: Theory of TAPS. (A) Exact endpoint decomposition: terminal error separates recovery along the anchor-toreference direction from orthogonal displacement. (B) State-conditioned propagation bound: latent error propagates with sampler-state and precision residuals. (C) Placement rule: the conditional-gain identity selects a first-stage placement and then a second-stage placement or stopping under the budget.",
+              "figure_id": "figure-2-2",
+              "figure_number": "2",
+              "height": 304,
+              "image_path": "figures/2612.13017/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 914
+            },
+            {
+              "caption": "Figure 3: Exhaustive Wan2.1-1.3B placement evaluation (N = 16 per stage): (A) 23 length-10 and 18 length-15 first-stage placements; (B) 13 length-10 downstream placements plus stopping with W1 = [10, 20) fixed. Filled and hollow markers indicate the selected and runner-up placements; the dashed line indicates stopping.",
+              "figure_id": "figure-3-14",
+              "figure_number": "3",
+              "height": 291,
+              "image_path": "figures/2612.13017/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 786
+            },
+            {
+              "caption": "Figure 4: Avg5 gain over matched FP4 versus AVGBit with paired 95% bootstrap intervals. Lines connect FP4, TAPS-Lite, and TAPS-Plus; isolated points are the 8-bit reference and BF16. Tables 3 and 4 give the schedules.",
+              "figure_id": "figure-4-12",
+              "figure_number": "4",
+              "height": 274,
+              "image_path": "figures/2612.13017/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 826
+            },
+            {
+              "caption": "Figure 7: Avg5 gain over the matched FP4 anchor as AVGBit increases. Connected points show the FP4 anchor, TAPS-Lite, and TAPS-Plus; crosses show contiguous [10, 30) one-transition placements at the same AVGBit as TAPS-Plus. Unconnected points show all-FP8 and BF16 attention references. Wan2.1-1.3B and HunyuanVideo-1.5 use model-specific schedules (N = 128 and N = 32), while Wan2.1-14B reuses the 1.3B schedule (N = 128).",
+              "figure_id": "figure-7-6",
+              "figure_number": "7",
+              "height": 303,
+              "image_path": "figures/2612.13017/figure-006.webp",
+              "kind": "figure",
+              "page": 26,
+              "width": 904
+            },
+            {
+              "caption": "Figure 8: Frame 40 of matched 81-frame trajectories from the 32-input validation panel. Columns show the FP4 anchor, Lite, Plus, the [23, 33) neighbor, and BF16 attention.",
+              "figure_id": "figure-8-5",
+              "figure_number": "8",
+              "height": 314,
+              "image_path": "figures/2612.13017/figure-007.webp",
+              "kind": "figure",
+              "page": 26,
+              "width": 918
+            },
+            {
+              "caption": "Figure 6: State replacement at a denoising boundary. Points show paired mean Avg5 changes relative to uninterrupted FP4 for latent replacement and history-only reset at steps 20 and 30. Bars show 95% paired prompt-bootstrap intervals.",
+              "figure_id": "figure-6-16",
+              "figure_number": "6",
+              "height": 166,
+              "image_path": "figures/2612.13017/figure-008.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 872
+            },
+            {
+              "caption": "Table 4: Cross-model matched results. Wan2.1-14B reuses the frozen 1.3B schedule (N = 128); HunyuanVideo-1.5 constructs its own schedule (N = 32). A dash marks an unreported Ē0; the 8-bit reference uses the 8-bit grid.",
+              "figure_id": "table-4-33",
+              "figure_number": "4",
+              "height": 364,
+              "image_path": "figures/2612.13017/table-009.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 1002
+            },
+            {
+              "caption": "Table 5: Notation used in the paper.",
+              "figure_id": "table-5-24",
+              "figure_number": "5",
+              "height": 578,
+              "image_path": "figures/2612.13017/table-010.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 944
+            },
+            {
+              "caption": "Table 7: Construction and evaluation sets. Selected placements are fixed before decoded evaluation.",
+              "figure_id": "table-7-17",
+              "figure_number": "7",
+              "height": 733,
+              "image_path": "figures/2612.13017/table-011.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 994
+            },
+            {
+              "caption": "Table 19: All six VBench dimensions for fixed attention schedules. The two model blocks are independent matched evaluations of 128 prompt–seed units. The early-depth path requests blocks 0–3 and therefore adds blocks 1–3 after the fixed 8-bit block-0 assignment.",
+              "figure_id": "table-19-31",
+              "figure_number": "19",
+              "height": 285,
+              "image_path": "figures/2612.13017/table-012.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 810
+            },
+            {
+              "caption": "Table 2: Wan2.1-1.3B matched comparisons (N = 128). Of the ten allocated steps, [7, 17) and the uniform schedule each upgrade seven after the BF16 segments are applied. Both [10, 20) and [15, 25) upgrade ten.",
+              "figure_id": "table-2-13",
+              "figure_number": "2",
+              "height": 230,
+              "image_path": "figures/2612.13017/table-013.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1002
+            },
+            {
+              "caption": "Table 1: Placement construction on two disjoint 16-unit Wan2.1-1.3B panels. Bold marks the selected placement at each nonempty allocation.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 276,
+              "image_path": "figures/2612.13017/table-014.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 464
+            },
+            {
+              "caption": "Table 10: Wan2.1-1.3B length-frontier results on two matched 16-unit prompt–seed panels. Comparisons are made within panels: the length-5, length-15, and contiguous length-20 constructions share one panel, and the conditional length-10 construction uses an independent construction panel. Intervals are paired 95% percentile-bootstrap intervals over prompts.",
+              "figure_id": "table-10-35",
+              "figure_number": "10",
+              "height": 301,
+              "image_path": "figures/2612.13017/table-015.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 981
+            },
+            {
+              "caption": "Table 23: Placement and depth comparisons on the 32 HunyuanVideo-1.5 evaluation inputs. The early-depth extension upgrades blocks 1–3. Deltas are candidate minus reference.",
+              "figure_id": "table-23-3",
+              "figure_number": "23",
+              "height": 513,
+              "image_path": "figures/2612.13017/table-016.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 727
+            },
+            {
+              "caption": "Table 3: Wan2.1-1.3B results on 128 matched inputs.",
+              "figure_id": "table-3-26",
+              "figure_number": "3",
+              "height": 196,
+              "image_path": "figures/2612.13017/table-017.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1002
+            },
+            {
+              "caption": "Table 8: Prespecified random non-contiguous execution-index schedules at matched AVGBit on the 16-unit construction set. The final column is the selected contiguous placement minus each non-contiguous schedule, so negative values favor the selected placement.",
+              "figure_id": "table-8-27",
+              "figure_number": "8",
+              "height": 236,
+              "image_path": "figures/2612.13017/table-018.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 968
+            },
+            {
+              "caption": "Table 11: Top three construction-panel placements for the two one-transition baseline evaluations. Gap is Q − Qmin.",
+              "figure_id": "table-11-9",
+              "figure_number": "11",
+              "height": 196,
+              "image_path": "figures/2612.13017/table-019.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 472
+            },
+            {
+              "caption": "Table 28: Precision or sparsity units used by representative low-bit diffusion and attention methods.",
+              "figure_id": "table-28-23",
+              "figure_number": "28",
+              "height": 183,
+              "image_path": "figures/2612.13017/table-020.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 944
+            },
+            {
+              "caption": "Table 6: Executed Wan2.1-1.3B attention precision mix after the shared BF16 segments are applied. Counts cover all 50 × 30 = 1500 execution–block positions; percentages are shown in parentheses.",
+              "figure_id": "table-6-18",
+              "figure_number": "6",
+              "height": 126,
+              "image_path": "figures/2612.13017/table-021.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 464
+            },
+            {
+              "caption": "Table 15: Paired TAPS-Plus effects on the main Wan2.1-1.3B evaluation. Each delta is TAPS-Plus minus the named reference; positive Avg5 or Avg6 and negative Ē0 favor TAPS-Plus.",
+              "figure_id": "table-15-21",
+              "figure_number": "15",
+              "height": 199,
+              "image_path": "figures/2612.13017/table-022.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 564
+            },
+            {
+              "caption": "Table 16: Additional prompt-disjoint Wan2.1-1.3B evaluation of 32 matched units. Selected placements, nearest placements at the same AVGBit, and the separate length-15 placement are fixed before decoding.",
+              "figure_id": "table-16-19",
+              "figure_number": "16",
+              "height": 160,
+              "image_path": "figures/2612.13017/table-023.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 560
+            },
+            {
+              "caption": "Table 27: Native FP4 request-level check, Wan2.1-1.3B, prompt 0 and seed 42. The 8-bit column counts the INT8QK/FP8-PV backend. Ranges cover three complete measured requests per row.",
+              "figure_id": "table-27-28",
+              "figure_number": "27",
+              "height": 196,
+              "image_path": "figures/2612.13017/table-024.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 656
+            },
+            {
+              "caption": "Table 25: Full VBench results with low-bit Linear backends at both Wan2.1 scales. Each model–backend setting contains 32 matched units and pairs BF16 attention with the fixed two-stage placement [10, 20) + [22, 32).",
+              "figure_id": "table-25-8",
+              "figure_number": "25",
+              "height": 97,
+              "image_path": "figures/2612.13017/table-025.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 610
+            },
+            {
+              "caption": "Table 9: Stability of the exact finite-family minimizers under 10,000 paired-prompt bootstrap resamples and 16 leave-one-out (LOO) rerankings. The top-five region is fixed from the full-data ranking; parent gain is FP4 anchor→ W1 or first placement→ W2.",
+              "figure_id": "table-9-34",
+              "figure_number": "9",
+              "height": 168,
+              "image_path": "figures/2612.13017/table-026.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 968
+            },
+            {
+              "caption": "Table 12: HunyuanVideo-1.5 placement selection on two prompt-disjoint constructions. The decoded evaluation uses the original selections.",
+              "figure_id": "table-12-10",
+              "figure_number": "12",
+              "height": 136,
+              "image_path": "figures/2612.13017/table-027.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 852
+            },
+            {
+              "caption": "Table 13: Trajectory geometry for fixed Wan2.1-1.3B schedules on 128 matched units. The early-depth path requests blocks 0–3 and therefore adds blocks 1–3 beyond the fixed 8-bit block-0 assignment.",
+              "figure_id": "table-13-15",
+              "figure_number": "13",
+              "height": 92,
+              "image_path": "figures/2612.13017/table-028.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 556
+            },
+            {
+              "caption": "Table 17: Paired contrasts on the additional prompt-disjoint Wan2.1-1.3B evaluation of 32 matched units. The two schedule increments and placement Ē0 comparisons use simultaneous centered intervals; the length-15 and other secondary contrasts use pointwise paired-prompt intervals.",
+              "figure_id": "table-17-22",
+              "figure_number": "17",
+              "height": 143,
+              "image_path": "figures/2612.13017/table-029.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 732
+            },
+            {
+              "caption": "Table 18: Combined paired effects over the two additional seeds. Intervals use hierarchical prompt–seed resampling.",
+              "figure_id": "table-18-20",
+              "figure_number": "18",
+              "height": 92,
+              "image_path": "figures/2612.13017/table-030.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 744
+            },
+            {
+              "caption": "Table 21: Wan2.1-14B decoded and trajectory results on 128 matched units. The two-stage schedule reuses the [10, 20) + [22, 32) placement; the single contiguous placement uses the same allocation.",
+              "figure_id": "table-21-30",
+              "figure_number": "21",
+              "height": 160,
+              "image_path": "figures/2612.13017/table-031.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 564
+            },
+            {
+              "caption": "Table 20: Paired Avg5 changes for fixed-layout alternatives. Each Wan scale uses its own 128-unit matched evaluation.",
+              "figure_id": "table-20-32",
+              "figure_number": "20",
+              "height": 117,
+              "image_path": "figures/2612.13017/table-032.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 727
+            },
+            {
+              "caption": "Table 22: Terminal error and VBench results on 32 HunyuanVideo-1.5 inputs.",
+              "figure_id": "table-22-4",
+              "figure_number": "22",
+              "height": 126,
+              "image_path": "figures/2612.13017/table-033.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 864
+            },
+            {
+              "caption": "Table 26: Same-input consistency checks for the FP4 implementation at representative Wan2.1 attention shapes.",
+              "figure_id": "table-26-29",
+              "figure_number": "26",
+              "height": 109,
+              "image_path": "figures/2612.13017/table-034.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 716
+            },
+            {
+              "caption": "Table 24: Avg5 difference between TAPS-Plus and BF16 attention with the same quantized Linear layers (N = 32 per pair).",
+              "figure_id": "table-24-7",
+              "figure_number": "24",
+              "height": 38,
+              "image_path": "figures/2612.13017/table-035.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 610
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.13017/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.13017",
+          "relevance": 8,
+          "selection_reason": "Introduces a training-free precision scheduling method for FP4 attention in video diffusion transformers. This addresses efficiency in video generation models and improves attention mechanisms.",
+          "summary_status": "generated",
+          "title": "Trajectory-Aware Precision Scheduling for FP4 Attention in Video Diffusion Transformers",
+          "tldr": "TAPS schedules limited higher-precision attention calls by evaluating their impact on the final denoised video latent, substantially recovering quality lost to FP4 attention.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Contemporary CPUs equipped with Intel Advanced Matrix Extensions (AMX) bring substantial matrix compute to LLM inference, while Kimi Delta Attention (KDA), a delta-rule linear-attention mechanism, is rapidly gaining adoption in production models. Yet existing KDA inference kernels target GPUs exclusively, and directly porting GPU kernel designs onto AMX CPUs suffers severe latency overhead across both prefill and decode. Through analytical modeling and profiling, we identify three GPU-to-CPU architectural inversions behind this gap: a prefill compute tax from explicit matrix inversion, a prefill memory tax from off-chip inter-chunk staging, and a decode barrier tax from intra-head slicing. Therefore, we redesign KDA inference kernels for AMX CPUs around whole-head locality in each core's private L2 cache, combining head-owned chunk-serial recurrence and sync-free value-dimension parallelism for prefill with fused sequential whole-head execution for decode. On Kimi Linear 48B-A3B across 64 Xeon AMX cores, our kernels achieve $2.66\\text{--}3.21\\times$ prefill-kernel and $1.17\\text{--}1.59\\times$ decode-kernel speedups over GPU-flow CPU baselines.",
+          "arxiv_id": "2612.12960",
+          "arxiv_url": "https://arxiv.org/abs/2612.12960",
+          "authors": [
+            "Yukun Zhou, Yiming Qiao, Guangxin He"
+          ],
+          "bullets": [
+            "Existing KDA inference kernels are GPU-focused and incur high latency when directly ported to AMX CPUs.",
+            "Profiling identifies three CPU-specific costs: explicit matrix inversion during prefill, off-chip inter-chunk staging, and intra-head slicing during decode.",
+            "The redesign keeps whole heads in private L2 cache, using chunk-serial recurrence and sync-free value-dimension parallelism for prefill.",
+            "Decode uses fused sequential whole-head execution.",
+            "On Kimi Linear 48B-A3B across 64 Xeon AMX cores, the kernels achieve 2.66–3.21× prefill and 1.17–1.59× decode kernel speedups over GPU-flow CPU baselines."
+          ],
+          "categories": [
+            "cs.AR",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. Overview of KDA inference dataflows on AMX CPUs, contrasting the ported GPU design (left, §3) against our CPUnative redesign (right, §4). (a) Prefill: instead of inverting per-chunk triangular matrices (A−1) and staging O(L) intermediates (U,Z,W,Ssnap,∆) across three global stages, each core carries state S across chunks inside private L2 with O(1) scratch, coupling AMX matrix updates with AVX-512 direct solving and sync-free Dv splitting. (b) Decode: instead of slicing each head into four blocks separated by two global barriers and duplicated gating, we fuse convolution, gating, full-width state update, and RMSNorm into one barrier-free AVX-512 kernel per head.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 296,
+              "image_path": "figures/2612.12960/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1006
+            },
+            {
+              "caption": "Figure 2. Single-request prefill latency (log-scale y-axis) comparing the GPU-flow CPU baseline against our AMX-native prefill kernel on 64 Xeon AMX cores across 1K–32K tokens: (a) KDA kernel, (b) inclusive decoder layer 1, and (c) end-to-end TTFT.",
+              "figure_id": "figure-2-2",
+              "figure_number": "2",
+              "height": 208,
+              "image_path": "figures/2612.12960/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 990
+            },
+            {
+              "caption": "Figure 3. Kernel-level prefill ablation in latency (ms, log-scale y-axis) on 64 cores (B=1), stepping from Baseline to +Chunk-Serial (§4.1) and +Value-Split (§4.2). Numbers denote adjacent-step speedups (orange: Baseline→+Chunk-Serial; blue: +Chunk-Serial→+Value-Split).",
+              "figure_id": "figure-3-3",
+              "figure_number": "3",
+              "height": 225,
+              "image_path": "figures/2612.12960/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 438
+            },
+            {
+              "caption": "Figure 5. Kernel-level scaling across 32, 48, 64, and 80 physical cores (linear-scale y-axis): (a) 16K prefill KDA kernel (B=1) and (b) batched decode KDA kernel (B=8).",
+              "figure_id": "figure-5-8",
+              "figure_number": "5",
+              "height": 205,
+              "image_path": "figures/2612.12960/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 472
+            },
+            {
+              "caption": "Figure 4. Per-step batched decode latency (linear-scale y-axis) comparing the GPU-flow baseline against FuseRow1 on 64 cores across B=1–16 for (a) the complete C++ KDA decode kernel and (b) inclusive decoder layer 1.",
+              "figure_id": "figure-4-7",
+              "figure_number": "4",
+              "height": 203,
+              "image_path": "figures/2612.12960/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 472
+            },
+            {
+              "caption": "Figure A.1. Chunked kernel execution. The three-token example shows which state products become GEMMs and which writes must be solved in token order.",
+              "figure_id": "figure-A.1-5",
+              "figure_number": "A.1",
+              "height": 889,
+              "image_path": "figures/2612.12960/figure-006.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 488
+            },
+            {
+              "caption": "Figure A.2. Decoupled Delta computation. Factoring the triangular solve separates chunk-local preparation from the update that depends on Sin.",
+              "figure_id": "figure-A.2-6",
+              "figure_number": "A.2",
+              "height": 616,
+              "image_path": "figures/2612.12960/figure-007.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 488
+            },
+            {
+              "caption": "Table 1. Hardware contrast: H100 SXM GPU vs. our 64-core Xeon 6982P-C AMX setup (single OS NUMA node).",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 142,
+              "image_path": "figures/2612.12960/table-008.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 470
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.12960/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.12960",
+          "relevance": 9,
+          "selection_reason": "Architecture-aware inference kernels for linear attention (KDA) on AMX CPUs; directly targets attention and memory efficiency.",
+          "summary_status": "generated",
+          "title": "Architecture-aware Kimi Delta Attention Inference on AMX CPUs",
+          "tldr": "Architecture-aware AMX CPU kernels substantially accelerate Kimi Delta Attention inference by exploiting whole-head locality and avoiding GPU-oriented execution penalties.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "In linear attention, pruning channels from recurrent states reduces memory and decoding costs, but uniform pruning can severely degrade retrieval performance. We show that per-head capacity allocation substantially affects pruning quality and identify a limitation of Fisher importance estimates for the allocation: when measured within a finite calibration window, they underestimate the relative importance of heads whose memory lengths are long compared with the window. This calibration-window bias appears in retrieval performance but is largely hidden in perplexity and zero-shot accuracy. We propose Corrected Fisher, a training-free state pruning method that corrects this bias using per-head memory lengths and the calibration-window length. A truncation model estimates the fraction of temporal contributions observed within the window, allowing importance to be corrected across heads while preserving intra-head channel rankings. On Gated DeltaNet 1.3B, Corrected Fisher uses only 2K-token calibration to achieve retrieval performance comparable to Fisher-based pruning with a 32K-token window and outperforms DRRQR with recovery fine-tuning on retrieval. At a 30% keep ratio, our method achieves a 2.03$\\times$ end-to-end decoding speedup over the dense model on an A100 GPU at a batch size of 256. The correction also improves retrieval performance on the hybrid model Qwen3.5-2B, and an adapted correction reduces a similar calibration-window bias in recurrent-state quantization.",
+          "arxiv_id": "2612.12939",
+          "arxiv_url": "https://arxiv.org/abs/2612.12939",
+          "authors": [
+            "Sangheon Lee, Hyuk-Jae Lee"
+          ],
+          "bullets": [
+            "Finite calibration windows underestimate the importance of heads with longer memory lengths, harming retrieval after uniform or standard importance-based pruning.",
+            "The method corrects Fisher importance using per-head memory lengths and calibration-window coverage, while preserving within-head channel rankings.",
+            "On Gated DeltaNet 1.3B, 2K-token calibration matches Fisher pruning using 32K tokens and outperforms DRRQR with recovery fine-tuning on retrieval.",
+            "At a 30% keep ratio, it delivers a 2.03× end-to-end decoding speedup over the dense model under the reported A100, batch-256 setting.",
+            "The correction also improves retrieval on Qwen3.5-2B and transfers to a related bias in recurrent-state quantization."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Calibration-window bias and correction at ρ = 30%. Both methods use W -token prefixes of the 128 documents in the 32K calibration set. (a) Average accuracy over the six retrieval tasks. (b) WikiText-2 perplexity with a 2K-token evaluation context.",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 266,
+              "image_path": "figures/2612.12939/figure-001.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 871
+            },
+            {
+              "caption": "Figure 2: Per-head capacity allocation at ρ = 30%. Each point is a head, plotted by its memory length τh and capacity dh, and stars mark the mean capacity within each decade of τh. All allocations use the same documents as Figure 1.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 268,
+              "image_path": "figures/2612.12939/figure-002.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 943
+            },
+            {
+              "caption": "Table 1: Main results on GDN 1.3B at different target keep ratios ρ. Rows below the separating line are references: Fisher (W = 32K) uses a longer calibration window, and DRRQR + RFT applies the recovery fine-tuning of Nazari and Rusch [2026a] after pruning; all other rows are training-free. Bold marks the best result above the separating line for each retrieval metric.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 580,
+              "image_path": "figures/2612.12939/table-003.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 844
+            },
+            {
+              "caption": "Table 4: End-to-end decoding speedup of GDN pruned with Corrected Fisher relative to the dense model, with 1,024- token prompts and CUDA graphs. † indicates that the configuration runs, but speedup cannot be computed because the dense baseline is out of memory (OOM).",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 229,
+              "image_path": "figures/2612.12939/table-004.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 652
+            },
+            {
+              "caption": "Table 2: Ablation of allocation and channel selection on GDN. Within each keep ratio ρ, successive rows differ only in allocation or channel selection. Bold marks the best result for each retrieval metric and ρ.",
+              "figure_id": "table-2-4",
+              "figure_number": "2",
+              "height": 683,
+              "image_path": "figures/2612.12939/table-005.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 772
+            },
+            {
+              "caption": "Table 3: Results on Qwen3.5-2B-Base at ρ = 50%. All methods are training-free and prune only the GDN layers. Calibration uses W -token prefixes of the same 128 documents, with W = 2K unless otherwise specified. Bold marks the best result for each retrieval metric among the 2K-calibrated methods.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 196,
+              "image_path": "figures/2612.12939/table-006.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 790
+            },
+            {
+              "caption": "Table 5: Calibration-window bias in gradient-based state quantization (GGA, 4-bit) on GDN. Bit allocations are computed from the first 2K or 32K tokens of the same 32 documents, with the same total bits and 32 heads kept in FP16. States are quantized at every token, including the prompt. The 32K result is a reference with a longer calibration window.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 219,
+              "image_path": "figures/2612.12939/table-007.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 582
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.12939/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.12939",
+          "relevance": 9,
+          "selection_reason": "Addresses memory and decoding costs in linear attention via state pruning, correcting a bias in importance estimation that is transferable to efficient attention mechanisms.",
+          "summary_status": "generated",
+          "title": "Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention",
+          "tldr": "Corrected Fisher makes linear-attention state pruning memory-length-aware, improving retrieval with short calibration windows while reducing decoding cost.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Ultra-high-definition (UHD) image restoration must recover global structure and fine detail under tight compute and memory budgets, where quadratic self-attention over 4K resolutions is prohibitive. Assigning context modeling and detail recovery to different resolutions improves efficiency, yet the detail features guiding context modeling may also carry degradation artifacts, motivating refinement of the guidance source itself. We propose R$^2$UHD, a lightweight network that closes a reciprocal refinement loop between global context modeling and spatial detail recovery. At each stage, detail features guide context modeling, the resulting context is fed back to refine the detail state, and the refined state guides the next context update. To keep repeated updates affordable, we introduce Cluster Residual Attention (CRA), which restricts self-attention to compact cluster centers and broadcasts their updates to spatial positions. CRA explicitly preserves the full clustering residual computed before attention, thereby maintaining spatial variations not captured by the centers. Local depthwise convolutions predict corrections from its low- and high-frequency components, which are adaptively gated and added back to the residual. Experiments across four UHD restoration tasks demonstrate that our R$^2$UHD consistently outperforms the latest lightweight models UHDRes, IERR, and UHDPromer, using 15%, 32%, and 54% fewer parameters, respectively, while attaining the lowest inference latency and peak GPU memory usage among the compared methods.",
+          "arxiv_id": "2612.12809",
+          "arxiv_url": "https://arxiv.org/abs/2612.12809",
+          "authors": [
+            "Jiaxu Su, Zhijian Wu, Chang Xu, Jun Li, Yefeng Zheng"
+          ],
+          "bullets": [
+            "Targets UHD restoration under strict compute and memory limits, avoiding quadratic full-resolution self-attention.",
+            "Alternates detail-guided context modeling with context-based detail refinement across stages.",
+            "Introduces Cluster Residual Attention, using compact cluster centers while preserving clustering residuals and refining them with gated local convolutions.",
+            "Across four UHD restoration tasks, it outperforms UHDRes, IERR, and UHDPromer while using 15%, 32%, and 54% fewer parameters, respectively.",
+            "Reports the lowest inference latency and peak GPU memory usage among the compared methods."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Architecture of our R2UHD and its main components. (a) A lightweight encoder-decoder with closed-loop reciprocal refinement between a convolutional detail stream and a Transformer context stream. The detail features refined by context feedback guide subsequent context updates. (b) ConvBlock combines depthwise convolution with a gated feed-forward network (GFFN). (c) CRTBlock replaces depthwise convolution with Cluster Residual Attention (CRA). (d) CRA forms centers through prototype-guided aggregation, performs self-attention among them, and combines the spatial reconstruction from the updated centers with the corrected complementary residual. (e) The Residual Correction Module (RCM) decomposes the residual into low- and high-frequency branches, which are employed along with the pre-interaction center reconstruction to predict gates that adaptively reweight the corresponding corrections before the subsequent fusion.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 559,
+              "image_path": "figures/2612.12809/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1019
+            },
+            {
+              "caption": "Figure 1. Comparison of restoration performance and model size on the UHD-Haze dataset [43]. The horizontal and vertical axes represent SSIM and PSNR, respectively, while bubble area is proportional to the number of model parameters. The proposed R2UHD achieves the highest PSNR and SSIM with the smallest parameter count among the compared methods.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 291,
+              "image_path": "figures/2612.12809/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 473
+            },
+            {
+              "caption": "Figure 5. Visual comparisons of dehazing performance on the UHD-Haze dataset [43]. Color histograms appear beneath each row of images.",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 344,
+              "image_path": "figures/2612.12809/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 868
+            },
+            {
+              "caption": "Figure 6. Visual comparisons of desnowing performance on the UHD-Snow dataset [28]. Error maps are shown beneath each row of images.",
+              "figure_id": "figure-6-7",
+              "figure_number": "6",
+              "height": 342,
+              "image_path": "figures/2612.12809/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 868
+            },
+            {
+              "caption": "Figure 3. Detail state quality before and after context-to-detail feedback. Reconstructions decoded from the post-feedback detail state exhibit visibly lower errors than those decoded from the prefeedback state. From left to right: snowy input, reconstruction errors before and after feedback, and ground truth.",
+              "figure_id": "figure-3-15",
+              "figure_number": "3",
+              "height": 283,
+              "image_path": "figures/2612.12809/figure-005.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 484
+            },
+            {
+              "caption": "Figure 4. Clustering Residual Gating (CRG). CRG uses the low- and high-frequency residual magnitudes |Rl| and |Rh| and the pre-interaction center reconstruction B to predict gates gl and gh. These gates adaptively weight the low- and high-frequency corrections, respectively.",
+              "figure_id": "figure-4-16",
+              "figure_number": "4",
+              "height": 222,
+              "image_path": "figures/2612.12809/figure-006.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 483
+            },
+            {
+              "caption": "Figure 7. Peak GPU memory (left) and inference latency (right) on a single RTX 4090 at scaled 2160× 3840 resolutions. Baselines include DehazeFormer [22], MB-TaylorFormer [21], Histoformer [24], and MambaIR [10]. OOM denotes out of memory.",
+              "figure_id": "figure-7-14",
+              "figure_number": "7",
+              "height": 120,
+              "image_path": "figures/2612.12809/figure-007.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 868
+            },
+            {
+              "caption": "Table 6. Parameters and FLOPs of UHD image restoration methods, measured at 1024× 1024 resolution.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 90,
+              "image_path": "figures/2612.12809/table-008.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 927
+            },
+            {
+              "caption": "Table 5. Comparison of quantitative results on the UHD-LL dataset [15].",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 344,
+              "image_path": "figures/2612.12809/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 441
+            },
+            {
+              "caption": "Table 1. Quantitative comparison of deraining performance on the 4K-Rain13K dataset [2].",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 282,
+              "image_path": "figures/2612.12809/table-010.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 442
+            },
+            {
+              "caption": "Table 2. Quantitative comparison of dehazing performance on the UHD-Haze dataset [43].",
+              "figure_id": "table-2-4",
+              "figure_number": "2",
+              "height": 282,
+              "image_path": "figures/2612.12809/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 441
+            },
+            {
+              "caption": "Table 8. Attention module ablations on the UHD-Snow dataset [28]. CA/SA/STA denote Channel Attention, standard Spatial Attention, and Super Token Attention, respectively.",
+              "figure_id": "table-8-11",
+              "figure_number": "8",
+              "height": 229,
+              "image_path": "figures/2612.12809/table-012.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 496
+            },
+            {
+              "caption": "Table 4. Comparison of quantitative results on the UHD-Snow dataset [28].",
+              "figure_id": "table-4-5",
+              "figure_number": "4",
+              "height": 219,
+              "image_path": "figures/2612.12809/table-013.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 442
+            },
+            {
+              "caption": "Table 7. Ablation of closed-loop reciprocal refinement. G/F/RG denote detail-to-context guidance, context-to-detail feedback, and refined detail reused for guidance. PSNR/SSIM are reported.",
+              "figure_id": "table-7-10",
+              "figure_number": "7",
+              "height": 187,
+              "image_path": "figures/2612.12809/table-014.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 496
+            },
+            {
+              "caption": "Table 3. Comparison of LPIPS results on the UHD-Haze dataset [43].",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 90,
+              "image_path": "figures/2612.12809/table-015.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 927
+            },
+            {
+              "caption": "Table 9. Prototype count ablations on the UHD-Snow dataset [28]. K denotes the number of learnable prototypes used by CRA in the low-resolution context branch.",
+              "figure_id": "table-9-12",
+              "figure_number": "9",
+              "height": 139,
+              "image_path": "figures/2612.12809/table-016.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.12809/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.12809",
+          "relevance": 7,
+          "selection_reason": "Lightweight UHD restoration with cluster-based efficient attention; directly relevant to efficient attention and token-level compute reduction.",
+          "summary_status": "generated",
+          "title": "R$^2$UHD: Closing the Context-Detail Reciprocal Refinement Loop for Lightweight UHD Image Restoration",
+          "tldr": "R²UHD efficiently restores UHD images by iteratively refining global context and fine spatial detail through a reciprocal feedback loop.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "A conventional trilinear extension of the attention score matrix couples one token from each of three modalities (e.g. vision, language, audio) but scales $\\mathcal{O}(N^3)$ in memory and compute with sequence length $N$. From the kernelizable multilinear SVD we derive a trimodal attention block that scales linearly in $N$ in compute and memory: on 24 GiB it handles $24\\times$ longer sequences than the explicit score tensor, and it needs $\\approx 7\\times$ fewer FLOPs than pairwise attention when $N{=}500$ and $\\approx48\\times$ fewer when $N{=}4000$. Our block represents trilinear interactions in all three streams: it learns a synthetic trilinear target in one layer with 93.5% accuracy, where a single cross-attention layer scores 50.2%. On CMU-MOSEI sentiment analysis the block matches MulT, but so does MulT without its fusion stage, which leaves open which real-world tasks actually require higher-order fusion.",
+          "arxiv_id": "2612.12796",
+          "arxiv_url": "https://arxiv.org/abs/2612.12796",
+          "authors": [
+            "Tom Lijding, Kim Batselier"
+          ],
+          "bullets": [
+            "Conventional trilinear attention scales cubically in memory and compute with sequence length.",
+            "The proposed trimodal block represents interactions across vision, language, and audio streams in one layer.",
+            "It scales linearly in sequence length and, on 24 GiB, handles 24× longer sequences than an explicit score tensor.",
+            "The block uses substantially fewer FLOPs than pairwise attention at the reported sequence lengths.",
+            "It reaches 93.5% on a synthetic trilinear task and matches MulT on CMU-MOSEI, but MulT without fusion performs similarly."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Table 1: Held-out accuracy by interaction order, mean of 3 seeds (σ ≤ 0.012). Cost: memory and computation growth of one fusion operation with N . Tokens: fusion output differs per token. “–”: not applicable. Best (w/o ablations) in bold, second-best underlined.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 269,
+              "image_path": "figures/2612.12796/table-001.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 717
+            },
+            {
+              "caption": "Table 2: Test results on CMU-MOSEI, mean±SD over 5 seeds. MulT w/o fusion and the primal block replace the cross-modal stage inside the MulT skeleton.",
+              "figure_id": "table-2-1",
+              "figure_number": "2",
+              "height": 154,
+              "image_path": "figures/2612.12796/table-002.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 696
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.12796/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.12796",
+          "relevance": 7,
+          "selection_reason": "Linear-time trimodal attention from kernelizable MLSVD; direct efficient-attention contribution.",
+          "summary_status": "generated",
+          "title": "Three at a Time, in Linear Time: Trimodal Attention from the Kernelizable MLSVD",
+          "tldr": "A kernelizable multilinear SVD yields trimodal attention with linear sequence scaling while preserving higher-order interactions, though its practical advantage over simpler fusion remains unclear.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Mixture-of-Experts (MoE) models can send tokens to the wrong expert: router quantization, expert pruning, model merging, and routing attacks cause this. Most of the resulting damage is gone by the final layer, which could be read as self-repair: the model undoing the error. But a deep network may shrink any disturbance of that size, whatever caused it. We test this by comparing each misroute with same-size random noise at the same point. Across over 1M interventions on three MoE families, misroutes end with slightly more damage than the noise. We find no evidence of repair, and dense models shrink similar-size noise more than MoE models. Two components shrink the damage: normalization and, where present, the shared expert, which cuts the damage to the output by 26-61%, and more for misroutes than for noise. Routing adds damage: where later routers change their choices after an early misroute, freezing them removes 31-44% of it. Late misroutes leave the most damage. The no-repair and router-freeze results hold under INT8 router quantization, which also harms tokens that keep their experts, by shifting gate weights. Methods that perturb routing should protect late layers most, calibrate early routers, and compare router changes with same-size noise rather than counting them.",
+          "arxiv_id": "2612.12529",
+          "arxiv_url": "https://arxiv.org/abs/2612.12529",
+          "authors": [
+            "Ahmed Haj Ahmed, Lucas Bandarkar"
+          ],
+          "bullets": [
+            "Misroutes are compared with same-size random noise across over 1M interventions in three MoE families.",
+            "Misroutes leave slightly more final damage than matched noise, providing no evidence of genuine self-repair.",
+            "Normalization and shared experts reduce output damage; shared experts cut it by 26–61% and help misroutes more than noise.",
+            "Later routers can amplify early errors: freezing changed routing removes 31–44% of the damage.",
+            "Late-layer misroutes are most harmful; the findings persist with INT8 router quantization, which can also affect correctly routed tokens."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: How much of a perturbation survives to the final layer (median of final / injected deviation) vs. injection layer, for the weight swap (a) and its matched null (c). The two curves nearly coincide on all three models; the dense counterpart (dashed; OLMo-1B in the OLMoE panel, Qwen1.5-1.8B in the Qwen panel), given random noise of the same relative size, keeps less everywhere except Qwen’s layers 20–22 and the final layer, where every curve is 1 by construction.",
+              "figure_id": "figure-1-25",
+              "figure_number": "1",
+              "height": 241,
+              "image_path": "figures/2612.12529/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 800
+            },
+            {
+              "caption": "Figure 5: Left: effect of disabling each component at matched injection layers, OLMoE under misroutes vs. dense OLMo under matched noise (bars = means with 95% CIs; diamonds = medians). Disabling attention lowers damage slightly in both architectures, while disabling the norm response raises damage far more in the MoE. Right: the norm-freeze dose-response of Finding 4, lens KL against the number of downstream layers with frozen norms, pooled over injection layers {2, 7} (at layer 12, k=4 reaches the final norm and equals the full freeze). Freezing 1, 2 or 4 layers has no detectable effect on lens KL, while relative deviation rises at every k (text); most of the effect appears only when nearly all downstream norms are frozen (Table 10).",
+              "figure_id": "figure-5-21",
+              "figure_number": "5",
+              "height": 243,
+              "image_path": "figures/2612.12529/figure-002.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 800
+            },
+            {
+              "caption": "Figure 2: The interventions. Bottom: token p’s residual stream passes through MoE layer ℓ, where we intervene, and later layers ℓ+1 . . . L, where we measure. Dashed panel: the router’s decision at ℓ: experts E1 and E3 are chosen, with gate weights g1 and g2. Condition (a) swaps the two weights; (b) gives the top slot and its weight to an expert the router did not choose. At ⊕: the nulls instead add a vector directly to the residual stream: (c)/(d) a random direction scaled, per instance, to the deviation that (a)/(b) caused; (e) the change another token’s misroute caused, rescaled. If the network repaired routing errors specifically, (a)/(b) would end with less damage downstream than these matched controls. Condition (f) shifts g1/g2 without changing which experts are chosen, and is used in Section 5.",
+              "figure_id": "figure-2-4",
+              "figure_number": "2",
+              "height": 379,
+              "image_path": "figures/2612.12529/figure-003.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 753
+            },
+            {
+              "caption": "Figure 3: Forest-plot view of Table 6: the ladder of nulls on all three metrics, by model (rows) and metric (columns), with the three contrasts in each band (point = mean, whisker = 95% CI, bootstrapped over sequences). The three-metric rule holds where the b−d (blue) contrast lies right of zero in nearly every band of every column. The late token-specific excess shows as the b−e (dark) contrast far exceeding the subspace contrast e−d (green) on ∆ lens KL.",
+              "figure_id": "figure-3-23",
+              "figure_number": "3",
+              "height": 717,
+              "image_path": "figures/2612.12529/figure-004.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 802
+            },
+            {
+              "caption": "Figure 7: Correlated misroutes on Qwen1.5-MoE (top) and DeepSeek-V2-Lite (bottom); axes as in Figure 6. Damage after a span grows less than linearly with its length and shows no detectable dependence on whether the wrong experts are correlated; depth stacks mostly track their clamped nulls up to m=8, with small excesses at m≤2 (full-depth cells as in Table 14; not comparable across models).",
+              "figure_id": "figure-7-15",
+              "figure_number": "7",
+              "height": 504,
+              "image_path": "figures/2612.12529/figure-005.webp",
+              "kind": "figure",
+              "page": 28,
+              "width": 802
+            },
+            {
+              "caption": "Figure 4: Downstream routing changes and what they cost. Left: the misroute’s excess over its matched null in downstream gate mass moved (Finding 3). Right: share of misroute damage removed by freezing downstream routers at their clean choices, the causal test behind Table 3.",
+              "figure_id": "figure-4-5",
+              "figure_number": "4",
+              "height": 247,
+              "image_path": "figures/2612.12529/figure-006.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 800
+            },
+            {
+              "caption": "Figure 6: Correlated misroutes on OLMoE. Left: damage at the tokens just after a span vs. span length, for three span conditions (same wrong expert, independent wrong experts, matched noise). Right: damage at the stacked token vs. number of stacked layers, for the misroute stack vs. trajectory-clamped noise, annotated with the measured rate at which the top prediction changes.",
+              "figure_id": "figure-6-20",
+              "figure_number": "6",
+              "height": 248,
+              "image_path": "figures/2612.12529/figure-007.webp",
+              "kind": "figure",
+              "page": 27,
+              "width": 795
+            },
+            {
+              "caption": "Table 6: The ladder of nulls on all three metrics (final layer; paired per instance; 95% CIs bootstrapped over sequences). b: misroute; d: size-matched random null; e: another token’s misroute direction, same layer. The three-metric rule (Section 3) requires the columns to agree in sign.",
+              "figure_id": "table-6-16",
+              "figure_number": "6",
+              "height": 690,
+              "image_path": "figures/2612.12529/table-008.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 822
+            },
+            {
+              "caption": "Table 14: Depth stacks in full: KL at the stacked token for the misroute stack vs. the trajectoryclamped noise null, their paired difference with 95% CIs, and the measured rate at which the token’s top prediction changes. Full-depth rows (bold m) are not comparable across models, which have different numbers of layers.",
+              "figure_id": "table-14-18",
+              "figure_number": "14",
+              "height": 379,
+              "image_path": "figures/2612.12529/table-009.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 714
+            },
+            {
+              "caption": "Table 3: The causal decomposition. Top: share of misroute damage that disappears when downstream routers are frozen at their clean choices, so the cascade was adding it; computed over instances where at least one downstream router changed (including all instances moves each share by ≤2 points). Bottom: share absorbed by the shared experts, measured by fixing their output to its clean value. Lens KL, with 95% CIs; for the shared experts, residual-stream deviation agrees only in early layers and reverses later (Finding 5). Where no downstream router changed its choice, freezing has almost no effect (≤ +0.002). OLMoE has no shared expert.",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 218,
+              "image_path": "figures/2612.12529/table-010.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 686
+            },
+            {
+              "caption": "Table 15: The quantization arms. Each arm fixes one token’s router output at (ℓ, p) in an otherwise clean forward pass. Q is the quantized router’s output at that token, and D• a random-direction null matched per instance to the size of the paired arm’s deviation. Top: tokens whose experts change. Bottom: tokens whose experts stay the same but whose gate weights shift (condition (f)).",
+              "figure_id": "table-15-11",
+              "figure_number": "15",
+              "height": 285,
+              "image_path": "figures/2612.12529/table-011.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 818
+            },
+            {
+              "caption": "Table 2: No routing-specific repair, for either misroute. Paired difference in final-layer relative deviation between a misroute and its own size-matched random null. Repair would make these negative; every cell is positive. Left: the swap of the top two experts’ weights (a) against null (c), pooled over depth, with 95% CIs and the share of pairs where it exceeds its null. Right: the ∼3–5× larger misroute (b), which replaces the top expert, against its null (d), by band; all nine intervals exclude zero on both deviation metrics and eight of nine on lens KL (Table 6). The excess is real but small next to the median final deviation (0.038–0.109) and, in late bands, driven by the tails.",
+              "figure_id": "table-2-24",
+              "figure_number": "2",
+              "height": 139,
+              "image_path": "figures/2612.12529/table-012.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 814
+            },
+            {
+              "caption": "Table 7: The H-A/H-B question by stratification: mean final lens KL for misroutes that did vs. did not trigger downstream routing changes, within injection band × induced-size tercile (T0–T2). Late injection layers are excluded: almost no routers remain after them to change, so they would fill the no-change cell. Cells with fewer than 10 instances on either side are dashed.",
+              "figure_id": "table-7-6",
+              "figure_number": "7",
+              "height": 629,
+              "image_path": "figures/2612.12529/table-013.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 706
+            },
+            {
+              "caption": "Table 10: Graded norm freeze on OLMoE misroutes (is the full freeze too extreme?). The frozen RMSNorm denominator is a blend (1−α) clean + α live. Each entry is the increase in final-layer lens KL over the unfrozen misroute, as 1−α (the fraction of each denominator’s response removed) goes from 0 (no change) to 1 (the full freeze). Columns are the three injection layers, not depth bands: L2/L7/L12 are single layers, whereas a depth band elsewhere in the paper pools layers 0–4, 5–9 or 10–14. Pooled mean with 95% CI; 1000 positions. The curve is smooth and steepens toward the full freeze, with no jump; values near zero at the low end are within measurement scatter.",
+              "figure_id": "table-10-22",
+              "figure_number": "10",
+              "height": 254,
+              "image_path": "figures/2612.12529/table-014.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 668
+            },
+            {
+              "caption": "Table 4: The worked instance of Appendix C: OLMoE, sequence 207, position p = 26 (sequence length 67), injected at the earliest sampled layer ℓ = 0. To avoid cherry-picking, it was chosen by a fixed rule: of all 1002 earliest-layer instances with all three ladder conditions, this is the one whose final b−d is closest to the median (+0.0032). Retention is final over injected relative deviation: absolute deviation grows with depth, but more slowly than the clean residual stream (Section 3).",
+              "figure_id": "table-4-17",
+              "figure_number": "4",
+              "height": 109,
+              "image_path": "figures/2612.12529/table-015.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 798
+            },
+            {
+              "caption": "Table 12: Do shared experts absorb misroutes more than noise? The pinning experiment repeated with random-direction noise, scaled per instance to the misroute (same instances, via shared seeds). The paired row is the per-instance difference in absorbed damage, misroute minus noise. All values are lens KL: the same contrasts on residual-stream deviation are null on Qwen (+0.0006 [−0.0002,+0.0013]) and negative on DeepSeek (−0.002 [−0.004,−0.001]), so the misroutespecific part holds only in lens KL.",
+              "figure_id": "table-12-3",
+              "figure_number": "12",
+              "height": 222,
+              "image_path": "figures/2612.12529/table-016.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 768
+            },
+            {
+              "caption": "Table 5: Finding 1 as two separate claims. Condition (a) against its matched null (c), final-layer relative deviation, paired within instance, bootstrapped over whole sequences (2,000 resamples). Left of the divider, no overall repair: repair predicts a negative difference, and every bound is positive, so the data show no overall repair. Right, the excess is bounded: its share of the damage still present at the final layer, with numerator and denominator resampled together. The median paired difference is one to two orders of magnitude below the mean, and its sign is close to a coin flip, so the significant mean is a small shift driven by the tails rather than by a typical instance.",
+              "figure_id": "table-5-12",
+              "figure_number": "5",
+              "height": 159,
+              "image_path": "figures/2612.12529/table-017.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 830
+            },
+            {
+              "caption": "Table 17: Router freezing under real quantization errors. Share of the damage from a real quantization-induced expert change that is removed by freezing downstream routing at its clean values (lens KL, same estimator as Table 3; 95% CIs bootstrapped over sequences). INT8 per-tensor is the milder configuration; INT4 per-tensor is the stress test.",
+              "figure_id": "table-17-9",
+              "figure_number": "17",
+              "height": 192,
+              "image_path": "figures/2612.12529/table-018.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 618
+            },
+            {
+              "caption": "Table 19: The INT8 results broadly replicate on all three models. ✓: the finding holds on that model under the same contrast (injection layers {2, 7, 12}, {3, 10, 18}, {4, 12, 20}). The last row gives, as a share of total damage, the largest difference between quantizing every router and its trajectory-clamped null that the 95% CI allows; the difference is not significant on OLMoE and DeepSeek and slightly negative on Qwen (−0.0004 [−0.0006,−0.0001]). †Claimed only at mid and late depth, since DeepSeek’s earliest layer is heavy-tailed. Single-layer exceptions: Brepl−Drepl excludes zero on deviation at Qwen layers 10 (+) and 18 (−) and DeepSeek layer 4 (+); Qwen’s severity ordering spans zero on lens KL at layer 3; frepl−fsyn is slightly positive on lens KL at Qwen layer 18 and on gate mass at DeepSeek layer 4.",
+              "figure_id": "table-19-8",
+              "figure_number": "19",
+              "height": 152,
+              "image_path": "figures/2612.12529/table-019.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 776
+            },
+            {
+              "caption": "Table 18: Does real corruption accumulate at full depth? Quantizing every router vs. a per-token trajectory-clamped null (a random null kept at the same size at every layer; the median instance matches to within 4% at every layer). Final-layer lens KL excess, 95% CIs bootstrapped over sequences. Excess gate mass moved and excess routing changes are expected here by construction (the downstream routers are themselves quantized) and cannot decide the question; per-token lens KL is the clean comparison.",
+              "figure_id": "table-18-7",
+              "figure_number": "18",
+              "height": 192,
+              "image_path": "figures/2612.12529/table-020.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 572
+            },
+            {
+              "caption": "Table 13: Even the worst case we tested mostly harms one token. One token misrouted at every MoE layer: damage at that token vs. the tokens after it (n=300/model; 95% CIs on the rate at which the top prediction changes, “top-1 flip”; near-tail: the 8 tokens after it).",
+              "figure_id": "table-13-19",
+              "figure_number": "13",
+              "height": 117,
+              "image_path": "figures/2612.12529/table-021.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 782
+            },
+            {
+              "caption": "Table 8: Sensitivity of the norm-freeze estimate to the validity cutoff (OLMoE; paired mean with 95% CI; “dropped” counts over-threshold records, deviation / lens KL, out of 15,030, beyond nonfinite ones). The filter lowers the estimate on both metrics. On deviation the estimate is stable from 5× up; on lens KL it is not, because the heavy tail is real rather than numerical. The lower block shows that the cutoff has no effect on the other ablation arms, which never approach the threshold.",
+              "figure_id": "table-8-13",
+              "figure_number": "8",
+              "height": 203,
+              "image_path": "figures/2612.12529/table-022.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 873
+            },
+            {
+              "caption": "Table 9: Precision and norm-type checks for the normalization results (injection layers {2, 7, 12}, pooled). The float32 rerun bounds bf16 numerical error; the variance-only LayerNorm freeze (recentering left live) is the direct counterpart of the RMSNorm freeze and bounds the difference between the two norm types.",
+              "figure_id": "table-9-14",
+              "figure_number": "9",
+              "height": 130,
+              "image_path": "figures/2612.12529/table-023.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 656
+            },
+            {
+              "caption": "Table 11: Every component on both metrics. Effect of disabling each component during a misroute (intervened − free, pooled over depth, 95% CIs, % of instances positive); positive means damage rose when it was disabled. Disabling attention or the MoE blocks lowers damage, which pinning any module does by default (see text); disabling normalization raises it. The two metrics agree for every component except the shared experts, and agree for those too in the early band (Finding 5).",
+              "figure_id": "table-11-2",
+              "figure_number": "11",
+              "height": 203,
+              "image_path": "figures/2612.12529/table-024.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 802
+            },
+            {
+              "caption": "Table 16: A real corruption on the ladder. Paired contrasts under INT8 per-tensor router quantization (OLMoE; final-layer lens KL ×103; 95% CIs bootstrapped over sequences; n≈ 1194 tokens with changed experts per layer). Top block: tokens whose experts changed. Bottom: weight shifts, split the same way as the misroute’s excess, frepl−Df = (frepl−fsyn) + (fsyn−Df ), with the subspace-matched fsyn in the role of e. “Severity ordering” is the within-token difference (Btop1−Dtop1) − (Brepl−Drepl): positive means the real expert change is gentler than condition (b) at the same token.",
+              "figure_id": "table-16-10",
+              "figure_number": "16",
+              "height": 186,
+              "image_path": "figures/2612.12529/table-025.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 822
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.12529/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.12529",
+          "relevance": 8,
+          "selection_reason": "Investigates the robustness of Mixture-of-Experts (MoE) transformers to routing errors, analyzing self-repair mechanisms and the impact of normalization on model stability.",
+          "summary_status": "generated",
+          "title": "Do Mixture-of-Experts Transformers Repair Routing Errors?",
+          "tldr": "MoE Transformers do not truly repair routing errors; normalization and shared experts reduce damage, while downstream routing can amplify it.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Joint audio-video diffusion transformers have achieved remarkable generation quality, but they suffer from high computational costs. In particular, attention consumes 66% of the denoising time in MiniMax-H3. Since video tokens form over 98% of the sequence, their computation dominates this cost. Existing sparse attention methods overlook the role of audio in joint generation, while current joint audio-video acceleration techniques require expensive additional training. Through empirical analysis, we reveal a clear spatial pattern: when attending to distant frames, a video token concentrates its attention primarily on its own spatial stripe. Motivated by this insight, we introduce StripeAttn, a training-free sparse attention for joint audio-video generation that keeps text and audio attention exact and sparsifies only the attention among video tokens. Specifically, StripeAttn achieves this through three core designs: (i) continuous temporal stripes combined with a local window to preserve local motion and maintain audio-video consistency across frames; (ii) a multimodal routing module that utilizes text, audio, and video queries to retrieve semantically aligned video blocks to provide additional spatial contexts; and (iii) a zero-copy Paged FlashAttention-3 execution that directly accesses scattered keys, translating theoretical sparsity into actual wall-clock speedup. We evaluate StripeAttn on MiniMax-H3 across every denoising step. StripeAttn outperforms all competing methods with a 1.767x end-to-end speedup. Furthermore, it maintains high generation quality across benchmarks, yielding the lowest KVD and FAD and the best TV-IB, CLIP, and CLAP while preserving its audio-visual synchrony on JavisBench-mini. Crucially, it improves 12 of 16 dimensions on VBench, raising the Total score from 80.74% to 82.21%.",
+          "arxiv_id": "2612.12344",
+          "arxiv_url": "https://arxiv.org/abs/2612.12344",
+          "authors": [
+            "Qirui Chen, Lunjie Zhu, Yumeng Zhang, Jun Zhang"
+          ],
+          "bullets": [
+            "Targets the high cost of attention, especially from video tokens, which dominate joint audio-video sequences.",
+            "Keeps text and audio attention exact while sparsifying only video-to-video attention using continuous temporal stripes and a local window.",
+            "Uses multimodal routing to retrieve semantically aligned video blocks and zero-copy Paged FlashAttention-3 for practical speedups.",
+            "Evaluated on MiniMax-H3 across all denoising steps, it achieves a 1.767× end-to-end speedup.",
+            "Maintains strong quality and synchronization, improving 12 of 16 VBench dimensions and raising the total score from 80.74% to 82.21%."
+          ],
+          "categories": [
+            "cs.SD",
+            "cs.AI",
+            "cs.CV",
+            "cs.MM"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3. Overview of StripeAttn framework. (a) Continuous temporal stripes. Each query stripe attends to cross-modal tokens, neighboring frames via local window Wf , and its own horizontal rows across frames via temporal stripe Ts. (b) Multimodal routing. Text, audio, and block-mean video queries score video blocks rb. The top-ranked blocks along with evenly spaced anchors U form the routed blocks G to supply additional spatial context.",
+              "figure_id": "figure-3-7",
+              "figure_number": "3",
+              "height": 292,
+              "image_path": "figures/2612.12344/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1026
+            },
+            {
+              "caption": "Figure 4. Illustration of the system implementation. (a) Gatherthen-attend physically copies scattered tokens into a contiguous buffer. (b) StripeAttn constructs a single-token paged cache from original tensors, enabling direct execution over scattered key tokens via paged FlashAttention-3 (PagedFA3) without memory copying.",
+              "figure_id": "figure-4-6",
+              "figure_number": "4",
+              "height": 323,
+              "image_path": "figures/2612.12344/figure-002.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 486
+            },
+            {
+              "caption": "Figure 1. Performance comparison of different acceleration methods on MiniMax-H3. We benchmark the end-to-end generation speedup against video quality (KVD↓) and audio-text consistency (CLAP↑). StripeAttn establishes the Pareto frontier, outperforming all competing methods by achieving a 1.767× speedup while simultaneously yielding the lowest KVD and highest CLAP.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 281,
+              "image_path": "figures/2612.12344/figure-003.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 460
+            },
+            {
+              "caption": "Figure 6. Qualitative comparison across scenarios. Each case displays frames matched with audio waveforms and mel-spectrograms. StripeAttn generates a speaker with audio aligned to the microphone (left) and a digging excavator with mechanical sounds (right).",
+              "figure_id": "figure-6-5",
+              "figure_number": "6",
+              "height": 382,
+              "image_path": "figures/2612.12344/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1017
+            },
+            {
+              "caption": "Figure 5. Audio as a signal for frame selection. (a) The correlation between audio temporal structure and its final form stays low throughout the early denoising steps (gray), making it unable to guide early frame selection. (b) Keyframes chosen by audio keep no more distant attention than uniform or random ones.",
+              "figure_id": "figure-5-10",
+              "figure_number": "5",
+              "height": 189,
+              "image_path": "figures/2612.12344/figure-005.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 460
+            },
+            {
+              "caption": "Figure 2. Distant attention concentrates on the query’s own stripe. In Dense H3, the share of attention allocated to a distant frame’s own spatial stripe remains significantly above the uniform baseline (dashed line) throughout the whole clip. The shaded band indicates the 10th to 90th percentile range.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 201,
+              "image_path": "figures/2612.12344/figure-006.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 339
+            },
+            {
+              "caption": "Table 1. Main results on JavisBench-mini. StripeAttn is the fastest of all competing methods at 1.767× end to end, achieves the lowest KVD and FAD and the best TV-IB, CLIP, and CLAP, and preserves audio quality. Bold and underline mark the best and second-best results, excluding Dense H3. Time is the mean end-to-end time in seconds. AV denotes audio-visual, FVD is the Fréchet Video Distance, TA-IB and AV-IB are the text-audio and audio-video ImageBind similarities, AVHScore is the Audio-Visual Harmony Score, and DeSync is the audio-visual desynchronization predicted by Synchformer [13]. ↑ means higher is better, and ↓ means lower is better.",
+              "figure_id": "table-1-11",
+              "figure_number": "1",
+              "height": 213,
+              "image_path": "figures/2612.12344/table-007.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1036
+            },
+            {
+              "caption": "Table 4. Ablation study of multimodal routing budget. Motion quality rises with the budget ratio up to 4% and then plateaus while latency keeps growing; 4% gives the best TA-IB and JavisScore.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 175,
+              "image_path": "figures/2612.12344/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table 2. VBench results. StripeAttn cuts generation time from 215.32 to 121.67 seconds (1.770× speedup), improves 12 of 16 dimensions over Dense H3, and raises the Total score from 80.74% to 82.21% across both semantic and quality metrics(abbreviations in Appendix C.2).",
+              "figure_id": "table-2-12",
+              "figure_number": "2",
+              "height": 115,
+              "image_path": "figures/2612.12344/table-009.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1036
+            },
+            {
+              "caption": "Table 5. Ablation study of routing refresh frequency. Sparser refresh saves at most 2.1 seconds but lowers visual and motion quality, raises FAD, and can worsen DeSync.",
+              "figure_id": "table-5-8",
+              "figure_number": "5",
+              "height": 123,
+              "image_path": "figures/2612.12344/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 458
+            },
+            {
+              "caption": "Table 3. Ablation study of temporal stripes and the local window. Continuous temporal stripes are required to preserve audio-visual synchronization, and the local window sustains motion quality.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 104,
+              "image_path": "figures/2612.12344/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 6. Ablation of cross-modal attention. Cutting either direction of direct audio-video attention lowers TA-IB and JavisScore and sharply worsens DeSync.",
+              "figure_id": "table-6-9",
+              "figure_number": "6",
+              "height": 104,
+              "image_path": "figures/2612.12344/table-012.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.12344/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.12344",
+          "relevance": 8,
+          "selection_reason": "Training-free sparse attention for joint audio-video diffusion, fitting both video diffusion and efficient attention topics.",
+          "summary_status": "generated",
+          "title": "StripeAttn: Continuous Temporal Stripes for Training-Free Sparse Attention in Joint Audio-Video Generation",
+          "tldr": "StripeAttn enables training-free sparse attention for joint audio-video diffusion, achieving substantial end-to-end acceleration while preserving or improving generation quality and synchronization.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Despite recent progress in on-device image generation, supporting diverse generation and editing tasks while maintaining high visual quality remains challenging. We introduce DreamLite2, a compact Diffusion Transformer (DiT) that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices. DreamLite2 features a 0.39B-parameter hybrid DiT backbone that combines linear and full attention to balance computational efficiency and visual modeling capacity. A lightweight module further downsamples VAE latents to reduce per-step computation, yielding an overall spatial downsampling factor of $32\\times$ relative to the input image. For training, we first adopt progressive omni pretraining followed by supervised fine-tuning to establish complementary generation and editing capabilities. Task-specific post-training then refines a generation expert through on-policy distillation (OPD) from a strong server-side teacher and an editing expert through reinforcement learning. Their complementary capabilities are consolidated into a unified compact model through task-routed multi-teacher OPD. Finally, a two-stage step-distillation pipeline enables four-step, $1024 \\times 1024$ image generation and editing in under 3 seconds on an iPhone 17 Pro. Experiments show that DreamLite2 outperforms existing on-device models, delivering high-quality, versatile image generation and editing under mobile resource constraints.",
+          "arxiv_id": "2612.12225",
+          "arxiv_url": "https://arxiv.org/abs/2612.12225",
+          "authors": [
+            "Haoxiang Rao, Kailai Feng, Yuxiang Wei, Bo Chen, Yang Pan, Wei Zhou, Chun Liu, Xiaoming Li, Fang Zhao, Caifeng Shan, Jagmohan Chauhan, Yuan Gao, Daniel K. Du"
+          ],
+          "bullets": [
+            "Addresses the challenge of supporting diverse generation and editing tasks under mobile compute constraints.",
+            "Uses a 0.39B-parameter hybrid DiT with linear and full attention, plus latent downsampling for efficiency.",
+            "Combines progressive pretraining, supervised fine-tuning, expert-specific post-training, and multi-teacher distillation.",
+            "Supports text-to-image generation and instruction-guided single- and multi-image editing in one model.",
+            "Experiments report better performance than existing on-device models, with high-quality and versatile results."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2 Overview of DreamLite2. (a) Example inputs for text-to-image generation, single-image editing, and multi-image editing. (b) DiT block with source-aware 3D-RoPE that encodes image-source identities and spatial positions. (c) Downsampling wing comprising ConvNeXt blocks and downsampling layers to extract compressed target and reference features for token packing.",
+              "figure_id": "figure-2-15",
+              "figure_number": "2",
+              "height": 475,
+              "image_path": "figures/2612.12225/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 954
+            },
+            {
+              "caption": "Figure 4 Qualitative comparison of single-image editing results. DreamLite2 also supports scribble-guided interactive editing. Editing instructions are shown below the images.",
+              "figure_id": "figure-4-14",
+              "figure_number": "4",
+              "height": 574,
+              "image_path": "figures/2612.12225/figure-002.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 964
+            },
+            {
+              "caption": "Figure 5 Qualitative comparison of multi-image editing results. DreamLite2 accepts up to four reference images as input. Editing instructions are shown below the images.",
+              "figure_id": "figure-5-6",
+              "figure_number": "5",
+              "height": 421,
+              "image_path": "figures/2612.12225/figure-003.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 964
+            },
+            {
+              "caption": "Figure 1 Image generation and editing with DreamLite2, our 0.39B -parameter unified Diffusion Transformer. The left panel demonstrates interactive, instruction-guided multi-image editing at 1024px directly on a mobile device. The right panel showcases text-to-image generation examples on the left and their instruction-guided edits on the right, with a 512× 2048-pixel panoramic landscape in the center.",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 350,
+              "image_path": "figures/2612.12225/figure-004.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 976
+            },
+            {
+              "caption": "Figure 6 Ablation comparison of architectural variants on (a) text-to-image generation and (b) single-image editing.",
+              "figure_id": "figure-6-13",
+              "figure_number": "6",
+              "height": 283,
+              "image_path": "figures/2612.12225/figure-005.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 976
+            },
+            {
+              "caption": "Figure 7 Qualitative comparison of image autoencoders and post-training strategies. (a) Face reconstruction with different image autoencoders. (b) Outputs of RL- and OPD-trained experts on text-to-image generation (top row) and single-image editing (bottom row).",
+              "figure_id": "figure-7-9",
+              "figure_number": "7",
+              "height": 311,
+              "image_path": "figures/2612.12225/figure-006.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 982
+            },
+            {
+              "caption": "Figure 3 Qualitative comparison of text-to-image generation results. Prompts are shown below the images.",
+              "figure_id": "figure-3-5",
+              "figure_number": "3",
+              "height": 858,
+              "image_path": "figures/2612.12225/figure-007.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 964
+            },
+            {
+              "caption": "Figure 8 Qualitative ablation of OPD for the Generation Expert. We compare images generated after varying (a) the loss configuration and (b) the range of denoising steps at which the teacher is queried. All query-step ranges exclude the upper endpoint.",
+              "figure_id": "figure-8-7",
+              "figure_number": "8",
+              "height": 409,
+              "image_path": "figures/2612.12225/figure-008.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 976
+            },
+            {
+              "caption": "Figure 9 Qualitative comparison of distillation strategies for text-to-image generation (left) and image editing (right).",
+              "figure_id": "figure-9-3",
+              "figure_number": "9",
+              "height": 317,
+              "image_path": "figures/2612.12225/figure-009.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 982
+            },
+            {
+              "caption": "Figure 10 On-device text-to-image generation and image editing results from the iPhone 17 Pro (iOS) and Xiaomi 15 Pro (Android).",
+              "figure_id": "figure-10-16",
+              "figure_number": "10",
+              "height": 496,
+              "image_path": "figures/2612.12225/figure-010.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 973
+            },
+            {
+              "caption": "Table 1 Quantitative comparison of image generation and editing models across eight benchmarks. Bold and underlined values indicate the best and second-best scores, respectively, among models with fewer than 1B parameters. Dashes indicate unsupported editing tasks. †, ‡, and § denote generation resolutions of 512 px, 2048 px, and 768 px, respectively. With a 0.39B-parameter denoising backbone, DreamLite2 achieves competitive performance relative to larger server-side models. The “-mobile” label denotes its four-step variant. Looped-DiT achieves better generation performance through its looping mechanism, but incurs higher latency.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 646,
+              "image_path": "figures/2612.12225/table-011.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 972
+            },
+            {
+              "caption": "Table 6 Four-step inference at 1024× 1024 resolution on iPhone 17 Pro and Xiaomi 15 Pro. Latency is in seconds and peak memory is in MiB. I2I (n refs.) denotes editing with n input images. E2E denotes end-to-end latency (s).",
+              "figure_id": "table-6-12",
+              "figure_number": "6",
+              "height": 309,
+              "image_path": "figures/2612.12225/table-012.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 986
+            },
+            {
+              "caption": "Table 3 Ablation studies of OPD training settings for the generation expert. All models are evaluated after 8K training iterations. Real. Fid. and Creat. Gen. denote Real-world Fidelity and Creative Generation, respectively. Bold indicates the best score per metric. All query-step ranges exclude the upper endpoint.",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 184,
+              "image_path": "figures/2612.12225/table-013.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 986
+            },
+            {
+              "caption": "Table 4 Ablation of task-specialized post-training and step distillation. (a) We compare the RL- and OPD-trained experts with the unified student trained via task-specialized multi-teacher OPD. (b) We initialize the DMD2 student from the four-step model obtained by on-policy step distillation in the two-stage setting and from the base model in the direct DMD2 setting.",
+              "figure_id": "table-4-2",
+              "figure_number": "4",
+              "height": 126,
+              "image_path": "figures/2612.12225/table-014.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 986
+            },
+            {
+              "caption": "Table 2 Reconstruction quality and efficiency of compact image autoencoders. Bold indicates the best reconstruction score per metric.",
+              "figure_id": "table-2-10",
+              "figure_number": "2",
+              "height": 150,
+              "image_path": "figures/2612.12225/table-015.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 986
+            },
+            {
+              "caption": "Table 5 Precision ablations on Apple M2 with Core ML ALL. All configurations use an FP16 VAE. FP16 modules and FP32 modules identify components computed at higher precision than the respective base precision. Linear-attn. core denotes feature mapping, RoPE, matrix multiplications and output normalization in linear attention. proj. denotes the projection layer. MAE is the RGB mean absolute error relative to the reference image. − denotes failed deployment.",
+              "figure_id": "table-5-11",
+              "figure_number": "5",
+              "height": 123,
+              "image_path": "figures/2612.12225/table-016.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 1010
+            }
+          ],
+          "first_seen_at": "2026-12-08T21:00:00-05:00",
+          "hero_figure": "figures/2612.12225/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.12225",
+          "relevance": 6,
+          "selection_reason": "Hybrid DiT with linear attention for on-device generation; relevant to efficient attention.",
+          "summary_status": "generated",
+          "title": "DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer",
+          "tldr": "DreamLite2 is a compact hybrid Diffusion Transformer that unifies high-quality image generation and editing on mobile devices, producing 1024×1024 results in four steps and under 3 seconds on an iPhone 17 Pro.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "paper_count": 18,
       "papers": [
@@ -31826,201 +33994,10 @@
             "cs.CL",
             "cs.PF"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1. Overview of BitDecoding-FP4 (left), achieving higher accuracy and serving throughput when running Qwen3-4B (right). See Table 1 for the average accuracy and Figure 10(b) for the per-GPU serving throughput on B300 at 128K context.",
-              "figure_id": "figure-1-6",
-              "figure_number": "1",
-              "height": 223,
-              "image_path": "figures/2611.09825/figure-001.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 486
-            },
-            {
-              "caption": "Figure 10. End-to-end serving throughput on Qwen3-4B and Qwen3-30B-A3B across 1, 8, 16, 32, and 64 concurrent requests (up and to the right is better). When concurrent requests exceed KV cache capacity, excess requests are queued or preempted. BitDecoding-NVFP4 achieves the best latency–throughput trade-off across both workloads.",
-              "figure_id": "figure-10-18",
-              "figure_number": "10",
-              "height": 275,
-              "image_path": "figures/2611.09825/figure-002.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 1000
-            },
-            {
-              "caption": "Figure 9. Decode attention kernel speedup over BF16 KV at 128K context across batch sizes (BitDecoding denotes the NVFP4 integration of (Du et al., 2026)); BitDecoding-NVFP4 consistently outperforms all baselines on both GPUs.",
-              "figure_id": "figure-9-17",
-              "figure_number": "9",
-              "height": 258,
-              "image_path": "figures/2611.09825/figure-003.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 993
-            },
-            {
-              "caption": "Figure 5. (a) Roofline of decode attention on B300 (TC: Tensor Core): the conventional softmax caps every KV precision. (b) Conventional softmax: threads are assigned to head rows, so most sit idle. (c) Ours: threads are assigned to keys, so all threads do useful work, reductions run in parallel via butterfly shuffles, and the FP4 block scales come for free from the butterfly.",
-              "figure_id": "figure-5-1",
-              "figure_number": "5",
-              "height": 237,
-              "image_path": "figures/2611.09825/figure-004.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 990
-            },
-            {
-              "caption": "Figure 3. Mean squared logit error for each query format, split into key and query terms. Dual-Residual Query Quantization reduces the query quantization error to 1% of the total.",
-              "figure_id": "figure-3-16",
-              "figure_number": "3",
-              "height": 284,
-              "image_path": "figures/2611.09825/figure-005.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 484
-            },
-            {
-              "caption": "Figure 4. (a) E4M3 scaling underflow on probability blocks in long-context decoding over the empirical block distribution. (b) Relative block quantization error (RMSE) across max(pb).",
-              "figure_id": "figure-4-15",
-              "figure_number": "4",
-              "height": 285,
-              "image_path": "figures/2611.09825/figure-006.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 478
-            },
-            {
-              "caption": "Figure 7. BitDecoding-FP4 in vLLM (ri: batch row, si: BF16 slot). (1) The control kernel assigns each row a slot and splits its sequence. (2) The decode kernel reads the FP4 pages and the BF16 slot. (3) A full recent page is promoted into its FP4 block.",
-              "figure_id": "figure-7-7",
-              "figure_number": "7",
-              "height": 282,
-              "image_path": "figures/2611.09825/figure-007.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 479
-            },
-            {
-              "caption": "Figure 6. Stacked Query MMA with In-Softmax Joining. (1) Before the KV loop, q(2) is stacked into the zero padding of the q(1) tile. (2) Each KV block issues one FP4 MMA for both terms. (3) The softmax joins the two halves of S⊤ j in FP32.",
-              "figure_id": "figure-6-2",
-              "figure_number": "6",
-              "height": 215,
-              "image_path": "figures/2611.09825/figure-008.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 479
-            },
-            {
-              "caption": "Figure 11. Accuracy ablation on Qwen3-4B (MXFP4 omits P scaling since E8M0 scales do not underflow).",
-              "figure_id": "figure-11-10",
-              "figure_number": "11",
-              "height": 209,
-              "image_path": "figures/2611.09825/figure-009.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 466
-            },
-            {
-              "caption": "Figure 12. Decode kernel latency ablation at batch 64 and 128K context on B300.",
-              "figure_id": "figure-12-8",
-              "figure_number": "12",
-              "height": 168,
-              "image_path": "figures/2611.09825/figure-010.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 486
-            },
-            {
-              "caption": "Figure 2. Dequantization overhead of FlashInfer-XQA (Ye et al., 2025) kernel with NVFP4 KV Cache.",
-              "figure_id": "figure-2-13",
-              "figure_number": "2",
-              "height": 154,
-              "image_path": "figures/2611.09825/figure-011.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 474
-            },
-            {
-              "caption": "Figure 13. Quantization and metadata overhead of VLLM on Qwen3-4B. Both Kitty and BitDecoding-NVFP4 manage BF16 sink tokens.",
-              "figure_id": "figure-13-9",
-              "figure_number": "13",
-              "height": 102,
-              "image_path": "figures/2611.09825/figure-012.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 467
-            },
-            {
-              "caption": "Table 2. Accuracy (%) and KV cache memory footprint on large FP8-weight models with GQA and sparse MLA attention; BitDecoding-NVFP4 stays within 0.4 average points of BF16 KV while shrinking the KV cache by up to 3.5×.",
-              "figure_id": "table-2-14",
-              "figure_number": "2",
-              "height": 265,
-              "image_path": "figures/2611.09825/table-013.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 500
-            },
-            {
-              "caption": "Table 4. Key smoothing calibration on Qwen3-4B. Time is the seconds on one B300 GPU to produce the calibration text and measure µk with the serving engine. MRCR and AIME24 are the teacher-forced KL from BF16 KV (×10−3, Appendix A), with the change relative to our calibration in parentheses.",
-              "figure_id": "table-4-11",
-              "figure_number": "4",
-              "height": 162,
-              "image_path": "figures/2611.09825/table-014.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 466
-            },
-            {
-              "caption": "Table 3. Teacher-forced KL tracks end-to-end accuracy on Qwen34B: the lower a configuration’s KL and top-1 mismatch on the MRCR trajectories, the higher its MRCR accuracy. KL is in units of 10−3 nats; top-1 mismatch is the fraction of steps where the FP4 argmax token differs from BF16 KV’s, and the BF16 KV row reruns BF16 KV against its own reference.",
-              "figure_id": "table-3-12",
-              "figure_number": "3",
-              "height": 136,
-              "image_path": "figures/2611.09825/table-015.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 466
-            },
-            {
-              "caption": "Table 5. Threshold code selected by each calibration source on Qwen3-4B-Thinking-2507; code 10 is the production τ . The last four columns give the percentage of 1,000 random subsets of N samples that select code 10.",
-              "figure_id": "table-5-4",
-              "figure_number": "5",
-              "height": 215,
-              "image_path": "figures/2611.09825/table-016.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 414
-            },
-            {
-              "caption": "Table 6. Mean squared logit error (×10−2) of each query format against NVFP4 keys on Qwen3-4B. Dual-residual query quantization achieves the lowest error.",
-              "figure_id": "table-6-5",
-              "figure_number": "6",
-              "height": 160,
-              "image_path": "figures/2611.09825/table-017.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 483
-            },
-            {
-              "caption": "Table 8. Leave-one-out KL ablation of Outlier-Aware Key Quantization on Qwen3-4B-Thinking-2507. Each row removes one part from the full recipe; values are the teacher-forced KL from BF16 KV (×10−3, Appendix A). Since KL tracks end-to-end accuracy (Table 3), every part contributes to accuracy.",
-              "figure_id": "table-8-19",
-              "figure_number": "8",
-              "height": 267,
-              "image_path": "figures/2611.09825/table-018.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 450
-            },
-            {
-              "caption": "Table 7. Comparison of probability scaling rules on Qwen3-4B. Underflow-aware scaling matches the accuracy of two-level scaling without per-tile rescaling overhead.",
-              "figure_id": "table-7-3",
-              "figure_number": "7",
-              "height": 136,
-              "image_path": "figures/2611.09825/table-019.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 483
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-08T21:00:00-05:00",
-          "hero_figure": "figures/2611.09825/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.09825",
           "relevance": 8,
@@ -32055,121 +34032,10 @@
           "categories": [
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 6. Register packing and global-to-Tensor-Core dataflow for INT2 K in FOSCAR.",
-              "figure_id": "figure-6-1",
-              "figure_number": "6",
-              "height": 523,
-              "image_path": "figures/2611.09722/figure-001.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 1010
-            },
-            {
-              "caption": "Figure 12. Per-user and aggregate Qwen3-8B serving throughput on a single GPU with 100K input and 1K output tokens.",
-              "figure_id": "figure-12-8",
-              "figure_number": "12",
-              "height": 473,
-              "image_path": "figures/2611.09722/figure-002.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 485
-            },
-            {
-              "caption": "Figure 8. Kernel speedups of FOSCAR and 2- and 4-bit baselines over FlashInfer BF16.",
-              "figure_id": "figure-8-6",
-              "figure_number": "8",
-              "height": 463,
-              "image_path": "figures/2611.09722/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 487
-            },
-            {
-              "caption": "Figure 9. Kernel speedups of FOSCAR and 8- and 16-bit baselines over FlashInfer BF16. The dashed line marks parity.",
-              "figure_id": "figure-9-7",
-              "figure_number": "9",
-              "height": 462,
-              "image_path": "figures/2611.09722/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 487
-            },
-            {
-              "caption": "Figure 1. Effective KV access throughput of baseline kernels and FOSCAR at B = 128 and KV = 32K as a percentage of peak HBM throughput.",
-              "figure_id": "figure-1-5",
-              "figure_number": "1",
-              "height": 311,
-              "image_path": "figures/2611.09722/figure-005.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 488
-            },
-            {
-              "caption": "Figure 5. Affine folding in attention. Dashed arrows show where each K and V quantization scheme applies its scales.",
-              "figure_id": "figure-5-10",
-              "figure_number": "5",
-              "height": 233,
-              "image_path": "figures/2611.09722/figure-006.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 460
-            },
-            {
-              "caption": "Figure 14. Scalar scale and offset operations per stored K or V value for affine folding versus element-wise sq + z reconstruction (dashed).",
-              "figure_id": "figure-14-3",
-              "figure_number": "14",
-              "height": 283,
-              "image_path": "figures/2611.09722/figure-007.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 482
-            },
-            {
-              "caption": "Figure 13. Decode kernel speed across channel-wise K and V quantization combinations relative to token-wise K and V (1.0, dashed line) at the same stored bit width and shape (HQ = 32, HKV = 8, D = 128, group size g = 128).",
-              "figure_id": "figure-13-4",
-              "figure_number": "13",
-              "height": 249,
-              "image_path": "figures/2611.09722/figure-008.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 483
-            },
-            {
-              "caption": "Figure 15. FOSCAR INT2 speedup over FlashInfer BF16 across HKV at 128K context (HQ = 32, D = 128).",
-              "figure_id": "figure-15-2",
-              "figure_number": "15",
-              "height": 218,
-              "image_path": "figures/2611.09722/figure-009.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 481
-            },
-            {
-              "caption": "Table 1. Tensor Core operand mappings and their static ALU costs per stored value. The q→y column gives the bit-level construction of y from q.",
-              "figure_id": "table-1-11",
-              "figure_number": "1",
-              "height": 108,
-              "image_path": "figures/2611.09722/table-010.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 492
-            },
-            {
-              "caption": "Table 2. Qwen3-8B serving accuracy on H100 (mean ± sample standard deviation across five runs).",
-              "figure_id": "table-2-9",
-              "figure_number": "2",
-              "height": 109,
-              "image_path": "figures/2611.09722/table-011.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 462
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-08T21:00:00-05:00",
-          "hero_figure": "figures/2611.09722/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.09722",
           "relevance": 8,
@@ -32204,111 +34070,10 @@
           "categories": [
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2: Overview of HASA. (1) Each head’s pretrained query–key interaction structure determines its effective rank, yielding a compact head-specific response space. (2) In this compact response space, neighboring regions with coherent token responses are progressively merged, while heterogeneous regions remain separate. (3) Relevant regions are selected using compact region summaries, followed by exact attention over their original full-dimensional KV states.",
-              "figure_id": "figure-2-7",
-              "figure_number": "2",
-              "height": 354,
-              "image_path": "figures/2611.09700/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 800
-            },
-            {
-              "caption": "Figure 4: Self-attention efficiency at increasing context lengths. (a) Our method substantially reduces latency compared with dense attention. (b) Our method achieves higher self-attention speedup than Quest and UNIQUE.",
-              "figure_id": "figure-4-4",
-              "figure_number": "4",
-              "height": 243,
-              "image_path": "figures/2611.09700/figure-002.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 407
-            },
-            {
-              "caption": "Figure 1: Motivation for HASA. Coarse-grained selection risks missing relevant tokens, while finegrained selection increases selection overhead. HASA adapts selection granularity for each head.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 300,
-              "image_path": "figures/2611.09700/figure-003.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 394
-            },
-            {
-              "caption": "Figure 3: Head-specific resolution and attention recall. (a–b) High recall is achievable by adjusting feature rank and block size, with different heads requiring different resolutions. (c) Adaptive resolution improves normalized attention recall over fixed configurations across RULER-32K tasks. (d–e) HASA selects varying feature ranks and sequence granularities across layers and KV heads, confirming head-specific adaptation.",
-              "figure_id": "figure-3-6",
-              "figure_number": "3",
-              "height": 210,
-              "image_path": "figures/2611.09700/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 819
-            },
-            {
-              "caption": "Table 2: Accuracy results on RULER-32K using Ministral-3-8B-Instruct-2512. The budget denotes the number of KV tokens available to each query during decoding; full attention is unrestricted.",
-              "figure_id": "table-2-5",
-              "figure_number": "2",
-              "height": 277,
-              "image_path": "figures/2611.09700/table-005.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 822
-            },
-            {
-              "caption": "Table 4: Accuracy results on LongBench-Pro using Qwen3-8B. The KV budget denotes the number of KV tokens available to each query during decoding; full attention is unrestricted.",
-              "figure_id": "table-4-8",
-              "figure_number": "4",
-              "height": 276,
-              "image_path": "figures/2611.09700/table-006.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 736
-            },
-            {
-              "caption": "Table 1: Accuracy results on LongBench-Pro using Ministral-3-8B-Instruct-2512. The budget denotes the number of KV tokens available to each query during decoding; full attention is unrestricted.",
-              "figure_id": "table-1-2",
-              "figure_number": "1",
-              "height": 330,
-              "image_path": "figures/2611.09700/table-007.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 602
-            },
-            {
-              "caption": "Table 3: Ablation of adaptive feature and sequence resolution at 1024 KV budget, RULER-32K.",
-              "figure_id": "table-3-10",
-              "figure_number": "3",
-              "height": 149,
-              "image_path": "figures/2611.09700/table-008.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 354
-            },
-            {
-              "caption": "Table 6: Hyperparameter sensitivity on RULER-32K at a 1024-token KV budget. Each hyperparameter is varied independently while the remaining parameters are fixed to their best-performing values: ϵmax = 0.10, ρmin = 0.70, and Cmax = 512.",
-              "figure_id": "table-6-3",
-              "figure_number": "6",
-              "height": 342,
-              "image_path": "figures/2611.09700/table-009.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 427
-            },
-            {
-              "caption": "Table 5: Accuracy results on RULER-32K using Qwen3-8B. The KV budget denotes the number of KV tokens available to each query during decoding; full attention is unrestricted.",
-              "figure_id": "table-5-9",
-              "figure_number": "5",
-              "height": 196,
-              "image_path": "figures/2611.09700/table-010.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 822
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-08T21:00:00-05:00",
-          "hero_figure": "figures/2611.09700/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.09700",
           "relevance": 9,
@@ -32345,171 +34110,10 @@
             "cs.LG",
             "cs.PF"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Eight-wave ping-pong schedule on four SIMDs. Waves 0–3 and 4–7 form phase-shifted groups: each wave overlaps its matrix operations with its SIMD partner’s softmax, and barriers preserve the phase offset across tiles.",
-              "figure_id": "figure-1-16",
-              "figure_number": "1",
-              "height": 561,
-              "image_path": "figures/2611.09225/figure-001.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 979
-            },
-            {
-              "caption": "Figure 3: Forward throughput against sequence length at b=1, h=24, d=128, non-causal: our kernels on MI355X next to the BF16 FlashAttention-4 and Attn-QAT throughput published on GB300 (Zhang et al., 2026b).",
-              "figure_id": "figure-3-10",
-              "figure_number": "3",
-              "height": 298,
-              "image_path": "figures/2611.09225/figure-002.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 971
-            },
-            {
-              "caption": "Figure 5: Motorcycle prompt across two additional models and all self-attention kernels.",
-              "figure_id": "figure-5-3",
-              "figure_number": "5",
-              "height": 233,
-              "image_path": "figures/2611.09225/figure-003.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 974
-            },
-            {
-              "caption": "Figure 4: Wan2.2-T2V-A14B, frame 40 of the cat (top) and motorcycle (bottom) prompts with each selfattention kernel.",
-              "figure_id": "figure-4-2",
-              "figure_number": "4",
-              "height": 233,
-              "image_path": "figures/2611.09225/figure-004.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 971
-            },
-            {
-              "caption": "Figure 2: One SIMD pair in the Fused-Softmax schedule. While one wave issues the denominator, PV and the next QK matrix operations, its partner evaluates the row maximum, rollback gate and two-stage conversion. Prefetch and drain operations use alternating LDS slots; the rollback path below the timeline runs very rarely, only when the gate fires.",
-              "figure_id": "figure-2-11",
-              "figure_number": "2",
-              "height": 174,
-              "image_path": "figures/2611.09225/figure-005.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 976
-            },
-            {
-              "caption": "Figure 6: Wan2.2-T2V-A14B, motorcycle prompt, at the MLPerf text-to-video settings with the scheduler’s default flow shift of 3 (left) and with 12 (right), frames 0, 40 and 80, for BF16 and MXFP6 attention. Only the flow shift differs between the two sides.",
-              "figure_id": "figure-6-6",
-              "figure_number": "6",
-              "height": 226,
-              "image_path": "figures/2611.09225/figure-006.webp",
-              "kind": "figure",
-              "page": 21,
-              "width": 976
-            },
-            {
-              "caption": "Figure 7: The ramp error, independent of any datatype. Top: over one doubling interval the mantissa field interpolates 2x linearly, the chord from (0, 1) to (1, 2). Bottom: the resulting relative error is periodic with period one doubling.",
-              "figure_id": "figure-7-7",
-              "figure_number": "7",
-              "height": 649,
-              "image_path": "figures/2611.09225/figure-007.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 698
-            },
-            {
-              "caption": "Table 4: Component ablation on normal inputs (b=1, h=24, s=32768, d=128, ten seeds): global relative error in % and cosine similarity against BF16 attention with the conventional softmax. Each row enables the marked components. The bolded row is our complete Fused-Softmax pipeline; the last two rows vary the Schraudolph proxy of the complete pipeline.",
-              "figure_id": "table-4-13",
-              "figure_number": "4",
-              "height": 249,
-              "image_path": "figures/2611.09225/table-008.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 972
-            },
-            {
-              "caption": "Table 1: Throughput evolution on the last two CDNA generations. Matrix, vector arithmetic logic unit (VALU), and exponential rows are ops/clock/CU; the local data share (LDS) row is bytes/clock/CU.",
-              "figure_id": "table-1-12",
-              "figure_number": "1",
-              "height": 238,
-              "image_path": "figures/2611.09225/table-009.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 598
-            },
-            {
-              "caption": "Table 2: Per-tile roofline, in clock cycles.",
-              "figure_id": "table-2-1",
-              "figure_number": "2",
-              "height": 209,
-              "image_path": "figures/2611.09225/table-010.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 536
-            },
-            {
-              "caption": "Table 6: Wan2.2-T2V-A14B: VBench score and PSNR (dB), SSIM and LPIPS against the BF16 videos over the 248 prompts. The last two columns report end-to-end latency (s) of the motorcycle prompt under the BF16 and optimized model configurations of Section 5.3.3; parentheses give the speedup over BF16 attention in the same configuration.",
-              "figure_id": "table-6-8",
-              "figure_number": "6",
-              "height": 225,
-              "image_path": "figures/2611.09225/table-011.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 794
-            },
-            {
-              "caption": "Table 3: The three operand configurations. Throughout our kernels FP8 operands are E4M3, FP6 operands are E2M3 and FP4 operands are E2M1. Per-row FP8 P carries a power-of-two scale per row and key tile.",
-              "figure_id": "table-3-15",
-              "figure_number": "3",
-              "height": 142,
-              "image_path": "figures/2611.09225/table-012.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 590
-            },
-            {
-              "caption": "Table 5: Throughput and BF16-reference cosine on normal input (b=1, h=24, s=32768, d=128): our kernels versus published Attn-QAT (Zhang et al., 2026b) and Direct-P (Hu, 2026) results.",
-              "figure_id": "table-5-14",
-              "figure_number": "5",
-              "height": 183,
-              "image_path": "figures/2611.09225/table-013.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 772
-            },
-            {
-              "caption": "Table 8: What each proxy width buys. M and E are the mantissa and exponent widths of the pattern the proxy carries. The exponent-scale reach of P is approximately 22 E−1 and depends on E alone. The error columns depend on M alone and are swept over one doubling interval of f ; the last column is the part of the RMS contributed by f̂ , separated in quadrature from the 1.770% the ramp carries regardless.",
-              "figure_id": "table-8-5",
-              "figure_number": "8",
-              "height": 239,
-              "image_path": "figures/2611.09225/table-014.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 840
-            },
-            {
-              "caption": "Table 7: VBench scores and closeness to the BF16 videos for Wan2.2-T2V-A14B, flow shift 12. Each VBench dimension is the mean over the prompts it applies to, on the 0–100 scale; Overall is the mean of the six dimensions, the benchmark’s accuracy score. PSNR, SSIM and LPIPS compare every fourth frame of each video with the same frame of the BF16 video of the same prompt, averaged over the 248 prompts.",
-              "figure_id": "table-7-4",
-              "figure_number": "7",
-              "height": 196,
-              "image_path": "figures/2611.09225/table-015.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 979
-            },
-            {
-              "caption": "Table 9: How v pk maximum3 f16 reads a Stage-A pattern. Here e = pattern ≫ 7 is the pattern’s nine-bit sign-plus-exponent code, and ∆ = e− 127 its offset from the retained reference in doublings. The gate is an unsigned compare against the cap, ∆ = 32, of Section 4.1. Only the third band misreads; its upper boundary falls inside e = 504, so the bands are delimited by pattern.",
-              "figure_id": "table-9-9",
-              "figure_number": "9",
-              "height": 139,
-              "image_path": "figures/2611.09225/table-016.webp",
-              "kind": "table",
-              "page": 23,
-              "width": 976
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-08T21:00:00-05:00",
-          "hero_figure": "figures/2611.09225/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.09225",
           "relevance": 7,
@@ -32543,81 +34147,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 3: Overview of InstaGen. (a) Queries and keys are clustered into groups. (b) Centroid scores give each key group a probability π of being used by each query group. (c) The top key group is always kept; the remaining keys are sampled in proportion to π and weighted by 1/π. (d) Queries in a group share the same keys, so attention runs over dense blocks in one kernel.",
-              "figure_id": "figure-3-1",
-              "figure_number": "3",
-              "height": 300,
-              "image_path": "figures/2611.08610/figure-001.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 829
-            },
-            {
-              "caption": "Figure 4: InstaGen approximates attention more accurately than prior sparse methods. Left: relative L2 error of one self-attention call from Wan2.1-T2V-1.3B against exact attention. Importance sampling gives the lowest error at every density, several times below SVG2. Right: per-block, per-head error over one full generation averaged across all steps. InstaGen (uniform, 16+16, no warm-up) keeps the error low everywhere at 32% density, while SVG2 (p=0.9, warm-up counted as zero error) leaves large errors in individual heads and layers despite computing 46%.",
-              "figure_id": "figure-4-5",
-              "figure_number": "4",
-              "height": 313,
-              "image_path": "figures/2611.08610/figure-002.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 829
-            },
-            {
-              "caption": "Figure 5: Warmup ablations on Wan2.1-T2V-14B (720p, 81 frames, 50 steps). InstaGen with uniform sampling runs its first 0, 5, 10 or 15 of 50 steps at full attention (warmup), ranging from 4+4% to 32+32% budget. SVG2 runs at its paper configurations at top-p 0.1, 0.25, 0.5, 0.75, 0.9 and 0.99. A 5–10 step warmup matches or beats the 15 steps SVG2 uses. The hollow diamond is SVG2 without its one-layer warmup; the InstaGen runs have none. The prompt used is svg2 ex1, Appendix A.1.",
-              "figure_id": "figure-5-6",
-              "figure_number": "5",
-              "height": 321,
-              "image_path": "figures/2611.08610/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 829
-            },
-            {
-              "caption": "Figure 6: InstaGen with importance sampling matches SVG2’s quality at much lower density. (a) PSNR against overall attention density (warm-up steps count as dense), averaged over 22 VBench prompts on Wan2.1-T2V-1.3B (720p, 81 frames, 50 steps). SVG2 in its paper configuration (p=0.9) reaches 25.03 dB at 44.1%; InstaGen (importance sampling) reaches the same PSNR at 34.0% with the same 30% warm-up, and at 20.0% with no warm-up. (b) Denoising time against the number of frames on one H100 SXM, on one prompt (svg2 ex1, Appendix A.1; VAE decoding excluded), with InstaGen (importance sampling) at 4+4% with the 30% warm-up and at 14+14% with no warm-up, budgets at which it beats SVG2 (p=0.9) on PSNR, SSIM and LPIPS on this prompt at 81 frames. At 561 frames dense takes 162 min, SVG2 82.8 min (1.97×), and InstaGen 61.9 min (2.62×) with warm-up and 57.3 min (2.83×) without.",
-              "figure_id": "figure-6-7",
-              "figure_number": "6",
-              "height": 266,
-              "image_path": "figures/2611.08610/figure-004.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 806
-            },
-            {
-              "caption": "Figure 2: InstaGen gives higher quality than SVG2 at both matched density and matched latency on Wan2.1-T2V-1.3B. Left: PSNR against generation time per video. Right: PSNR against attention density, the share of attention computed over the whole generation. SVG2 uses the configuration from its paper (Cq=100, Ck=500, full attention for the first 30% of steps, key floor 0.1) at top-p 0.5, 0.75, 0.9 and 0.95. InstaGen runs exact + sampled budgets from 4+4% to 32+32% at two clustering configurations for uniform and one for importance, with the same warmup and without it.",
-              "figure_id": "figure-2-2",
-              "figure_number": "2",
-              "height": 263,
-              "image_path": "figures/2611.08610/figure-005.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 664
-            },
-            {
-              "caption": "Table 1: Main results on Wan2.1-T2V-1.3B and 14B. PSNR, SSIM and LPIPS compare each video with the dense video from the same seed, and all quality metrics are averaged over the 22 VBench prompts. E+S: exact and sampled share of keys per sparse call with dense warmup, as prescribed by each baseline’s paper; InstaGen uses SVG2’s (first 30% of steps and 3% of layers). Density is overall, counting warmup calls as full attention. Speedup is end-to-end wall-clock on one H100 against a dense run. Bold: best sparse method in each column.",
-              "figure_id": "table-1-3",
-              "figure_number": "1",
-              "height": 418,
-              "image_path": "figures/2611.08610/table-006.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 830
-            },
-            {
-              "caption": "Table 2: The 22 VBench prompts.",
-              "figure_id": "table-2-4",
-              "figure_number": "2",
-              "height": 608,
-              "image_path": "figures/2611.08610/table-007.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 766
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-08T21:00:00-05:00",
-          "hero_figure": "figures/2611.08610/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.08610",
           "relevance": 8,
@@ -43385,5 +44918,5 @@
   "schema_version": 1,
   "subtopic_id": "efficient-attention",
   "topic_id": "efficient-ai",
-  "total_paper_count": 414
+  "total_paper_count": 425
 }

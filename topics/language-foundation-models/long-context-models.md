@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**213 papers total**
+**214 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-08 | [The Statistical Complexity of Selective State-Space Models](https://arxiv.org/abs/2612.11727) | Language Foundation Models: Long-Context Models | The paper develops a statistical theory for selective state-space models, showing near-parametric rates under matched features, advantages over non-selective recurrences, and a depth schedule of roughly \\(\\log N/\\log\\log N\\). | 4 | 7 |
 | 2026-12-07 | [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](https://arxiv.org/abs/2612.11484) | Multimodal Foundation Models: Multimodal Large Language Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models, Long-Context Models | MiniMax-M4 is an open-weight multimodal MoE model that combines hardware-aware scaling, efficient long-context attention, and distributed-to-consolidated RL to improve intelligence under compute constraints. | 9 | 8 |
 | 2026-12-07 | [HyProt: A Long-Context Hybrid Attention-SSM Protein Language Model and a Matched Comparison with Transformers](https://arxiv.org/abs/2612.10718) | Language Foundation Models: Long-Context Models | HyProt is a hybrid attention-SSM protein language model that matches a comparable transformer while remaining more effective and efficient on very long sequences. | 6 | 6 |
 | 2026-12-07 | [Training at Long Context via an Adaptive-Size Refreshable Memory](https://arxiv.org/abs/2612.10052) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | Refreshable Memory enables efficient long-context Transformer training and inference by adaptively compressing KV memory while preserving accuracy comparable to full memory. | 8 | 8 |
