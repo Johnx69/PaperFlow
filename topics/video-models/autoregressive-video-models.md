@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**113 papers total**
+**116 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-09 | [RePhase Forcing: Training-Free Long Video Generation via Temporal RoPE Rephasing](https://arxiv.org/abs/2612.15158) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | RePhase Forcing is a training-free temporal RoPE rephasing method that strengthens long-video identity consistency without extra training or KV-cache memory. | 7 | 7 |
+| 2026-12-09 | [Reference Forcing: Multi-Round Interactive Streaming Video Generation with Visual References](https://arxiv.org/abs/2612.15059) | Video Generation and Understanding: Autoregressive Video Models | Reference Forcing enables training-free, multi-round streaming video generation that follows new visual references and text instructions while preserving unchanged object identities. | 7 | 7 |
+| 2026-12-09 | [DipMem: Hour-Scale Narrative Video Generation via Text-Guided Retrieval of Diversity-Preserving Memory](https://arxiv.org/abs/2612.14514) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | DipMem enables hour-scale multi-shot video generation by retrieving compact memories of relevant earlier shots instead of retaining the full KV history. | 7 | 7 |
 | 2026-12-08 | [Improving Hybrid Attention for Efficient Autoregressive Video Generation](https://arxiv.org/abs/2612.13428) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | VHA and DLS make autoregressive video generation more memory- and compute-efficient while preserving quality under substantial attention-layer replacement. | 9 | 8 |
 | 2026-12-08 | [Atlas: Autoregressive View Synthesis from Reconstruction to Generation](https://arxiv.org/abs/2612.12474) | 3D Vision: 3D Foundation Models; Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Atlas unifies 3D reconstruction and generation as framewise autoregressive view synthesis, producing consistent world views from varying amounts of input. | 9 | 8 |
 | 2026-12-08 | [ARMem: Autoregressive Latent Memory for Streaming Video Generation](https://arxiv.org/abs/2612.12341) | Video Generation and Understanding: Autoregressive Video Models | ARMem enables long-horizon streaming video generation with compact memory that evolves alongside newly generated content instead of remaining static. | 8 | 7 |

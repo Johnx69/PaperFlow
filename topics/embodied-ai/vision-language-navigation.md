@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**256 papers total**
+**258 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-09 | [PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation](https://arxiv.org/abs/2612.14496) | Embodied AI: Vision-Language Navigation, Robot Navigation; Adaptation and Memory: Embodied Memory | PRUDENT-Nav improves lifelong embodied navigation by using verification feedback, reusable episodic memory, and cost-aware exploration in a closed-loop decision process. | 8 | 7 |
+| 2026-12-09 | [Follow the BEEP: Belief over Entities for Embodied Spatial Perception](https://arxiv.org/abs/2612.14252) | Embodied AI: Vision-Language Navigation, Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | BEEP models scenes as uncertain 3D beliefs over queried entities from RGB views, enabling strong passive spatial reasoning and active embodied exploration. | 9 | 8 |
 | 2026-12-08 | [Height-Aware World Modeling for Continuous Vision-and-Language Navigation](https://arxiv.org/abs/2612.13264) | Embodied AI: Vision-Language Navigation; World Models: Latent Action Models | HAWM treats camera-height changes as embodied actions and uses latent world modeling to improve VLN-CE robustness across varying sensor heights. | 9 | 8 |
 | 2026-12-08 | [AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.12981) | Embodied AI: Vision-Language Navigation; World Models: Interactive World Models | AeroWAM enables reliable long-horizon aerial vision-language navigation by combining progress-aware temporal memory, action generation, and termination prediction. | 9 | 8 |
 | 2026-12-08 | [Can Large Language Models Pilot UAVs? A Capability-Boundary Study](https://arxiv.org/abs/2612.11870) | Embodied AI: Vision-Language Navigation, Robot Navigation | Language models can reason about UAV missions but currently fail at the fast, clearance-critical navigation needed to pilot them end to end. | 7 | 6 |

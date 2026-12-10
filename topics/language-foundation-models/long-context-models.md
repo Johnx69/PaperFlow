@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**214 papers total**
+**218 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-09 | [CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents](https://arxiv.org/abs/2612.15367) | Language Foundation Models: LLM Memory, Long-Context Models | CATCH benchmarks whether long-horizon agents preserve and use the right trajectory state for late-bound actions, separating access, readout, and execution failures. | 7 | 8 |
+| 2026-12-09 | [HiDraft: Long Context Speculative Decoding with Hierarchical Drafter KV](https://arxiv.org/abs/2612.14420) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | HiDraft is a training-free, lossless hierarchical-KV approach that restores distant-context access for sliding-window speculative decoding, achieving substantial long-context speedups and higher serving capacity. | 9 | 8 |
+| 2026-12-09 | [AtFree: Evidence Selection Before Prefill for Long-Context LLM Inference](https://arxiv.org/abs/2612.14279) | Efficient AI: Token Pruning and Eviction; Language Foundation Models: Long-Context Models | AtFree reduces long-context LLM prefill cost by selecting complementary evidence before inference, without using target-model attention or KV-cache states. | 8 | 7 |
+| 2026-12-09 | [Async Attention](https://arxiv.org/abs/2612.13771) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | Async attention hides long-context attention latency by running it asynchronously, substantially accelerating decoding while keeping GPU memory usage constant. | 9 | 9 |
 | 2026-12-08 | [The Statistical Complexity of Selective State-Space Models](https://arxiv.org/abs/2612.11727) | Language Foundation Models: Long-Context Models | The paper develops a statistical theory for selective state-space models, showing near-parametric rates under matched features, advantages over non-selective recurrences, and a depth schedule of roughly \\(\\log N/\\log\\log N\\). | 4 | 7 |
 | 2026-12-07 | [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](https://arxiv.org/abs/2612.11484) | Multimodal Foundation Models: Multimodal Large Language Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models, Long-Context Models | MiniMax-M4 is an open-weight multimodal MoE model that combines hardware-aware scaling, efficient long-context attention, and distributed-to-consolidated RL to improve intelligence under compute constraints. | 9 | 8 |
 | 2026-12-07 | [HyProt: A Long-Context Hybrid Attention-SSM Protein Language Model and a Matched Comparison with Transformers](https://arxiv.org/abs/2612.10718) | Language Foundation Models: Long-Context Models | HyProt is a hybrid attention-SSM protein language model that matches a comparable transformer while remaining more effective and efficient on very long sequences. | 6 | 6 |

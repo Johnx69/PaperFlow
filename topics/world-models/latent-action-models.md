@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**204 papers total**
+**206 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-09 | [MT-RWM: A Multi-Terrain Robotic World Model for Sample-Efficient Training of Quadrupedal Locomotion Policies](https://arxiv.org/abs/2612.14899) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | MT-RWM models terrain-dependent robot dynamics and foot contacts to train quadrupedal locomotion policies with far fewer simulator interactions. | 9 | 8 |
+| 2026-12-09 | [CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204) | Embodied AI: Robot Navigation; World Models: Latent Action Models, Interactive World Models | CS-WAM adds online conformal uncertainty envelopes and a fast closed-form safety shield to latent driving models, substantially improving OOD safety with millisecond-level latency. | 8 | 7 |
 | 2026-12-08 | [Height-Aware World Modeling for Continuous Vision-and-Language Navigation](https://arxiv.org/abs/2612.13264) | Embodied AI: Vision-Language Navigation; World Models: Latent Action Models | HAWM treats camera-height changes as embodied actions and uses latent world modeling to improve VLN-CE robustness across varying sensor heights. | 9 | 8 |
 | 2026-12-08 | [Temporal Causal Observability: Separating Persistent Causal State from Perceptual Access](https://arxiv.org/abs/2612.13053) | World Models: Latent Action Models; Adaptation and Memory: Test-Time Learning | Temporal Causal Observability distinguishes persistent causal states from time-varying perceptual access and introduces RME to maintain states when observations become unreliable. | 8 | 8 |
 | 2026-12-08 | [MoBridge: Learning Transferable Latent Actions for Cross-Embodiment World Modeling](https://arxiv.org/abs/2612.13011) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | MoBridge learns transferable latent actions that preserve source manipulation motion while adapting it to a target robot or hand, scene, and camera. | 9 | 9 |
