@@ -1,6 +1,507 @@
 {
   "days": [
     {
+      "date": "2026-12-10",
+      "paper_count": 3,
+      "papers": [
+        {
+          "abstract": "In agentic reinforcement learning (agent RL), multi-turn trajectories frequently branch from shared interaction histories rather than strictly extending prior turns, forcing training updates to recompute common prefixes. Organizing shared prefixes into a tree avoids this redundancy, but flattening trees into training batches breaks the contiguous causal structure assumed by context parallelism (CP) and block-sparse attention kernels. We introduce Tree-MSA, a prefix-sharing training system for long-context models with MiniMax Sparse Attention (MSA), where an indexer scans each query's visible history to select TopK KV blocks for main attention. Tree-MSA packs block-aligned prefix trees into self-contained, fixed-capacity inputs with low prefix replication, recovering per-call losses and mathematically equivalent gradients from a single forward and backward pass. Because branch-visibility masks are derived ahead of execution, Tree-MSA balances the indexer scan across GPUs, exchanges shared history hierarchically across nodes, and overlaps communication with sparse block selection. It also precompiles reusable tile masks for the indexer kernel and passes the selected blocks directly to existing sparse-attention kernels. Across representative agent RL workloads, prefix sharing reduces training tokens by 25--83\\%. Tree-MSA accelerates the training phase of 192K-context agent RL on MiniMax-M3.1 by $1.31\\times$ (up to $1.77\\times$ per step) while matching baseline reward curves, and delivers \\mbox{$1.4\\times$--$2.5\\times$} per-step speedups in large-scale post-training of MiniMax-M4 at up to 1M context length.",
+          "arxiv_id": "2612.16864",
+          "arxiv_url": "https://arxiv.org/abs/2612.16864",
+          "authors": [
+            "Zihang Ma, Yudong Pan, Da Chen, Yufeng Yang, Zhi Zhang, Qingliang Zhang, Xunhao Lai, Yunan Huang"
+          ],
+          "bullets": [
+            "Addresses redundant prefix recomputation when agent RL trajectories branch from shared histories.",
+            "Packs prefix trees into fixed-capacity, block-aligned inputs while preserving causal visibility and equivalent gradients.",
+            "Uses MiniMax Sparse Attention with precomputed branch masks, balanced indexer scans, hierarchical communication, and overlapping computation.",
+            "Reduces training tokens by 25–83% across representative workloads.",
+            "Reports 1.31× overall speedup for 192K-context MiniMax-M3.1 training, up to 1.77× per step, and 1.4×–2.5× per-step gains for MiniMax-M4 at up to 1M context."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 6 | Tree-mask planning and packed-mask reduction. (a) Ancestor tiles are full, diagonal tiles are partial, and tiles on other branches are empty. (b) Visibility bits sampled from the highlighted query row follow accumulator order and decode into predicates that control score reduction.",
+              "figure_id": "figure-6-14",
+              "figure_number": "6",
+              "height": 467,
+              "image_path": "figures/2612.16864/figure-001.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 900
+            },
+            {
+              "caption": "Figure 5 | Communication overlap in the MSA forward and backward passes. Blue denotes the index branch and orange the main branch.",
+              "figure_id": "figure-5-10",
+              "figure_number": "5",
+              "height": 419,
+              "image_path": "figures/2612.16864/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 970
+            },
+            {
+              "caption": "Figure 3 | Capacity-aware packing of a trajectory tree with capacity 𝑀 = 7 blocks. Blue denotes the main line and orange the branches; brackets mark replicated ancestors, and dashed slots are filled by other trees.",
+              "figure_id": "figure-3-1",
+              "figure_number": "3",
+              "height": 366,
+              "image_path": "figures/2612.16864/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 885
+            },
+            {
+              "caption": "Figure 4 | Scan-balanced work distribution with two tokens per chunk. The scan volume 𝑊 (𝐶) does not increase with physical position.",
+              "figure_id": "figure-4-4",
+              "figure_number": "4",
+              "height": 294,
+              "image_path": "figures/2612.16864/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 885
+            },
+            {
+              "caption": "Figure 7 | End-to-end training with and without prefix sharing. Blue denotes prefix sharing and orange full-prefix merging.",
+              "figure_id": "figure-7-3",
+              "figure_number": "7",
+              "height": 365,
+              "image_path": "figures/2612.16864/figure-005.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 956
+            },
+            {
+              "caption": "Figure 8 | Indexer time of each GPU under contiguous and scan-balanced work distribution. Times are normalized to the mean of one CP group; blue denotes scan-balanced distribution and orange contiguous partitioning, and dashed lines mark their maxima.",
+              "figure_id": "figure-8-12",
+              "figure_number": "8",
+              "height": 302,
+              "image_path": "figures/2612.16864/figure-006.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 968
+            },
+            {
+              "caption": "Figure 9 | Cross-node history of each GPU under direct and hierarchical exchange. The prefix-tree panel shows one real microbatch; blue denotes hierarchical and orange direct exchange, and dashed lines mark their maxima.",
+              "figure_id": "figure-9-8",
+              "figure_number": "9",
+              "height": 324,
+              "image_path": "figures/2612.16864/figure-007.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 968
+            },
+            {
+              "caption": "Figure 2 | Computation dependencies of MSA. Blue denotes the index branch and orange the main branch.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 241,
+              "image_path": "figures/2612.16864/figure-008.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 917
+            },
+            {
+              "caption": "Figure 1a illustrates full-prefix merging. The second-turn sequence contains the first-turn sequence, so a single sequence covers both calls, and the policy loss is applied at the response positions of both turns. In real rollouts, several behaviors break this containment (MiniMax, 2026a; Wang et al., 2025a; Yu et al., 2026). Because maintaining token-in-token-out (TITO) across serving and diverse agent harnesses is intrusive, turns typically pass through text APIs, where decoding and re-encoding with chat templates can split a response into different tokens; we refer to this as re-tokenization. Histories also branch under context management, which prunes or compacts older screenshots, tool outputs, reasoning, or earlier turns; and under retries and rewrites, where the harness rolls back failed turns, retries requests, or normalizes tool arguments while keeping every call in the rollout. In all these cases, calls agree only up to a divergence point and then extend independently (Figure 1b). Matching token prefixes in training handles all of these branches in one tree, so existing harnesses and chat templates can run unmodified. Statistics on real workloads are given in Appendix D.",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 237,
+              "image_path": "figures/2612.16864/figure-009.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 844
+            },
+            {
+              "caption": "Figure 1 | Full and partial prefix sharing between two calls. Letters denote token segments; blue denotes segments reused across calls, and underlines mark responses.",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 237,
+              "image_path": "figures/2612.16864/figure-010.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 844
+            },
+            {
+              "caption": "Figure 10 | MSA2 indexer forward speedup over expanded paths at CP degree 64, excluding communication and mask planning. The dashed orange line marks the 1× expanded-path baseline, and Overall aggregates all inputs.",
+              "figure_id": "figure-10-9",
+              "figure_number": "10",
+              "height": 233,
+              "image_path": "figures/2612.16864/figure-011.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 947
+            },
+            {
+              "caption": "Table 4 | Training tokens removed by prefix sharing on representative agent RL workloads. Values are percentages of the full-prefix-merged training tokens, each divergence is attributed to its first differing token, and Turns is the median number of model calls per trajectory.",
+              "figure_id": "table-4-7",
+              "figure_number": "4",
+              "height": 321,
+              "image_path": "figures/2612.16864/table-012.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 932
+            },
+            {
+              "caption": "Table 2 | Context parallelism ablation on (a) work distribution and (b) history exchange under scanbalanced distribution. Times are relative to the first row of each panel, and cross-node history is per CP group and microbatch.",
+              "figure_id": "table-2-13",
+              "figure_number": "2",
+              "height": 259,
+              "image_path": "figures/2612.16864/table-013.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 787
+            },
+            {
+              "caption": "Table 3 | Layout and path masks of the example tree. Positions start from zero, intervals are half-open, and earlier queries within a block truncate the last interval at their own position.",
+              "figure_id": "table-3-15",
+              "figure_number": "3",
+              "height": 283,
+              "image_path": "figures/2612.16864/table-014.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 750
+            },
+            {
+              "caption": "Table 1 | Prefix replication across capacity splits under three grouping orders. Replicated tokens are averaged per split tree.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 180,
+              "image_path": "figures/2612.16864/table-015.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 669
+            }
+          ],
+          "first_seen_at": "2026-12-10T21:00:00-05:00",
+          "hero_figure": "figures/2612.16864/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.16864",
+          "relevance": 7,
+          "selection_reason": "Sparse-attention training system for long-context agent RL, directly relevant to efficient attention and long-context model training.",
+          "summary_status": "generated",
+          "title": "Tree-MSA: Eliminating Prefix Recomputation in Production-Scale Agent RL with MiniMax Sparse Attention",
+          "tldr": "Tree-MSA efficiently trains branching, long-context agent RL trajectories by preserving shared prefixes and using sparse attention, achieving substantial per-step speedups without changing reward behavior.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Sparse attention accelerates video diffusion transformers by computing softmax attention on a small subset of key blocks, but the attention on the remaining blocks is either discarded or approximated from the current queries and keys. We view attention as a mixture of regional outputs, which separates how much attention each region receives from how this attention is distributed within the region. In video models, this distribution is highly regular. Once normalized within each key frame, the spatial attention of each head follows a head-specific pattern that recurs across frames and inputs, and a per-head template calibrated offline reduces the conditional KL divergence by 66.3% relative to a uniform pattern. Building on this structure, we propose Frame Attention, which computes exact attention on routed blocks and reconstructs the remaining blocks at low cost from the calibrated templates, weighted by attention masses estimated from pooled queries and keys. We evaluate Frame Attention on Wan2.1-1.3B and LTX-Video and further scale it to the 33B-parameter MiniMax-H3. With about 10% exact attention, it generates the videos closest to those of dense attention and achieves the highest overall VBench scores among the sparse methods, while running 5.3$\\times$ faster than FlashAttention and 1.7$\\times$ faster end to end. Code is available at https://github.com/JusenD/FrameAttention",
+          "arxiv_id": "2612.16349",
+          "arxiv_url": "https://arxiv.org/abs/2612.16349",
+          "authors": [
+            "Jusen Du, Yuyang Zhao, Yu Cheng, Song Han, Han Cai"
+          ],
+          "bullets": [
+            "Video attention within each key frame follows recurring, head-specific spatial patterns across frames and inputs.",
+            "Offline-calibrated per-head templates reduce conditional KL divergence by 66.3% versus a uniform pattern.",
+            "The method estimates regional attention masses from pooled queries and keys, routing about 10% of blocks for exact computation.",
+            "Evaluated on Wan2.1-1.3B, LTX-Video, and MiniMax-H3, it produces videos closest to dense attention and achieves the highest VBench scores among sparse methods.",
+            "It runs 5.3× faster than FlashAttention and 1.7× faster end to end, according to the abstract."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 5. Qualitative comparison on MiniMax-H3 (top) and Wan2.1-1.3B (bottom). Compared with the other sparse methods, Frame Attention most closely matches the dense-attention reference in both overall composition and local detail.",
+              "figure_id": "figure-5-4",
+              "figure_number": "5",
+              "height": 498,
+              "image_path": "figures/2612.16349/figure-001.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 882
+            },
+            {
+              "caption": "Figure 4. Efficiency of Frame Attention. (a, b) Attention latency versus sequence length for inference and training. (c) Speedup over FlashAttention-2 at 32K tokens, close to the sequence length of Wan2.1 at 480p. (d) End-to-end generation time of Wan2.1-1.3B for an 81-frame 480p video with 50 sampling steps; the light-gray segment is the VAE decode shared by all methods.",
+              "figure_id": "figure-4-3",
+              "figure_number": "4",
+              "height": 259,
+              "image_path": "figures/2612.16349/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1013
+            },
+            {
+              "caption": "Figure 3. Shared spatial patterns in pretrained Wan. (a) Spatial attention patterns across frames and a template calibrated on other inputs. (b) Head-specific templates better approximate spatial attention than alternative templates. (c) Cross-frame variability across heads, measured by TV distance and mutual information.",
+              "figure_id": "figure-3-16",
+              "figure_number": "3",
+              "height": 415,
+              "image_path": "figures/2612.16349/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 822
+            },
+            {
+              "caption": "Figure 6. Cross-resolution transfer on Wan2.1-1.3B, trained at 480p and run at 720p (1280×704) without further training. Each column shows the same time in the paired videos.",
+              "figure_id": "figure-6-15",
+              "figure_number": "6",
+              "height": 419,
+              "image_path": "figures/2612.16349/figure-004.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 496
+            },
+            {
+              "caption": "Figure 2. How each method treats the unselected regions, illustrated on a synthetic attention matrix. Red regions are computed exactly, and green regions are reconstructed from templates.",
+              "figure_id": "figure-2-14",
+              "figure_number": "2",
+              "height": 459,
+              "image_path": "figures/2612.16349/figure-005.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 416
+            },
+            {
+              "caption": "Table 2. Similarity to Dense and generation quality. PSNR, SSIM, LPIPS, and the GPT-6.1-sol judge score (0–10) measure the similarity to the videos of the fine-tuned Dense model, and VBench and VideoScore2 measure generation quality.",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 385,
+              "image_path": "figures/2612.16349/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 960
+            },
+            {
+              "caption": "Table 3. Attention-map L1 error on the trained models with estimated masses.",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 140,
+              "image_path": "figures/2612.16349/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 371
+            },
+            {
+              "caption": "Table 6. VBench results (%).",
+              "figure_id": "table-6-11",
+              "figure_number": "6",
+              "height": 417,
+              "image_path": "figures/2612.16349/table-008.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1044
+            },
+            {
+              "caption": "Table 10. Attention-map L1 error on the trained models with estimated and true masses, on the queries of Table 3.",
+              "figure_id": "table-10-6",
+              "figure_number": "10",
+              "height": 242,
+              "image_path": "figures/2612.16349/table-009.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 622
+            },
+            {
+              "caption": "Table 5. Ablation of Frame Attention on Wan.",
+              "figure_id": "table-5-13",
+              "figure_number": "5",
+              "height": 184,
+              "image_path": "figures/2612.16349/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 487
+            },
+            {
+              "caption": "Table 1. Region-wise attention approximations. For Frame Attention, Hr is ρr on selected regions and Sr on unselected ones.",
+              "figure_id": "table-1-7",
+              "figure_number": "1",
+              "height": 175,
+              "image_path": "figures/2612.16349/table-011.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 508
+            },
+            {
+              "caption": "Table 8. Changing the sparsity at inference on Wan2.1-1.3B.",
+              "figure_id": "table-8-9",
+              "figure_number": "8",
+              "height": 260,
+              "image_path": "figures/2612.16349/table-012.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 492
+            },
+            {
+              "caption": "Table 11. Error on the unselected attention with a template calibrated at timestep 500 and at each evaluated timestep.",
+              "figure_id": "table-11-5",
+              "figure_number": "11",
+              "height": 150,
+              "image_path": "figures/2612.16349/table-013.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 350
+            },
+            {
+              "caption": "Table 4. Results on MiniMax-H3 (33B). Metrics are as in Table 2.",
+              "figure_id": "table-4-12",
+              "figure_number": "4",
+              "height": 173,
+              "image_path": "figures/2612.16349/table-014.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 960
+            },
+            {
+              "caption": "Table 7. Comparison with SLA2 (our reproduction) on Wan2.1-1.3B. Metrics are as in Table 2.",
+              "figure_id": "table-7-8",
+              "figure_number": "7",
+              "height": 150,
+              "image_path": "figures/2612.16349/table-015.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 960
+            },
+            {
+              "caption": "Table 9. Inference branch ablation on Wan (VBench, %).",
+              "figure_id": "table-9-10",
+              "figure_number": "9",
+              "height": 117,
+              "image_path": "figures/2612.16349/table-016.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-10T21:00:00-05:00",
+          "hero_figure": "figures/2612.16349/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.16349",
+          "relevance": 9,
+          "selection_reason": "Introduces Frame Attention, a sparse attention mechanism for video diffusion transformers that uses templates to reconstruct attention, significantly improving efficiency while maintaining quality. Directly relevant to Video Diffusion and Efficient Attention.",
+          "summary_status": "generated",
+          "title": "Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion",
+          "tldr": "Frame Attention accelerates video diffusion by combining exact attention on selected blocks with frame-aware template-based reconstruction of the rest.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Brains and deep neural networks share the goal of building rich and robust visual representations but pursue it through different means. Cortical circuits route sensory signals through re-entrant feedback, refining their representations iteratively over time. Deep neural networks (DNNs), by contrast, refine theirs across layers of distinct parameters, in a single feedforward pass. This distinction becomes especially pronounced for high-dimensional signals like video, where capturing rich spatiotemporal structure either demands many sequential refinement steps or a rapid growth in model size to encode it all at once. Brains take the first route via recurrence, but its sequential nature does not translate easily to GPUs. Here, we close this gap with a parallelizable state space model (SSM) formulation that lifts convolutional recurrence into the spectral domain, where composing convolutions reduces to pointwise multiplication and yields linear-time scaling. We instantiate this idea as spectral convolutional state space models (sCSSMs): a drop-in primitive that composes with other SSM circuits including Mamba and Gated Delta Networks. A single sCSSM layer approaches published human accuracy on visual reasoning challenges where transformers fail, and parallels the time-accuracy tradeoff that humans display on these tasks. Replacing self-attention with sCSSMs on ImageNet-1K and as a LoRA adapter on a video generation model beats Standard and Transformer baselines with fewer parameters on VideoPhy-2.",
+          "arxiv_id": "2612.15938",
+          "arxiv_url": "https://arxiv.org/abs/2612.15938",
+          "authors": [
+            "Drew Linsley, Gr\\'egoire Dhimo\\\"ila, Alekh Karkada Ashok, Brian Kim, Thomas Serre"
+          ],
+          "bullets": [
+            "Motivation: recurrent refinement can build rich spatiotemporal representations, but sequential computation is difficult to run efficiently on GPUs.",
+            "Method: lift convolutional recurrence into the spectral domain, turning convolution composition into pointwise multiplication with linear-time scaling.",
+            "sCSSMs are designed as drop-in components that can compose with SSM architectures such as Mamba and Gated Delta Networks.",
+            "A single layer approaches published human accuracy on visual reasoning tasks where transformers fail and mirrors humans’ time–accuracy tradeoff.",
+            "Replacing self-attention with sCSSMs improves cited ImageNet-1K and VideoPhy-2 video-generation results with fewer parameters than Standard and Transformer baselines."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: sCSSMs are efficient architectures for visual data. Step-time of sCSSMs, SSMs, and Transformers on fp32 tensors of shape (C, T,H,W ) with C,H,W = 32 and T swept from 101 to 103. (a) The Sequential CSSM uses a sequential (not associative) scan; the Spatial CSSM uses a parallel scan in the spatial domain. These are controls for the sCSSM. (b) sCSSMs compose seamlessly with modern SSM circuits (Mamba, GDN). (c) Against existing visual sequence models, sCSSMs achieve state-of-the-art scaling on long-range video. ConvS5 and all other s/CSSMs use 11×11 kernels; ⊗ denotes GPU OOM. All measurements are the median over 100 timings.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 229,
+              "image_path": "figures/2612.15938/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 824
+            },
+            {
+              "caption": "Figure 5: Our sCSSMs establish a new Pareto front on both tasks across all three measures of efficiency. We plot model accuracy against three complementary aspects of efficiency. Pareto fronts are drawn as the upper envelope across the depth/embed/state-dim sweep for cSSMs and non-cSSMs.",
+              "figure_id": "figure-5-5",
+              "figure_number": "5",
+              "height": 548,
+              "image_path": "figures/2612.15938/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 796
+            },
+            {
+              "caption": "Figure 1: sCSSMs enable parallelized convolutional recurrence. Transformers and SSMs couple every unit to every other immediately (red), discarding spatiotemporal locality. Convolutional recurrence preserves locality by spreading interactions through composed kernels—mirroring cortical feedback—but in the spatial domain those kernels grow with depth, blowing up memory and compute (ConvS5, green) [31]. sCSSMs lift composition into the spectral domain, where convolution becomes pointwise multiplication and kernels stay fixed-size (blue). The result is a compute- and data-efficient inductive bias for images and video, e.g., the bluebird in the top row.",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 424,
+              "image_path": "figures/2612.15938/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 407
+            },
+            {
+              "caption": "Figure 3: Visual reasoning challenges for evaluating neural circuits. (a) The PathFinder challenge [20; 15] evaluates long-range spatial reasoning capabilities. (b) The PathTracker challenge [22] is its spatiotemporal extension (white circles added to PathTracker for clarity). Both tasks are easy for humans but hard for transformers.",
+              "figure_id": "figure-3-2",
+              "figure_number": "3",
+              "height": 163,
+              "image_path": "figures/2612.15938/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 826
+            },
+            {
+              "caption": "Figure 4: sCSSMs have a time– performance tradeoff on PathFinder. Local recurrent connections incrementally expand receptive fields, while accuracy improves with additional timesteps before saturating. Curves show mean test accuracy; shading denotes bootstrapped 95% confidence intervals across training seeds.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 319,
+              "image_path": "figures/2612.15938/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 327
+            }
+          ],
+          "first_seen_at": "2026-12-10T21:00:00-05:00",
+          "hero_figure": "figures/2612.15938/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.15938",
+          "relevance": 6,
+          "selection_reason": "Parallelizable spectral state-space model for visual representation with linear-time scaling, relevant to efficient attention and spatiotemporal video understanding.",
+          "summary_status": "generated",
+          "title": "Recurrent Vision in Parallel: Spectral Convolutional State Space Models",
+          "tldr": "Spectral convolutional state space models enable efficient, parallel recurrent visual processing and improve visual reasoning and video-generation performance with fewer parameters than cited baselines.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-understanding"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "paper_count": 6,
       "papers": [
@@ -33050,141 +33551,10 @@
           "categories": [
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 5. Overview of SINKSTATE.",
-              "figure_id": "figure-5-8",
-              "figure_number": "5",
-              "height": 224,
-              "image_path": "figures/2611.14246/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 490
-            },
-            {
-              "caption": "Figure 1. The qt, kt, and vt vectors of three linear-attention models on PG-19 (top rows) and uniformly random tokens (bottom rows), profiled on 32 sequences of 64k tokens for each state Ht. (a) Energy spectrum: the fraction of energy captured by the top-r directions of the stacked qt, kt, and vt. (b) Stability: energy of each segment [nk, (n+ 1)k) captured by the top-8 subspace computed on [0, 1k), versus its own optimal top-8 subspace. Gray dashed lines show the results for uniformly random (isotropic) directions.",
-              "figure_id": "figure-1-3",
-              "figure_number": "1",
-              "height": 343,
-              "image_path": "figures/2611.14246/figure-002.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1014
-            },
-            {
-              "caption": "Figure 12. Ablation of (a) staggered compaction and (b) CPU consolidation. Numbers show the step-time change (ms) in (a) and the state-memory ratio of w/ to w/o the CPU pipeline in (b).",
-              "figure_id": "figure-12-9",
-              "figure_number": "12",
-              "height": 462,
-              "image_path": "figures/2611.14246/figure-003.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 488
-            },
-            {
-              "caption": "Figure 6. Prefill and decoding with local SVD updates.",
-              "figure_id": "figure-6-13",
-              "figure_number": "6",
-              "height": 569,
-              "image_path": "figures/2611.14246/figure-004.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 1015
-            },
-            {
-              "caption": "Figure 8. End-to-end performance. Geometric-mean speedup on Nemo-4B, Nemo-120B, Qwen-9B, and Qwen-80B: 1.45×, 1.10×, 1.20×, 1.27×; normalized peak state memory: 0.40, 0.53, 0.57, 0.61 (i.e., memory saving: 60%, 47%, 43%, 39%).",
-              "figure_id": "figure-8-6",
-              "figure_number": "8",
-              "height": 273,
-              "image_path": "figures/2611.14246/figure-005.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 1014
-            },
-            {
-              "caption": "Figure 7. Asynchronous CPU Consolidation.",
-              "figure_id": "figure-7-1",
-              "figure_number": "7",
-              "height": 445,
-              "image_path": "figures/2611.14246/figure-006.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 491
-            },
-            {
-              "caption": "Figure 9. State-kernel time per decoding step (top) and speedup (bottom) under different batch sizes of SINKSTATE vs. MambaSSM/FLA. Shaded regions: the baselines run out of memory.",
-              "figure_id": "figure-9-11",
-              "figure_number": "9",
-              "height": 288,
-              "image_path": "figures/2611.14246/figure-007.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 489
-            },
-            {
-              "caption": "Figure 3. Share of an incoming vt, kt on each component of Ht−1.",
-              "figure_id": "figure-3-5",
-              "figure_number": "3",
-              "height": 286,
-              "image_path": "figures/2611.14246/figure-008.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 489
-            },
-            {
-              "caption": "Figure 11. Distribution of the number of generated tokens on MATH-500 under SINKSTATE and the baseline.",
-              "figure_id": "figure-11-10",
-              "figure_number": "11",
-              "height": 272,
-              "image_path": "figures/2611.14246/figure-009.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 489
-            },
-            {
-              "caption": "Figure 2. Fractions of Ht’s energy and output Htqt retained when only the top-r components of Ht are kept. Measurements are taken every 0.5k tokens across 32 sequences of 64k tokens each.",
-              "figure_id": "figure-2-4",
-              "figure_number": "2",
-              "height": 207,
-              "image_path": "figures/2611.14246/figure-010.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 489
-            },
-            {
-              "caption": "Figure 10. Accuracy on long-context retrieval (RULER) and long reasoning in thinking mode (MATH-500, GPQA Diamond, up to 32K generated tokens). Numbers show the accuracy change of SINKSTATE over the baseline.",
-              "figure_id": "figure-10-12",
-              "figure_number": "10",
-              "height": 206,
-              "image_path": "figures/2611.14246/figure-011.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 489
-            },
-            {
-              "caption": "Figure 4. Rank stored per head under local SVD and exact SVD after 128 decoding steps on GSM8K.",
-              "figure_id": "figure-4-7",
-              "figure_number": "4",
-              "height": 196,
-              "image_path": "figures/2611.14246/figure-012.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 489
-            },
-            {
-              "caption": "Figure 13. Stored rank per head of Nemo-4B on RULER after prefill and after 8K decoded tokens (top; gray: dense), and the share of heads per rank range (bottom).",
-              "figure_id": "figure-13-2",
-              "figure_number": "13",
-              "height": 189,
-              "image_path": "figures/2611.14246/figure-013.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 458
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-10T21:00:00-05:00",
-          "hero_figure": "figures/2611.14246/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.14246",
           "relevance": 7,
@@ -33219,91 +33589,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 3. Overview of Geo-FlashAttention. (1) Target N and source M are partitioned into geometrically derived patches A and B based on vertex positions. (2) Each source patch Br is summarised by its mean key µr . (3) Target queries are scored against the pooled keys and reduced per patch pair by sar = maxi∈Aa q⊤i µr . (4) The R best-scoring source patches per target patch form the support Sa,R, so every row keeps exactly R patches. (5) A fused block-sparse kernel evaluates the exact softmax without materialising Π̃ (R) NM .",
-              "figure_id": "figure-3-7",
-              "figure_number": "3",
-              "height": 208,
-              "image_path": "figures/2611.13870/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 1018
-            },
-            {
-              "caption": "Figure 1. Scalability challenges of Deep Spectral Methods. Spectral matching methods often rely on recovering a point-topoint map ΠNM , either to convert a functional map back to the spatial domain or as an effective regularization. Comparing shape vertex features requires O(nM · nN ) operations, which is infeasible with current strategies.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 477,
-              "image_path": "figures/2611.13870/figure-002.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 496
-            },
-            {
-              "caption": "Figure 4. Comparing attention computations. (1) Dense softmax forms the full nN × nM correspondence matrix, while FlashAttention (2) tiles A through on-chip memory. (3) Linear attention replaces the softmax kernel by a feature map φ approximating the product. (4) Geo-FlashAttention evaluates exact softmax attention on the induced vertex support by S.",
-              "figure_id": "figure-4-8",
-              "figure_number": "4",
-              "height": 395,
-              "image_path": "figures/2611.13870/figure-003.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 496
-            },
-            {
-              "caption": "Figure 5. Label transfer between two held-out Mindboggle-101 subjects (lateral pial view). Source DKT31 labels are transferred to the target. Disagreements with the target’s manually corrected labels are highlighted in red. Zoomed regions are depicted in numbered boxes. Percentages give vertex accuracy between the pairs. ∗Reference labels were initialized with FreeSurfer before manual correction.",
-              "figure_id": "figure-5-6",
-              "figure_number": "5",
-              "height": 121,
-              "image_path": "figures/2611.13870/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 1032
-            },
-            {
-              "caption": "Table 1. Correspondence accuracy of feature couplings, as mean geodesic error (×100, ↓) over three seeds ± standard deviation. Within each method block, only the computation of ΠΦ changes. Learned-pipeline rows differ due to coupling and optimization convergence. We run Bonferroni-corrected simultaneous 95% Welch confidence intervals for mean differences from dense runs, for which no statistically significant differences are detected (they all include zero). Our proposed couplings are in bold.",
-              "figure_id": "table-1-2",
-              "figure_number": "1",
-              "height": 332,
-              "image_path": "figures/2611.13870/table-005.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 1036
-            },
-            {
-              "caption": "Table 4. Label transfer and area distortion on cortical surfaces, averaged over 90 validation pairs of the Mindboggle dataset. Left: manually corrected DKT31 parcellations as preserved by each map. Right: Darea(S), a map distortion measure. S is the number of geodesic-Voronoi regions, and Darea growing with S. For Geo-FA, we report the mean over three seeds. All methods are run under identical settings. ∗FreeSurfer [28] generated the reference labels prior to manual correction, so it is expected to score strongly on label transfer while confounding the evaluation w.r.t. parcelation labels.",
-              "figure_id": "table-4-5",
-              "figure_number": "4",
-              "height": 185,
-              "image_path": "figures/2611.13870/table-006.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 942
-            },
-            {
-              "caption": "Table 2. Cost and accuracy of ULRSSM [12] couplings on the two released TOPKIDS datasets [35]. Time and peak memory are for one training step at ≈ 12k and ≈ 60k, mean ± standard deviation over five repeats; geodesic error (×100) uses 25 test pairs of the released datasets, mean ± standard deviation over fixed seeds with the best seed in parentheses (seed counts and protocol: Sec. 7.1). ∗Unschedulable: 29.9 days for one 100-epoch run. †Dense training at 60k exceeds 140GB; 106.08GiB is one iteration.",
-              "figure_id": "table-2-4",
-              "figure_number": "2",
-              "height": 261,
-              "image_path": "figures/2611.13870/table-007.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 1036
-            },
-            {
-              "caption": "Table 3. Topological noise. Mean geodesic error (×100) on the released TOPKIDS benchmark [35], over its 25 test pairs at their released resolution (≈ 8–12k) and following existing protocols [6, 12]. Published rows are quoted as reported. GeoFA uses Euclidean patches with an error of 4.33± 0.42 over three seeds.",
-              "figure_id": "table-3-3",
-              "figure_number": "3",
-              "height": 242,
-              "image_path": "figures/2611.13870/table-008.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 406
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-10T21:00:00-05:00",
-          "hero_figure": "figures/2611.13870/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.13870",
           "relevance": 7,
@@ -33344,51 +33633,10 @@
             "cs.LG",
             "eess.SP"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2. (Left) MusicFlux-Concat: The target latent xt and source audio latent s are concatenated along the sequence dimension (2L frames), while the binary mask m is concatenated along the channel dimension. (Right) MusicFlux-CAR: Condition-Aware Reparameterization uses lightweight auxiliary networks (µsrc, µtgt) to shift the noise start-point z0 and target endpoint z1. Diffusion operates directly in the shifted space over L frames, reducing complexity.",
-              "figure_id": "figure-2-2",
-              "figure_number": "2",
-              "height": 312,
-              "image_path": "figures/2611.13834/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 514
-            },
-            {
-              "caption": "Fig. 1. MusicFlux formulates text-to-music generation, music inpainting, and SFX restoration under a shared latent conditioning paradigm (the source latent s represents the input audio to be transformed). The source-target latent fusion module combines (s,m, xt) to construct the latent trajectory zt used as an input to the DiT.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 354,
-              "image_path": "figures/2611.13834/figure-002.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 431
-            },
-            {
-              "caption": "Table 2. Computational comparison MusicFlux versions. Measurements use a batch size of 1, a sequence of 645, and FP32 weights.",
-              "figure_id": "table-2-3",
-              "figure_number": "2",
-              "height": 167,
-              "image_path": "figures/2611.13834/table-003.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 468
-            },
-            {
-              "caption": "Table 1. Evaluation results of music generation, inpainting, and restoration. Best results are shown in bold and second best are underlined.",
-              "figure_id": "table-1-4",
-              "figure_number": "1",
-              "height": 187,
-              "image_path": "figures/2611.13834/table-004.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 1054
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-10T21:00:00-05:00",
-          "hero_figure": "figures/2611.13834/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.13834",
           "relevance": 6,
@@ -33423,201 +33671,10 @@
             "cs.CR",
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2: Overview of POEM. Stage 1 preselects candidate blocks using coarse attention mass. Stage 2 reranks candidates with output-relative scores and selects blocks using calibrated headwise thresholds. p1 is the Stage 1 threshold, and p2,h is the calibrated threshold for head h.",
-              "figure_id": "figure-2-12",
-              "figure_number": "2",
-              "height": 225,
-              "image_path": "figures/2611.13578/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 742
-            },
-            {
-              "caption": "Figure 1: Through experiments, we observe that blocks with similar attention mass can differ by over 20× in output deviation. Removing a high-deviation block (B1) shifts the attention output far more than removing a low-deviation one (B3) of comparable mass. We therefore combine attention mass with output deviation into our output-relative proxy. V denotes the exact output of a block.",
-              "figure_id": "figure-1-4",
-              "figure_number": "1",
-              "height": 292,
-              "image_path": "figures/2611.13578/figure-002.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 737
-            },
-            {
-              "caption": "Figure 9: Layerwise coverage of value-aware selections by mass-only preselection for p1 ∈ {0.90, 0.92, 0.94}. The missed fraction is the pooled count of all-visible reference-selected blocks outside the Stage 1 pool divided by the pooled reference-selected count. At p1 = 0.94, the missed fraction is at most 0.035% across all 16 measured layer/length combinations.",
-              "figure_id": "figure-9-6",
-              "figure_number": "9",
-              "height": 629,
-              "image_path": "figures/2611.13578/figure-003.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 803
-            },
-            {
-              "caption": "Figure 10: Attention-mass profiles for the 0.85–0.90 cumulative-mass shell and the tail beyond 0.94, sorted independently within each group. The tail has substantially lower raw Stage 1 block mass over most ranks across all sampled layers and context lengths.",
-              "figure_id": "figure-10-7",
-              "figure_number": "10",
-              "height": 657,
-              "image_path": "figures/2611.13578/figure-004.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 827
-            },
-            {
-              "caption": "Figure 11: Output-deviation profiles for the 0.85–0.90 cumulative-mass shell and the tail beyond 0.94, sorted independently within each group. The profiles largely overlap except for the upperranked tail in later layers, most notably layer 31.",
-              "figure_id": "figure-11-14",
-              "figure_number": "11",
-              "height": 631,
-              "image_path": "figures/2611.13578/figure-005.webp",
-              "kind": "figure",
-              "page": 24,
-              "width": 827
-            },
-            {
-              "caption": "Figure 7: Cosine similarity between the first-order estimate v̂ib and the exact token-level causal block output vexact",
-              "figure_id": "figure-7-18",
-              "figure_number": "7",
-              "height": 328,
-              "image_path": "figures/2611.13578/figure-006.webp",
-              "kind": "figure",
-              "page": 20,
-              "width": 811
-            },
-            {
-              "caption": "Figure 8: Head-level cosine similarity between the Stage 1 global-output estimate and the dense attention output across layers.",
-              "figure_id": "figure-8-3",
-              "figure_number": "8",
-              "height": 329,
-              "image_path": "figures/2611.13578/figure-007.webp",
-              "kind": "figure",
-              "page": 21,
-              "width": 811
-            },
-            {
-              "caption": "Figure 3: (a) Distribution of exact block attention mass mib. (b) Distribution of output deviation ∥v̄ib − oi∥2. (c) Distribution of exact importance Iib = mib∥v̄ib − oi∥2. (d) Percentage of blocks replaced per head after output-relative reranking, 74% of heads are affected.",
-              "figure_id": "figure-3-10",
-              "figure_number": "3",
-              "height": 194,
-              "image_path": "figures/2611.13578/figure-008.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 775
-            },
-            {
-              "caption": "Figure 4: POEM ablations: (a) output-relative weight. (b) score–time trade-off. (c) Stage-1 mass threshold. (d) PG19 perplexity vs density for different scoring proxies.",
-              "figure_id": "figure-4-15",
-              "figure_number": "4",
-              "height": 182,
-              "image_path": "figures/2611.13578/figure-009.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 822
-            },
-            {
-              "caption": "Figure 5: Attention latency (kernel/total). Dark/light segments show kernel/selector time. POEM is fastest throughout, reaching 6.5× speedup over dense FA2 at 128K.",
-              "figure_id": "figure-5-16",
-              "figure_number": "5",
-              "height": 166,
-              "image_path": "figures/2611.13578/figure-010.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 744
-            },
-            {
-              "caption": "Figure 6: Latency breakdown of POEM. Selection overhead remains modest across context lengths, while sparse attention dominates the execution time at long contexts.",
-              "figure_id": "figure-6-17",
-              "figure_number": "6",
-              "height": 136,
-              "image_path": "figures/2611.13578/figure-011.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 809
-            },
-            {
-              "caption": "Figure 12: Layerwise distributions of raw value-deviation norms over all visible blocks. Rows show Llama-3.1-8B layers 5, 15, 25, and 31 (zero-based); columns show four input lengths. Each panel pools two PG19 texts, 32 heads, and eight query rows per text and head, with equal weight per visible block observation. The horizontal axis is logarithmic, and bins have width 0.05 in log10 deviation. All panels share the same axes, without additional per-head or per-row normalization. Layer 31 has a broader right tail, while each layer’s central distribution varies modestly across lengths.",
-              "figure_id": "figure-12-1",
-              "figure_number": "12",
-              "height": 738,
-              "image_path": "figures/2611.13578/figure-012.webp",
-              "kind": "figure",
-              "page": 25,
-              "width": 827
-            },
-            {
-              "caption": "Table 3: LongBench and RULER results on three models. Best in bold, second best underlined.",
-              "figure_id": "table-3-5",
-              "figure_number": "3",
-              "height": 444,
-              "image_path": "figures/2611.13578/table-013.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 825
-            },
-            {
-              "caption": "Table 1: Comparison of proxies. ∗ means antidiagonal scoring, and vmax denotes the maximum value norm within the block.",
-              "figure_id": "table-1-11",
-              "figure_number": "1",
-              "height": 221,
-              "image_path": "figures/2611.13578/table-014.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 377
-            },
-            {
-              "caption": "Table 5: POEM module ablation on RULER at 128K. Best results are in bold, and second-best results are underlined.",
-              "figure_id": "table-5-9",
-              "figure_number": "5",
-              "height": 126,
-              "image_path": "figures/2611.13578/table-015.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 830
-            },
-            {
-              "caption": "Table 7: End-to-end peak allocated GPU memory during full-model prefilling. The increase is computed from the unrounded measurements.",
-              "figure_id": "table-7-13",
-              "figure_number": "7",
-              "height": 130,
-              "image_path": "figures/2611.13578/table-016.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 564
-            },
-            {
-              "caption": "Table 2: Layer and logit output errors on LongBench, using Qwen3-8B.",
-              "figure_id": "table-2-19",
-              "figure_number": "2",
-              "height": 111,
-              "image_path": "figures/2611.13578/table-017.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 322
-            },
-            {
-              "caption": "Table 4: PG19 ablation at 32k with 0.1 density on Qwen3-8B.",
-              "figure_id": "table-4-8",
-              "figure_number": "4",
-              "height": 118,
-              "image_path": "figures/2611.13578/table-018.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 292
-            },
-            {
-              "caption": "Table 6: Predicted and measured auxiliary tensor storage (MiB). The actual INT8 copies and BF16 covariance cache match their shape-based predictions on all four inputs at each length. Q/K measurements also include the small FP32 quantization-scale tensors.",
-              "figure_id": "table-6-2",
-              "figure_number": "6",
-              "height": 161,
-              "image_path": "figures/2611.13578/table-019.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 644
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-10T21:00:00-05:00",
-          "hero_figure": "figures/2611.13578/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2611.13578",
           "relevance": 6,
@@ -33658,221 +33715,10 @@
             "cs.LG",
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2 Overview of ADIndex. During training, a lightweight group indexer learns the group-level retrieval requirements of neighboring queries through distillation from the frozen DSA indexer. During inference, the trained group indexer constructs a shared token bank through a single full-prefix scan per group. The original DSA indexer then performs query-specific Top-K refinement over the shared bank augmented with newly visible post-anchor tokens.",
-              "figure_id": "figure-2-21",
-              "figure_number": "2",
-              "height": 425,
-              "image_path": "figures/2611.12956/figure-001.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 979
-            },
-            {
-              "caption": "Figure 1 Motivating observations for ADIndex. (a) Indexer overhead. The plot shows indexer time proportion during prefill and decoding at different context lengths. The indexer can alone account for 54.2% of total prefill GPU time at 128k context length. (b) Layer-wise overlap heterogeneity. The plot shows per-layer maximum union sizes of the original indexer’s Top-K selections (K = 2048) for query group sizes G ∈ {4, 8, 16}, computed over all complete prefill query groups from 100 sequences of approximately 128K tokens each. Colored vertical dashed lines indicate the corresponding no-overlap upper bounds GK. (c) Distillation-driven coverage gains. The plot shows absolute gains in Top-2048 coverage of the distilled group indexer over the frozen mean-pooling baseline. Coverage measures the fraction of the original DSA indexer’s per-query Top-2048 selections included in the shared bank. The group size G = 16 and bank budget P = 8K are fixed, while the number of indexing heads in the group indexer varies. Gains are positive in almost all layers and remain robust across head counts. Selected layers from shallow (7, 12), mid (34, 38), and deep (50, 59) parts of the model are highlighted in warm colors, while the remaining layers are shown in gray. Pale warm and cool backgrounds indicate positive and negative gains, respectively; the horizontal dashed line marks zero gain.",
-              "figure_id": "figure-1-8",
-              "figure_number": "1",
-              "height": 310,
-              "image_path": "figures/2611.12956/figure-002.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 968
-            },
-            {
-              "caption": "Figure 4 Shared token bank coverage on DeepSeek-V3.2. Teacher denotes the aggregated teacher’s Top-P support; Group Indexer denotes the trained eight-head group indexer; Frozen DSA Indexer denotes the frozen indexer with mean pooling. (a)–(d) include 14, 15, 24, and 8 layers, respectively, according to their calibrated reuse settings. Shaded regions span the minimum and maximum of these layer-level values.",
-              "figure_id": "figure-4-6",
-              "figure_number": "4",
-              "height": 595,
-              "image_path": "figures/2611.12956/figure-003.webp",
-              "kind": "figure",
-              "page": 21,
-              "width": 896
-            },
-            {
-              "caption": "Figure 3 Inference efficiency across different context lengths. We report kernel speedup for prefill and decoding, together with end-to-end inference speedup. All speedups are measured relative to the original DSA baseline.",
-              "figure_id": "figure-3-19",
-              "figure_number": "3",
-              "height": 211,
-              "image_path": "figures/2611.12956/figure-004.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 968
-            },
-            {
-              "caption": "Figure 5 Prefill indexer latency. Each panel compares DSA and ADIndex under a fixed reuse configuration (G,P ).",
-              "figure_id": "figure-5-7",
-              "figure_number": "5",
-              "height": 307,
-              "image_path": "figures/2611.12956/figure-005.webp",
-              "kind": "figure",
-              "page": 21,
-              "width": 970
-            },
-            {
-              "caption": "Figure 8 Decode stage breakdown of ADIndex. Within each context-length group, the four bars correspond, from left to right, to (G,P ) = (8, 8K), (16, 8K), (8, 16K), and (16, 16K). Each bar sums to 100% of its profiled kernel time.",
-              "figure_id": "figure-8-9",
-              "figure_number": "8",
-              "height": 337,
-              "image_path": "figures/2611.12956/figure-006.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 953
-            },
-            {
-              "caption": "Figure 7 Prefill stage breakdown of ADIndex. Within each context-length group, the four bars correspond, from left to right, to (G,P ) = (8, 8K), (16, 8K), (8, 16K), and (16, 16K). Each bar sums to 100% of its profiled kernel time.",
-              "figure_id": "figure-7-11",
-              "figure_number": "7",
-              "height": 335,
-              "image_path": "figures/2611.12956/figure-007.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 944
-            },
-            {
-              "caption": "Figure 6 Indexer latency duringMTP target verification. Each panel compares DSA and ADIndex under a fixed reuse configuration (G,P ).",
-              "figure_id": "figure-6-10",
-              "figure_number": "6",
-              "height": 308,
-              "image_path": "figures/2611.12956/figure-008.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 958
-            },
-            {
-              "caption": "Figure 12 Group indexer training loss on GLM-5.1 (Layer 59). The reuse configuration is (G,P ) = (16, 8K). Panels (a)–(d) correspond to HI S ∈ {32, 16, 8, 4} indexing heads, respectively.",
-              "figure_id": "figure-12-1",
-              "figure_number": "12",
-              "height": 249,
-              "image_path": "figures/2611.12956/figure-009.webp",
-              "kind": "figure",
-              "page": 25,
-              "width": 952
-            },
-            {
-              "caption": "Figure 10 Group indexer training loss on DeepSeek-V3.2 (Layer 17). The reuse configuration is (G,P ) = (8, 16K). Panels (a)–(d) correspond to HI S ∈ {64, 32, 16, 8} indexing heads, respectively.",
-              "figure_id": "figure-10-4",
-              "figure_number": "10",
-              "height": 249,
-              "image_path": "figures/2611.12956/figure-010.webp",
-              "kind": "figure",
-              "page": 25,
-              "width": 944
-            },
-            {
-              "caption": "Figure 11 Group indexer training loss on GLM-5.1 (Layer 2). The reuse configuration is (G,P ) = (16, 4K). Panels (a)–(d) correspond to HI S ∈ {32, 16, 8, 4} indexing heads, respectively.",
-              "figure_id": "figure-11-2",
-              "figure_number": "11",
-              "height": 249,
-              "image_path": "figures/2611.12956/figure-011.webp",
-              "kind": "figure",
-              "page": 25,
-              "width": 941
-            },
-            {
-              "caption": "Figure 9 Group indexer training loss on DeepSeek-V3.2 (Layer 15). The reuse configuration is (G,P ) = (8, 8K). Panels (a)–(d) correspond to HI S ∈ {64, 32, 16, 8} indexing heads, respectively.",
-              "figure_id": "figure-9-3",
-              "figure_number": "9",
-              "height": 247,
-              "image_path": "figures/2611.12956/figure-012.webp",
-              "kind": "figure",
-              "page": 25,
-              "width": 944
-            },
-            {
-              "caption": "Figure 13 Group indexer training loss on GLM-5.1 (Layer 60). The reuse configuration is (G,P ) = (16, 16K). Panels (a)–(d) correspond to HI S ∈ {32, 16, 8, 4} indexing heads, respectively.",
-              "figure_id": "figure-13-5",
-              "figure_number": "13",
-              "height": 249,
-              "image_path": "figures/2611.12956/figure-013.webp",
-              "kind": "figure",
-              "page": 26,
-              "width": 952
-            },
-            {
-              "caption": "Table 5 Indexer scoring speedups (×) across reuse configurations: (a) prefill, (b) one MTP target verification round (R = 1, m = 16), and (c) the joint prefill and MTP workload (R = 32, m = 16, a = 8, D = 256). G is the query group size and P is the token bank budget; 1K = 1024 tokens. Column headings give the prefill context length in (a,c) and the keys visible to the first query of the MTP round in (b). All calculations include post-anchor scoring and short-context fallback, with the same verification workload for the baseline and our method.",
-              "figure_id": "table-5-17",
-              "figure_number": "5",
-              "height": 319,
-              "image_path": "figures/2611.12956/table-014.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 986
-            },
-            {
-              "caption": "Table 6 Effect of the deployment phase on LongBench, LongBench v2, and RULER performance (%). MTP refers to MTP target verification. DSA uses the original indexer in both stages. Prefill only and MTP only apply our method exclusively during prefill and MTP target verification, respectively, while Both applies it in both stages. LongBench categories include Single-Document QA (SQA), Multi-Document QA (MQA), Summarization (Sum), Few-Shot Learning (FS), Synthetic (Syn), and Code Completion (Code). LongBench v2 results are reported for the Easy and Hard difficulty subsets and the Short, Medium, and Long context-length subsets. RULER results are reported at context lengths of 16K, 32K, 64K, and 128K. Avg denotes the mean score across the six task categories for LongBench, the overall accuracy for LongBench v2, and the mean score across the four context lengths for RULER. Within each model, the best score in each column is highlighted in bold.",
-              "figure_id": "table-6-16",
-              "figure_number": "6",
-              "height": 58,
-              "image_path": "figures/2611.12956/table-015.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 986
-            },
-            {
-              "caption": "Table 4 Ablation on the number of group indexer heads (RULER,%). The best score in each column is highlighted in bold.",
-              "figure_id": "table-4-12",
-              "figure_number": "4",
-              "height": 248,
-              "image_path": "figures/2611.12956/table-016.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 494
-            },
-            {
-              "caption": "Table 3 Ablation on group indexer training (RULER,%). Arrows indicate percentage-point changes relative to the variant without training.",
-              "figure_id": "table-3-13",
-              "figure_number": "3",
-              "height": 163,
-              "image_path": "figures/2611.12956/table-017.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 563
-            },
-            {
-              "caption": "Table 2 Ablation on reuse configurations. We report RULER scores (%) and end-to-end speedups relative to the original DSA baseline on DeepSeek-V3.2 at each context length. The best result in each column is highlighted in bold.",
-              "figure_id": "table-2-18",
-              "figure_number": "2",
-              "height": 112,
-              "image_path": "figures/2611.12956/table-018.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 986
-            },
-            {
-              "caption": "Table 1 Results (%) on LongBench, LongBench v2, and RULER. We report results for DeepSeek-V3.2 and GLM-5.1. LongBench categories include Single-Document QA (SQA), Multi-Document QA (MQA), Summarization (Sum), Few-Shot Learning (FS), Synthetic (Syn), and Code Completion (Code). LongBench v2 results are reported for the Easy and Hard difficulty subsets and the Short, Medium, and Long context-length subsets. RULER results are reported at context lengths of 16K, 32K, 64K, and 128K. Avg denotes the mean score across the six task categories for LongBench, the overall accuracy for LongBench v2, and the mean score across the four context lengths for RULER. The best and second-best results are highlighted in bold and underlined, respectively. Orange-shaded rows indicate ADIndex.",
-              "figure_id": "table-1-14",
-              "figure_number": "1",
-              "height": 63,
-              "image_path": "figures/2611.12956/table-019.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 986
-            },
-            {
-              "caption": "Table 7 Effect of the layer-wise calibration criterion on LongBench, LongBench v2, and RULER performance (%). Mean, P90, and Max use the mean, 90th percentile, and maximum of the observed reference-index union sizes to determine configuration feasibility, respectively. LongBench categories include Single-Document QA (SQA), Multi-Document QA (MQA), Summarization (Sum), Few-Shot Learning (FS), Synthetic (Syn), and Code Completion (Code). LongBench v2 results are reported for the Easy and Hard difficulty subsets and the Short, Medium, and Long context-length subsets. RULER results are reported at context lengths of 16K, 32K, 64K, and 128K. Avg denotes the mean score across the six task categories for LongBench, the overall accuracy for LongBench v2, and the mean score across the four context lengths for RULER. Within each model, the best score in each column is highlighted in bold, including ties.",
-              "figure_id": "table-7-15",
-              "figure_number": "7",
-              "height": 87,
-              "image_path": "figures/2611.12956/table-020.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 986
-            },
-            {
-              "caption": "Table 8 Effect of group representation construction on RULER performance (%).",
-              "figure_id": "table-8-20",
-              "figure_number": "8",
-              "height": 145,
-              "image_path": "figures/2611.12956/table-021.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 690
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-10T21:00:00-05:00",
-          "hero_figure": "figures/2611.12956/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.12956",
           "relevance": 9,
@@ -45050,5 +44896,5 @@
   "schema_version": 1,
   "subtopic_id": "efficient-attention",
   "topic_id": "efficient-ai",
-  "total_paper_count": 431
+  "total_paper_count": 434
 }

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**116 papers total**
+**117 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-10 | [SuBitKV: Sub-Bit KV Cache Compression for Autoregressive Video Generation](https://arxiv.org/abs/2612.15740) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | SuBitKV is a training-free method that compresses autoregressive video-generation KV caches below one bit per element while largely preserving video quality under tight memory limits. | 8 | 8 |
 | 2026-12-09 | [RePhase Forcing: Training-Free Long Video Generation via Temporal RoPE Rephasing](https://arxiv.org/abs/2612.15158) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | RePhase Forcing is a training-free temporal RoPE rephasing method that strengthens long-video identity consistency without extra training or KV-cache memory. | 7 | 7 |
 | 2026-12-09 | [Reference Forcing: Multi-Round Interactive Streaming Video Generation with Visual References](https://arxiv.org/abs/2612.15059) | Video Generation and Understanding: Autoregressive Video Models | Reference Forcing enables training-free, multi-round streaming video generation that follows new visual references and text instructions while preserving unchanged object identities. | 7 | 7 |
 | 2026-12-09 | [DipMem: Hour-Scale Narrative Video Generation via Text-Guided Retrieval of Diversity-Preserving Memory](https://arxiv.org/abs/2612.14514) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | DipMem enables hour-scale multi-shot video generation by retrieving compact memories of relevant earlier shots instead of retaining the full KV history. | 7 | 7 |

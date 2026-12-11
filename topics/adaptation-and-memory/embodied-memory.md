@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied Memory
 
-**485 papers total**
+**490 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-10 | [PersistentMem: Continual 3D Memory for Long-Horizon Video World Models](https://arxiv.org/abs/2612.16990) | World Models: Video World Models; Adaptation and Memory: Embodied Memory | PersistentMem improves long-horizon video world models by maintaining a continually updated 3D RGB-D memory for more stable spatial consistency. | 8 | 7 |
+| 2026-12-10 | [Reinforcement Learning for Memory-Aware Equivalence Checking of Quantum Circuits](https://arxiv.org/abs/2612.16973) | Efficient AI: KV Cache and Memory Efficiency; Adaptation and Memory: Embodied Memory | A reinforcement-learning gate-selection policy makes quantum-circuit equivalence checking more memory-aware and helps overcome representation blow-ups. | 6 | 7 |
+| 2026-12-10 | [WarpVox: Observation-Guided Deformable Voxel Maps for Efficient TSDF Correction after Loop Closure](https://arxiv.org/abs/2612.16897) | Adaptation and Memory: Embodied Memory | WarpVox efficiently corrects TSDF maps after loop closure by deforming observed surfaces instead of replaying the full measurement history, achieving near-reintegration accuracy with much lower update time. | 6 | 7 |
+| 2026-12-10 | [Spatially-Grounded Lifelong Memory for Safe Task Planning of Embodied Agents](https://arxiv.org/abs/2612.16165) | Embodied AI; Adaptation and Memory: Continual and Online Learning, Embodied Memory | A spatially grounded lifelong memory helps VLM-based embodied agents recall past hazards and replan safely before acting. | 7 | 7 |
+| 2026-12-10 | [Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles](https://arxiv.org/abs/2612.15943) | World Models: Interactive World Models; Adaptation and Memory: Embodied Memory | PLAR teaches vision-language agents to use compact latent lookahead distilled from optimal solver plans, substantially improving long-horizon puzzle solving without verbose reasoning. | 7 | 8 |
 | 2026-12-09 | [Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work](https://arxiv.org/abs/2612.15352) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | Robot Daily Exam benchmarks whether robot-use agents can continuously collaborate, remember, and improve across 10 days in realistic workplaces. | 9 | 9 |
 | 2026-12-09 | [Atlas-Patent: Developing a High-Fidelity Search Agent for Patent Practice](https://arxiv.org/abs/2612.15137) | Adaptation and Memory: Embodied Memory; Language Foundation Models: LLM Memory | Atlas-Patent is a high-fidelity search agent designed to perform constraint-driven patent searches with source-grounded, verifiable evidence. | 6 | 6 |
 | 2026-12-09 | [Authorization Is Not Enforcement: Provenance-Guided Value Control for Information Leakage in Multi-User LLM Agents](https://arxiv.org/abs/2612.15113) | Adaptation and Memory: Embodied Memory; Language Foundation Models: LLM Memory | LLM agents can recognize access rules yet still leak private historical information, so PGVR blocks unauthorized provenance from influencing generation and reduces leakage while preserving authorized utility. | 7 | 7 |

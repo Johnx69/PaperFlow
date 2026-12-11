@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient Attention
 
-**431 papers total**
+**434 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-10 | [Tree-MSA: Eliminating Prefix Recomputation in Production-Scale Agent RL with MiniMax Sparse Attention](https://arxiv.org/abs/2612.16864) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | Tree-MSA efficiently trains branching, long-context agent RL trajectories by preserving shared prefixes and using sparse attention, achieving substantial per-step speedups without changing reward behavior. | 7 | 7 |
+| 2026-12-10 | [Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion](https://arxiv.org/abs/2612.16349) | Video Generation and Understanding: Video Diffusion; Efficient AI: Efficient Attention | Frame Attention accelerates video diffusion by combining exact attention on selected blocks with frame-aware template-based reconstruction of the rest. | 9 | 8 |
+| 2026-12-10 | [Recurrent Vision in Parallel: Spectral Convolutional State Space Models](https://arxiv.org/abs/2612.15938) | Video Generation and Understanding: Video Understanding; Efficient AI: Efficient Attention | Spectral convolutional state space models enable efficient, parallel recurrent visual processing and improve visual reasoning and video-generation performance with fewer parameters than cited baselines. | 6 | 8 |
 | 2026-12-09 | [Nested Learning as a Clocked Neural ODE: Convergence and Sparse Updates](https://arxiv.org/abs/2612.14959) | Efficient AI: Efficient Attention; Adaptation and Memory: Continual and Online Learning | The paper characterizes when sparsely and asynchronously updated neural states converge to a continuous-time Neural ODE, including sharp error and write-complexity limits. | 7 | 8 |
 | 2026-12-09 | [ASAP-3R: Towards Training-Free Extreme Sparsity in Geometric Foundation Models](https://arxiv.org/abs/2612.14391) | 3D Vision: 3D Foundation Models; Efficient AI: Efficient Attention | ASAP-3R enables training-free extreme sparsity in multi-view geometric foundation models by routing each query to the most relevant keys of its query cluster. | 8 | 8 |
 | 2026-12-09 | [QUASAR: Query-Adaptive Sparse Attention with Recovery for Video Generation](https://arxiv.org/abs/2612.14231) | Video Generation and Understanding: Video Diffusion; Efficient AI: Efficient Attention | QUASAR accelerates long-context video attention by selecting important KV blocks and estimating the rest, preserving near-dense quality at high sparsity. | 8 | 8 |
