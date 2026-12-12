@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Large Language Models
 
-**1936 papers total**
+**1938 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Can AI Do Visually Grounded Scientific Reasoning in Counterfactual Worlds?](https://arxiv.org/abs/2612.11521) | Multimodal Foundation Models: Multimodal Large Language Models | COSMOS tests whether vision-language models can visually detect and explain scientifically meaningful anomalies in counterfactual worlds, revealing strong reliance on real-world priors and weak visual grounding. | 6 | 7 |
+| 2026-12-11 | [HalluFDB: Benchmarking Hallucinations and Interactive Behavior in Full-Duplex Models](https://arxiv.org/abs/2612.08536) | Multimodal Foundation Models: Multimodal Large Language Models | HalluFDB benchmarks hallucinations and turn-taking behavior in full-duplex spoken dialogue models, revealing substantial failures under adversarial conditions. | 6 | 6 |
 | 2026-12-10 | [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](https://arxiv.org/abs/2612.17347) | Multimodal Foundation Models: Multimodal Large Language Models | MI-MMSearch benchmarks whether multimodal search agents can reason over evidence distributed across multiple images and external sources. | 7 | 7 |
 | 2026-12-10 | [Understanding and Harnessing Latent Knowledge in Large Foundation Models](https://arxiv.org/abs/2612.17246) | Multimodal Foundation Models: Multimodal Large Language Models; Language Foundation Models: Large Language Models | This work provides a framework for understanding when large foundation models possess knowledge internally but fail to express, access, or reliably use it. | 6 | 5 |
 | 2026-12-10 | [SEAL: An Auditable Evidence-Bottleneck Pipeline for Surgical Video Question Answering](https://arxiv.org/abs/2612.17180) | Embodied AI: Robot Learning and Manipulation; Multimodal Foundation Models: Multimodal Large Language Models | SEAL makes surgical video question answering more trustworthy by explicitly auditing visual evidence before using it to generate answers. | 7 | 8 |

@@ -1,6 +1,227 @@
 {
   "days": [
     {
+      "date": "2026-12-11",
+      "paper_count": 1,
+      "papers": [
+        {
+          "abstract": "Agentic LLM workloads reuse long, growing contexts across many turns. Serving systems therefore cache KV tensors in a storage hierarchy of HBM, DRAM, and SSD, and overlap KV loading with prefill computation layer by layer. To decide which tier holds each KV, existing systems rely on reuse probability, keeping the KV most likely to be reused in the fastest tiers. We observe that under layerwise overlap, this criterion misses what causes GPU stalls: a lower-tier hit stalls the GPU only when loading falls behind computation, so the KV reused soonest may not need to reside in the fastest tier. We present BraidKV, which places KV by how fast each request must load it rather than how soon the KV will be reused. BraidKV splits each request's KV blocks across tiers so that their concurrent loading keeps pace with prefill. It predicts each request's loading-time budget from its tool call, chooses splits with minimal fast-tier occupancy, evicts the blocks that add the least stall under contention, and overlaps eviction with loading so that KV can be stored without replicas. Across two agentic workloads and three models, BraidKV reduces GPU stall time by up to 90.7% and improves mean TTFT by 1.1-5.9$\\times$ compared with state-of-the-art systems.",
+          "arxiv_id": "2612.16196",
+          "arxiv_url": "https://arxiv.org/abs/2612.16196",
+          "authors": [
+            "Qijing Li",
+            "Chiheng Lou",
+            "Wencong Lin",
+            "Hao Wang",
+            "Ying Zhang",
+            "Kaiqiang Xu",
+            "Kai Chen"
+          ],
+          "bullets": [
+            "Existing reuse-based placement can stall GPUs when lower-tier KV loading falls behind layerwise prefill computation.",
+            "BraidKV splits each request’s KV blocks across storage tiers so concurrent loading keeps pace with prefill.",
+            "It predicts loading-time budgets from tool calls, minimizes fast-tier occupancy, and evicts blocks with the lowest stall impact under contention.",
+            "Eviction overlaps with loading and avoids replicated KV storage.",
+            "Across two agentic workloads and three models, it reduces GPU stall time by up to 90.7% and improves mean TTFT by 1.1–5.9× over state-of-the-art systems."
+          ],
+          "categories": [
+            "cs.DC",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 9: BraidKV architecture overview.",
+              "figure_id": "figure-9-17",
+              "figure_number": "9",
+              "height": 362,
+              "image_path": "figures/2612.16196/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 400
+            },
+            {
+              "caption": "Figure 11: Unblocking pipeline for cached-prefix restoration. The store stream writes back evicted KV, the load stream restores reused KV, and the computation stream consumes it.",
+              "figure_id": "figure-11-10",
+              "figure_number": "11",
+              "height": 174,
+              "image_path": "figures/2612.16196/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 478
+            },
+            {
+              "caption": "Figure 12: Mean TTFT (top) and P90 TTFT (bottom) of BraidKV and baselines.",
+              "figure_id": "figure-12-6",
+              "figure_number": "12",
+              "height": 375,
+              "image_path": "figures/2612.16196/figure-003.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 1050
+            },
+            {
+              "caption": "Figure 16: Modeled and measured compute/load times on SWE with Qwen3-30B.",
+              "figure_id": "figure-16-4",
+              "figure_number": "16",
+              "height": 193,
+              "image_path": "figures/2612.16196/figure-004.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 500
+            },
+            {
+              "caption": "Figure 8: BraidKV reduces GPU stalls and serving time. Each tier has two KV slots and requests (A, B, C) reuse (2, 2, 1) blocks with per-layer compute times of (2, 1, 1) units. Perlayer block transfers take 1 time unit from DRAM to HBM and 2 units from SSD to DRAM, with ideal pipelining.",
+              "figure_id": "figure-8-12",
+              "figure_number": "8",
+              "height": 304,
+              "image_path": "figures/2612.16196/figure-005.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 500
+            },
+            {
+              "caption": "Figure 10: The distribution of tool-response lengths in SWE and TraceLab. Each trace shows the 10 most frequent types.",
+              "figure_id": "figure-10-2",
+              "figure_number": "10",
+              "height": 222,
+              "image_path": "figures/2612.16196/figure-006.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 501
+            },
+            {
+              "caption": "Figure 6: Computation and KV loading time across prefix lengths, with suffix lengths of 64 and 1K tokens.",
+              "figure_id": "figure-6-13",
+              "figure_number": "6",
+              "height": 244,
+              "image_path": "figures/2612.16196/figure-007.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 426
+            },
+            {
+              "caption": "Figure 5: TTFT breakdown with computation and exposed load time.",
+              "figure_id": "figure-5-11",
+              "figure_number": "5",
+              "height": 241,
+              "image_path": "figures/2612.16196/figure-008.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 282
+            },
+            {
+              "caption": "Figure 2: Multi-turn pattern of a coding agent. Context accumulates across rounds, enabling substantial KV reuse.",
+              "figure_id": "figure-2-8",
+              "figure_number": "2",
+              "height": 149,
+              "image_path": "figures/2612.16196/figure-009.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 439
+            },
+            {
+              "caption": "Figure 4: Layerwise KV loading to reduce KV restoration overhead.",
+              "figure_id": "figure-4-7",
+              "figure_number": "4",
+              "height": 208,
+              "image_path": "figures/2612.16196/figure-010.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 279
+            },
+            {
+              "caption": "Figure 17: Target load time under different threshold ρ, and actual next-turn computation time on SWE with Qwen3-30B.",
+              "figure_id": "figure-17-5",
+              "figure_number": "17",
+              "height": 224,
+              "image_path": "figures/2612.16196/figure-011.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 500
+            },
+            {
+              "caption": "Figure 15: Ablation study of BraidKV. Blue annotations show BraidKV improvements compared to Origin.",
+              "figure_id": "figure-15-3",
+              "figure_number": "15",
+              "height": 222,
+              "image_path": "figures/2612.16196/figure-012.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 500
+            },
+            {
+              "caption": "Figure 19: TTFT breakdown across prefix and suffix lengths.",
+              "figure_id": "figure-19-15",
+              "figure_number": "19",
+              "height": 224,
+              "image_path": "figures/2612.16196/figure-013.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 500
+            },
+            {
+              "caption": "Figure 18: Inclusive BraidKV versus exclusive BraidKV on SWE with Qwen3-30B at 180 RPM.",
+              "figure_id": "figure-18-16",
+              "figure_number": "18",
+              "height": 192,
+              "image_path": "figures/2612.16196/figure-014.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 497
+            },
+            {
+              "caption": "Figure 7: Storage demand across prefix and suffix lengths.",
+              "figure_id": "figure-7-14",
+              "figure_number": "7",
+              "height": 251,
+              "image_path": "figures/2612.16196/figure-015.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 265
+            },
+            {
+              "caption": "Figure 1: BraidKV splits a request’s KV across tiers so that its loading keeps pace with prefill.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 133,
+              "image_path": "figures/2612.16196/figure-016.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 477
+            },
+            {
+              "caption": "Figure 3: Hierarchy KV storage in H20 testbed.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 215,
+              "image_path": "figures/2612.16196/figure-017.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 197
+            }
+          ],
+          "first_seen_at": "2026-12-11T21:00:00-05:00",
+          "hero_figure": "figures/2612.16196/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.16196",
+          "relevance": 8,
+          "selection_reason": "KV缓存放置优化，减少GPU停滞，提升LLM服务效率。",
+          "summary_status": "generated",
+          "title": "BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving",
+          "tldr": "BraidKV places KV-cache blocks across HBM, DRAM, and SSD based on loading-time needs rather than reuse likelihood, substantially reducing GPU stalls in agentic LLM serving.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "paper_count": 22,
       "papers": [
@@ -100405,5 +100626,5 @@
   "schema_version": 1,
   "subtopic_id": "kv-cache-and-memory-efficiency",
   "topic_id": "efficient-ai",
-  "total_paper_count": 940
+  "total_paper_count": 941
 }

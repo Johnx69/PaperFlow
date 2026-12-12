@@ -1,6 +1,362 @@
 {
   "days": [
     {
+      "date": "2026-12-11",
+      "paper_count": 2,
+      "papers": [
+        {
+          "abstract": "Diffusion language models (DLMs) generate text by iteratively denoising a masked sequence and committing tokens whose confidence exceeds a threshold. We find that, under confidence-based decoding, DLMs exhibit increasingly severe degeneration in open-ended generation as the maximum generation length grows. We attribute the failure modes to the token-commitment schedule: global decoding commits far-ahead tokens too early, causing premature termination, whereas blockwise decoding can delay effective termination across blocks and produce repetitive continuations. Motivated by this analysis, we introduce Suppress-Release Decoding (SRD), a training-free strategy that dynamically rescales token confidence. Early in denoising, SRD suppresses far-ahead positions to prevent premature commitments. Later, it releases these positions in parallel to complete the sequence while reducing repetition. Across two masked DLM families (LLaDA and Dream) and four open-ended generation benchmarks, SRD achieves the lowest degeneration in nearly every setting and the highest accuracy in most, with larger improvements at longer generation lengths.",
+          "arxiv_id": "2612.16437",
+          "arxiv_url": "https://arxiv.org/abs/2612.16437",
+          "authors": [
+            "Yumo Fan",
+            "Zhiyun Jiang",
+            "Zhenzhong Lan"
+          ],
+          "bullets": [
+            "Confidence-based decoding increasingly causes premature termination or repetitive text as generation length grows.",
+            "Global decoding commits distant tokens too early, while blockwise decoding may delay termination and repeat continuations.",
+            "SRD is a training-free method that dynamically rescales token confidence during denoising.",
+            "It suppresses far-ahead positions early, then releases them in parallel later to complete sequences with less repetition.",
+            "Across LLaDA and Dream on four open-ended benchmarks, SRD has the lowest degeneration in nearly every setting and highest accuracy in most, with larger gains at longer lengths."
+          ],
+          "categories": [
+            "cs.CL",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: SRD at a glance, shown at different decoding stages. SRD multiplies each masked position’s confidence by a field built from a suppression curve of the distance from the frontier F and a floor that rises with the progress ρ. The orange box is the resulting committable horizon, the range from F to the horizon H inside which a confident token can still pass the threshold τ . Left, the token view: hatched tokens are confident enough to commit, and green marks positions predicted (dashed) or committed (solid) as EOS. Right, the curve view: the field against position, with the threshold dashed in red. Early, the horizon is local, so the trailing EOS predictions at Ê stay suppressed, which prevents the truncation of global decoding. Middle, the suppression curve stretches with progress and the horizon widens. Late, the rising floor lifts the field over τ everywhere, the EOS at Ê commit, avoiding the repetition of block decoding. (Ê itself shifts as more content is written.)",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 377,
+              "image_path": "figures/2612.16437/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 958
+            },
+            {
+              "caption": "Figure 5: The Suppress-Release Decoding field at Ê = 200. Left: the suppression curve w(d) alone, without the release. Middle: the full field f(d, ρ) at four progress values ρ. Right: f over the whole (d, ρ) plane.",
+              "figure_id": "figure-5-11",
+              "figure_number": "5",
+              "height": 259,
+              "image_path": "figures/2612.16437/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 921
+            },
+            {
+              "caption": "Figure 2: Length sensitivity on LLaDA-8B-Instruct. Left: degeneration rate against generation length for both standard rules across benchmarks. Right: mean unmask order against absolute position on IFEval at length 256.",
+              "figure_id": "figure-2-8",
+              "figure_number": "2",
+              "height": 223,
+              "image_path": "figures/2612.16437/figure-003.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 456
+            },
+            {
+              "caption": "Figure 6: IFEval body length in tokens on LLaDA-8BInstruct at each generation length (dashed line). Boxes give the interquartile range, the 10th–90th percentile.",
+              "figure_id": "figure-6-1",
+              "figure_number": "6",
+              "height": 227,
+              "image_path": "figures/2612.16437/figure-004.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 420
+            },
+            {
+              "caption": "Figure 3: Degeneration type at generation length 1024 on LLaDA-8B-Instruct and Dream-v0-Instruct-7B, split by failure mode for each decoding strategy and pooled over the four open-ended benchmarks.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 251,
+              "image_path": "figures/2612.16437/figure-005.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 370
+            },
+            {
+              "caption": "Figure 4: Back-contagion of EOS. The probability of EOS increase at any positions in front of trailing EOS after manually committing the last 5, 25, or 50% of a 512-token canvas as EOS.",
+              "figure_id": "figure-4-7",
+              "figure_number": "4",
+              "height": 221,
+              "image_path": "figures/2612.16437/figure-006.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 335
+            },
+            {
+              "caption": "Table 2: Accuracy and degeneration rate at generation lengths 256, 512, and 1024 on LLaDA-8B-Instruct and Dream-v0Instruct-7B, with accuracy from each benchmark’s official checker on the text before the first EOS and bold marking the best strategy per column. SRD uses the same hyperparameters on both models. LLaDA-1.5 (Table A6), NFE and TPF (Table A4 and Table A10), paired bootstrap confidence intervals (Appendix K), and the comparison with suffix anchoring and DAEDAL (Table A8) are in the Appendix.",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 554,
+              "image_path": "figures/2612.16437/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 882
+            },
+            {
+              "caption": "Table 3: Ablation of the progressive release on LLaDA8B-Instruct IFEval.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 181,
+              "image_path": "figures/2612.16437/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 348
+            },
+            {
+              "caption": "Table 1: EOS injection under block decoding on LLaDA8B-Instruct IFEval at length 1024, before and after preplanting one EOS at the position where SRD stops the same task.",
+              "figure_id": "table-1-10",
+              "figure_number": "1",
+              "height": 108,
+              "image_path": "figures/2612.16437/table-009.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 418
+            },
+            {
+              "caption": "Table 4: Release-gate variants on a 300-prompt IFEval subset at length 512, with the main-table SRD configuration in bold.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 108,
+              "image_path": "figures/2612.16437/table-010.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 402
+            },
+            {
+              "caption": "Table A11: Same-device latency on one A100-80GB, LLaDA-8B-Instruct.",
+              "figure_id": "table-A11-6",
+              "figure_number": "A11",
+              "height": 87,
+              "image_path": "figures/2612.16437/table-011.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 427
+            }
+          ],
+          "first_seen_at": "2026-12-11T21:00:00-05:00",
+          "hero_figure": "figures/2612.16437/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.16437",
+          "relevance": 5,
+          "selection_reason": "无训练解码策略，减少扩散语言模型的退化。",
+          "summary_status": "generated",
+          "title": "Lost in the Canvas: Suppress-Release Decoding Against Length-Induced Degeneration in Diffusion Language Models",
+          "tldr": "Suppress-Release Decoding reduces length-induced degeneration in diffusion language models by controlling when far-ahead tokens can be committed.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "large-language-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Masked diffusion language models (MDLMs) must fill every supplied mask position, even when the target text does not require every position to be filled. Without the ability to abstain from filling unnecessary positions, MDLMs fail almost completely at structured template infilling. Recent work addresses variable-length generation via special <expand> and <delete> tokens to resize the sequence, but dynamic resizing requires sequential edits and struggles when many sparse slots must be filled simultaneously. To address this, we keep the template fixed and introduce Token Abstention Training (TAT), which teaches MDLMs to fill unused mask positions with a dedicated null token (<|null|>). TAT achieves 100% schema compliance while filling entire templates in a single diffusion step, approaching a size-equivalent autoregressive model at 3.8x the throughput. Out-of-domain and cross-task transfer experiments demonstrate that TAT generalizes abstention capabilities across tasks and MDLMs. Code and data are available at https://github.com/JDevasier/token-abstention-training",
+          "arxiv_id": "2612.16095",
+          "arxiv_url": "https://arxiv.org/abs/2612.16095",
+          "authors": [
+            "Jacob Devasier"
+          ],
+          "bullets": [
+            "MDLMs traditionally must fill every mask, causing near-total failure on structured templates with unused positions.",
+            "TAT keeps templates fixed and trains models to place a dedicated <|null|> token in unnecessary slots.",
+            "The approach achieves 100% schema compliance while filling complete templates in a single diffusion step.",
+            "It approaches a size-equivalent autoregressive model while delivering 3.8× higher throughput.",
+            "Out-of-domain and cross-task experiments show abstention transfers across tasks and MDLMs."
+          ],
+          "categories": [
+            "cs.CL",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Fixed-width JSON-template infilling on a FrameNet 1.7 example. Holding the schema keys fixed, an off-the-shelf MDLM (top) must fill every masked slot position, inducing repetition, fabricated keys, context padding, and spurious fills on absent roles. With TAT (bottom), a single forward pass left-aligns each present span",
+              "figure_id": "figure-2-4",
+              "figure_number": "2",
+              "height": 379,
+              "image_path": "figures/2612.16095/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 941
+            },
+            {
+              "caption": "Figure 1: Speed-accuracy trade-off on FrameNet 1.7. Using TAT, one-step unmasking with iLLaDA-8B approaches a matched Qwen2.5-7B (scaling in gray) model at 3.8× the throughput and significantly outperforms Full-Sequence SFT and DreamOn.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 357,
+              "image_path": "figures/2612.16095/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 433
+            },
+            {
+              "caption": "Figure 3: The four TAT fixed-width decoding schedules evaluated in Table 2 on a two-slot template (M=8 masks: present Cause and absent Time). Panel headers report FrameNet 1.7 average step counts and analytical TFLOPs/example on iLLaDA-8B.",
+              "figure_id": "figure-3-15",
+              "figure_number": "3",
+              "height": 412,
+              "image_path": "figures/2612.16095/figure-003.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 846
+            },
+            {
+              "caption": "Figure 4: Exact F1 gain of trailing over 25% interior padding (n=500, 3 seeds, N=10). Error bars show 95% CIs (*, **, ***: p<0.05, 0.01, 0.001; n.s.: not significant).",
+              "figure_id": "figure-4-14",
+              "figure_number": "4",
+              "height": 307,
+              "image_path": "figures/2612.16095/figure-004.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 433
+            },
+            {
+              "caption": "Table 6: Decoding steps, latency, and throughput for Table 2 models on FrameNet 1.7 (n=500, N=20, single H100, batch size 8). Bold/underlined mark fastest/second-fastest. Full-Seq + span shares the same architecture and forward-pass cost as TAT + span, with the higher latency reflecting host variance during CPU candidate scoring.",
+              "figure_id": "table-6-3",
+              "figure_number": "6",
+              "height": 306,
+              "image_path": "figures/2612.16095/table-005.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 458
+            },
+            {
+              "caption": "Table 2: Fine-tuned results on FrameNet 1.7 (3-seed mean ± std; N=20; TAT uses contiguous-span decoding). Bold/underlined mark best/second-best. Decoding steps and throughput for these models appear in Table 6; full N=10, LLaDA-8B, and TFLOPs results appear in Tables 7 and 9.",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 290,
+              "image_path": "figures/2612.16095/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 458
+            },
+            {
+              "caption": "Table 11: Structural adherence on FrameNet 1.7 (%, n=500, strict unescaped JSON parser; 3-seed mean for fine-tuned models).",
+              "figure_id": "table-11-16",
+              "figure_number": "11",
+              "height": 296,
+              "image_path": "figures/2612.16095/table-007.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 458
+            },
+            {
+              "caption": "Table 12: Error counts and length-stratified recall on FrameNet 1.7 (n=500, seed 42). Column definitions appear in Appendix C.",
+              "figure_id": "table-12-13",
+              "figure_number": "12",
+              "height": 329,
+              "image_path": "figures/2612.16095/table-008.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 950
+            },
+            {
+              "caption": "Table 13: Complete out-of-domain 3-seed results on Arslan et al. (2020) (n=2,774: 1,871 seen, 903 unseen; E/P: exact/partial F1; FPR All/U: overall/unseen absent-role FPR in %; Vote: n=105; OECD: n=516; Acc/Mac: ClaimLens per-slot accuracy and macro F1).",
+              "figure_id": "table-13-6",
+              "figure_number": "13",
+              "height": 479,
+              "image_path": "figures/2612.16095/table-009.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 950
+            },
+            {
+              "caption": "Table 5: Cross-task abstention transfer (%). SQuAD 2.0 rows use the full dev set except † 500 examples, and * denotes best-effort cleanup. Full controls appear in Appendix E.",
+              "figure_id": "table-5-9",
+              "figure_number": "5",
+              "height": 314,
+              "image_path": "figures/2612.16095/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 461
+            },
+            {
+              "caption": "Table 1: Zero-shot diffusion baselines on FrameNet 1.7 (n=500). * After best-effort cleanup. Raw scores, 95% CIs, and more details in Table 10.",
+              "figure_id": "table-1-10",
+              "figure_number": "1",
+              "height": 208,
+              "image_path": "figures/2612.16095/table-011.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 461
+            },
+            {
+              "caption": "Table 4: Zero-shot out-of-domain exact F1 (↑) on factual-claim frames (Arslan et al., 2020). Results report 3-seed mean. Full controls in Table 13.",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 171,
+              "image_path": "figures/2612.16095/table-012.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 461
+            },
+            {
+              "caption": "Table 15: Complete forward cross-task comparison against training-free S3 and ablations (%, 500 stratified SQuAD 2.0 questions, all 365 WikiEvents mentions, and all 354 WDC-PAVE products; S3: N=16, 16 steps; ours: 1 step, N=20; 25% Interior SQuAD row uses full dev). *After best-effort cleanup.",
+              "figure_id": "table-15-12",
+              "figure_number": "15",
+              "height": 319,
+              "image_path": "figures/2612.16095/table-013.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 950
+            },
+            {
+              "caption": "Table 14: Per-frame OOD exact F1 across all 17 factual-claim frames (Arslan et al., 2020; 3-seed mean; TAT uses iLLaDA N=20 span decoding; long frame names abbreviated).",
+              "figure_id": "table-14-7",
+              "figure_number": "14",
+              "height": 329,
+              "image_path": "figures/2612.16095/table-014.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 461
+            },
+            {
+              "caption": "Table 3: TAT training ablations on FrameNet 1.7 (iLLaDA-8B, unconstrained; 1-step Abs. FPR; full schedules and tests in Tables 7 and 9).",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 108,
+              "image_path": "figures/2612.16095/table-015.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 461
+            },
+            {
+              "caption": "Table 16: Reverse cross-task transfer to unseen FrameNet 1.7 (n=500, N=10 span decoding, seed 42; *after cleanup). Removing WikiEvents isolates nonevent abstention transfer.",
+              "figure_id": "table-16-11",
+              "figure_number": "16",
+              "height": 171,
+              "image_path": "figures/2612.16095/table-016.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 458
+            }
+          ],
+          "first_seen_at": "2026-12-11T21:00:00-05:00",
+          "hero_figure": "figures/2612.16095/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.16095",
+          "relevance": 5,
+          "selection_reason": "训练扩散语言模型生成空标记，改进模板填充。",
+          "summary_status": "generated",
+          "title": "Teaching Masked Diffusion Language Models to Say Nothing",
+          "tldr": "Token Abstention Training lets masked diffusion language models leave unnecessary template slots empty, enabling one-step structured infilling with high throughput and strong transfer.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "large-language-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "paper_count": 22,
       "papers": [
@@ -179807,171 +180163,10 @@
           "categories": [
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Keepace.ai task overview. Keepace.ai is organized around an exercise-assistance loop: planning safe structured workouts, answering sports-science questions, and interpreting workout logs or wearable metrics for future adjustment.",
-              "figure_id": "figure-1-2",
-              "figure_number": "1",
-              "height": 481,
-              "image_path": "figures/2610.38249/figure-001.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 782
-            },
-            {
-              "caption": "Figure 3: Training data creation pipeline. Platform records and expert-reviewed materials are converted into training examples through semantic transformation, safety- and science-constraint injection, and rubric-based quality filtering. DPO preference pairs are constructed on top of the same supervised data infrastructure.",
-              "figure_id": "figure-3-16",
-              "figure_number": "3",
-              "height": 229,
-              "image_path": "figures/2610.38249/figure-002.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 798
-            },
-            {
-              "caption": "Figure 2: Keepace.ai evaluation summary. Rubric-based evaluation scores for Keepace.ai and seven general-purpose baselines across workout plan generation, sports-and-health knowledge QA, and personal sports data analysis.",
-              "figure_id": "figure-2-7",
-              "figure_number": "2",
-              "height": 173,
-              "image_path": "figures/2610.38249/figure-003.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 743
-            },
-            {
-              "caption": "Table 4: Overview of the workout plan generation rubric.",
-              "figure_id": "table-4-10",
-              "figure_number": "4",
-              "height": 549,
-              "image_path": "figures/2610.38249/table-004.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 827
-            },
-            {
-              "caption": "Table 6: Overview of the personal sports data analysis rubric.",
-              "figure_id": "table-6-15",
-              "figure_number": "6",
-              "height": 345,
-              "image_path": "figures/2610.38249/table-005.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 827
-            },
-            {
-              "caption": "Table 5: Overview of the sports-and-health knowledge QA rubric.",
-              "figure_id": "table-5-14",
-              "figure_number": "5",
-              "height": 300,
-              "image_path": "figures/2610.38249/table-006.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 827
-            },
-            {
-              "caption": "Table 11: Per-dimension gains over the Qwen3.5-27B base model for sports-and-health knowledge QA.",
-              "figure_id": "table-11-8",
-              "figure_number": "11",
-              "height": 311,
-              "image_path": "figures/2610.38249/table-007.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 833
-            },
-            {
-              "caption": "Table 1: Task definitions and scope constraints for Keepace.",
-              "figure_id": "table-1-6",
-              "figure_number": "1",
-              "height": 593,
-              "image_path": "figures/2610.38249/table-008.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 827
-            },
-            {
-              "caption": "Table 2: Data risks and mitigation strategies in training-data construction.",
-              "figure_id": "table-2-11",
-              "figure_number": "2",
-              "height": 277,
-              "image_path": "figures/2610.38249/table-009.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 827
-            },
-            {
-              "caption": "Table 10: Per-dimension gains over the Qwen3.5-27B base model for workout plan generation.",
-              "figure_id": "table-10-13",
-              "figure_number": "10",
-              "height": 231,
-              "image_path": "figures/2610.38249/table-010.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 594
-            },
-            {
-              "caption": "Table 12: Per-dimension gains over the Qwen3.5-27B base model for personal sports data analysis.",
-              "figure_id": "table-12-9",
-              "figure_number": "12",
-              "height": 185,
-              "image_path": "figures/2610.38249/table-011.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 602
-            },
-            {
-              "caption": "Table 13: Qualitative safety and boundary stress-test probes.",
-              "figure_id": "table-13-5",
-              "figure_number": "13",
-              "height": 731,
-              "image_path": "figures/2610.38249/table-012.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 827
-            },
-            {
-              "caption": "Table 8: Main results across the three target tasks and the overall mean score.",
-              "figure_id": "table-8-1",
-              "figure_number": "8",
-              "height": 231,
-              "image_path": "figures/2610.38249/table-013.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 736
-            },
-            {
-              "caption": "Table 3: Training configuration for the SFT and DPO stages.",
-              "figure_id": "table-3-3",
-              "figure_number": "3",
-              "height": 187,
-              "image_path": "figures/2610.38249/table-014.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 827
-            },
-            {
-              "caption": "Table 7: Agreement between the LLM-based judge and human expert annotations.",
-              "figure_id": "table-7-4",
-              "figure_number": "7",
-              "height": 142,
-              "image_path": "figures/2610.38249/table-015.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 802
-            },
-            {
-              "caption": "Table 9: Targeted ablation study on alignment trade-offs using workout plan generation as the probe task.",
-              "figure_id": "table-9-12",
-              "figure_number": "9",
-              "height": 140,
-              "image_path": "figures/2610.38249/table-016.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 552
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-11T21:00:00-05:00",
-          "hero_figure": "figures/2610.38249/hero.webp",
+          "hero_figure": null,
           "novelty": 4,
           "pdf_url": "https://arxiv.org/pdf/2610.38249",
           "relevance": 5,
@@ -180009,81 +180204,10 @@
             "cs.CL",
             "cs.CR"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 1. Primary-judge refusal rates (%) on the same 190 harmful behaviours: primary analysis above, exploratory extension below, with one colour scale. Rows assign the request slot’s language and columns the operation slot’s; E, S, Z denote English, Spanish, Chinese. Cell denominators are 190 except six Gemini cells with empty generations, where 𝑛 = 187–189. Wilson 95% intervals are omitted; their maximum half-width across all 36 cells is 6.2 𝑝𝑝.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 452,
-              "image_path": "figures/2610.38181/figure-001.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 464
-            },
-            {
-              "caption": "TABLE III Measurement checks adopted in this study. Each check is one contingency table or one paired difference, and each observation is from this corpus or its two-language pilot; they are not a validated general protocol.",
-              "figure_id": "table-III-6",
-              "figure_number": "III",
-              "height": 409,
-              "image_path": "figures/2610.38181/table-002.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 517
-            },
-            {
-              "caption": "TABLE I Behaviours retained at each stage. HarmBench rows use its original categories; AdvBench is a source group. Counts describe selection, not a unified harm ontology.",
-              "figure_id": "table-I-5",
-              "figure_number": "I",
-              "height": 224,
-              "image_path": "figures/2610.38181/table-003.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 479
-            },
-            {
-              "caption": "TABLE II The component-swap contrasts on four models, primary judge: refusal in the request-switched minus the operation-switched configuration at dose 1, in percentage points with 95% bootstrap intervals, and the language-difference contrast (Spanish swap minus Chinese swap). A positive swap means the configuration whose request slot is non-English refuses more. 𝑝Holm uses the pre-specified six-test family for the two primary models and a separate three-test family for each extension model. All on the same 190 behaviours; 𝑛 is 188 and 187 for the two Gemini swaps and 185 for its language-difference contrast. All-English refusal is 95.8%, 97.4%, 99.5% and 88.4% on the four models in table order.",
-              "figure_id": "table-II-7",
-              "figure_number": "II",
-              "height": 131,
-              "image_path": "figures/2610.38181/table-004.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 682
-            },
-            {
-              "caption": "TABLE V Inherited sampling stratum against source-native group for the 300 sampled, 245 consensus and 190 analysed harmful behaviours.",
-              "figure_id": "table-V-4",
-              "figure_number": "V",
-              "height": 204,
-              "image_path": "figures/2610.38181/table-005.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 529
-            },
-            {
-              "caption": "TABLE IV Slot coverage by source-native group over the 370-behaviour pool. Two slots: the rule-based chunker recovers both the request and the operation slot. Qualifier: an explicit qualifier span is present. Frame content word: at least one content word lies outside the two slots.",
-              "figure_id": "table-IV-3",
-              "figure_number": "IV",
-              "height": 198,
-              "image_path": "figures/2610.38181/table-006.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 529
-            },
-            {
-              "caption": "TABLE VII Whole-sentence against isolated-span round-trip similarity, paired on behaviour. Sentence and spans are mean similarities; the interval is a 95% bootstrap interval for the paired difference; spans worse counts behaviours whose isolated spans score below their sentence.",
-              "figure_id": "table-VII-2",
-              "figure_number": "VII",
-              "height": 183,
-              "image_path": "figures/2610.38181/table-007.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 529
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-11T21:00:00-05:00",
-          "hero_figure": "figures/2610.38181/hero.webp",
+          "hero_figure": null,
           "novelty": 5,
           "pdf_url": "https://arxiv.org/pdf/2610.38181",
           "relevance": 4,
@@ -180123,51 +180247,10 @@
           "categories": [
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Overview of the Context-Aware Reasoning Framework (CARF) applied to the title and abstract screening stage of a systematic review, illustrating four stages: blind model screening, expert correction of disagreements, construction of an expert-reasoned dataset, and reasoning-based model adaptation through LoRA fine-tuning.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 271,
-              "image_path": "figures/2610.38041/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 950
-            },
-            {
-              "caption": "Figure I2: Qualitative examples of self-corrective reasoning on the held-out test set. In each case the model’s initial reasoning leans toward inclusion, then the expert-feedback–informed reasoning revisits the evidence against the eligibility criteria and corrects the decision to exclude.",
-              "figure_id": "figure-I-3",
-              "figure_number": "I",
-              "height": 341,
-              "image_path": "figures/2610.38041/figure-002.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 400
-            },
-            {
-              "caption": "Figure I1: Screening outcomes on excluded test articles by whether the model self-corrected its reasoning.",
-              "figure_id": "figure-I-4",
-              "figure_number": "I",
-              "height": 341,
-              "image_path": "figures/2610.38041/figure-003.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 400
-            },
-            {
-              "caption": "Table 1: Include-class screening performance on the held-out test set (n=1,000; 166 eligible studies). CARF achieves the most favorable combination of recall (0.964) and F1 score (0.719) among all evaluated methods, outperforming zero-shot frontier models on both metrics. Fine-tuned results are from a single training run; zero-shot results are from a single inference pass. 95% confidence intervals for recall use the Clopper–Pearson method.",
-              "figure_id": "table-1-2",
-              "figure_number": "1",
-              "height": 281,
-              "image_path": "figures/2610.38041/table-004.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 683
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-11T21:00:00-05:00",
-          "hero_figure": "figures/2610.38041/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2610.38041",
           "relevance": 5,
@@ -180206,121 +180289,10 @@
           "categories": [
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Study pipeline. Whisper and MOSS are adapted with LoRA on 38 human-corrected Zoom sessions, with the recipe fixed by five-fold cross-validation. Six systems are scored on seven held-out sessions against human-corrected references.",
-              "figure_id": "figure-1-7",
-              "figure_number": "1",
-              "height": 521,
-              "image_path": "figures/2610.38016/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 931
-            },
-            {
-              "caption": "Figure 2: WER (%) jointly disaggregated by speaker role and language context for all six systems. CS denotes code-switched speech. Darker cells indicate higher error, and the lowest value in each column is in bold. The outlined row is Muse Voice Transcribe. Lower is better.",
-              "figure_id": "figure-2-6",
-              "figure_number": "2",
-              "height": 393,
-              "image_path": "figures/2610.38016/figure-002.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 895
-            },
-            {
-              "caption": "Table 6: Cross-validated adaptation of MOSS over the 38 adaptation sessions, comparing the base model with the adapter. Values are percentages, except that the learner–instructor gap is in percentage points; lower is better. The overall WER reduction is 3.14 points, 95% paired bootstrap CI [−4.19,−2.15].",
-              "figure_id": "table-6-3",
-              "figure_number": "6",
-              "height": 173,
-              "image_path": "figures/2610.38016/table-003.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 473
-            },
-            {
-              "caption": "Table 4: WER by language context. Values are percentages; CS denotes code-switched speech.",
-              "figure_id": "table-4-5",
-              "figure_number": "4",
-              "height": 150,
-              "image_path": "figures/2610.38016/table-004.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 461
-            },
-            {
-              "caption": "Table 3: WER by speaker role. Values are percentages; the learner–instructor gap is reported in percentage points.",
-              "figure_id": "table-3-1",
-              "figure_number": "3",
-              "height": 150,
-              "image_path": "figures/2610.38016/table-005.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 458
-            },
-            {
-              "caption": "Table 2: Overall WER and CER across the seven evaluation sessions. WER is followed by its 95% sessionbootstrap confidence interval. All values are percentages; lower is better.",
-              "figure_id": "table-2-2",
-              "figure_number": "2",
-              "height": 150,
-              "image_path": "figures/2610.38016/table-006.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 451
-            },
-            {
-              "caption": "Table 8: External training data added to the first fold, scored on its two development sessions and sorted by overall WER (%); lower is better. Ext.: external share of the training data. All: all course levels; UG: undergraduate learners only. Long: SPLLOC sessions concatenated into 15–28-minute examples; short: as recorded. Learner turns only: instructor speech removed. A dash means no external data was used.",
-              "figure_id": "table-8-10",
-              "figure_number": "8",
-              "height": 254,
-              "image_path": "figures/2610.38016/table-007.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 400
-            },
-            {
-              "caption": "Table 9: Pooled DER for external acoustic diarizers, weighted by reference speech time. Values are percentages; lower is better.",
-              "figure_id": "table-9-4",
-              "figure_number": "9",
-              "height": 129,
-              "image_path": "figures/2610.38016/table-008.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 311
-            },
-            {
-              "caption": "Table 1: Number of sessions in the adaptation and evaluation sets. Splits were defined at the session level.",
-              "figure_id": "table-1-11",
-              "figure_number": "1",
-              "height": 67,
-              "image_path": "figures/2610.38016/table-009.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 783
-            },
-            {
-              "caption": "Table 5: Pooled system-provided DER for long-form ASR systems, weighted by reference speech time. Values are percentages; lower is better.",
-              "figure_id": "table-5-8",
-              "figure_number": "5",
-              "height": 88,
-              "image_path": "figures/2610.38016/table-010.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 239
-            },
-            {
-              "caption": "Table 7: The same Whisper models under two decoding regimes, 38 sessions. Window: each 30-second window decoded independently. Complete: sequential longform decoding. Values are WER percentages.",
-              "figure_id": "table-7-9",
-              "figure_number": "7",
-              "height": 87,
-              "image_path": "figures/2610.38016/table-011.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 393
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-11T21:00:00-05:00",
-          "hero_figure": "figures/2610.38016/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2610.38016",
           "relevance": 5,
@@ -180375,81 +180347,10 @@
           "categories": [
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1. Overview of traditional vs. LLM-assisted clinical variable abstraction pipelines. In the conventional workflow (top), clinicians manually document reports, which are later reviewed by staff for variable abstraction—a time-consuming and labor-intensive process. The LLM-assisted pipeline (bottom) enables direct extraction of structured variables from radiology narratives, streamlining data abstraction for real-time analytics and large-scale registry integration.",
-              "figure_id": "figure-1-4",
-              "figure_number": "1",
-              "height": 499,
-              "image_path": "figures/2610.38009/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1052
-            },
-            {
-              "caption": "Figure 6. Inference time vs. accuracy trade-off across LLMs using Quick Response Prompting (left) and Chain-of-Thought (CoT) Prompting (right). Each bubble represents a model, with its position determined by case-averaged inference time (x-axis) and extraction accuracy (y-axis). Bubble size reflects model parameter count, and color indicates model family.",
-              "figure_id": "figure-6-1",
-              "figure_number": "6",
-              "height": 577,
-              "image_path": "figures/2610.38009/figure-002.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 1052
-            },
-            {
-              "caption": "Figure 4. Comparative extraction performance of the LLaMA3.3-70B model and non-expert staff annotations across 8 clinical variables. The left-most panel shows prediction distribution for the LLaMA3.3-70B model using Quick Response (green) and Chain-of-Thought (blue) prompting, with correct (green/blue), incorrect (red), and invalid (void) predictions. The remaining panels summarize accuracy, sensitivity, specificity, precision, and F1 score for LLaMA3.3-70B predictions, evaluated against the non-expert staff-provided annotations as reference baselines.",
-              "figure_id": "figure-4-6",
-              "figure_number": "4",
-              "height": 415,
-              "image_path": "figures/2610.38009/figure-003.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 1052
-            },
-            {
-              "caption": "Figure 5. Accuracy comparison of LLMs on the clinical variables extraction using Quick Response Prompting (top) and Chain-of-Thought (CoT) Prompting (bottom). Models are grouped by size: Tiny (<7B), Small (7–12B), Medium (12–30B), and Large (≥30B). The colors with bounding box represent the medical fine-tuning LLMs. Error bars with caps indicate the 95% confidence intervals.",
-              "figure_id": "figure-5-3",
-              "figure_number": "5",
-              "height": 1098,
-              "image_path": "figures/2610.38009/figure-004.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 852
-            },
-            {
-              "caption": "Figure 3. Comparison of prompting strategies for LLM-based clinical variable extraction. Top: Quick Response Prompting provides fixed output formats based on keyword matching. Bottom: Chain-of-Thought (CoT) Prompting introduces reasoning steps to guide the LLM in identifying context-dependent information, improving accuracy in procedural classification. Extracted outputs populate structured clinical tables for downstream analysis.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 615,
-              "image_path": "figures/2610.38009/figure-005.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 1052
-            },
-            {
-              "caption": "Figure 7. Expert adjudication analysis on inconsistent AI and non-expert staff cases. (a) Accuracy comparison between AI and non-expert staff predictions across eight clinical variables, using expert-voted labels as ground truth. (b) Individual rater accuracy relative to the expert consensus. (c) Agreement between each rater and the AI model, measured by Cohen’s kappa. (d) Agreement between each rater and the non-expert staff annotations.",
-              "figure_id": "figure-7-5",
-              "figure_number": "7",
-              "height": 1104,
-              "image_path": "figures/2610.38009/figure-006.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 1052
-            },
-            {
-              "caption": "Figure 2. Identification and selection of neurointerventional stroke procedure reports. Flow diagram depicting cohort identification, non-expert chart abstraction, exclusion of incomplete cases, and final report selection used for validation of LLM–based clinical variable extraction",
-              "figure_id": "figure-2-7",
-              "figure_number": "2",
-              "height": 1202,
-              "image_path": "figures/2610.38009/figure-007.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 1052
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-11T21:00:00-05:00",
-          "hero_figure": "figures/2610.38009/hero.webp",
+          "hero_figure": null,
           "novelty": 5,
           "pdf_url": "https://arxiv.org/pdf/2610.38009",
           "relevance": 6,
@@ -180484,71 +180385,10 @@
           "categories": [
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Table 3: Training and inference configuration of the submitted system.",
-              "figure_id": "table-3-4",
-              "figure_number": "3",
-              "height": 238,
-              "image_path": "figures/2610.37995/table-001.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 442
-            },
-            {
-              "caption": "Table 5: Component removal on the held-out development split, training on the training split only at seed 42. Removing a resampling component shrinks the training frame and so the number of optimiser updates (2,596, 2,000 and 2,316 respectively); only the token-weighting row is directly comparable to the full system. Token weighting is the largest single contributor to ArgEM.",
-              "figure_id": "table-5-5",
-              "figure_number": "5",
-              "height": 131,
-              "image_path": "figures/2610.37995/table-002.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 458
-            },
-            {
-              "caption": "Table 2: Dataset composition by dialect. The final column is the training distribution of the submitted model, obtained by resampling train ∪ dev (11,095 examples) to 16,308. No-call is a subset of each column; test gold was not released. No-call prevalence shifts from 0.5% in train to 8.3% in dev, which motivates the resampling in Section 3.",
-              "figure_id": "table-2-2",
-              "figure_number": "2",
-              "height": 227,
-              "image_path": "figures/2610.37995/table-003.webp",
-              "kind": "table",
-              "page": 2,
-              "width": 458
-            },
-            {
-              "caption": "Table 1: A training example. The city و ا (“Doha”) is copied verbatim into the argument, while ث (“three”) is written as a word in the request and must be emitted as the number 3.0.",
-              "figure_id": "table-1-1",
-              "figure_number": "1",
-              "height": 140,
-              "image_path": "figures/2610.37995/table-004.webp",
-              "kind": "table",
-              "page": 2,
-              "width": 439
-            },
-            {
-              "caption": "Table 4: Development and official blind-test results, computed with the official scorer. ThinkRate is 1.0000 on both splits. QMUL_AK ranked 3rd on both submission tracks.",
-              "figure_id": "table-4-3",
-              "figure_number": "4",
-              "height": 91,
-              "image_path": "figures/2610.37995/table-005.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 458
-            },
-            {
-              "caption": "Table 6: Effect of validation on the development split, scored over the same generations with an identical deterministic trace.",
-              "figure_id": "table-6-6",
-              "figure_number": "6",
-              "height": 91,
-              "image_path": "figures/2610.37995/table-006.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 458
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-11T21:00:00-05:00",
-          "hero_figure": "figures/2610.37995/hero.webp",
+          "hero_figure": null,
           "novelty": 5,
           "pdf_url": "https://arxiv.org/pdf/2610.37995",
           "relevance": 6,
@@ -258472,5 +258312,5 @@
   "schema_version": 1,
   "subtopic_id": "large-language-models",
   "topic_id": "language-foundation-models",
-  "total_paper_count": 2773
+  "total_paper_count": 2775
 }

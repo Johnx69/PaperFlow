@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient AI
 
-**3540 papers total**
+**3541 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving](https://arxiv.org/abs/2612.16196) | Efficient AI: KV Cache and Memory Efficiency | BraidKV places KV-cache blocks across HBM, DRAM, and SSD based on loading-time needs rather than reuse likelihood, substantially reducing GPU stalls in agentic LLM serving. | 8 | 7 |
 | 2026-12-10 | [PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training](https://arxiv.org/abs/2612.17260) | Efficient AI | PipeTempo improves asynchronous pipeline training by adapting each stage’s update frequency to its local delay, achieving better language-model validation loss under matched token budgets while retaining convergence guarantees. | 6 | 7 |
 | 2026-12-10 | [Hierarchically Gated Spiking Neural Networks for Interpretable Arrhythmia Detection](https://arxiv.org/abs/2612.17247) | Efficient AI | HG-RSNN enables interpretable, energy-efficient arrhythmia detection on resource-constrained devices by selectively routing information across timescales. | 6 | 6 |
 | 2026-12-10 | [EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices](https://arxiv.org/abs/2612.17232) | Video Generation and Understanding: Video Understanding; Efficient AI: KV Cache and Memory Efficiency | EfficientStream enables real-time mobile video assistants by caching streaming context, retrieving evicted history without re-encoding, and training models to answer only at the right events. | 8 | 8 |

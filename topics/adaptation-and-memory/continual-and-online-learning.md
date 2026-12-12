@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Continual and Online Learning
 
-**992 papers total**
+**993 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Self-Adaptive Online Continual Learning with Certified Timeliness on Embedded GPUs](https://arxiv.org/abs/2612.07583) | Adaptation and Memory: Continual and Online Learning | AOCL co-schedules continual-learning training and inference on a shared embedded GPU, improving adaptation throughput while providing certified inference timeliness. | 7 | 7 |
 | 2026-12-10 | [Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning](https://arxiv.org/abs/2612.17312) | Adaptation and Memory: Continual and Online Learning | ScePA enables rehearsal-free domain-incremental learning by routing inputs with spherical prototypes and adapting ChebyKAN coefficients while limiting cross-domain interference and forgetting. | 8 | 7 |
 | 2026-12-10 | [Resilient One-Class SVM and kNN Under Data Drift](https://arxiv.org/abs/2612.16847) | Adaptation and Memory: Test-Time Learning, Continual and Online Learning | Dynamically adaptive one-class SVM and kNN methods detect anomalies under data drift using only legitimate-data statistics, with performance depending on feature geometry. | 6 | 5 |
 | 2026-12-10 | [Optimizer State as Implicit Protection Against Catastrophic Forgetting](https://arxiv.org/abs/2612.16785) | Adaptation and Memory: Continual and Online Learning | Ungrafted Shampoo’s accumulated optimizer state implicitly preserves prior-task knowledge by dampening updates in previously important directions without stopping new learning. | 7 | 7 |

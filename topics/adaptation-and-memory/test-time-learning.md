@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Test-Time Learning
 
-**964 papers total**
+**965 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Efficient Online Anomaly Recovery from Memory for Robotic Systems](https://arxiv.org/abs/2612.12156) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Embodied Memory | An online memory-based MPC recovery system detects broken assumptions, retrieves and fits corrective behaviors, and recovers substantially more simulated failures than full-model refitting. | 8 | 7 |
 | 2026-12-10 | [IsoCal-TTA: Label-Free Online Calibration for Test-Time Adaptation (Student Abstract)](https://arxiv.org/abs/2612.17154) | Adaptation and Memory: Test-Time Learning | IsoCal-TTA provides strictly causal, label-free online calibration for test-time adaptation, substantially reducing confidence miscalibration with negligible accuracy change. | 8 | 8 |
 | 2026-12-10 | [RSIGames-PlayBench: Versioned Real-Time Game Evaluation Data, Score Recalculation, and Evidence Boundaries](https://arxiv.org/abs/2612.17023) | Adaptation and Memory: Test-Time Learning | RSIGames-PlayBench provides traceable game-evaluation data and shows that apparent self-learning gains are largely attributable to changing the executor rather than learner-generated rules. | 7 | 6 |
 | 2026-12-10 | [RSIGames-Play: A Receipt-Grounded Framework for Cross-Episode Game Learning, Execution Contracts, and Reproducibility Boundaries](https://arxiv.org/abs/2612.17004) | Adaptation and Memory: Test-Time Learning | RSIGames-Play makes game-playing agents learn only from verified action receipts, improving cross-episode reliability and reproducibility. | 8 | 8 |

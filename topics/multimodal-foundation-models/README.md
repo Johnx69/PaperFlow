@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Foundation Models
 
-**3319 papers total**
+**3322 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Can AI Do Visually Grounded Scientific Reasoning in Counterfactual Worlds?](https://arxiv.org/abs/2612.11521) | Multimodal Foundation Models: Multimodal Large Language Models | COSMOS tests whether vision-language models can visually detect and explain scientifically meaningful anomalies in counterfactual worlds, revealing strong reliance on real-world priors and weak visual grounding. | 6 | 7 |
+| 2026-12-11 | [HalluFDB: Benchmarking Hallucinations and Interactive Behavior in Full-Duplex Models](https://arxiv.org/abs/2612.08536) | Multimodal Foundation Models: Multimodal Large Language Models | HalluFDB benchmarks hallucinations and turn-taking behavior in full-duplex spoken dialogue models, revealing substantial failures under adversarial conditions. | 6 | 6 |
+| 2026-12-11 | [When to Trust Adaptation: Contextual Fusion for Transferable Vision-Language Prompting](https://arxiv.org/abs/2611.11824) | Multimodal Foundation Models | CAF adaptively fuses frozen and prompted vision-language predictions to decide when prompt adaptation should be trusted on new images and domains. | 6 | 6 |
 | 2026-12-10 | [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](https://arxiv.org/abs/2612.17347) | Multimodal Foundation Models: Multimodal Large Language Models | MI-MMSearch benchmarks whether multimodal search agents can reason over evidence distributed across multiple images and external sources. | 7 | 7 |
 | 2026-12-10 | [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](https://arxiv.org/abs/2612.17342) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision | MAGE estimates metric depth from unconstrained images and videos by using everyday objects with known physical sizes as “accidental rulers.” | 8 | 8 |
 | 2026-12-10 | [Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding](https://arxiv.org/abs/2612.17323) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Video Understanding | Thinking with Spatial Evidence improves video spatial reasoning by explicitly grounding answers in geometrically consistent 3D object evidence. | 8 | 7 |

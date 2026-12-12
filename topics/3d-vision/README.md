@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Vision
 
-**1570 papers total**
+**1572 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [GG4D: Geometry-Guided Dynamic Novel-View Synthesis](https://arxiv.org/abs/2612.12890) | 3D Vision | GG4D combines geometry-guided 4D representations with implicit rendering to produce consistent, high-fidelity dynamic novel views in real time from a single feedforward pass. | 6 | 7 |
+| 2026-12-11 | [ACROSSVAM3.0: Resource-Bounded 4D Scene Construction and Adaptive Surface Association](https://arxiv.org/abs/2611.11825) | 3D Vision | AcrossVAM3.0 builds resource-bounded 4D scenes from text, images, or monocular video and improves surface tracking through adaptive multi-hypothesis matching. | 7 | 7 |
 | 2026-12-10 | [VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing](https://arxiv.org/abs/2612.17345) | 3D Vision | VITRO efficiently extracts and renders objects inside refractive containers by combining Gaussian ray tracing with refracted-ray priors and diffusion-based haze removal. | 7 | 7 |
 | 2026-12-10 | [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](https://arxiv.org/abs/2612.17342) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision | MAGE estimates metric depth from unconstrained images and videos by using everyday objects with known physical sizes as “accidental rulers.” | 8 | 8 |
 | 2026-12-10 | [Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval](https://arxiv.org/abs/2612.17335) | 3D Vision | ReMemSplat enables efficient long-sequence streaming 3D reconstruction by reusing prior Gaussian and token representations instead of redundantly rebuilding overlapping regions. | 7 | 7 |

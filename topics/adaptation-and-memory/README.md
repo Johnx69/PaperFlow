@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Adaptation and Memory
 
-**2311 papers total**
+**2315 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Efficient Online Anomaly Recovery from Memory for Robotic Systems](https://arxiv.org/abs/2612.12156) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Embodied Memory | An online memory-based MPC recovery system detects broken assumptions, retrieves and fits corrective behaviors, and recovers substantially more simulated failures than full-model refitting. | 8 | 7 |
+| 2026-12-11 | [Self-Adaptive Online Continual Learning with Certified Timeliness on Embedded GPUs](https://arxiv.org/abs/2612.07583) | Adaptation and Memory: Continual and Online Learning | AOCL co-schedules continual-learning training and inference on a shared embedded GPU, improving adaptation throughput while providing certified inference timeliness. | 7 | 7 |
+| 2026-12-11 | [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://arxiv.org/abs/2611.38397) | Adaptation and Memory: Embodied Memory | WM-Bench diagnoses how egocentric visual assistants report, retain, retrieve, and use object information under limited working memory. | 7 | 7 |
+| 2026-12-11 | [Beyond Memory Limits: A Hierarchical Spatio-Temporal Map Representation for Large-Scale 3D Autonomous Exploration](https://arxiv.org/abs/2611.11489) | Embodied AI: Robot Navigation; Adaptation and Memory: Embodied Memory | FLAVOR enables long-horizon UAV exploration with fixed-capacity local dense mapping and compact global task context, substantially reducing memory use and exploration time. | 8 | 7 |
 | 2026-12-10 | [Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning](https://arxiv.org/abs/2612.17312) | Adaptation and Memory: Continual and Online Learning | ScePA enables rehearsal-free domain-incremental learning by routing inputs with spherical prototypes and adapting ChebyKAN coefficients while limiting cross-domain interference and forgetting. | 8 | 7 |
 | 2026-12-10 | [IsoCal-TTA: Label-Free Online Calibration for Test-Time Adaptation (Student Abstract)](https://arxiv.org/abs/2612.17154) | Adaptation and Memory: Test-Time Learning | IsoCal-TTA provides strictly causal, label-free online calibration for test-time adaptation, substantially reducing confidence miscalibration with negligible accuracy change. | 8 | 8 |
 | 2026-12-10 | [RSIGames-PlayBench: Versioned Real-Time Game Evaluation Data, Score Recalculation, and Evidence Boundaries](https://arxiv.org/abs/2612.17023) | Adaptation and Memory: Test-Time Learning | RSIGames-PlayBench provides traceable game-evaluation data and shows that apparent self-learning gains are largely attributable to changing the executor rather than learner-generated rules. | 7 | 6 |

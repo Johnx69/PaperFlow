@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Navigation
 
-**1203 papers total**
+**1205 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Adaptive Arbitration in Command Space for Target Following Under Passability Mismatch](https://arxiv.org/abs/2612.16210) | Embodied AI: Robot Navigation | An adaptive command-space arbitration gate helps a legged robot balance target following and obstacle avoidance when human-passable routes are unsafe for the robot. | 7 | 6 |
+| 2026-12-11 | [Beyond Memory Limits: A Hierarchical Spatio-Temporal Map Representation for Large-Scale 3D Autonomous Exploration](https://arxiv.org/abs/2611.11489) | Embodied AI: Robot Navigation; Adaptation and Memory: Embodied Memory | FLAVOR enables long-horizon UAV exploration with fixed-capacity local dense mapping and compact global task context, substantially reducing memory use and exploration time. | 8 | 7 |
 | 2026-12-10 | [Goal-Conditioned Successor-Measure Estimation via Absorbing-Atom Factorization](https://arxiv.org/abs/2612.16991) | Embodied AI: Robot Navigation | AAF factorizes goal-conditioned successor measures into goal-atom mass and a survival-corrected pre-absorption distribution, improving estimation and long-horizon goal-reaching outcomes. | 5 | 6 |
 | 2026-12-10 | [Learning Vacancy Flow Fields for Clearance-Aware Online 3D Navigation with Directional Continuity](https://arxiv.org/abs/2612.16977) | Embodied AI: Robot Navigation | Vacancy Flow and VacFlow-Net learn clearance-aware navigation fields that guide 3D robots through open routes while preserving smooth directional motion and reducing computation. | 8 | 7 |
 | 2026-12-10 | [Scenic: Real-Time Open-Set 3D Scene Graphs from Overhead UAVs](https://arxiv.org/abs/2612.16950) | Embodied AI: Robot Navigation | Scenic builds open-set 3D scene graphs in real time from a single downward-facing UAV camera, enabling accurate object localization and traversability estimation without dense reconstruction. | 6 | 7 |

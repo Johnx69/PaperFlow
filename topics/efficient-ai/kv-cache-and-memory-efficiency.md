@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # KV Cache and Memory Efficiency
 
-**940 papers total**
+**941 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving](https://arxiv.org/abs/2612.16196) | Efficient AI: KV Cache and Memory Efficiency | BraidKV places KV-cache blocks across HBM, DRAM, and SSD based on loading-time needs rather than reuse likelihood, substantially reducing GPU stalls in agentic LLM serving. | 8 | 7 |
 | 2026-12-10 | [EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices](https://arxiv.org/abs/2612.17232) | Video Generation and Understanding: Video Understanding; Efficient AI: KV Cache and Memory Efficiency | EfficientStream enables real-time mobile video assistants by caching streaming context, retrieving evicted history without re-encoding, and training models to answer only at the right events. | 8 | 8 |
 | 2026-12-10 | [Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models](https://arxiv.org/abs/2612.17084) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | Semantic Gravity Fields replace an unmodified transformer’s growing KV cache with fixed resident memory plus disk-backed recall, enabling million-token contexts with near-constant memory. | 10 | 9 |
 | 2026-12-10 | [LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers](https://arxiv.org/abs/2612.17080) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | LoopExit accelerates looped-Transformer prompt processing and reduces persistent KV-cache use by exiting prefill midway while retaining full computation during decoding. | 8 | 8 |

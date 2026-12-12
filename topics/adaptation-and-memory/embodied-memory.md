@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied Memory
 
-**490 papers total**
+**493 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Efficient Online Anomaly Recovery from Memory for Robotic Systems](https://arxiv.org/abs/2612.12156) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Embodied Memory | An online memory-based MPC recovery system detects broken assumptions, retrieves and fits corrective behaviors, and recovers substantially more simulated failures than full-model refitting. | 8 | 7 |
+| 2026-12-11 | [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://arxiv.org/abs/2611.38397) | Adaptation and Memory: Embodied Memory | WM-Bench diagnoses how egocentric visual assistants report, retain, retrieve, and use object information under limited working memory. | 7 | 7 |
+| 2026-12-11 | [Beyond Memory Limits: A Hierarchical Spatio-Temporal Map Representation for Large-Scale 3D Autonomous Exploration](https://arxiv.org/abs/2611.11489) | Embodied AI: Robot Navigation; Adaptation and Memory: Embodied Memory | FLAVOR enables long-horizon UAV exploration with fixed-capacity local dense mapping and compact global task context, substantially reducing memory use and exploration time. | 8 | 7 |
 | 2026-12-10 | [PersistentMem: Continual 3D Memory for Long-Horizon Video World Models](https://arxiv.org/abs/2612.16990) | World Models: Video World Models; Adaptation and Memory: Embodied Memory | PersistentMem improves long-horizon video world models by maintaining a continually updated 3D RGB-D memory for more stable spatial consistency. | 8 | 7 |
 | 2026-12-10 | [Reinforcement Learning for Memory-Aware Equivalence Checking of Quantum Circuits](https://arxiv.org/abs/2612.16973) | Efficient AI: KV Cache and Memory Efficiency; Adaptation and Memory: Embodied Memory | A reinforcement-learning gate-selection policy makes quantum-circuit equivalence checking more memory-aware and helps overcome representation blow-ups. | 6 | 7 |
 | 2026-12-10 | [WarpVox: Observation-Guided Deformable Voxel Maps for Efficient TSDF Correction after Loop Closure](https://arxiv.org/abs/2612.16897) | Adaptation and Memory: Embodied Memory | WarpVox efficiently corrects TSDF maps after loop closure by deforming observed surfaces instead of replaying the full measurement history, achieving near-reintegration accuracy with much lower update time. | 6 | 7 |

@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Language Foundation Models
 
-**4124 papers total**
+**4126 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Lost in the Canvas: Suppress-Release Decoding Against Length-Induced Degeneration in Diffusion Language Models](https://arxiv.org/abs/2612.16437) | Language Foundation Models: Large Language Models | Suppress-Release Decoding reduces length-induced degeneration in diffusion language models by controlling when far-ahead tokens can be committed. | 5 | 6 |
+| 2026-12-11 | [Teaching Masked Diffusion Language Models to Say Nothing](https://arxiv.org/abs/2612.16095) | Language Foundation Models: Large Language Models | Token Abstention Training lets masked diffusion language models leave unnecessary template slots empty, enabling one-step structured infilling with high throughput and strong transfer. | 5 | 6 |
 | 2026-12-10 | [On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models](https://arxiv.org/abs/2612.17319) | Language Foundation Models: Large Language Models | On-policy self-distillation can turn deliberate reasoning into automatic shortcuts, causing severe thinking collapse, harder-task failures, and greater vulnerability to malicious context. | 6 | 7 |
 | 2026-12-10 | [Understanding and Harnessing Latent Knowledge in Large Foundation Models](https://arxiv.org/abs/2612.17246) | Multimodal Foundation Models: Multimodal Large Language Models; Language Foundation Models: Large Language Models | This work provides a framework for understanding when large foundation models possess knowledge internally but fail to express, access, or reliably use it. | 6 | 5 |
 | 2026-12-10 | [FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning](https://arxiv.org/abs/2612.17241) | Language Foundation Models: Large Language Models | FM-Pochi-32B is a fully open 32B-parameter model that demonstrates IMO-medalist-level mathematical performance while enabling detailed study of how reasoning emerges. | 7 | 8 |

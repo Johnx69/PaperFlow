@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # World Models
 
-**1962 papers total**
+**1965 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV](https://arxiv.org/abs/2612.08574) | World Models: Interactive World Models | UAVX introduces a benchmark for predicting how 3D semantic airspace changes over time under 6-DoF UAV motion, revealing that temporal consistency remains difficult for existing methods. | 7 | 7 |
+| 2026-12-11 | [Learning to Act with World Models by Valuing What Comes Next](https://arxiv.org/abs/2611.12200) | Embodied AI: Robot Learning and Manipulation; World Models: Interactive World Models | WM-PPO uses a learned world model to value possible successor states, helping PPO choose prerequisite actions and substantially improve sparse-reward task success. | 8 | 7 |
+| 2026-12-11 | [K-PWM: Control-Oriented Structured Bilinear World Models under Partial Observation](https://arxiv.org/abs/2611.11521) | World Models: Latent Action Models, Interactive World Models | K-PWM is a probabilistic, structured world model that enables efficient prediction and uncertainty-aware control from limited, noisy, partial vector observations. | 8 | 8 |
 | 2026-12-10 | [DONK: Multiplayer World Models with Generative World State](https://arxiv.org/abs/2612.17162) | World Models: Interactive World Models | DONK jointly generates consistent multi-player video and explicit shared world states, enabling real-time controllable rollouts with synchronized views. | 9 | 8 |
 | 2026-12-10 | [Dwell3R: Streaming 4D Human-Scene Reconstruction with Persistent Spatiotemporal Memory](https://arxiv.org/abs/2612.17158) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | Dwell3R reconstructs humans, scenes, cameras, and contact from monocular video by combining persistent scene and human memories to reason about occluded geometry and maintain temporally consistent motion. | 9 | 8 |
 | 2026-12-10 | [Real-Time VLAs with World Model Foresight](https://arxiv.org/abs/2612.17132) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Interactive World Models | WM4VLA enables more accurate real-time robot control by forecasting execution-time observations before each VLA action chunk is planned. | 9 | 8 |

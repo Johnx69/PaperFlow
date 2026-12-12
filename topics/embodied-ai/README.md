@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied AI
 
-**6171 papers total**
+**6175 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [Adaptive Arbitration in Command Space for Target Following Under Passability Mismatch](https://arxiv.org/abs/2612.16210) | Embodied AI: Robot Navigation | An adaptive command-space arbitration gate helps a legged robot balance target following and obstacle avoidance when human-passable routes are unsafe for the robot. | 7 | 6 |
+| 2026-12-11 | [Efficient Online Anomaly Recovery from Memory for Robotic Systems](https://arxiv.org/abs/2612.12156) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Embodied Memory | An online memory-based MPC recovery system detects broken assumptions, retrieves and fits corrective behaviors, and recovers substantially more simulated failures than full-model refitting. | 8 | 7 |
+| 2026-12-11 | [Learning to Act with World Models by Valuing What Comes Next](https://arxiv.org/abs/2611.12200) | Embodied AI: Robot Learning and Manipulation; World Models: Interactive World Models | WM-PPO uses a learned world model to value possible successor states, helping PPO choose prerequisite actions and substantially improve sparse-reward task success. | 8 | 7 |
+| 2026-12-11 | [Beyond Memory Limits: A Hierarchical Spatio-Temporal Map Representation for Large-Scale 3D Autonomous Exploration](https://arxiv.org/abs/2611.11489) | Embodied AI: Robot Navigation; Adaptation and Memory: Embodied Memory | FLAVOR enables long-horizon UAV exploration with fixed-capacity local dense mapping and compact global task context, substantially reducing memory use and exploration time. | 8 | 7 |
 | 2026-12-10 | [Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations](https://arxiv.org/abs/2612.17334) | Embodied AI: Robot Learning and Manipulation | Generative Action Synthesis uses robot teleoperation data to infer missing joint-command residuals and relabel kinematic demonstrations for training dexterous manipulation policies. | 7 | 7 |
 | 2026-12-10 | [DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering](https://arxiv.org/abs/2612.17331) | Embodied AI: Robot Learning and Manipulation | DexReach integrates GPU-accelerated grasping, whole-body motion planning, force certification, and online safety filtering to improve robust manipulation under contact, collision, and task-wrench constraints. | 8 | 7 |
 | 2026-12-10 | [PhysHow: Grounding Procedural Knowledge into Physical Experience](https://arxiv.org/abs/2612.17324) | Embodied AI: Robot Learning and Manipulation | PhysHow turns written physical procedures into automatically verified simulation environments, enabling robots to practice tasks and improve both simulated and real-world performance. | 8 | 8 |

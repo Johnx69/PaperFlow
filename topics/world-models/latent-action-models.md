@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**213 papers total**
+**214 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-11 | [K-PWM: Control-Oriented Structured Bilinear World Models under Partial Observation](https://arxiv.org/abs/2611.11521) | World Models: Latent Action Models, Interactive World Models | K-PWM is a probabilistic, structured world model that enables efficient prediction and uncertainty-aware control from limited, noisy, partial vector observations. | 8 | 8 |
 | 2026-12-10 | [Dwell3R: Streaming 4D Human-Scene Reconstruction with Persistent Spatiotemporal Memory](https://arxiv.org/abs/2612.17158) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | Dwell3R reconstructs humans, scenes, cameras, and contact from monocular video by combining persistent scene and human memories to reason about occluded geometry and maintain temporally consistent motion. | 9 | 8 |
 | 2026-12-10 | [Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models](https://arxiv.org/abs/2612.16972) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Video World Models, Interactive World Models | MIRAI improves robot control by predicting actions while marginalizing over multiple imagined futures, using self-supervised video pretraining without action labels. | 9 | 8 |
 | 2026-12-10 | [MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos](https://arxiv.org/abs/2612.16918) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models | MiDiVLA learns multi-scale latent actions from unlabeled Internet videos to pretrain VLAs, improving downstream robot manipulation performance with limited robot data. | 9 | 8 |
