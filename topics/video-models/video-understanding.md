@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Understanding
 
-**1020 papers total**
+**1021 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [MARS: Multiscale Appearance-Residual Streams for Video Forgery Detection](https://arxiv.org/abs/2611.12508) | Video Generation and Understanding: Video Understanding | MARS improves video-forgery detection by jointly modeling multiscale appearance and spatial-temporal residual cues, enabling transfer from facial manipulations to fully generated videos. | 7 | 7 |
 | 2026-12-10 | [SoundingBoxes: What, When, and Where Sounds Occur in Videos](https://arxiv.org/abs/2612.17343) | Video Generation and Understanding: Video Understanding | SoundingBoxes unifies audio-visual understanding by identifying what sounds occur, when they happen, and where they originate in video. | 7 | 7 |
 | 2026-12-10 | [Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding](https://arxiv.org/abs/2612.17323) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Video Understanding | Thinking with Spatial Evidence improves video spatial reasoning by explicitly grounding answers in geometrically consistent 3D object evidence. | 8 | 7 |
 | 2026-12-10 | [Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead](https://arxiv.org/abs/2612.17284) | Video Generation and Understanding: Video Understanding | Arrow-of-Time evaluations can be misleading because models may exploit asymmetric video-compression artifacts rather than understand temporal direction. | 7 | 7 |

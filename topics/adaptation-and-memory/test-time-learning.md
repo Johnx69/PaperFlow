@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Test-Time Learning
 
-**965 papers total**
+**966 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [Can AI Agents Repair Patient World Models?](https://arxiv.org/abs/2612.13763) | World Models; Adaptation and Memory: Test-Time Learning | AI agents can patch clinical world models for queried drug effects, but these edits often fail on unqueried doses and can worsen overall predictions. | 6 | 7 |
 | 2026-12-11 | [Efficient Online Anomaly Recovery from Memory for Robotic Systems](https://arxiv.org/abs/2612.12156) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Embodied Memory | An online memory-based MPC recovery system detects broken assumptions, retrieves and fits corrective behaviors, and recovers substantially more simulated failures than full-model refitting. | 8 | 7 |
 | 2026-12-10 | [IsoCal-TTA: Label-Free Online Calibration for Test-Time Adaptation (Student Abstract)](https://arxiv.org/abs/2612.17154) | Adaptation and Memory: Test-Time Learning | IsoCal-TTA provides strictly causal, label-free online calibration for test-time adaptation, substantially reducing confidence miscalibration with negligible accuracy change. | 8 | 8 |
 | 2026-12-10 | [RSIGames-PlayBench: Versioned Real-Time Game Evaluation Data, Score Recalculation, and Evidence Boundaries](https://arxiv.org/abs/2612.17023) | Adaptation and Memory: Test-Time Learning | RSIGames-PlayBench provides traceable game-evaluation data and shows that apparent self-learning gains are largely attributable to changing the executor rather than learner-generated rules. | 7 | 6 |

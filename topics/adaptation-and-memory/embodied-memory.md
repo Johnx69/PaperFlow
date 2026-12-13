@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied Memory
 
-**493 papers total**
+**494 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [FM-RAG Fusion: Globally Consistent Open-Vocabulary Hierarchical Spatial Memory for Online Robots](https://arxiv.org/abs/2612.11304) | Adaptation and Memory: Embodied Memory | FM-RAG Fusion builds an online RGB-D spatial memory that keeps open-vocabulary object identities, geometry, rooms, and language-query evidence globally consistent under viewpoint changes and loop closures. | 8 | 7 |
 | 2026-12-11 | [Efficient Online Anomaly Recovery from Memory for Robotic Systems](https://arxiv.org/abs/2612.12156) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Embodied Memory | An online memory-based MPC recovery system detects broken assumptions, retrieves and fits corrective behaviors, and recovers substantially more simulated failures than full-model refitting. | 8 | 7 |
 | 2026-12-11 | [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://arxiv.org/abs/2611.38397) | Adaptation and Memory: Embodied Memory | WM-Bench diagnoses how egocentric visual assistants report, retain, retrieve, and use object information under limited working memory. | 7 | 7 |
 | 2026-12-11 | [Beyond Memory Limits: A Hierarchical Spatio-Temporal Map Representation for Large-Scale 3D Autonomous Exploration](https://arxiv.org/abs/2611.11489) | Embodied AI: Robot Navigation; Adaptation and Memory: Embodied Memory | FLAVOR enables long-horizon UAV exploration with fixed-capacity local dense mapping and compact global task context, substantially reducing memory use and exploration time. | 8 | 7 |

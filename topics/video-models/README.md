@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Generation and Understanding
 
-**1859 papers total**
+**1860 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [MARS: Multiscale Appearance-Residual Streams for Video Forgery Detection](https://arxiv.org/abs/2611.12508) | Video Generation and Understanding: Video Understanding | MARS improves video-forgery detection by jointly modeling multiscale appearance and spatial-temporal residual cues, enabling transfer from facial manipulations to fully generated videos. | 7 | 7 |
 | 2026-12-10 | [SoPhy: Physically Plausible Video Generation via Self-Distillation](https://arxiv.org/abs/2612.17344) | Video Generation and Understanding: Video Diffusion | SoPhy improves the physical plausibility of video generation by self-distilling knowledge from a keyframe-interpolation teacher into a standard video diffusion model. | 7 | 7 |
 | 2026-12-10 | [SoundingBoxes: What, When, and Where Sounds Occur in Videos](https://arxiv.org/abs/2612.17343) | Video Generation and Understanding: Video Understanding | SoundingBoxes unifies audio-visual understanding by identifying what sounds occur, when they happen, and where they originate in video. | 7 | 7 |
 | 2026-12-10 | [Agentic Video Motion Editing with Point Tracks](https://arxiv.org/abs/2612.17336) | Video Generation and Understanding: Video Diffusion | An agentic system edits video motion by converting text instructions into target point tracks, enabling precise action and event changes while preserving the rest of the scene. | 7 | 7 |

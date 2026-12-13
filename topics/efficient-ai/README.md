@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient AI
 
-**3541 papers total**
+**3544 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [Weighted Copula-Veto for Robust and Efficient Layer Pruning of Large Language Models](https://arxiv.org/abs/2612.17189) | Efficient AI | CoVeR enables robust LLM layer pruning by combining multiple metrics with a conservative copula-based veto and restoring removed layer dynamics through an adaptive low-rank module. | 7 | 7 |
+| 2026-12-12 | [Finite-Round Theory of Discrete Diffusion: Dependency Depth and Space-Time Information Bounds](https://arxiv.org/abs/2612.09773) | Efficient AI | A finite-round framework shows that discrete diffusion generation is governed by both dependency depth and cut-limited information flow, with matching constructive and lower-bound results. | 5 | 8 |
+| 2026-12-12 | [NearFormer: Linear-Size Sparse Attention via Randomized Near Neighbors](https://arxiv.org/abs/2611.12186) | Efficient AI: Efficient Attention | NearFormer makes graph-transformer attention scalable by restricting global attention to a randomized near-neighbor graph with linear-size support. | 8 | 7 |
 | 2026-12-11 | [BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving](https://arxiv.org/abs/2612.16196) | Efficient AI: KV Cache and Memory Efficiency | BraidKV places KV-cache blocks across HBM, DRAM, and SSD based on loading-time needs rather than reuse likelihood, substantially reducing GPU stalls in agentic LLM serving. | 8 | 7 |
 | 2026-12-10 | [PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training](https://arxiv.org/abs/2612.17260) | Efficient AI | PipeTempo improves asynchronous pipeline training by adapting each stage’s update frequency to its local delay, achieving better language-model validation loss under matched token budgets while retaining convergence guarantees. | 6 | 7 |
 | 2026-12-10 | [Hierarchically Gated Spiking Neural Networks for Interpretable Arrhythmia Detection](https://arxiv.org/abs/2612.17247) | Efficient AI | HG-RSNN enables interpretable, energy-efficient arrhythmia detection on resource-constrained devices by selectively routing information across timescales. | 6 | 6 |

@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Adaptation and Memory
 
-**2315 papers total**
+**2319 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [Can AI Agents Repair Patient World Models?](https://arxiv.org/abs/2612.13763) | World Models; Adaptation and Memory: Test-Time Learning | AI agents can patch clinical world models for queried drug effects, but these edits often fail on unqueried doses and can worsen overall predictions. | 6 | 7 |
+| 2026-12-12 | [Forth-and-Back: Experiential Learning for Self-Evolving Agents through Back-Propagated Failure Attribution](https://arxiv.org/abs/2612.12383) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | Forth-and-Back helps self-evolving LLM agents improve by tracing failures back to their root causes and turning them into reusable guidance. | 7 | 7 |
+| 2026-12-12 | [FM-RAG Fusion: Globally Consistent Open-Vocabulary Hierarchical Spatial Memory for Online Robots](https://arxiv.org/abs/2612.11304) | Adaptation and Memory: Embodied Memory | FM-RAG Fusion builds an online RGB-D spatial memory that keeps open-vocabulary object identities, geometry, rooms, and language-query evidence globally consistent under viewpoint changes and loop closures. | 8 | 7 |
+| 2026-12-12 | [CREST: Exemplar-Free Continual Adaptation of Vision-Language Models via Shared Subspace Flow Routing](https://arxiv.org/abs/2611.36454) | Adaptation and Memory: Continual and Online Learning | CREST enables exemplar-free continual adaptation of vision-language models by improving task routing while preserving the frozen model’s zero-shot knowledge. | 8 | 7 |
 | 2026-12-11 | [Efficient Online Anomaly Recovery from Memory for Robotic Systems](https://arxiv.org/abs/2612.12156) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Embodied Memory | An online memory-based MPC recovery system detects broken assumptions, retrieves and fits corrective behaviors, and recovers substantially more simulated failures than full-model refitting. | 8 | 7 |
 | 2026-12-11 | [Self-Adaptive Online Continual Learning with Certified Timeliness on Embedded GPUs](https://arxiv.org/abs/2612.07583) | Adaptation and Memory: Continual and Online Learning | AOCL co-schedules continual-learning training and inference on a shared embedded GPU, improving adaptation throughput while providing certified inference timeliness. | 7 | 7 |
 | 2026-12-11 | [WM-Bench: A Diagnostic Benchmark for Working Memory in Egocentric Visual Assistants](https://arxiv.org/abs/2611.38397) | Adaptation and Memory: Embodied Memory | WM-Bench diagnoses how egocentric visual assistants report, retain, retrieve, and use object information under limited working memory. | 7 | 7 |

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video World Models
 
-**656 papers total**
+**657 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://arxiv.org/abs/2612.11222) | World Models: Video World Models, Interactive World Models | Seoul Drive Model creates a programmable simulation-and-video world of Seoul that captures both realistic streets and dynamic traffic behavior. | 8 | 8 |
 | 2026-12-10 | [Boosting Driving World Models with LiDAR Supervision](https://arxiv.org/abs/2612.17126) | World Models: Video World Models, Interactive World Models | JoLI improves action-conditioned driving world models by jointly generating RGB video and LiDAR range images, using LiDAR during training but not inference. | 8 | 8 |
 | 2026-12-10 | [DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation](https://arxiv.org/abs/2612.17071) | World Models: Video World Models, Interactive World Models | DriveVerse is an agentic driving world model that autonomously generates, simulates, and evaluates challenging interactive traffic scenarios in closed loop. | 8 | 8 |
 | 2026-12-10 | [Diagnose Before You Distill: Few-Step World-Action Models Without Training](https://arxiv.org/abs/2612.17052) | World Models: Video World Models, Interactive World Models | Diagnosing inference-time failures enables training-free corrections that recover most performance lost from few-step world-action inference while substantially accelerating robot control. | 8 | 7 |

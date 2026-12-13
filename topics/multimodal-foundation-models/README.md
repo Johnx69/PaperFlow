@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Foundation Models
 
-**3322 papers total**
+**3325 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [EditJudge-Bench: Auditing VLM Image-Edit Judges with Synthetic Ground Truth](https://arxiv.org/abs/2611.12524) | Multimodal Foundation Models: Multimodal Large Language Models | EditJudge-Bench uses controlled Blender-rendered edits with exact ground truth to reveal substantial reliability and prompt-sensitivity problems in VLM-based image-edit judges. | 6 | 7 |
+| 2026-12-12 | [Harnessing Vision-Language Models for Federated Unsupervised Visual Recognition](https://arxiv.org/abs/2611.12187) | Multimodal Foundation Models | FedUR enables unsupervised visual recognition in federated learning by using vision-language models for pseudo-labeling and personalized prompt aggregation. | 5 | 6 |
+| 2026-12-12 | [Answer or Defer? Testing VLMs' Stated Confidence on Brain MRI](https://arxiv.org/abs/2611.11833) | Multimodal Foundation Models: Multimodal Large Language Models | Stated confidence from tested VLMs is generally unreliable for deciding which brain MRI interpretations to accept versus defer. | 5 | 5 |
 | 2026-12-11 | [Can AI Do Visually Grounded Scientific Reasoning in Counterfactual Worlds?](https://arxiv.org/abs/2612.11521) | Multimodal Foundation Models: Multimodal Large Language Models | COSMOS tests whether vision-language models can visually detect and explain scientifically meaningful anomalies in counterfactual worlds, revealing strong reliance on real-world priors and weak visual grounding. | 6 | 7 |
 | 2026-12-11 | [HalluFDB: Benchmarking Hallucinations and Interactive Behavior in Full-Duplex Models](https://arxiv.org/abs/2612.08536) | Multimodal Foundation Models: Multimodal Large Language Models | HalluFDB benchmarks hallucinations and turn-taking behavior in full-duplex spoken dialogue models, revealing substantial failures under adversarial conditions. | 6 | 6 |
 | 2026-12-11 | [When to Trust Adaptation: Contextual Fusion for Transferable Vision-Language Prompting](https://arxiv.org/abs/2611.11824) | Multimodal Foundation Models | CAF adaptively fuses frozen and prompted vision-language predictions to decide when prompt adaptation should be trusted on new images and domains. | 6 | 6 |

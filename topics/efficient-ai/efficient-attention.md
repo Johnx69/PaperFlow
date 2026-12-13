@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient Attention
 
-**434 papers total**
+**435 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [NearFormer: Linear-Size Sparse Attention via Randomized Near Neighbors](https://arxiv.org/abs/2611.12186) | Efficient AI: Efficient Attention | NearFormer makes graph-transformer attention scalable by restricting global attention to a randomized near-neighbor graph with linear-size support. | 8 | 7 |
 | 2026-12-10 | [Tree-MSA: Eliminating Prefix Recomputation in Production-Scale Agent RL with MiniMax Sparse Attention](https://arxiv.org/abs/2612.16864) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | Tree-MSA efficiently trains branching, long-context agent RL trajectories by preserving shared prefixes and using sparse attention, achieving substantial per-step speedups without changing reward behavior. | 7 | 7 |
 | 2026-12-10 | [Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion](https://arxiv.org/abs/2612.16349) | Video Generation and Understanding: Video Diffusion; Efficient AI: Efficient Attention | Frame Attention accelerates video diffusion by combining exact attention on selected blocks with frame-aware template-based reconstruction of the rest. | 9 | 8 |
 | 2026-12-10 | [Recurrent Vision in Parallel: Spectral Convolutional State Space Models](https://arxiv.org/abs/2612.15938) | Video Generation and Understanding: Video Understanding; Efficient AI: Efficient Attention | Spectral convolutional state space models enable efficient, parallel recurrent visual processing and improve visual reasoning and video-generation performance with fewer parameters than cited baselines. | 6 | 8 |

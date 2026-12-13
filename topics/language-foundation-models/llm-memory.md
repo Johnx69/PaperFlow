@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # LLM Memory
 
-**970 papers total**
+**971 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [Forth-and-Back: Experiential Learning for Self-Evolving Agents through Back-Propagated Failure Attribution](https://arxiv.org/abs/2612.12383) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | Forth-and-Back helps self-evolving LLM agents improve by tracing failures back to their root causes and turning them into reusable guidance. | 7 | 7 |
 | 2026-12-10 | [RoMem: Role-Owned Memory with Collaboration Traces for Multi-Agent Systems](https://arxiv.org/abs/2612.17124) | Language Foundation Models: LLM Memory | RoMem improves multi-agent collaboration by organizing memory around agent ownership and communication traces, achieving the strongest reported results across most tested settings. | 9 | 8 |
 | 2026-12-10 | [Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models](https://arxiv.org/abs/2612.17084) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | Semantic Gravity Fields replace an unmodified transformer’s growing KV cache with fixed resident memory plus disk-backed recall, enabling million-token contexts with near-constant memory. | 10 | 9 |
 | 2026-12-10 | [Consensus-Gated Lateral Prompting for Mathematical Discovery](https://arxiv.org/abs/2612.17067) | Language Foundation Models: LLM Memory | CG-Lateral combines verification-heavy multi-agent orchestration with stall-triggered creative prompting to help frontier LLMs escape familiar mathematical reasoning paths. | 8 | 7 |

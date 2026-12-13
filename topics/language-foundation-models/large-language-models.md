@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Large Language Models
 
-**2775 papers total**
+**2776 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [Ratio-Free Policy Optimization: A Bias-Variance View of On-Policy Fine-Tuning](https://arxiv.org/abs/2611.38446) | Language Foundation Models: Large Language Models | RFPO stabilizes on-policy LLM fine-tuning under rollout reuse and inference-engine drift by removing importance ratios, avoiding the performance collapse observed with GRPO. | 7 | 8 |
 | 2026-12-11 | [Lost in the Canvas: Suppress-Release Decoding Against Length-Induced Degeneration in Diffusion Language Models](https://arxiv.org/abs/2612.16437) | Language Foundation Models: Large Language Models | Suppress-Release Decoding reduces length-induced degeneration in diffusion language models by controlling when far-ahead tokens can be committed. | 5 | 6 |
 | 2026-12-11 | [Teaching Masked Diffusion Language Models to Say Nothing](https://arxiv.org/abs/2612.16095) | Language Foundation Models: Large Language Models | Token Abstention Training lets masked diffusion language models leave unnecessary template slots empty, enabling one-step structured infilling with high throughput and strong transfer. | 5 | 6 |
 | 2026-12-10 | [On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models](https://arxiv.org/abs/2612.17319) | Language Foundation Models: Large Language Models | On-policy self-distillation can turn deliberate reasoning into automatic shortcuts, causing severe thinking collapse, harder-task failures, and greater vulnerability to malicious context. | 6 | 7 |

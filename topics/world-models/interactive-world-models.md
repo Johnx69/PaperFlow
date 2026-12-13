@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Interactive World Models
 
-**1081 papers total**
+**1082 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://arxiv.org/abs/2612.11222) | World Models: Video World Models, Interactive World Models | Seoul Drive Model creates a programmable simulation-and-video world of Seoul that captures both realistic streets and dynamic traffic behavior. | 8 | 8 |
 | 2026-12-11 | [Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV](https://arxiv.org/abs/2612.08574) | World Models: Interactive World Models | UAVX introduces a benchmark for predicting how 3D semantic airspace changes over time under 6-DoF UAV motion, revealing that temporal consistency remains difficult for existing methods. | 7 | 7 |
 | 2026-12-11 | [Learning to Act with World Models by Valuing What Comes Next](https://arxiv.org/abs/2611.12200) | Embodied AI: Robot Learning and Manipulation; World Models: Interactive World Models | WM-PPO uses a learned world model to value possible successor states, helping PPO choose prerequisite actions and substantially improve sparse-reward task success. | 8 | 7 |
 | 2026-12-11 | [K-PWM: Control-Oriented Structured Bilinear World Models under Partial Observation](https://arxiv.org/abs/2611.11521) | World Models: Latent Action Models, Interactive World Models | K-PWM is a probabilistic, structured world model that enables efficient prediction and uncertainty-aware control from limited, noisy, partial vector observations. | 8 | 8 |

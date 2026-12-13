@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Continual and Online Learning
 
-**993 papers total**
+**995 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-12 | [Forth-and-Back: Experiential Learning for Self-Evolving Agents through Back-Propagated Failure Attribution](https://arxiv.org/abs/2612.12383) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | Forth-and-Back helps self-evolving LLM agents improve by tracing failures back to their root causes and turning them into reusable guidance. | 7 | 7 |
+| 2026-12-12 | [CREST: Exemplar-Free Continual Adaptation of Vision-Language Models via Shared Subspace Flow Routing](https://arxiv.org/abs/2611.36454) | Adaptation and Memory: Continual and Online Learning | CREST enables exemplar-free continual adaptation of vision-language models by improving task routing while preserving the frozen model’s zero-shot knowledge. | 8 | 7 |
 | 2026-12-11 | [Self-Adaptive Online Continual Learning with Certified Timeliness on Embedded GPUs](https://arxiv.org/abs/2612.07583) | Adaptation and Memory: Continual and Online Learning | AOCL co-schedules continual-learning training and inference on a shared embedded GPU, improving adaptation throughput while providing certified inference timeliness. | 7 | 7 |
 | 2026-12-10 | [Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning](https://arxiv.org/abs/2612.17312) | Adaptation and Memory: Continual and Online Learning | ScePA enables rehearsal-free domain-incremental learning by routing inputs with spherical prototypes and adapting ChebyKAN coefficients while limiting cross-domain interference and forgetting. | 8 | 7 |
 | 2026-12-10 | [Resilient One-Class SVM and kNN Under Data Drift](https://arxiv.org/abs/2612.16847) | Adaptation and Memory: Test-Time Learning, Continual and Online Learning | Dynamically adaptive one-class SVM and kNN methods detect anomalies under data drift using only legitimate-data statistics, with performance depending on feature geometry. | 6 | 5 |
