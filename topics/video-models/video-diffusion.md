@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**600 papers total**
+**602 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-13 | [From Diffusion to Real Time: A Character-Agnostic Recipe for Distilling Audio-Driven Talking-Head Video into Small Autoregressive Avatars](https://arxiv.org/abs/2612.18661) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | A character-agnostic distillation recipe turns audio-driven video diffusion renders into compact autoregressive avatars that generate full-resolution talking-head video in real time. | 6 | 7 |
+| 2026-12-13 | [Surface-Anchored Correspondence Injection for Video Reshooting](https://arxiv.org/abs/2612.18434) | Video Generation and Understanding: Video Diffusion | A surface-anchored correspondence mechanism improves video reshooting by directly aligning source and target views in the model’s attention and generative starting state. | 7 | 8 |
 | 2026-12-10 | [SoPhy: Physically Plausible Video Generation via Self-Distillation](https://arxiv.org/abs/2612.17344) | Video Generation and Understanding: Video Diffusion | SoPhy improves the physical plausibility of video generation by self-distilling knowledge from a keyframe-interpolation teacher into a standard video diffusion model. | 7 | 7 |
 | 2026-12-10 | [Agentic Video Motion Editing with Point Tracks](https://arxiv.org/abs/2612.17336) | Video Generation and Understanding: Video Diffusion | An agentic system edits video motion by converting text instructions into target point tracks, enabling precise action and event changes while preserving the rest of the scene. | 7 | 7 |
 | 2026-12-10 | [Unlocking 3D in Video DiTs: Camera Adapters with SfM Supervision](https://arxiv.org/abs/2612.16999) | 3D Vision: 3D Foundation Models; Video Generation and Understanding: Video Diffusion | Lightweight camera adapters and correspondence supervision unlock geometrically consistent multi-view synthesis from a frozen video diffusion transformer. | 8 | 8 |

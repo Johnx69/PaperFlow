@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**264 papers total**
+**268 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-13 | [TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation](https://arxiv.org/abs/2612.18284) | Embodied AI: Vision-Language Navigation; Adaptation and Memory: Test-Time Learning | TERN enables training-free vision-language navigation with fewer interactions by separating high-level reasoning from geometry-based motion execution. | 9 | 8 |
+| 2026-12-13 | [HeadFreeVLN: Bridging Actuation and Collision Gaps in Panoramic Vision-and-Language Navigation](https://arxiv.org/abs/2612.18017) | Embodied AI: Vision-Language Navigation | HeadFreeVLN improves real-world panoramic vision-and-language navigation by training for detours and decoupling virtual heading from physical chassis rotation to avoid collisions. | 8 | 7 |
+| 2026-12-13 | [ViewFly: Semantic Viewpoint Goal Planning for Zero-Shot Aerial Vision-and-Language Navigation](https://arxiv.org/abs/2612.17877) | Embodied AI: Vision-Language Navigation | ViewFly improves zero-shot aerial vision-language navigation by planning semantic viewpoints—position, yaw, distance, and language relation—rather than merely flying to target objects. | 8 | 8 |
+| 2026-12-13 | [What Does GPT-6-Astra Score When Nothing Is Tailored to a Benchmark?](https://arxiv.org/abs/2612.17522) | Embodied AI: Vision-Language Navigation, Robot Navigation, Robot Learning and Manipulation | An untailored GPT-6-Astra robot policy performs substantially below published references on most simulation benchmarks, while a standardized evaluation harness enables fairer baseline comparisons. | 7 | 5 |
 | 2026-12-10 | [Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation](https://arxiv.org/abs/2612.17206) | Embodied AI: Vision-Language Navigation, Vision-Language-Action; Multimodal Foundation Models: Spatial Intelligence | WarpGeo-VLA improves language-guided UAV navigation by combining instruction-conditioned action prediction with depth-based future-view geometry and action refinement. | 9 | 8 |
 | 2026-12-10 | [SOPAN: Turning Scene Understanding into Aerial Object Navigation](https://arxiv.org/abs/2612.16723) | Embodied AI: Vision-Language Navigation, Robot Navigation | SOPAN enables UAVs to navigate toward language-described objects by turning scene cues into purposeful, spatially grounded observation and flight goals. | 8 | 7 |
 | 2026-12-10 | [Adaptive Fast-Slow UAV Navigation with Scene Complexity Awareness](https://arxiv.org/abs/2612.16456) | Embodied AI: Vision-Language Navigation; Efficient AI | A scene-aware fast-slow UAV navigation framework reduces VLM reasoning and flight time while maintaining navigation success. | 8 | 7 |

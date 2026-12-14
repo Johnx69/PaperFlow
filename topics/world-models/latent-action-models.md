@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**214 papers total**
+**219 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-13 | [EmbodiChain: Generative Simulation and Model Learning for Physical AI](https://arxiv.org/abs/2612.18550) | Embodied AI: Robot Navigation, Robot Learning and Manipulation; World Models: Latent Action Models | EmbodiChain is an integrated platform that combines generative simulation, multiphysics modeling, and robot learning to build transferable Physical AI capabilities. | 9 | 8 |
+| 2026-12-13 | [ProtWorld: An Action-Conditioned World Model of Protein Molecular Dynamics](https://arxiv.org/abs/2612.18259) | World Models: Latent Action Models, Interactive World Models | ProtWorld learns discrete conformational actions from unlabeled MD to steer proteins toward selected metastable states and generate coarse trajectories at chosen physical times. | 8 | 8 |
+| 2026-12-13 | [Imagine Beyond, Plan the Next: Future-Context Planning with Latent World Models](https://arxiv.org/abs/2612.18243) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | Future Context Planning improves long-horizon visual planning by using predicted later states to generate executable intermediate subgoals. | 9 | 8 |
+| 2026-12-13 | [Distinguishing Public and Private Routes in Latent Planning](https://arxiv.org/abs/2612.17960) | World Models: Latent Action Models | The study shows that many apparent changes to latent plans act indirectly through an intermediate generated token, while some interventions retain private influence after that token is fixed. | 8 | 8 |
+| 2026-12-13 | [LAXE: Learning a Unified Latent Action Space across Embodiments](https://arxiv.org/abs/2612.17745) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models | LAXE learns one shared latent action space that lets policies transfer across robots, viewpoints, and human videos while decoding into embodiment-specific actions. | 9 | 8 |
 | 2026-12-11 | [K-PWM: Control-Oriented Structured Bilinear World Models under Partial Observation](https://arxiv.org/abs/2611.11521) | World Models: Latent Action Models, Interactive World Models | K-PWM is a probabilistic, structured world model that enables efficient prediction and uncertainty-aware control from limited, noisy, partial vector observations. | 8 | 8 |
 | 2026-12-10 | [Dwell3R: Streaming 4D Human-Scene Reconstruction with Persistent Spatiotemporal Memory](https://arxiv.org/abs/2612.17158) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | Dwell3R reconstructs humans, scenes, cameras, and contact from monocular video by combining persistent scene and human memories to reason about occluded geometry and maintain temporally consistent motion. | 9 | 8 |
 | 2026-12-10 | [Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models](https://arxiv.org/abs/2612.16972) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Video World Models, Interactive World Models | MIRAI improves robot control by predicting actions while marginalizing over multiple imagined futures, using self-supervised video pretraining without action labels. | 9 | 8 |

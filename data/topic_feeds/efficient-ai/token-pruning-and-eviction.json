@@ -1,6 +1,2814 @@
 {
   "days": [
     {
+      "date": "2026-12-13",
+      "paper_count": 14,
+      "papers": [
+        {
+          "abstract": "Vision-language models (VLMs) keep attending to image tokens while they generate, and many methods prune, amplify, or otherwise manipulate that generation-time attention. We ask what it adds once the prompt has been read. In option-based visual question answering, little. Cutting a model's access to the image during generation changes 34% of its answers, yet the changes that alter correctness are nearly as likely to help as to hurt (46% vs. 54%); cutting the same access at the prompt makes 73% of them harmful. Pooled over ten VLMs (2B to 32B), 87% of the image's accuracy gain is already secured when only the prompt can see the image. Generation does integrate what it reads: another image's keys and values hurt more than none. But the content is largely redundant. Answers that need the image survive generation-time blinding as often as they survive a strength-matched knockout of random prompt text. State corruption and a cross-image transplant place the prompt-time encoding in mid-depth question-token states. Blinded models keep describing the image without noticing the loss, and chain-of-thought does not move the depth at which the answer locks in. The redundancy shrinks the more the output must specify. On the same A-OKVQA images, multiple-choice answers keep about 100% of the gain at the prompt, option-free answers 83% in 7-8B models and up to 95% at 14B, and detailed descriptions about a third. In captioning, blinding during generation raises object hallucination fourfold on average. Evicting image keys and values after the prompt frees 69% of the decode-time KV cache at a cost of 2.1 points, and survival under blinding is a training-free confidence signal.",
+          "arxiv_id": "2612.18988",
+          "arxiv_url": "https://arxiv.org/abs/2612.18988",
+          "authors": [
+            "Mahyar Ghazanfari, Milad Heidari Sorkhehdizaj, Peng Wei"
+          ],
+          "bullets": [
+            "Across ten VLMs, 87% of the image-related accuracy gain is secured during prompt processing; generation-time image access changes answers but helps and harms at similar rates.",
+            "Prompt-time visual representations are localized in mid-depth question-token states, and chain-of-thought does not shift when answers become determined.",
+            "Generation-time visual redundancy decreases as outputs require more specificity: multiple-choice answers retain nearly all prompt-time gains, while detailed descriptions retain about one-third.",
+            "Blinding image access during generation increases object hallucination fourfold on average in captioning.",
+            "Removing image keys and values after the prompt frees 69% of decode-time KV cache with a 2.1-point cost; generation-time blinding also provides a training-free confidence signal."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Experimental framework. The VLM reads image tokens (gold) and question tokens (brown) at the prompt, then generates (red). Arcs point in the direction information flows, from the token being attended to (the key) to the token attending to it (the query): an arc from an image token to a question token is the question token reading the image. Knockout 1 (promptblinding) removes every text token’s attention to the image, so the image is never integrated. Knockout 2 (generation-blinding) removes it only for generated tokens, which is equivalent to evicting the image keys and values from the decode-time cache. Delayed blinding applies knockout 2 from a later decode step. State corruption overwrites the question-token states at mid-depth. The logit lens reads the depth at which the answer locks in. Right: an MMStar item (InternVL3-2B) and the attention mask of each condition. Generation-blinding keeps the correct answer while the reasoning text changes; prompt-blinding loses it.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 445,
+              "image_path": "figures/2612.18988/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1037
+            },
+            {
+              "caption": "Figure 3: Corruption tracing on MMStar. Corrupting question-token states (blue; pale: per model, bold: mean) destroys the visual advantage with a mid-depth peak. The image-token curve (gold) is a protocol check: those states are bit-identical in the two passes, and it stays near zero. Values above 100% mean corruption below the question-blind baseline, in which generated tokens still read the image.",
+              "figure_id": "figure-3-4",
+              "figure_number": "3",
+              "height": 325,
+              "image_path": "figures/2612.18988/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 394
+            },
+            {
+              "caption": "Figure 2: Flip directionality by model, pooled over the three question-answering benchmarks (whiskers: bootstrap 95% CIs). Generation-phase flips (orange) sit far below the +0.15 an uninformative perturbation would produce, while promptphase flips (blue) are strongly directional in every model.",
+              "figure_id": "figure-2-1",
+              "figure_number": "2",
+              "height": 320,
+              "image_path": "figures/2612.18988/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 395
+            },
+            {
+              "caption": "Figure 5: Onset-locked uncertainty response: change in nexttoken entropy when image access is severed, relative to a typical step’s entropy for the same model and task (whiskers: bootstrap 95% CIs). The same measurement barely moves in question answering and rises sharply in captioning.",
+              "figure_id": "figure-5-6",
+              "figure_number": "5",
+              "height": 316,
+              "image_path": "figures/2612.18988/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 392
+            },
+            {
+              "caption": "Figure 4: Performance lost when the image is severed during generation, per model: accuracy in question answering (navy) versus CIDEr in captioning (gold). The same intervention is nearly free in one task and costly in the other. App. L gives absolute CIDEr and CHAIR values per model and condition.",
+              "figure_id": "figure-4-5",
+              "figure_number": "4",
+              "height": 367,
+              "image_path": "figures/2612.18988/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 396
+            },
+            {
+              "caption": "Table 1: Accuracy with the image (Base) and the change when the image is severed during generation (∆Gen.) or at the prompt (∆Prompt), in percentage points. The pooled row covers the eight small models. All prompt-blind changes except Gemma3-4B on MMMU are significant at p < 0.01 under McNemar’s test. Generation-blind changes are significant for four of the eight small models on MMStar, sporadically on MathVista, and for none on MMMU; for the large models (4-bit language model; first 600 MMStar items, full MathVista and MMMU), only Qwen2.5-VL-32B on MMStar is. Small-model cells contain 1,484–1,500 items (MMStar), 494–540 (MathVista), and 526–801 (MMMU).",
+              "figure_id": "table-1-7",
+              "figure_number": "1",
+              "height": 368,
+              "image_path": "figures/2612.18988/table-006.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1052
+            },
+            {
+              "caption": "Table 2: Flip-level anatomy of the two blinding interventions (six aligned models). Break:Fix gives the split of decisive flips into answers broken (correct→incorrect) and fixed (incorrect→correct). Landing: share of flipped wrong answers that land on the correct option, against a stratified permutation null (Chance).",
+              "figure_id": "table-2-8",
+              "figure_number": "2",
+              "height": 246,
+              "image_path": "figures/2612.18988/table-007.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1052
+            },
+            {
+              "caption": "Table 3: Share of the image’s gain kept when only the prompt can see the image (%), for the same A-OKVQA questions and COCO images. 2–3B: Qwen2.5-VL-3B, InternVL3-2B; 7– 8B: Qwen2.5-VL-7B, InternVL3-8B, Idefics2-8B, LLaVAOneVision-7B; 14B: InternVL3-14B; 32B: Qwen2.5-VL32B. Groups pool items; values above 100 mean that blinding helped. Per-model values in App. E.",
+              "figure_id": "table-3-3",
+              "figure_number": "3",
+              "height": 171,
+              "image_path": "figures/2612.18988/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 392
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.18988/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.18988",
+          "relevance": 8,
+          "selection_reason": "Analyzes VLM image grounding and shows image KV cache can be evicted after the prompt, freeing decode-time cache; relevant to MLLM understanding and KV-cache efficiency.",
+          "summary_status": "generated",
+          "title": "Looking Without Seeing: Visual Grounding Is Frozen at the Prompt in Vision-Language Models",
+          "tldr": "Vision-language models acquire most of their visual grounding while reading the prompt, making generation-time image attention largely redundant—except for detailed outputs, where removing it increases errors and hallucinations.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "multimodal-large-language-models"
+              ],
+              "topic_id": "multimodal-foundation-models"
+            },
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Multimodal in-context learning (M-ICL) enables large vision-language models (LVLMs) to adapt to downstream tasks via a few demonstrations, but its high computational cost limits practical deployment in resource-constrained scenarios. Existing acceleration methods largely focus on pruning redundant visual tokens and typically apply uniform compression policies for all user queries. In this paper, we first conduct extensive empirical analyses and show that M-ICL redundancy is highly query- and model-dependent. At the sample level, many simple queries can be answered in the zero-shot setting, and model uncertainty serves as an effective proxy for sample difficulty. At the model level, the importance of visual tokens varies significantly across layers, with intermediate layers exhibiting higher redundancy. Building on these insights, we propose Sample- and Layer-adaptive Acceleration (SLA), a training-free framework that adaptively determines whether to enable M-ICL for each query and how to prune visual tokens across layers. Specifically, SLA combines sample-level uncertainty-guided routing with layer-level dynamic token pruning, thereby reducing unnecessary computation while preserving multimodal reasoning performance. Extensive experiments on eight benchmarks with four LVLMs show that SLA improves model-level average relative performance by 3.4%. On OpenFlamingo-9B, SLA respectively reduces average Attention-FLOPs and latency by 59.2% and 55.3%.",
+          "arxiv_id": "2612.18674",
+          "arxiv_url": "https://arxiv.org/abs/2612.18674",
+          "authors": [
+            "Wenbo Li, Ji Ma, Wei Suo, Peng Wang"
+          ],
+          "bullets": [
+            "M-ICL redundancy varies by query and model, making uniform compression inefficient.",
+            "Sample-level uncertainty estimates query difficulty and guides whether M-ICL is needed.",
+            "Layer-level dynamic pruning targets redundant visual tokens, especially in intermediate layers.",
+            "Across eight benchmarks and four LVLMs, SLA improves average relative performance by 3.4%.",
+            "On OpenFlamingo-9B, it reduces average Attention-FLOPs by 59.2% and latency by 55.3%."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Comparison of different M-ICL acceleration methods. (a) Prior visual token pruning approaches use attentionbased ranking or diversity-based clustering to discard redundant tokens. (b) Our SLA introduces a sample- and layeradaptive framework to dynamically adjust the acceleration strategy for different user queries and model layers.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 329,
+              "image_path": "figures/2612.18674/figure-001.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 500
+            },
+            {
+              "caption": "Figure 6: Overview of SLA, which combines uncertaintyguided routing with layer-adaptive visual token pruning for efficient M-ICL inference.",
+              "figure_id": "figure-6-27",
+              "figure_number": "6",
+              "height": 279,
+              "image_path": "figures/2612.18674/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 500
+            },
+            {
+              "caption": "Figure 5: Layer-wise visual attention in M-ICL models. The qualitative example shows how attention is distributed across layers. Quantitative gated-residual contribution and matched-budget pruning analyses are provided in Supplementary Sec. C.4.",
+              "figure_id": "figure-5-24",
+              "figure_number": "5",
+              "height": 410,
+              "image_path": "figures/2612.18674/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 500
+            },
+            {
+              "caption": "Figure 4: Model uncertainty for easy and hard samples across four benchmarks. Easy samples consistently show lower uncertainty than hard samples.",
+              "figure_id": "figure-4-23",
+              "figure_number": "4",
+              "height": 381,
+              "image_path": "figures/2612.18674/figure-004.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 500
+            },
+            {
+              "caption": "Figure 1: Performance–Computation trade-off for different numbers of in-context demonstrations on VQAv2 using OpenFlamingo-9B. Performance exhibits diminishing returns as the number of shots increases, while full-model computational cost grows rapidly.",
+              "figure_id": "figure-1-13",
+              "figure_number": "1",
+              "height": 329,
+              "image_path": "figures/2612.18674/figure-005.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 500
+            },
+            {
+              "caption": "Figure 2: Qualitative analysis of easy and hard user queries. For easy queries, M-ICL models can produce correct answers with zero-shot inference, while hard queries require in-context examples to yield accurate responses.",
+              "figure_id": "figure-2-17",
+              "figure_number": "2",
+              "height": 300,
+              "image_path": "figures/2612.18674/figure-006.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 500
+            },
+            {
+              "caption": "Figure 3: Comparison of zero-shot and 4-shot M-ICL on VQAv2. Left: per-sample computational cost. Right: accuracy on easy and hard queries.",
+              "figure_id": "figure-3-18",
+              "figure_number": "3",
+              "height": 931,
+              "image_path": "figures/2612.18674/figure-007.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1052
+            },
+            {
+              "caption": "Figure 8: SLA inference paths: zero-shot inference for easy queries and M-ICL with progressive visual-token pruning across layers for hard queries.",
+              "figure_id": "figure-8-10",
+              "figure_number": "8",
+              "height": 459,
+              "image_path": "figures/2612.18674/figure-008.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Figure 7: Hyperparameter analyses on VQAv2: (a) pruning layer selection; (b) uncertainty threshold τ . Qwen3-VL-8BInstruct and LLaVA-NeXT-8B thresholds are plotted with a 10× x-axis rescaling for visualization only.",
+              "figure_id": "figure-7-12",
+              "figure_number": "7",
+              "height": 248,
+              "image_path": "figures/2612.18674/figure-009.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Figure 3: Representative visual-token pruning trajectory per cross-attention layer under the 6-shot setting with target final token ratio r = 0.60. The non-uniform reductions reflect layer-adaptive allocation of the pruning budget.",
+              "figure_id": "figure-3-28",
+              "figure_number": "3",
+              "height": 931,
+              "image_path": "figures/2612.18674/figure-010.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 1052
+            },
+            {
+              "caption": "Figure 2: Representative routing failure cases. Fig. 2(a) and Fig. 2(b) are false-fast cases: low-uncertainty queries are assigned to the Fast path even though the 4-shot prediction matches the ground truth. Fig. 2(c) is an unhelpful-slow case: the query is assigned to the Slow path, but the selected 4-shot context does not correct the prediction. Each case reports uncertainty U , routing decision, zero-shot prediction, 4-shot prediction, SLA output, and ground truth.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 300,
+              "image_path": "figures/2612.18674/figure-011.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 500
+            },
+            {
+              "caption": "Table 3: Pruning comparison with shared routing. All methods use the same SLA routing decisions and Keep is the slow-path token retention ratio.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 707,
+              "image_path": "figures/2612.18674/table-012.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 502
+            },
+            {
+              "caption": "Table 4: Compatibility with context selection methods under 4-, 8-, 16-, and 32-shot settings. IDEFICS-9B results are provided in Supplementary Sec. A.2.",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 292,
+              "image_path": "figures/2612.18674/table-013.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 502
+            },
+            {
+              "caption": "Table 1: Comparison with token pruning methods under 4-shot M-ICL. Left: OpenFlamingo-9B and IDEFICS-9B. Right: LLaVA-NeXT-8B and Qwen3-VL-8B-Instruct. Avg.Rel. is the mean performance relative to Vanilla across the benchmarks.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 209,
+              "image_path": "figures/2612.18674/table-014.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 500
+            },
+            {
+              "caption": "Table 10: Normalized gated cross-attention residual contribution (%) at three architecture-aligned layer windows of OpenFlamingo-9B in the 4-shot setting. Shallow+Deep is the sum of the two boundary-window contributions.",
+              "figure_id": "table-10-25",
+              "figure_number": "10",
+              "height": 140,
+              "image_path": "figures/2612.18674/table-015.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 494
+            },
+            {
+              "caption": "Table 1: Additional compatibility results on IDEFICS-9B under 4-, 8-, 16-, and 32-shot settings.",
+              "figure_id": "table-1-14",
+              "figure_number": "1",
+              "height": 209,
+              "image_path": "figures/2612.18674/table-016.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 500
+            },
+            {
+              "caption": "Table 5: Component ablation on TextVQA and MMStar using Qwen3-VL-8B-Instruct. Latency is reported per sample.",
+              "figure_id": "table-5-9",
+              "figure_number": "5",
+              "height": 182,
+              "image_path": "figures/2612.18674/table-017.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Table 2: Efficiency analysis on OpenFlamingo-9B, averaged over VQAv2, OK-VQA, TextVQA, and COCO Captions. Avg.Rel. denotes performance relative to Vanilla.",
+              "figure_id": "table-2-4",
+              "figure_number": "2",
+              "height": 167,
+              "image_path": "figures/2612.18674/table-018.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 500
+            },
+            {
+              "caption": "Table 3: Ablation study of SLA components on OpenFlamingo-9B and LLaVA-NeXT-8B. “Routing” denotes the uncertainty-guided routing module, “Pruning” denotes the dynamic token-pruning module, and Fast Rate denotes the proportion of samples handled under the zero-shot setting.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 707,
+              "image_path": "figures/2612.18674/table-019.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 502
+            },
+            {
+              "caption": "Table 2: Benchmark- and protocol-aligned cross-paper reference with CATP on overlapping 4-shot benchmarks. Vanilla and CATP are reported numbers from the CATP paper; SLA reports our evaluation under the documented CATP protocol. This is not a matched compute or latency comparison. Avg. is the arithmetic mean over the four benchmarks.",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 167,
+              "image_path": "figures/2612.18674/table-020.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 500
+            },
+            {
+              "caption": "Table 4: Cross-dataset behavior under the separate VQAv2only frozen-threshold protocol. The threshold τ = 0.015 is calibrated once on a disjoint VQAv2 subset and then applied unchanged to all target benchmarks. Rel. is SLA performance relative to routing only. Fast is the fraction of queries returned by the zero-shot path.",
+              "figure_id": "table-4-26",
+              "figure_number": "4",
+              "height": 292,
+              "image_path": "figures/2612.18674/table-021.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 502
+            },
+            {
+              "caption": "Table 5: Shared-router pruning comparison on Qwen3-VL8B in the 4-shot setting. Keep reports the final Slow-path visual-token fraction after pruning.",
+              "figure_id": "table-5-21",
+              "figure_number": "5",
+              "height": 182,
+              "image_path": "figures/2612.18674/table-022.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 500
+            },
+            {
+              "caption": "Table 7: Ability of zero-shot confidence signals to predict positive sample-level ICL gain over 15,000 samples. Each entry reports AUROC/AUPRC. Predictive entropy obtains macro AUROC/AUPRC of 0.720/0.400.",
+              "figure_id": "table-7-20",
+              "figure_number": "7",
+              "height": 156,
+              "image_path": "figures/2612.18674/table-023.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 502
+            },
+            {
+              "caption": "Table 8: Routing quality on 15,000 samples under a matched 43.0% Slow-path budget. Predictive entropy uses the frozen Qwen3-VL threshold τ = 0.015. Random routing selects the same expected fraction of samples, while the oracle prioritizes all positive-gain samples and fills the remaining Slowpath budget with non-positive samples.",
+              "figure_id": "table-8-15",
+              "figure_number": "8",
+              "height": 144,
+              "image_path": "figures/2612.18674/table-024.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 500
+            },
+            {
+              "caption": "Table 9: Summary of SLA failure modes on MMERealWorld, TextVQA, and VizWiz. FFR measures ICLbeneficial samples incorrectly assigned to the Fast path, USR measures Slow-path samples with non-positive ICL gain, and PRR measures Slow-path samples whose score decreases after pruning relative to unpruned 4-shot M-ICL.",
+              "figure_id": "table-9-16",
+              "figure_number": "9",
+              "height": 140,
+              "image_path": "figures/2612.18674/table-025.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 384
+            },
+            {
+              "caption": "Table 6: Uncertainty estimators (left) and visual-token pruning strategies (right) on VQAv2 with 4-shot OpenFlamingo9B. Vanilla: 53.52% accuracy and 3.83 GFLOPs.",
+              "figure_id": "table-6-11",
+              "figure_number": "6",
+              "height": 92,
+              "image_path": "figures/2612.18674/table-026.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 498
+            },
+            {
+              "caption": "Table 6: Four-way analysis of predictive-entropy routing on Qwen3-VL-8B, pooled over OK-VQA, TextVQA, and VizWiz. Each entry reports the percentage of all 15,000 evaluation samples in the corresponding group.",
+              "figure_id": "table-6-22",
+              "figure_number": "6",
+              "height": 92,
+              "image_path": "figures/2612.18674/table-027.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 498
+            },
+            {
+              "caption": "Table 11: Matched-budget layer-wise pruning intervention on OpenFlamingo-9B under the 4-shot setting. Each window contains four language-model layers and one cross-attention block and uses the same final token ratio r = 0.60. Avg. Drop is the performance decrease relative to the unpruned model, averaged across MME-RealWorld, OK-VQA, and TextVQA.",
+              "figure_id": "table-11-19",
+              "figure_number": "11",
+              "height": 129,
+              "image_path": "figures/2612.18674/table-028.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 282
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.18674/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.18674",
+          "relevance": 8,
+          "selection_reason": "Introduces a training-free framework for adaptive token pruning in multimodal in-context learning, directly addressing efficiency in multimodal models.",
+          "summary_status": "generated",
+          "title": "SLA: Sample- and Layer-Adaptive Acceleration for Multimodal In-Context Learning Models",
+          "tldr": "SLA accelerates multimodal in-context learning by routing easy queries to zero-shot inference and pruning visual tokens adaptively across layers.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Multi-Agent Reinforcement Learning (MARL) is a powerful approach to large-scale systems control, such as power grids and traffic networks, where dozens to hundreds of agents must coordinate effectively. Furthermore, such systems often operate in digital or simulated settings, which allows for inference-time search to significantly improve upon zero-shot performance. A current leading approach in this setting is COMPASS, which builds a continuous family of policies conditioned on latent vectors that can be efficiently searched at test time, but requires all agents to share a single latent vector, limiting the space of reachable joint policies. We introduce ATLAS, a simple extension in which each agent conditions on its own latent vector while still optimising a joint objective. This expands the searchable policy space at negligible computational cost and requires no additional training. ATLAS consistently sets a new state-of-the-art on a benchmark of 14 scenarios across three environments, scaling to teams of up to 200 agents, widely out of distribution. Crucially, its lead sharpens with team size and compute, reaching up to a 45% performance gain at scale.",
+          "arxiv_id": "2612.18577",
+          "arxiv_url": "https://arxiv.org/abs/2612.18577",
+          "authors": [
+            "Daniel Rajaonarivonivelomanantsoa, Oussama Hidaoui, Refiloe Shabe, Noah De Nicola, Claude Formanek, Ruan de Kock, Sasha Abramowitz, Omayma Mahjoub, Arnol Fokam, Simon Du Toit, Asim Osman, Siddarth Singh, Ulrich Mbou Sob, Willie Brink, Arnu Pretorius, Felix Chalumeau"
+          ],
+          "bullets": [
+            "Addresses the limited joint-policy space of COMPASS, which uses one shared latent vector for all agents.",
+            "Assigns each agent its own latent vector while optimizing a shared team objective.",
+            "Expands searchable policies at negligible computational cost and requires no extra training.",
+            "Achieves state-of-the-art results across 14 scenarios in three environments, scaling to teams of up to 200 agents.",
+            "Performance gains increase with team size and compute, reaching up to 45% at scale."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3: Overview of our evaluation tasks and experimental study.",
+              "figure_id": "figure-3-2",
+              "figure_number": "3",
+              "height": 346,
+              "image_path": "figures/2612.18577/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 329
+            },
+            {
+              "caption": "Figure 10: State space exploration across time windows. Visited states broken down across 100-step windows. Both methods start with overlapping exploration, but COMPASS (grey) contracts to a tight cluster while ATLAS with G = 4 (salmon pink) continues exploring different strategies across distinct state space regions throughout the search.",
+              "figure_id": "figure-10-23",
+              "figure_number": "10",
+              "height": 513,
+              "image_path": "figures/2612.18577/figure-002.webp",
+              "kind": "figure",
+              "page": 19,
+              "width": 756
+            },
+            {
+              "caption": "Figure 2: Agent-Targeted Latent Search. Left: the shared-latent baseline conditions all N agents on a single latent z ∈ Z . Right: ATLAS partitions the agents into G groups (here G = 3, colour-coded) and assigns each group its own latent z(g) ∈ Z . The joint conditioning vector z = (z(1), z(2), z(3)) lives in the Cartesian product space ZG. A single joint CMA-ES drives G projected trajectories towards group-specific optima z(g)∗, navigating an inference-time search space that is strictly larger than the baseline’s. The parameter-shared policy πθ is unchanged across both settings. ATLAS purely performs strategy recombination at deployment and requires no retraining of the base policy.",
+              "figure_id": "figure-2-30",
+              "figure_number": "2",
+              "height": 332,
+              "image_path": "figures/2612.18577/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 790
+            },
+            {
+              "caption": "Figure 4: ATLAS leads COMPASS at every scale, in- and out-of-distribution. At training scales (hatched bars), ATLAS already shows a tangible improvement. As we scale to more agents, the expanded policy space delivers larger gains. The random latent baseline is competitive in distribution but falls well behind ATLAS out of distribution. Intervals are 95% bootstrap intervals of the mean over the 128 seeds, computed with the stratified bootstrap of Agarwal et al. (2021); values and intervals are reported in Appendix F.",
+              "figure_id": "figure-4-10",
+              "figure_number": "4",
+              "height": 269,
+              "image_path": "figures/2612.18577/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 870
+            },
+            {
+              "caption": "Figure 1: ATLAS’s improvement over state-of-the-art as team size grows to nearly 10× the training scale. ATLAS allows groups of agents to condition on different latent strategies, which expands the searchable policy space and yields better adaptation at negligible extra cost.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 828,
+              "image_path": "figures/2612.18577/figure-005.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 861
+            },
+            {
+              "caption": "Figure 9: State space coverage over search. Convex hull area of visited states in the projected space, normalized by full area at step 0. COMPASS (grey) rapidly contracts to a narrow region, while ATLAS with G = 4 (salmon pink) maintains broader state coverage throughout optimization. The expanded latent space ZG enables discovery of strategies that reach a wider range of environmental states. Boxes show median and IQR across environment instances; whiskers extend to min/max.",
+              "figure_id": "figure-9-17",
+              "figure_number": "9",
+              "height": 426,
+              "image_path": "figures/2612.18577/figure-006.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 641
+            },
+            {
+              "caption": "Figure 6: ATLAS advantage compounds with compute. At capacity 8, the search already capitalises on the expanded space to find better strategies, and the gap widens as compute grows.",
+              "figure_id": "figure-6-21",
+              "figure_number": "6",
+              "height": 315,
+              "image_path": "figures/2612.18577/figure-007.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 433
+            },
+            {
+              "caption": "Figure 5: Out-of-distribution robustness improves with search granularity. The gap between group counts widens with N : at N = 200, COMPASS falls to 0.47, and return rises monotonically with G to 0.68.",
+              "figure_id": "figure-5-20",
+              "figure_number": "5",
+              "height": 314,
+              "image_path": "figures/2612.18577/figure-008.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 431
+            },
+            {
+              "caption": "Figure 7: Independent latent groups expand into distinct regions of the latent space.",
+              "figure_id": "figure-7-26",
+              "figure_number": "7",
+              "height": 312,
+              "image_path": "figures/2612.18577/figure-009.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 430
+            },
+            {
+              "caption": "Figure 8: ATLAS explores more of the state space, surfacing higher-quality solutions.",
+              "figure_id": "figure-8-25",
+              "figure_number": "8",
+              "height": 290,
+              "image_path": "figures/2612.18577/figure-010.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 438
+            },
+            {
+              "caption": "Figure 11: A larger shared latent does not recover ATLAS. COMPASS retrained at the dimensions ATLAS searches, evaluated out of distribution on Connector with the N = 23 checkpoint.",
+              "figure_id": "figure-11-9",
+              "figure_number": "11",
+              "height": 279,
+              "image_path": "figures/2612.18577/figure-011.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 385
+            },
+            {
+              "caption": "Figure 12: A pool of diverse CMA-ES emitters never reaches ATLAS.",
+              "figure_id": "figure-12-12",
+              "figure_number": "12",
+              "height": 279,
+              "image_path": "figures/2612.18577/figure-012.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 384
+            },
+            {
+              "caption": "Figure 13: The result does not depend on the optimiser.",
+              "figure_id": "figure-13-13",
+              "figure_number": "13",
+              "height": 276,
+              "image_path": "figures/2612.18577/figure-013.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 384
+            },
+            {
+              "caption": "Table 4: Tuned SABLE hyperparameters for the tasks used in this paper. Values are obtained via 40-trial TPE Bayesian optimisation over the search spaces in Mahjoub et al. (2025).",
+              "figure_id": "table-4-5",
+              "figure_number": "4",
+              "height": 300,
+              "image_path": "figures/2612.18577/table-014.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 776
+            },
+            {
+              "caption": "Table 1: Step budgets for the main evaluation experiments (λ = 64, 300 s time budget).",
+              "figure_id": "table-1-15",
+              "figure_number": "1",
+              "height": 390,
+              "image_path": "figures/2612.18577/table-015.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 502
+            },
+            {
+              "caption": "Table 2: Step budgets for the compute scaling experiment (con-31x31x100a, N = 100, 300 s time budget) across population sizes λ.",
+              "figure_id": "table-2-16",
+              "figure_number": "2",
+              "height": 300,
+              "image_path": "figures/2612.18577/table-016.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 504
+            },
+            {
+              "caption": "Table 15: Per-generation wall-clock split against search dimension d = 16G, single instance. The environment rollout dominates and is flat in G; the CMA-ES update stays a small fraction of a second across a hundredfold increase in d.",
+              "figure_id": "table-15-18",
+              "figure_number": "15",
+              "height": 389,
+              "image_path": "figures/2612.18577/table-017.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 586
+            },
+            {
+              "caption": "Table 3: Default SABLE training hyperparameters, shared across all tasks (Mahjoub et al., 2025).",
+              "figure_id": "table-3-7",
+              "figure_number": "3",
+              "height": 208,
+              "image_path": "figures/2612.18577/table-018.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 477
+            },
+            {
+              "caption": "Table 5: COMPASS training hyperparameters, identical across all base policies and environments.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 185,
+              "image_path": "figures/2612.18577/table-019.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 348
+            },
+            {
+              "caption": "Table 6: CMA-ES hyperparameters by population size λ. All runs use a single Gaussian component and identical step size settings.",
+              "figure_id": "table-6-31",
+              "figure_number": "6",
+              "height": 220,
+              "image_path": "figures/2612.18577/table-020.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 590
+            },
+            {
+              "caption": "Table 7: Mean return with 95% bootstrap CI (λ = 64 attempts). Bold = highest mean in row.",
+              "figure_id": "table-7-22",
+              "figure_number": "7",
+              "height": 276,
+              "image_path": "figures/2612.18577/table-021.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 988
+            },
+            {
+              "caption": "Table 8: Mean return with 95% bootstrap CI for the OOD Connector scaling experiment (λ = 64, N = 23 checkpoint). Bold = best in column. The first G > N entry is shown; remaining omitted (/).",
+              "figure_id": "table-8-27",
+              "figure_number": "8",
+              "height": 213,
+              "image_path": "figures/2612.18577/table-022.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 1042
+            },
+            {
+              "caption": "Table 18: Connector at the training team size N = 23 under shifts in grid size and step penalty. The 15 × 15 rows are the training grid and serve as the control. Episode return with a 95% bootstrap interval over the 128 seeds. Returns are negative where the step penalty dominates; compare within a row, not across rows.",
+              "figure_id": "table-18-3",
+              "figure_number": "18",
+              "height": 244,
+              "image_path": "figures/2612.18577/table-023.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 690
+            },
+            {
+              "caption": "Table 17: Structure-aware versus arbitrary grouping at the same group count on SMAX, episode return with a 95% bootstrap interval over the 128 seeds. Both use the N = 10 checkpoint, λ = 64 and the step budgets of Tab. 1, and search the unit latent box at σ0 = 1.",
+              "figure_id": "table-17-4",
+              "figure_number": "17",
+              "height": 174,
+              "image_path": "figures/2612.18577/table-024.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 402
+            },
+            {
+              "caption": "Table 9: Mean return with 95% bootstrap CI for the compute scaling experiment (con-31x31x100a, N = 100, N = 23 checkpoint) across population sizes λ and group counts G. Bold = best in row.",
+              "figure_id": "table-9-28",
+              "figure_number": "9",
+              "height": 192,
+              "image_path": "figures/2612.18577/table-025.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 994
+            },
+            {
+              "caption": "Table 10: Random per-agent latents without search, against COMPASS and ATLAS, over the 128 seeds. All values are episode return with a 95% bootstrap interval, and the random variants sample their latents instead of searching them. This shows that the expanded space has structure that search can exploit.",
+              "figure_id": "table-10-29",
+              "figure_number": "10",
+              "height": 214,
+              "image_path": "figures/2612.18577/table-026.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 752
+            },
+            {
+              "caption": "Table 11: Zero-shot MARL baselines against inference-time search, over the 128 evaluation instances, same checkpoints and same protocol throughout. Every environment is reported as episode return with a 95% bootstrap interval.",
+              "figure_id": "table-11-8",
+              "figure_number": "11",
+              "height": 216,
+              "image_path": "figures/2612.18577/table-027.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 830
+            },
+            {
+              "caption": "Table 12: Enlarging the latent space to match ATLAS’s expanded space degrades COMPASS, and runs out of memory as the team grows.",
+              "figure_id": "table-12-14",
+              "figure_number": "12",
+              "height": 172,
+              "image_path": "figures/2612.18577/table-028.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 740
+            },
+            {
+              "caption": "Table 13: A pool of CMA-ES emitters over the shared latent space, at the total budget of Sec. 5 (Connector N =100 out-of-distribution, N =23 checkpoint, 128 seeds). Diversity in Z helps but saturates well below per-agent search.",
+              "figure_id": "table-13-11",
+              "figure_number": "13",
+              "height": 73,
+              "image_path": "figures/2612.18577/table-029.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 752
+            },
+            {
+              "caption": "Table 14: Search at G = N on Connector under four optimisers: mean return with a 95% bootstrap interval over the 128 seeds. The three concentrating optimisers agree everywhere except N = 200.",
+              "figure_id": "table-14-19",
+              "figure_number": "14",
+              "height": 110,
+              "image_path": "figures/2612.18577/table-030.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 640
+            },
+            {
+              "caption": "Table 16: Deployment GPU memory, COMPASS (G = 1) against ATLAS (G = N ), peak over a single evaluation instance (n_envs=1). Per-agent search adds well under a megabyte.",
+              "figure_id": "table-16-24",
+              "figure_number": "16",
+              "height": 118,
+              "image_path": "figures/2612.18577/table-031.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 660
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.18577/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.18577",
+          "relevance": 8,
+          "selection_reason": "Introduces ATLAS for scalable inference-time search in Multi-Agent RL, relevant to Embodied AI (coordination) and Efficient AI (inference-time optimization).",
+          "summary_status": "generated",
+          "title": "Coordinating RL Agents through Scalable Inference-Time Search",
+          "tldr": "ATLAS improves multi-agent coordination by searching over agent-specific latent policies at inference time, achieving stronger performance without additional training.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "robot-navigation",
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "In speech and text recognition with connectionist temporal classification (CTC), a decoder may read the same frame probabilities repeatedly to search for different keywords or score words from different lexicons. We study which frames can be removed while preserving these decisions. For any set of retained frames, we prove that the edit Wasserstein-1 distance between the full and compressed transcript distributions equals the decrease in expected transcript length. This identity yields a dynamic program that retains the fewest frames under a distortion budget and a fast greedy alternative whose distortion can be computed exactly. We give conditions that certify keyword decisions and lexicon winners, and bound the change in the normalized lexicon distribution. Across speech and scene text benchmarks, greedy selection removes over half the frames in aggregate and closely matches the optimal frame counts. With selective fallback or frame restoration, all evaluated keyword and lexicon decisions agree with full-frame decoding.",
+          "arxiv_id": "2612.18572",
+          "arxiv_url": "https://arxiv.org/abs/2612.18572",
+          "authors": [
+            "Kang Liu, Suyan Li"
+          ],
+          "bullets": [
+            "Targets redundant frame probabilities reused across keyword searches and lexicon scoring.",
+            "Proves edit Wasserstein-1 distortion equals the reduction in expected transcript length after pruning.",
+            "Provides an optimal dynamic program and a faster greedy method with exactly computable distortion.",
+            "Certifies keyword decisions, lexicon winners, and bounds changes to normalized lexicon distributions.",
+            "On speech and scene-text benchmarks, greedy pruning closely matches optimal frame counts; fallback or restoration preserved all evaluated decisions."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.CL",
+            "cs.CV",
+            "eess.AS"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: The two possible CTC paths and their transcripts before and after deleting frame 2.",
+              "figure_id": "figure-2-2",
+              "figure_number": "2",
+              "height": 195,
+              "image_path": "figures/2612.18572/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 448
+            },
+            {
+              "caption": "Figure 3: Greedy deletion retains three frames at budget 0.22. The open point marks its rejected second deletion.",
+              "figure_id": "figure-3-10",
+              "figure_number": "3",
+              "height": 277,
+              "image_path": "figures/2612.18572/figure-002.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 447
+            },
+            {
+              "caption": "Figure 1: Lexicon decisions before pruning, after pruning, and after restoring one frame.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 189,
+              "image_path": "figures/2612.18572/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 937
+            },
+            {
+              "caption": "Table 11: Median selection and decoding time for 120 recordings with the external trigram model at weight 0.5.",
+              "figure_id": "table-11-6",
+              "figure_number": "11",
+              "height": 112,
+              "image_path": "figures/2612.18572/table-004.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 366
+            },
+            {
+              "caption": "Table 2: Keyword decisions relative to full-frame decoding. Raw and final flips count disagreements before and after fallback. LS denotes LibriSpeech.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 163,
+              "image_path": "figures/2612.18572/table-005.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 407
+            },
+            {
+              "caption": "Table 4: Frames removed (%) on each OCR split at a budget of 0.05 per image. Each rate is pooled over all input frames in its row.",
+              "figure_id": "table-4-11",
+              "figure_number": "4",
+              "height": 269,
+              "image_path": "figures/2612.18572/table-006.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 739
+            },
+            {
+              "caption": "Table 5: Retained frames and removal rates on the five pooled PP-OCRv3 splits (69,619 input frames, budget 0.05). Seeded rules start from greedy transcript representatives.",
+              "figure_id": "table-5-13",
+              "figure_number": "5",
+              "height": 194,
+              "image_path": "figures/2612.18572/table-007.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 411
+            },
+            {
+              "caption": "Table 7: Thresholds on 48,900 Speech Commands queries. True and false positives use human labels. Raw flips compare compressed and full-frame decisions before fallback.",
+              "figure_id": "table-7-12",
+              "figure_number": "7",
+              "height": 152,
+              "image_path": "figures/2612.18572/table-008.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 427
+            },
+            {
+              "caption": "Table 6: Frames removed (%) on the same five OCR splits as the per-image distortion budget varies.",
+              "figure_id": "table-6-14",
+              "figure_number": "6",
+              "height": 171,
+              "image_path": "figures/2612.18572/table-009.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 335
+            },
+            {
+              "caption": "Table 9: Single-pass recognition times (ms) and speedup over full frames. Blank and Greedy denote calibrated Blank Collapse and backward greedy.",
+              "figure_id": "table-9-8",
+              "figure_number": "9",
+              "height": 227,
+              "image_path": "figures/2612.18572/table-010.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 385
+            },
+            {
+              "caption": "Table 10: Word errors over 1,595 reference words and top transcripts matching full-frame decoding over 120 recordings at each weight.",
+              "figure_id": "table-10-9",
+              "figure_number": "10",
+              "height": 165,
+              "image_path": "figures/2612.18572/table-011.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 429
+            },
+            {
+              "caption": "Table 8: Median elapsed time (ms) for all 12,840 keyword queries and median paired speedup over 51 trials.",
+              "figure_id": "table-8-7",
+              "figure_number": "8",
+              "height": 136,
+              "image_path": "figures/2612.18572/table-012.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 393
+            },
+            {
+              "caption": "Table 1: Frames removed (%) at a per-input distortion budget of 0.05. Each rate divides the total number of deleted frames by the total number of input frames.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 192,
+              "image_path": "figures/2612.18572/table-013.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 833
+            },
+            {
+              "caption": "Table 3: Lexicon winner certification. All final winners agree with full-frame decoding. Removal rates are measured after restoration.",
+              "figure_id": "table-3-3",
+              "figure_number": "3",
+              "height": 78,
+              "image_path": "figures/2612.18572/table-014.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 457
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.18572/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.18572",
+          "relevance": 6,
+          "selection_reason": "Certified frame pruning for CTC recognition is a principled token/frame eviction efficiency method.",
+          "summary_status": "generated",
+          "title": "Certified Frame Pruning for CTC-Based Speech and Text Recognition",
+          "tldr": "A certified frame-pruning method removes over half of CTC frames while preserving evaluated keyword and lexicon decisions through exact distortion control and fallback guarantees.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Deep generative models have achieved significant success in sample generation. In particular, diffusion models learn the Stein score of the perturbed data distribution at each noise level through denoising score matching and use the learned scores to generate high-quality samples. While diffusion models are known for their ability to generate diverse samples, independent sampling may yield incomplete coverage of the target modes under a limited sampling budget. This limitation motivates the use of particle-based density estimation, which aims to approximate the target density with a finite set of dispersed particles that evolve under a kernelized approximation of a probability flow. We propose Kernel Dispersing Diffusion Sampling (KDDS), which integrates particle-based density approximation into diffusion sampling through a time-dependent Wasserstein gradient flow formulation. By approximating the probability flow direction in a reproducing kernel Hilbert space, the proposed KDDS derives kernel-based particle interactions to improve sample-efficient diversity. By combining the advantages of both approaches, the proposed method can generate diverse high-fidelity samples under limited sampling budgets. Experiments on synthetic examples demonstrate that the kernel-dispersed samples efficiently represent the target distributions. Furthermore, unconditional and conditional image generation experiments validate the efficacy of the proposed method in practical image generation settings.",
+          "arxiv_id": "2612.18414",
+          "arxiv_url": "https://arxiv.org/abs/2612.18414",
+          "authors": [
+            "Sunkyung Lee, Heejin Kim, Sooyeon Kim, Weonyoung Joo"
+          ],
+          "bullets": [
+            "Addresses incomplete target-mode coverage caused by independently sampling diffusion models with few samples.",
+            "Uses a time-dependent Wasserstein gradient flow to integrate particle-based density approximation into diffusion sampling.",
+            "Approximates probability-flow directions in a reproducing kernel Hilbert space, producing kernel-based particle interactions.",
+            "Synthetic and image-generation experiments show that KDDS can efficiently represent target distributions and generate diverse, high-fidelity samples.",
+            "Scope: experiments cover synthetic, unconditional image, and conditional image generation settings."
+          ],
+          "categories": [
+            "stat.ML",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 5. Unconditional generation samples with the concentrated initialization setting EPS on CelebAHQ, LSUN Bedroom, and LSUN Church.",
+              "figure_id": "figure-5-3",
+              "figure_number": "5",
+              "height": 771,
+              "image_path": "figures/2612.18414/figure-001.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 1030
+            },
+            {
+              "caption": "Fig. 6. T2I generation results with Stable Diffusion v1.5. (a) In-batch similarity versus CLIP and aesthetic scores, where the lower-right region indicates a more favorable trade-off. (b) Images generated within a single batch conditioned on the prompt ”VAN GOGH CAFE TERASSE copy.jpg”.",
+              "figure_id": "figure-6-1",
+              "figure_number": "6",
+              "height": 504,
+              "image_path": "figures/2612.18414/figure-002.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 1028
+            },
+            {
+              "caption": "TABLE II QUANTITATIVE RESULTS OF UNCONDITIONAL IMAGE GENERATION ON CELEBAHQ, LSUN BEDROOM, AND LSUN CHURCH.",
+              "figure_id": "table-II-4",
+              "figure_number": "II",
+              "height": 606,
+              "image_path": "figures/2612.18414/table-003.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1076
+            },
+            {
+              "caption": "TABLE I QUANTITATIVE MODE COVERAGE RESULTS IN SYNTHETIC EXPERIMENTS.",
+              "figure_id": "table-I-2",
+              "figure_number": "I",
+              "height": 302,
+              "image_path": "figures/2612.18414/table-004.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 529
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.18414/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.18414",
+          "relevance": 6,
+          "selection_reason": "Introduces kernel-based particle interactions to improve sample efficiency and diversity in diffusion sampling, a transferable technique for generative models.",
+          "summary_status": "generated",
+          "title": "Kernel Dispersing Diffusion Sampling",
+          "tldr": "KDDS combines diffusion sampling with kernel-driven particle interactions to improve distribution coverage and sample diversity when the sampling budget is limited.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Vision-language models encode a document page into thousands of visual tokens, whose keys and values are stored in the KV cache and attended to at every generation step. When several questions are asked about the same page, this cache has to be compressed once, before any question is known. We present TailKeep, a training-free, query-agnostic method that decides which visual tokens to keep from the cached Value vectors alone. TailKeep weights each token by its Value energy across layers and heads, and then greedily keeps the tokens whose last-layer Value descriptors add new directions, through a ridge-regularized log-determinant diversity objective. This objective is a concave function of the spectral energies of the selected descriptors, so it rewards energy added along weakly covered directions, without computing a decomposition. A block-wise Metal kernel performs the selection in 41 to 125 ms per page. On a held-out set of 100 DocVQA pages and 583 questions with Qwen2.5-VL-7B, evaluated under an analysis plan fixed in advance, TailKeep improves exact match over end-of-image attention by 8.75 and 12.35 percentage points at 75\\% and 85\\% visual-token eviction, that is, keeping 25\\% and 15\\% of the visual tokens, while the difference at 50\\% is not significant. It also outperforms an energy baseline and an image-only SnapKV-style adaptation at all three budgets. Development experiments associate these gains with retaining more of the Value spectrum. Code is available at https://github.com/gpavlid/TailKeep",
+          "arxiv_id": "2612.18394",
+          "arxiv_url": "https://arxiv.org/abs/2612.18394",
+          "authors": [
+            "George Pavlidis, Vasileios Arampatzakis, Vasileios Sevetlidis"
+          ],
+          "bullets": [
+            "Targets document VLMs that must compress page-level visual tokens before the user’s question is known.",
+            "Scores tokens using Value energy across layers and heads, then greedily selects descriptors that add new directions via a ridge-regularized log-determinant objective.",
+            "A block-wise Metal implementation selects tokens in 41–125 ms per page.",
+            "On 100 DocVQA pages and 583 questions with Qwen2.5-VL-7B, it improves exact match by 8.75 and 12.35 points at 75% and 85% eviction, respectively; the 50% result is not significant.",
+            "Outperforms energy-based and image-only SnapKV-style baselines at all tested budgets; gains are associated with retaining more of the Value spectrum."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. Tokens kept at 85% eviction (a, b) and exact match against eviction ratio (c).",
+              "figure_id": "figure-1-8",
+              "figure_number": "1",
+              "height": 496,
+              "image_path": "figures/2612.18394/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1036
+            },
+            {
+              "caption": "Table 6. EM (%) / ANLS on the 526 questions answered by the full model.",
+              "figure_id": "table-6-7",
+              "figure_number": "6",
+              "height": 123,
+              "image_path": "figures/2612.18394/table-002.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 412
+            },
+            {
+              "caption": "Table 3. Ablations, EM (%) / ANLS, development set.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 194,
+              "image_path": "figures/2612.18394/table-003.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 483
+            },
+            {
+              "caption": "Table 5. Settings.",
+              "figure_id": "table-5-5",
+              "figure_number": "5",
+              "height": 224,
+              "image_path": "figures/2612.18394/table-004.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 371
+            },
+            {
+              "caption": "Table 1. EM (%) / ANLS at three eviction ratios.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 173,
+              "image_path": "figures/2612.18394/table-005.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 473
+            },
+            {
+              "caption": "Table 8. Retained Value spectrum, TailKeep minus baseline.",
+              "figure_id": "table-8-6",
+              "figure_number": "8",
+              "height": 163,
+              "image_path": "figures/2612.18394/table-006.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 471
+            },
+            {
+              "caption": "Table 7. Block size, EM (%) / ANLS, development set.",
+              "figure_id": "table-7-4",
+              "figure_number": "7",
+              "height": 124,
+              "image_path": "figures/2612.18394/table-007.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 387
+            },
+            {
+              "caption": "Table 4. TailKeep minus each baseline, all primary comparisons.",
+              "figure_id": "table-4-3",
+              "figure_number": "4",
+              "height": 223,
+              "image_path": "figures/2612.18394/table-008.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 798
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.18394/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.18394",
+          "relevance": 8,
+          "selection_reason": "Training-free visual KV-cache compression via spectral-tail token selection; directly targets memory efficiency and token eviction for VLMs.",
+          "summary_status": "generated",
+          "title": "TailKeep: Query-Agnostic Visual KV-Cache Compression via Spectral-Tail Selection",
+          "tldr": "TailKeep is a training-free, query-agnostic method that compresses visual KV caches by selecting tokens with diverse, spectrally informative Value vectors.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Long-horizon agents need to retain evidence from earlier interactions for later decisions while limiting the cost of repeatedly processing their growing history. Optical memory offers a compact visual representation of this history, but existing pipelines rely on prescribed compression schedules. We introduce ActiViM, an active visual-memory framework that aligns memory use with task progress. ActiViM retains summaries and an archive directory in working context while preserving source details in external visual archives. This separation lets the agent choose when to remove selected history from its input and when to read its details again. After dual-role SFT, online GRPO jointly trains the agent and compressor. It uses task success and cumulative token cost over complete trajectories to capture how memory decisions affect later inputs. Experiments across five benchmarks on Qwen3.5-4B and Qwen3.5-9B show that ActiViM improves task accuracy while reducing cumulative token use and prefix-reuse FLOPs.",
+          "arxiv_id": "2612.18158",
+          "arxiv_url": "https://arxiv.org/abs/2612.18158",
+          "authors": [
+            "Jinyu Li, Chenhao Hu, Hao Fang, Bin Chen, Shu-Tao Xia"
+          ],
+          "bullets": [
+            "Targets the challenge of retaining early evidence without repeatedly processing an ever-growing history.",
+            "Combines compact visual summaries and an archive directory in context with source details stored in external visual archives.",
+            "Lets agents decide when to remove history from input and when to retrieve its details.",
+            "Uses dual-role supervised fine-tuning and online GRPO to jointly train the agent and compressor based on full-trajectory success and token cost.",
+            "Across five benchmarks with Qwen3.5-4B and Qwen3.5-9B, improves accuracy while reducing cumulative token use and prefix-reuse FLOPs."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 4. Prefix-reuse computation on Qwen3.5-4B and Qwen3.5-9B. Bars show mean PFLOPs per task (1015 FLOPs; lower is better). Each benchmark shares an axis range across scales. ActiViM uses fewer FLOPs than the harness in nine of ten scale–task pairs.",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 472,
+              "image_path": "figures/2612.18158/figure-001.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1006
+            },
+            {
+              "caption": "Figure 2. Learning cost-aware memory decisions. Complete-trajectory feedback links memory construction and use. Task feedback promotes completion, while efficiency feedback guides routing and memory decisions by comparing costs among successful trajectories. A shared success-dependent gate regulates cost pressure.",
+              "figure_id": "figure-2-10",
+              "figure_number": "2",
+              "height": 427,
+              "image_path": "figures/2612.18158/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1017
+            },
+            {
+              "caption": "Figure 1. ActiViM’s memory lifecycle on a NovelQA question. The blue region shows the working input; the purple region contains the external image archive of the selected history. Search proceeds with the summary and directory, and recall later returns the image for the final calculation. Excerpts from Pride and Prejudice are abbreviated; Appendix D gives the source evidence.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 334,
+              "image_path": "figures/2612.18158/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 996
+            },
+            {
+              "caption": "Figure 6. Recovering a quantity omitted from the summary. Selected steps from the Pride and Prejudice example in Figure 1. The right column separates retained memory from recalled evidence and identifies the event associated with each count.",
+              "figure_id": "figure-6-12",
+              "figure_number": "6",
+              "height": 502,
+              "image_path": "figures/2612.18158/figure-004.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 1008
+            },
+            {
+              "caption": "Figure 7. Recalling evidence to resolve event order. No Recall and ActiViM trajectories for a question from And Then There Were None. Each column follows its own step numbers, compression range, and retained summary through the later six-figurine scene to the answer. Red marks the incorrect answer; green marks memory actions and the correct outcome.",
+              "figure_id": "figure-7-7",
+              "figure_number": "7",
+              "height": 629,
+              "image_path": "figures/2612.18158/figure-005.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 1008
+            },
+            {
+              "caption": "Figure 5. Archiving between two evidence needs. A Jane Eyre trajectory, organized by question and selected steps. Green marks memory actions and the correct answer.",
+              "figure_id": "figure-5-11",
+              "figure_number": "5",
+              "height": 473,
+              "image_path": "figures/2612.18158/figure-006.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 1008
+            },
+            {
+              "caption": "Figure 3. Effects of efficiency feedback on Qwen3.5-4B. All variants share the SFT checkpoint and visual-memory interface. Task-only removes efficiency feedback, All-output assigns it to every generated field, and Always-on applies it whenever at least two episodes succeed. ActiViM uses field-specific, success-dependent feedback. Bars report accuracy and mean cumulative tokens per task.",
+              "figure_id": "figure-3-4",
+              "figure_number": "3",
+              "height": 233,
+              "image_path": "figures/2612.18158/figure-007.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 977
+            },
+            {
+              "caption": "Table 1. Comparison of ActiViM and baseline methods on Qwen3.5-4B and Qwen3.5-9B. We report accuracy or task success (%) and mean cumulative tokens per task (K). ACM, AgentOCR, and MemOCR use their respective harness mechanisms; ACM-Post-Trained uses the authors’ publicly released trained model. ActiViM (harness), ActiViM (SFT), and ActiViM use the base, SFT, and SFT+GRPO checkpoints with our interface. Bold marks the highest accuracy within each backbone.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 548,
+              "image_path": "figures/2612.18158/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1017
+            },
+            {
+              "caption": "Table 6. Architecture parameters for prefix-reuse FLOPs. Values follow the official Qwen3.5-4B and Qwen3.5-9B configurations. The language-model coefficients use Equation 13; visual parameters enter Equation 15.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 327,
+              "image_path": "figures/2612.18158/table-009.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 1017
+            },
+            {
+              "caption": "Table 2. Ablation of memory interfaces on Qwen3.5-4B. We report accuracy or task success (%) and mean cumulative tokens per task (K). The variants change recall access, archive timing, or recall representation, with variant-specific data construction, SFT, and GRPO.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 394,
+              "image_path": "figures/2612.18158/table-010.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1017
+            },
+            {
+              "caption": "Table 5. Training and visual-memory configuration. These settings apply to Qwen3.5-4B and Qwen3.5-9B.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 473,
+              "image_path": "figures/2612.18158/table-011.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 1017
+            },
+            {
+              "caption": "Table 4. Training data allocation and evaluation sets for both model scales. SFT counts specify construction targets for qualified complete trajectories, each yielding multiple call-level examples. GRPO counts specify task quotas for online training.",
+              "figure_id": "table-4-5",
+              "figure_number": "4",
+              "height": 224,
+              "image_path": "figures/2612.18158/table-012.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 1017
+            },
+            {
+              "caption": "Table 3. Feedback assignment for agent and compressor outputs. Task feedback applies to every field; the efficiency mask selects routing and memory fields, shown in gray.",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 272,
+              "image_path": "figures/2612.18158/table-013.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1017
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.18158/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.18158",
+          "relevance": 7,
+          "selection_reason": "Active visual memory for long-horizon agents with selective history eviction, directly relevant to embodied memory and token-efficiency.",
+          "summary_status": "generated",
+          "title": "ActiViM: From Visual Compression to Active Memory for Long-Horizon Agents",
+          "tldr": "ActiViM enables long-horizon agents to actively manage visual memories, improving task accuracy while reducing token and computation costs.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "embodied-memory"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "Structured pruning cuts the inference cost of a neural network by removing entire structures, such as neurons, convolutional filters, channels or attention heads. Choosing which structures to remove under a FLOP budget is a combinatorial problem: the number of subnetworks that fit the budget grows exponentially with network size. We study a bilevel continuous relaxation of this problem. Each structure carries a score in $[0,1]$, and the scores range over the budget polytope, the convex hull of the feasible binary masks. A single parameter couples the scores to the weights: it leaves a structure untouched when its score is one, and drives its weights to zero as the score approaches zero. Minimizing over the weights leaves a continuous objective on the polytope that lower-bounds the combinatorial problem at every value of the parameter. As the coupling grows the bound becomes tight and the minimizers concentrate on vertices, so the limit is a feasible binary mask. Inspired by this theory, we propose an algorithm, which anneals the coupling over a few iterations, at each step training the weights and moving the scores by a Frank--Wolfe step toward the feasible mask that keeps the structures with the highest importance per FLOP. The pruned network it returns meets the specified budget exactly. Across a range of architectures and datasets, and over a wide range of compression levels, our algorithm matches the strongest competing method under a matched training protocol, with its margin over existing pruners widening as compression increases.",
+          "arxiv_id": "2612.18138",
+          "arxiv_url": "https://arxiv.org/abs/2612.18138",
+          "authors": [
+            "Anant Mathur, Zdravko Botev, Sarat Babu Moka"
+          ],
+          "bullets": [
+            "Structured pruning under a FLOP budget is combinatorial because many subnetworks may be feasible.",
+            "The method assigns each structure a continuous score within the convex budget polytope and couples scores to weights so low scores suppress structures.",
+            "It anneals the coupling while alternating weight training with Frank–Wolfe score updates based on importance per FLOP.",
+            "Theory shows the continuous lower bound becomes tight and solutions converge toward feasible binary masks.",
+            "Across architectures, datasets, and compression levels, it matches the strongest competitor under matched training and gains relative advantage as compression increases."
+          ],
+          "categories": [
+            "stat.ML",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: CIFAR-100: top-1 accuracy against speedup under distillation (KD) and cross-entropy (CE) for (a) ResNet-56, from a self-trained dense model (72.53%), and (b) ResNet-50, from a public checkpoint (80.93%, 23.7M parameters); dense model dashed. HALP/FLOP-T was run under cross-entropy only on ResNet-56. 3-seed mean ± one standard deviation. Values in Tables 14 and 15.",
+              "figure_id": "figure-2-12",
+              "figure_number": "2",
+              "height": 273,
+              "image_path": "figures/2612.18138/figure-001.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 858
+            },
+            {
+              "caption": "Figure 1: ResNet-56 / CIFAR-10: top-1 accuracy against speedup (dense over pruned MACs, log scale) under distillation (left) and cross-entropy (right), from DepGraph’s released checkpoint (93.53%, dashed). 3-seed mean ± one standard deviation; points below the axis are marked by an arrow. Values in Table 13.",
+              "figure_id": "figure-1-11",
+              "figure_number": "1",
+              "height": 349,
+              "image_path": "figures/2612.18138/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 858
+            },
+            {
+              "caption": "Figure 3: ResNet-56 / CIFAR-10 against the published results of Fang et al. (2023, Table 1), each under its authors’ protocol and none with distillation: Flopp under distillation (KD, solid) and cross-entropy (CE, dashed), 3-seed mean ± standard deviation.",
+              "figure_id": "figure-3-2",
+              "figure_number": "3",
+              "height": 395,
+              "image_path": "figures/2612.18138/figure-003.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 502
+            },
+            {
+              "caption": "Table 12: Training epochs per method. Selection is training before the pruned architecture is fixed; recovery trains the pruned network.",
+              "figure_id": "table-12-19",
+              "figure_number": "12",
+              "height": 151,
+              "image_path": "figures/2612.18138/table-004.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 452
+            },
+            {
+              "caption": "Table 2: Vision transformers on CIFAR-100: DeiT-Tiny at 33.3% of the dense MACs (3×) and ViT-B/16 at 26.3% (3.8×). All methods start from the same fine-tuned checkpoint and train for 100 epochs, with 0.3CE+0.7KD on DeiT-Tiny and cross-entropy with label smoothing on ViT-B/16. Last-epoch top-1, single seed; best entry and any within 0.1 of it in bold. MACs (G) of the compact model.",
+              "figure_id": "table-2-17",
+              "figure_number": "2",
+              "height": 233,
+              "image_path": "figures/2612.18138/table-005.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 448
+            },
+            {
+              "caption": "Table 15: ResNet-50 / CIFAR-100 under both objectives. Dense checkpoint 80.93% (1305M MACs, 23.7M parameters). All methods prune the same dense model to the same target and are evaluated with the same operation counter. Entries are last-epoch top-1 accuracy, 3-seed mean ± standard deviation; competitor numbers are our runs under the same protocol. In each column and for each objective, the best entry and every entry within one combined standard deviation of it are shown in bold.",
+              "figure_id": "table-15-8",
+              "figure_number": "15",
+              "height": 347,
+              "image_path": "figures/2612.18138/table-006.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 682
+            },
+            {
+              "caption": "Table 13: ResNet-56 / CIFAR-10 under both objectives. DepGraph’s released dense checkpoint (93.53%). All methods prune this checkpoint to the same target and are evaluated with the same operation counter; competitor rows are our runs under the same protocol (Section B.4). Entries are last-epoch top-1 accuracy, 3-seed mean ± standard deviation. In each column and for each objective, the best entry and every entry within one combined standard deviation of it are shown in bold. The lower panel lists published results near 2×–2.6× from Fang et al. (2023, Table 1), each obtained under its authors’ own protocol.",
+              "figure_id": "table-13-3",
+              "figure_number": "13",
+              "height": 363,
+              "image_path": "figures/2612.18138/table-007.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 932
+            },
+            {
+              "caption": "Table 3: Hyperparameters for structured pruning experiments (CIFAR benchmarks, ResNet-56 and ResNet-50).",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 645,
+              "image_path": "figures/2612.18138/table-008.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 1001
+            },
+            {
+              "caption": "Table 14: ResNet-56 / CIFAR-100 under both objectives. Self-trained dense baseline 72.53%. All methods prune the same dense model to the same target and are evaluated with the same operation counter. Entries are last-epoch top-1 accuracy, 3-seed mean ± standard deviation; competitor numbers are our runs under the same protocol. HALP/FLOP-T is a FLOP-targeted adaptation and was run under cross-entropy only. In each column and for each objective, the best entry and every entry within one combined standard deviation of it are shown in bold.",
+              "figure_id": "table-14-9",
+              "figure_number": "14",
+              "height": 244,
+              "image_path": "figures/2612.18138/table-009.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 686
+            },
+            {
+              "caption": "Table 4: Hyperparameters for ResNet-50/ImageNet at 1.99G.",
+              "figure_id": "table-4-20",
+              "figure_number": "4",
+              "height": 492,
+              "image_path": "figures/2612.18138/table-010.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 982
+            },
+            {
+              "caption": "Table 1: ResNet-50 / ImageNet-1k at 1.99G (2.07×), from the torchvision V2 checkpoint (80.854%). Single seed; best entry and any within 0.1 of it in bold.",
+              "figure_id": "table-1-16",
+              "figure_number": "1",
+              "height": 150,
+              "image_path": "figures/2612.18138/table-011.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 332
+            },
+            {
+              "caption": "Table 11: DepGraph baseline hyperparameters, read from its official implementation (Torch-Pruning: reproduce/main.py for CIFAR, reproduce/main_imagenet.py for ImageNet) and Fang et al. (2023).",
+              "figure_id": "table-11-18",
+              "figure_number": "11",
+              "height": 434,
+              "image_path": "figures/2612.18138/table-012.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 968
+            },
+            {
+              "caption": "Table 5: Hyperparameters for the vision-transformer experiments on CIFAR-100 (Table 2).",
+              "figure_id": "table-5-15",
+              "figure_number": "5",
+              "height": 852,
+              "image_path": "figures/2612.18138/table-013.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 810
+            },
+            {
+              "caption": "Table 7: Cross-entropy weight ξ in the loss (ResNet-56/CIFAR-100, 200 epochs, 3 seeds, adopted recipe). Achieved FLOP fraction at or below the target in every run. The adopted value ξ = 0.3 is in bold.",
+              "figure_id": "table-7-4",
+              "figure_number": "7",
+              "height": 171,
+              "image_path": "figures/2612.18138/table-014.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 418
+            },
+            {
+              "caption": "Table 8: Reset versus continuing weights, with distillation (ξ = 0.3) or pure cross-entropy (ξ = 1): ResNet56/CIFAR-100, 200 epochs, 3 seeds, achieved FLOP fraction at or below the target in every run. The adopted recipe (no reset, ξ = 0.3) is in bold.",
+              "figure_id": "table-8-5",
+              "figure_number": "8",
+              "height": 150,
+              "image_path": "figures/2612.18138/table-015.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 464
+            },
+            {
+              "caption": "Table 17: ResNet-56/CIFAR-10 with distillation: one-shot against iterative selection. 3-seed mean ± standard deviation, last-epoch top-1; every method trains the pruned network for 100 epochs.",
+              "figure_id": "table-17-10",
+              "figure_number": "17",
+              "height": 129,
+              "image_path": "figures/2612.18138/table-016.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 456
+            },
+            {
+              "caption": "Table 10: Uniform versus ramped inner epochs (ResNet-56/CIFAR-100, 20% retained FLOPs, adopted recipe otherwise, 3 seeds, achieved FLOP fraction at or below the target). The ramped schedule is the adopted one, mr = 3 (×16), 4, 13, 35, 100, and is in bold; the uniform schedules with 600 and 2000 epochs use three and ten times its budget.",
+              "figure_id": "table-10-14",
+              "figure_number": "10",
+              "height": 130,
+              "image_path": "figures/2612.18138/table-017.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 452
+            },
+            {
+              "caption": "Table 9: Fixed versus annealed coupling (ResNet-56/CIFAR-100, 20% retained FLOPs, adopted recipe otherwise, 200 epochs, 3 seeds, achieved FLOP fraction at or below the target).",
+              "figure_id": "table-9-13",
+              "figure_number": "9",
+              "height": 131,
+              "image_path": "figures/2612.18138/table-018.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 332
+            },
+            {
+              "caption": "Table 16: Flopp with its global FLOP budget versus Flopp-uniform, the same loop restricted to a uniform per-group allocation (ResNet-56/CIFAR-100, distillation, adopted recipe, 200 epochs, 3 seeds, last-epoch top-1, mean ± standard deviation). Every run meets its budget under the same operation counter.",
+              "figure_id": "table-16-7",
+              "figure_number": "16",
+              "height": 129,
+              "image_path": "figures/2612.18138/table-019.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 448
+            },
+            {
+              "caption": "Table 6: Inner-epoch schedules with a total budget of 200 epochs (ResNet-56/CIFAR-100, 3 seeds; the 16.7% rows use ξ = 0.1, the 20% rows ξ = 0.3). “Achieved” is the FLOP fraction of the compact network measured after removal of the pruned structures.",
+              "figure_id": "table-6-6",
+              "figure_number": "6",
+              "height": 140,
+              "image_path": "figures/2612.18138/table-020.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 856
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.18138/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.18138",
+          "relevance": 7,
+          "selection_reason": "Introduces a bilevel continuous relaxation for structured pruning under FLOP constraints, improving compression efficiency and matching strong baselines across architectures.",
+          "summary_status": "generated",
+          "title": "Budget-Constrained Pruning through a Bilevel Continuous Relaxation",
+          "tldr": "A bilevel continuous-relaxation method prunes neural-network structures to meet an exact FLOP budget, with performance especially competitive at high compression.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Single-image super-resolution (SR) aims to reconstruct high-resolution details from a low-resolution image. Transformer-based methods have achieved great success on SR by using self-attention operations, but the high computational complexity of the self-attention mechanism hinders their application, especially for lightweight models and high-speed applications. In this paper, we propose an efficient SR Transformer architecture, named information-shared Transformer, by increasing feature diversity and sharing channel and spatial information. Firstly, we design a channel-shared gate to enhance the efficiency of feature conversion between self-attention operations. It represents the required nonlinear mapping efficiently via a symmetric double-branch gate structure and channel information sharing. Secondly, we propose spatial-shared embedding to enhance the efficiency of feature embedding for self-attention operations. It embeds patches of different sizes into a token in different self-attention heads, thereby learning multi-scale long-distance dependencies in the image and reducing the computational complexity of self-attention operations by reducing tokens. Experimental results show that with the proposed designs, our information-shared Transformer outperforms state-of-the-art SR methods in different model sizes with higher efficiency. The code and pretrained models will be accessible.",
+          "arxiv_id": "2612.18129",
+          "arxiv_url": "https://arxiv.org/abs/2612.18129",
+          "authors": [
+            "Hesong Li, Ying Fu, Debin Zhang, Xin Yuan, Yong Guo, Yulun Zhang"
+          ],
+          "bullets": [
+            "Addresses the high computational cost of Transformer self-attention in lightweight and high-speed single-image super-resolution.",
+            "Introduces a channel-shared gate with a symmetric double-branch structure for efficient nonlinear feature conversion and channel information sharing.",
+            "Uses spatial-shared embedding to combine different patch sizes across attention heads, capturing multi-scale long-range dependencies with fewer tokens.",
+            "Reports higher efficiency and better performance than state-of-the-art super-resolution methods across different model sizes.",
+            "Code and pretrained models are planned for release."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 7: Visual comparison of large SR methods on BSD100 [61], Urban100 [62], and Manga109 [63] benchmarks.",
+              "figure_id": "figure-7-8",
+              "figure_number": "7",
+              "height": 762,
+              "image_path": "figures/2612.18129/figure-001.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 990
+            },
+            {
+              "caption": "Fig. 5: Visual comparison of tiny SR methods on BSD100 [61] and Urban100 [62] benchmarks.",
+              "figure_id": "figure-5-17",
+              "figure_number": "5",
+              "height": 654,
+              "image_path": "figures/2612.18129/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 990
+            },
+            {
+              "caption": "Fig. 6: Visual comparison of light SR methods on Urban100 [62] and Manga109 [63] benchmarks.",
+              "figure_id": "figure-6-18",
+              "figure_number": "6",
+              "height": 652,
+              "image_path": "figures/2612.18129/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 986
+            },
+            {
+              "caption": "Fig. 13: Visualization of different embedding methods. From left to right: embedding method with the same window and patch sizes in the six heads of SwinIR [18], embedding method with different window sizes in the three heads of ELAN [19], and our spatial-shared embedding with different window and patch sizes in the six heads. Our spatial-shared embedding increases the receptive field of the windows and establishes long-range dependencies between multi-scale patches. The efficiency comparison of the three embedding methods is shown in Table 8. In the attention visualizations, the blue and red squares represent patches in a window, and darker red patches are more relevant to the blue patch. “Tok.” means the token number in a window, and “Chann.” means the channel number of a pixel. The input image is img092 from Urban100 [62] and is cropped to a size of 16×16.",
+              "figure_id": "figure-13-9",
+              "figure_number": "13",
+              "height": 629,
+              "image_path": "figures/2612.18129/figure-004.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 917
+            },
+            {
+              "caption": "Fig. 2: Illustration of the proposed information-shared Transformer with Information-Shared Transformer Blocks (ISTBs). In each ISTB, the proposed channel-shared gate is used to convert features efficiently between self-attention operations in the attention extraction module and feature enhancement module, and the proposed spatial-shared embedding is used in the self-attention operations to embed different features from multi-scale patches and windows in different self-attention heads. The comparison of our channel-shared gate and existing convolution modules is shown in Fig. 3. The process of our spatial-shared embedding and the comparison with the previous embedding method are shown in Fig. 4.",
+              "figure_id": "figure-2-10",
+              "figure_number": "2",
+              "height": 346,
+              "image_path": "figures/2612.18129/figure-005.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 970
+            },
+            {
+              "caption": "Fig. 4: Comparison of the previous embedding method used in SR Transformers [18], [19], [21] and our spatial-shared embedding. C is the channel number of a pixel, and P is the patch size. Our spatial-shared embedding embeds multiple pixels in a patch to a single token, which reduces the token number and the cost of self-attention operations and develops long-range dependencies of small patches.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 322,
+              "image_path": "figures/2612.18129/figure-006.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 476
+            },
+            {
+              "caption": "Fig. 8: Learned 5×5 depth-wise convolutional kernels of the two channel-shared gates (CSGs) in the first informationshared Transformer block of IST-tiny. CSG extracts different spatial features in different branches and different channels. It pays attention to different and related spatial information in the two branches.",
+              "figure_id": "figure-8-19",
+              "figure_number": "8",
+              "height": 329,
+              "image_path": "figures/2612.18129/figure-007.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 969
+            },
+            {
+              "caption": "Fig. 11: Quantitative analysis on frequency changes before and after our channel-shared gate. The data is derived from the feature maps before and after the third channel-shared gate of IST-tiny ×2 SR model, with the input image from Urban100 dataset [62]. Our channel-shared gate increases high-frequency information required for super-resolution.",
+              "figure_id": "figure-11-16",
+              "figure_number": "11",
+              "height": 274,
+              "image_path": "figures/2612.18129/figure-008.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 502
+            },
+            {
+              "caption": "Fig. 10: Visualization of features before the gate structure, after two branches of the gate, and after the element-wise product of the gate. It shows the two cases in which our channel-shared gate uses non-linear mapping to (a) enhance high-frequency details and (b) remove low-frequency areas. The input image is “bird” from Set5 [60], and the feature maps are from the first channel-shared gate in our IST-tiny.",
+              "figure_id": "figure-10-21",
+              "figure_number": "10",
+              "height": 325,
+              "image_path": "figures/2612.18129/figure-009.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 459
+            },
+            {
+              "caption": "Fig. 9: Cosine similarity between paired convolution kernels in our channel-shared gate. Most kernels are mutually perpendicular (with cosine similarity close to 0), which indicates that they can represent more complex non-linear mapping relationships.",
+              "figure_id": "figure-9-20",
+              "figure_number": "9",
+              "height": 294,
+              "image_path": "figures/2612.18129/figure-010.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 475
+            },
+            {
+              "caption": "Fig. 12: Comparison of self-attention maps obtained using different connection modules. Images are visualized from the second self-attention head in different blocks. Our Channel-Shared Gate (CSG) yields more diverse attention maps across different blocks.",
+              "figure_id": "figure-12-15",
+              "figure_number": "12",
+              "height": 233,
+              "image_path": "figures/2612.18129/figure-011.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 448
+            },
+            {
+              "caption": "Fig. 14: Comparison of computational costs corresponding to different embedding strategies. The number of input feature channels is fixed at 10. P means the patch size that will be embedded into one token. S means the window size. Our spatial-shared embedding significantly reduces the computational cost when using large window sizes.",
+              "figure_id": "figure-14-5",
+              "figure_number": "14",
+              "height": 257,
+              "image_path": "figures/2612.18129/figure-012.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 441
+            },
+            {
+              "caption": "Fig. 15: Image denoising results on Urban100 dataset [62].",
+              "figure_id": "figure-15-4",
+              "figure_number": "15",
+              "height": 213,
+              "image_path": "figures/2612.18129/figure-013.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 504
+            },
+            {
+              "caption": "Fig. 16: Image deblurring results on DPDD dataset [67].",
+              "figure_id": "figure-16-25",
+              "figure_number": "16",
+              "height": 212,
+              "image_path": "figures/2612.18129/figure-014.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 504
+            },
+            {
+              "caption": "Fig. 3: Comparison of different convolutional modules with channel (marked as “C”) and spatial (marked as “S”) processes. The comparison modules include multilayer perceptron (MLP) in SwinIR [18], local feature extractor (LFE) in ELAN [19], vast-receptive-field attention block (VAB) in VapSR [17], and gated-Dconv feed-forward network (GDFN) in Restormer [51]. Other details like activation functions and skip connections are omitted. Their performances as connection modules in Transformers are shown in Table 5. Our channel-shared gate with symmetric double-branch gate structure and channelinformation sharing can convert complex non-linear features efficiently between self-attention operations.",
+              "figure_id": "figure-3-24",
+              "figure_number": "3",
+              "height": 129,
+              "image_path": "figures/2612.18129/figure-015.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1076
+            },
+            {
+              "caption": "TABLE 4: Efficiency comparison of large SR models for classic SR on five benchmarks. The output image size is 1280×720 when measuring FLOPs for all the scales. The best and the second-best results are highlighted and underlined.",
+              "figure_id": "table-4-7",
+              "figure_number": "4",
+              "height": 577,
+              "image_path": "figures/2612.18129/table-016.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 1044
+            },
+            {
+              "caption": "TABLE 3: Quantitative comparison of light models for efficient SR on five benchmarks. “DF2K” dataset means DIV2K [14] + Flickr2K [15]. The output image size is 1280×720 when measuring FLOPs for all the scales. The best and the second-best results are highlighted and underlined, respectively.",
+              "figure_id": "table-3-22",
+              "figure_number": "3",
+              "height": 390,
+              "image_path": "figures/2612.18129/table-017.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 1072
+            },
+            {
+              "caption": "TABLE 2: Quantitative comparison of tiny models for efficient SR on five benchmarks. The output image size is 1280×720 when measuring FLOPs for all the scales. The best and the second-best results are highlighted and underlined.",
+              "figure_id": "table-2-23",
+              "figure_number": "2",
+              "height": 402,
+              "image_path": "figures/2612.18129/table-018.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 966
+            },
+            {
+              "caption": "TABLE 8: Effects of different embedding methods with different window and patch sizes. Params and FLOPs indicate the whole ×2 SR network’s model size and computational cost here.",
+              "figure_id": "table-8-12",
+              "figure_number": "8",
+              "height": 108,
+              "image_path": "figures/2612.18129/table-019.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1075
+            },
+            {
+              "caption": "TABLE 5: Effects of different connection modules (in Fig. 3) used between two adjacent self-attention operations. Default settings are used in MLP, LFE, VAB, and GDFN. We adjust ISTB numbers to make the models have similar computational costs. Params and FLOPs indicate the whole ×2 SR network’s model size and computational cost here.",
+              "figure_id": "table-5-2",
+              "figure_number": "5",
+              "height": 188,
+              "image_path": "figures/2612.18129/table-020.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 1075
+            },
+            {
+              "caption": "TABLE 9: Effect of different hyperparameters of our spatial-shared embedding. PSNR and SSIM results are for ×2 SR on the Urban100 dataset [62]. The output image size is 1280×720 when measuring FLOPs.",
+              "figure_id": "table-9-13",
+              "figure_number": "9",
+              "height": 142,
+              "image_path": "figures/2612.18129/table-021.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 966
+            },
+            {
+              "caption": "TABLE 7: Effects of activations and normalizations used before, in (one branch of the gate), and after the gates. Params and FLOPs are the same values for all the cases, respectively.",
+              "figure_id": "table-7-11",
+              "figure_number": "7",
+              "height": 117,
+              "image_path": "figures/2612.18129/table-022.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1075
+            },
+            {
+              "caption": "TABLE 10: Results of efficient Transformers on image denoising and image deblurring tasks. The input image size is 640×360 when measuring FLOPs.",
+              "figure_id": "table-10-14",
+              "figure_number": "10",
+              "height": 87,
+              "image_path": "figures/2612.18129/table-023.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 527
+            },
+            {
+              "caption": "TABLE 1: The numbers of blocks, channels, and parameters of our information-shared Transformer models. Nblock is the number of information-shared Transformer blocks. Cblock and CSA are the channel numbers of the information-shared Transformer blocks and the self-attention operations. CCSG is the channel number of implicit feature space in our channelshared gate.",
+              "figure_id": "table-1-6",
+              "figure_number": "1",
+              "height": 83,
+              "image_path": "figures/2612.18129/table-024.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 456
+            },
+            {
+              "caption": "TABLE 6: Effects of different connection modules on attention diversity. Attention diversity means the average cosine distance between adjacent attention maps in the network. Tiny models are tested on Urban100 [62] for ×2 SR. The output image size is 1280×720 when measuring FLOPs. Our channel-shared gate can increase attention distance to capture diverse relationships.",
+              "figure_id": "table-6-3",
+              "figure_number": "6",
+              "height": 75,
+              "image_path": "figures/2612.18129/table-025.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 525
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.18129/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.18129",
+          "relevance": 7,
+          "selection_reason": "Improves the efficiency of image super-resolution Transformers by sharing channel and spatial information and reducing the number of tokens, contributing to efficient attention mechanisms.",
+          "summary_status": "generated",
+          "title": "Information-Shared Transformer for Efficient Image Super-Resolution",
+          "tldr": "An information-shared Transformer improves image super-resolution efficiency by sharing channel and spatial information to reduce self-attention costs while preserving multi-scale feature modeling.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Look-up table (LUT) methods enable fast image restoration on edge devices, since each precomputed output is retrieved by indexing with the input values. Multidimensional (N-D) LUTs index each entry by N input values together and hold their interaction, but their storage grows exponentially with N. Later methods separate them into 1-D LUTs, each indexed by a single input value, so the storage grows linearly but the interaction between inputs arises only from stacked layers. To take the best of both structures, we propose Difference-Indexed Look-Up Tables (DILUT), a 1-D LUT network that holds this interaction within each block, as 2-D LUTs do. We first show that learned 2-D LUTs, which substantially improve accuracy over 1-D LUTs, are almost entirely expressed by 1-D LUTs of the two input values, their difference, and their sum, with the difference as the key. Our difference-indexed (DI) block sums the 1-D LUTs of the two input values and their difference for the best trade-off between expressiveness and cost, and accumulates its LUT outputs in a halving adder tree that compensates for most of the added inference time. Sensitivity-weighted knot removal (SKR) then stores each LUT as a few knots selected by the sensitivity of the network output, reducing the storage of DILUT-S5 by 6.5x. Across super-resolution, denoising, and JPEG deblocking, DILUT is more accurate than prior 1-D LUT methods with smaller storage at comparable or shorter inference time.",
+          "arxiv_id": "2612.17971",
+          "arxiv_url": "https://arxiv.org/abs/2612.17971",
+          "authors": [
+            "Jongwon Ko, Jinook Lee, Moon Gi Kang"
+          ],
+          "bullets": [
+            "LUT-based restoration is fast on edge devices, but multidimensional LUTs have exponential storage costs while 1-D LUTs poorly capture input interactions.",
+            "DILUT uses difference-indexed blocks that combine LUTs for two inputs and their difference to approximate the expressiveness of 2-D LUTs at lower cost.",
+            "A halving adder tree reduces the added inference time from aggregating LUT outputs.",
+            "Sensitivity-weighted knot removal compresses the tables; DILUT-S5 reduces storage by 6.5×.",
+            "Across super-resolution, denoising, and JPEG deblocking, DILUT outperforms prior 1-D LUT methods in accuracy with smaller storage and comparable or shorter inference time."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3. Architecture of DILUT. The blue and purple layers are introduced by DILUT and use the halving adder tree.",
+              "figure_id": "figure-3-14",
+              "figure_number": "3",
+              "height": 601,
+              "image_path": "figures/2612.17971/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 1. Storage versus Set5 PSNR (×4) of LUT-based methods.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 305,
+              "image_path": "figures/2612.17971/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 486
+            },
+            {
+              "caption": "Figure 5. Qualitative comparison for single image ×4 SR. PSNR/SSIM is of the whole image here and of the crop in Figs. 6 and 7.",
+              "figure_id": "figure-5-3",
+              "figure_number": "5",
+              "height": 352,
+              "image_path": "figures/2612.17971/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 982
+            },
+            {
+              "caption": "Figure 2. A learned 2-D LUT expressed by sums of 1-D LUTs. (a) A depthwise 2-D LUT of S7 and its least-squares expressions by each kind and form, with R2 over its 642 entries. (b) R2 of all 2-D LUTs of S0, S1, and S7 (ShiftLUT-S/M/L depths). Forms with D are in blue.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 264,
+              "image_path": "figures/2612.17971/figure-004.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1028
+            },
+            {
+              "caption": "Figure 4. Overall process of sensitivity-weighted knot removal (SKR).",
+              "figure_id": "figure-4-15",
+              "figure_number": "4",
+              "height": 476,
+              "image_path": "figures/2612.17971/figure-005.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 492
+            },
+            {
+              "caption": "Figure 8. SKR across depths. Storage and five-benchmark PSNR, uncompressed (open marks) and with SKR at g1–g4 (Sec. 5.1, right to left), fine-tuned. Outlined marks are g3 (Tab. 1).",
+              "figure_id": "figure-8-12",
+              "figure_number": "8",
+              "height": 210,
+              "image_path": "figures/2612.17971/figure-006.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 490
+            },
+            {
+              "caption": "Figure 6. Qualitative comparison for grayscale denoising.",
+              "figure_id": "figure-6-8",
+              "figure_number": "6",
+              "height": 131,
+              "image_path": "figures/2612.17971/figure-007.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 494
+            },
+            {
+              "caption": "Figure 7. Qualitative comparison for JPEG deblocking.",
+              "figure_id": "figure-7-6",
+              "figure_number": "7",
+              "height": 128,
+              "image_path": "figures/2612.17971/figure-008.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 494
+            },
+            {
+              "caption": "Table 1. Quantitative comparison for single image ×4 SR. In Tabs. 1–3, the best LUT result is in bold and the second best is underlined.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 442,
+              "image_path": "figures/2612.17971/table-009.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1018
+            },
+            {
+              "caption": "Table 7. Compression of DILUT-S5 to about 65, 50, and 39 KB, Set5 PSNR. FT is fine-tuning of the stored values (Sec. 5.1).",
+              "figure_id": "table-7-11",
+              "figure_number": "7",
+              "height": 221,
+              "image_path": "figures/2612.17971/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 454
+            },
+            {
+              "caption": "Table 6. Halving adder tree, uncompressed LUTs, single core.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 163,
+              "image_path": "figures/2612.17971/table-011.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 450
+            },
+            {
+              "caption": "Table 3. Quantitative comparison for JPEG deblocking.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 165,
+              "image_path": "figures/2612.17971/table-012.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 442
+            },
+            {
+              "caption": "Table 2. Quantitative comparison for grayscale denoising.",
+              "figure_id": "table-2-7",
+              "figure_number": "2",
+              "height": 165,
+              "image_path": "figures/2612.17971/table-013.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 429
+            },
+            {
+              "caption": "Table 5. Output stages at S7, five-benchmark PSNR. GRL is global residual learning and fin is the final refinement layer.",
+              "figure_id": "table-5-10",
+              "figure_number": "5",
+              "height": 146,
+              "image_path": "figures/2612.17971/table-014.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 366
+            },
+            {
+              "caption": "Table 4. Block forms without output stages. R2 and weighted R2 (wR2) in %, five-benchmark PSNR, and time per depthwise/pointwise block for one pass over a 320× 180 image (ms).",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 91,
+              "image_path": "figures/2612.17971/table-015.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.17971/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.17971",
+          "relevance": 6,
+          "selection_reason": "Introduces DILUT, a Difference-Indexed Look-Up Table method for efficient image restoration. This reduces storage and inference time, relevant to token/parameter efficiency in neural networks.",
+          "summary_status": "generated",
+          "title": "DILUT: Difference-Indexed Look-Up Tables for Efficient Image Restoration",
+          "tldr": "DILUT improves efficient image restoration by combining 1-D look-up tables with difference-based interactions, achieving higher accuracy than prior 1-D LUT methods with less storage and comparable or faster inference.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Two-stage adaptive block compressive sensing first acquires a uniform prefix and then allocates the remaining measurements across blocks. We introduce Haar-guided rate-distortion allocation (Haar-RD), a training-free allocator for frozen all-rate neural hosts. From the prefix reconstruction alone, Haar-RD maps multiscale activity to a bounded power-law distortion surrogate and deterministically computes integer row counts. The solver handles zero-activity and capacity-saturation cases, preserves the image-level budget exactly, and reuses the host's nested sensing prefixes. Graph-conditioned rate-distortion allocation (GCRD) discounts Haar difficulty by median-normalized inter-block similarity. Setting its graph exponent to zero recovers Haar-RD exactly, yielding a controlled test of graph conditioning. On four center-cropped held-out benchmarks with one frozen CASNet checkpoint, Haar-RD improves PSNR over learned saliency, a three-seed learned marginal-gain control, and matched MB-RACS-CR and SOE-ACS adaptations by 1.559, 0.575, 0.213, and 1.081 dB, respectively. With one rate-independent graph tuple $(T, \\eta)$ selected only on Kodak24, GCRD adds 0.097 dB over Haar-RD (paired image-cluster 95% CI [0.084, 0.111]). The mean gain remains positive for all three CASNet checkpoints, all 12 host-dataset pairs across three hosts, and a padding-free test on previously unused Manga109. A prefix non-identifiability result precludes universal identification of withheld responses from any deterministic prefix statistic. A constructed stress test realizes this boundary: repetition changes allocation without a reliable reconstruction gain, while unique periodic content also loses rows. Haar-RD is therefore the primary method; GCRD is a consistent but distribution-dependent extension on the tested hosts.",
+          "arxiv_id": "2612.17928",
+          "arxiv_url": "https://arxiv.org/abs/2612.17928",
+          "authors": [
+            "Jin Zhang"
+          ],
+          "bullets": [
+            "Uses prefix reconstructions and multiscale Haar activity to compute bounded distortion surrogates and deterministic integer row allocations.",
+            "Handles zero activity and capacity saturation while exactly preserving the image-level measurement budget and reusing nested sensing prefixes.",
+            "On four held-out benchmarks, Haar-RD improved PSNR over the listed learned and classical baselines; GCRD added a further 0.097 dB on Kodak24.",
+            "Positive mean gains were observed across three CASNet checkpoints, 12 host–dataset pairs, and a padding-free Manga109 test.",
+            "A non-identifiability result and stress test show that deterministic prefix statistics cannot universally predict withheld responses; GCRD is therefore distribution-dependent."
+          ],
+          "categories": [
+            "cs.CV",
+            "eess.IV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Allocation and reconstruction on center-cropped held-out DIV2K 0868 at 10% sampling. Top: input, independently scaled CASNet and Haar-RD row maps, and the signed per-block difference GCRD minus Haar-RD. The difference sums to zero and is not an absolute allocation map; every method uses exactly 272,538 rows. Bottom: the marked detail; titles give full-image PSNR.",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 431,
+              "image_path": "figures/2612.17928/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1054
+            },
+            {
+              "caption": "Figure 2: Paired robustness and boundary results. (a) GCRD minus Haar-RD PSNR on four evaluation benchmarks under the padded checkpoint configuration; bars are image-cluster 95% CIs over seven rates. (b) Equal-dataset gains for three independently trained CASNet checkpoints (S0–S2) and three frozen hosts (CASNet, HUNet, and UFC-Net), also using their padded configurations. (c) Boundary study on CBSD68 and previously unused Manga109 using the reported Pad/Crop configurations; Crop excludes padded support.",
+              "figure_id": "figure-2-1",
+              "figure_number": "2",
+              "height": 358,
+              "image_path": "figures/2612.17928/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1054
+            },
+            {
+              "caption": "Table 2: Common 120-epoch end-to-end PSNR (dB), averaged over seven rates. Mean weights the four fixed evaluation sets equally. †: official-code adaptation; ‡: paper-architecture reimplementation. GCRD reuses CASNet with no allocator training.",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 133,
+              "image_path": "figures/2612.17928/table-003.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 420
+            },
+            {
+              "caption": "Table 1: Inference-only Haar-RD/GCRD for a requested count q. Every operation is deterministic; steps 2–5 use only the first-stage reconstruction, and η = 0 gives Haar-RD.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 244,
+              "image_path": "figures/2612.17928/table-004.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 459
+            },
+            {
+              "caption": "Table 4: Prespecified robustness and stress-test criteria. Results retain all seeds, rate cells, and interventions, including unfavorable outcomes.",
+              "figure_id": "table-4-5",
+              "figure_number": "4",
+              "height": 213,
+              "image_path": "figures/2612.17928/table-005.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 484
+            },
+            {
+              "caption": "Table 3: Complete crop32 matched-allocator comparison on one frozen CASNet checkpoint. Every image is center-cropped to multiples of 32 before sensing, allocation, and scoring, so neither the budget nor the metric includes synthetic padding. Dataset columns and Mean are seven-rate PSNR (dB); the overall mean weights datasets equally. The final interval is for ∆PSNR versus Haar-RD. Learned-MG averages three frozen allocator seeds.",
+              "figure_id": "table-3-6",
+              "figure_number": "3",
+              "height": 192,
+              "image_path": "figures/2612.17928/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 914
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.17928/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.17928",
+          "relevance": 6,
+          "selection_reason": "Proposes a training-free allocation method (Haar-RD) for compressive sensing that maps activity to distortion. The graph-conditioned approach for handling inter-block dependencies is a relevant technique for efficient resource allocation.",
+          "summary_status": "generated",
+          "title": "Training-Free Exact-Budget Haar-Guided Allocation with Graph Conditioning for Two-Stage Image Compressive Sensing",
+          "tldr": "Haar-RD provides a training-free, exact-budget method for allocating two-stage compressive-sensing measurements, with GCRD adding graph-based conditioning as a distribution-dependent extension.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "In SGLang's DSpark implementation, the cost model used to select verification budgets misses CUDA Graph boundaries, while the drafter still computes full blocks even when only some positions are verified. We introduce BudgetSpec, a DSpark-based system combining budget-aware sparse drafting, CUDA Graph-aware cost estimation, and position calibration. Sparse drafting uses the verification budget available before proposal sampling to select draft prefixes and performs packed vocabulary projection and draft-token sampling only for selected positions, preserving the target distribution. Our cost model reduces held-out decode-time prediction mean absolute percentage error (MAPE) by 49% relative to SGLang's additive model. In Qwen3-8B serving on a single A100 GPU at concurrency 64, BudgetSpec improves end-to-end throughput by 6.07% over the raw-confidence baseline and 7.90% over our reproduction of DSpark's Sequential Temperature Scaling (STS) baseline. With other components fixed, graph-aware cost estimation improves throughput by 5.46% over the additive model, while sparse drafting adds 1.62% over fused dense drafting. Sparse drafting also improves throughput by 1.80% on three additional workloads and 2.43% on a long-output workload.",
+          "arxiv_id": "2612.17739",
+          "arxiv_url": "https://arxiv.org/abs/2612.17739",
+          "authors": [
+            "Haoxuan Luo, Jameson Sandler, Ferdinando Fioretto"
+          ],
+          "bullets": [
+            "Addresses CUDA Graph-unaware verification-cost modeling and unnecessary full-block drafting in SGLang’s DSpark.",
+            "Combines budget-aware sparse drafting, CUDA Graph-aware cost estimation, and position calibration while preserving the target distribution.",
+            "Reduces held-out decode-time cost-prediction MAPE by 49% versus SGLang’s additive model.",
+            "On Qwen3-8B serving on one A100 at concurrency 64, improves throughput by 6.07% over raw-confidence and 7.90% over the reproduced STS baseline.",
+            "Reported gains also extend to three additional workloads and a long-output workload, though the evaluation scope is limited to the stated serving setups."
+          ],
+          "categories": [
+            "cs.DC",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3. Overview of BudgetSpec. Historical confidence and the estimated GPU cost determine the global verification budget before current draft sampling. This budget also guides sparse draft projection.",
+              "figure_id": "figure-3-12",
+              "figure_number": "3",
+              "height": 287,
+              "image_path": "figures/2612.17739/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 975
+            },
+            {
+              "caption": "Figure 5. Measured and predicted decode-step intervals near CUDA Graph boundaries at B = 80 and B = 112, with Ccap = B. Each measured point is the median of three independent run medians.",
+              "figure_id": "figure-5-3",
+              "figure_number": "5",
+              "height": 339,
+              "image_path": "figures/2612.17739/figure-002.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 991
+            },
+            {
+              "caption": "Figure 2. Mean draft-position use per active request and decoding round at C = 64 with raw and position-calibrated DSpark confidence. Both configurations compute seven draft positions per round. Percentages indicate positions outside the range used for verification or terminal correction.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 361,
+              "image_path": "figures/2612.17739/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 484
+            },
+            {
+              "caption": "Figure 6. Offline comparison of BudgetSpec’s selector and fixed prefix caps. The axes show logical draft rows avoided and estimated conditional token progress retained relative to dense drafting.",
+              "figure_id": "figure-6-4",
+              "figure_number": "6",
+              "height": 351,
+              "image_path": "figures/2612.17739/figure-004.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 478
+            },
+            {
+              "caption": "Figure 1. End-to-end throughput improvements at C = 64. BudgetSpec uses position calibration, graph-aware cost estimation, and sparse drafting. The last two comparisons show component gains. Error bars show 95% confidence intervals over eight paired runs.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 352,
+              "image_path": "figures/2612.17739/figure-005.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 447
+            },
+            {
+              "caption": "Figure 4. Dense and sparse LM-head projection. Dense drafting projects all BD positions, while sparse drafting selects P positions and pads to Q rows. The prefix masks are illustrative.",
+              "figure_id": "figure-4-11",
+              "figure_number": "4",
+              "height": 285,
+              "image_path": "figures/2612.17739/figure-006.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 488
+            },
+            {
+              "caption": "Table 1. End-to-end throughput at C = 64. TPS denotes output tokens per second, reported as the geometric mean over eight runs. Pos. denotes position calibration; Add. is SGLang’s additive cost model; Graph is our graph-aware model; Lookup is a vLLM-style profiled lookup implemented in SGLang. H denotes BudgetSpec.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 213,
+              "image_path": "figures/2612.17739/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 358
+            },
+            {
+              "caption": "Table 6. Decode-step times from separate implementation ablations at C = 64 with B ≥ 56. All implementations use the same acceptance predictor and graph-aware cost model.",
+              "figure_id": "table-6-10",
+              "figure_number": "6",
+              "height": 150,
+              "image_path": "figures/2612.17739/table-008.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 504
+            },
+            {
+              "caption": "Table 2. Mean request completion latency by category at C = 64. H is BudgetSpec, F uses the same predictor and cost model with dense drafting, and B uses STS with the additive cost model. Negative values indicate lower latency.",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 129,
+              "image_path": "figures/2612.17739/table-009.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 354
+            },
+            {
+              "caption": "Table 3. Acceptance prediction BCE on 288 held-out prompts and additional predictor runtime at batch size 64. BCE is averaged over three seeds; runtime is measured separately and includes feature extraction, predictor inference, and host transfer.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 171,
+              "image_path": "figures/2612.17739/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 462
+            },
+            {
+              "caption": "Table 4. Decode-step cost prediction errors: MAPE on 36 held-out configurations and ratio APE on 102 within-group pairs.",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 132,
+              "image_path": "figures/2612.17739/table-011.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 442
+            },
+            {
+              "caption": "Table 5. GPU execution and token progress at C = 64. Decodestep times use B ≥ 56; other metrics include all decode steps. Measurements are from instrumented serving runs.",
+              "figure_id": "table-5-9",
+              "figure_number": "5",
+              "height": 130,
+              "image_path": "figures/2612.17739/table-012.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 446
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.17739/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.17739",
+          "relevance": 6,
+          "selection_reason": "Reduces inference computation via budget-aware sparse drafting and cost modeling; fits Efficient AI with token-level selection.",
+          "summary_status": "generated",
+          "title": "Reducing Verification and Drafting Costs in Lossless Speculative Decoding",
+          "tldr": "BudgetSpec reduces speculative-decoding verification and drafting overhead, improving throughput by up to 7.90% over the reproduced DSpark baseline in the reported setting.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Neural networks are increasingly used to represent physical systems directly from data, yet the choices that decide whether a network can represent the physics at all, such as the input window, the type of memory, or the spatial coupling, are rarely related to the system that is learned. This study uses the thermal behavior of power semiconductor chips on a liquid-cooled copper heat spreader as a transparent test case, whose three-dimensional heat conduction problem is reduced exactly to a plate, a line, and a single node. Multi-Layer Perceptrons (MLPs), temporal and spatial Convolutional Neural Networks (CNNs), Long Short-Term Memory (LSTM) networks, convolutional LSTMs, Transformers, and Fourier Neural Operators (FNOs) are interpreted as Finite and Infinite Impulse Response (FIR, IIR) filters, learned stencils, and spectral filters, and are compared on a common mission profile. The error spans two orders of magnitude for the same physics and is set by the structure of the model rather than by its size: a CNN with 609 weights predicts the temperature field 60 times more accurately than a dense network with 394,368 weights. Trained models recover the physics that their structure encodes remarkably well, e.g., the moments of the learned diffusion kernel agree with the physical ones, and the LSTM cell state acts as a heat capacity. In contrast, the Joule law is not learned independently of the activation function, and although every weight of a trained network carries information, 95% of them can be removed when the network is retrained, whereas the physical system has two parameters. Learning physics with neural networks is thus still far behind learning language, and networks should serve as reduced-order models where the physics cannot be modeled, rather than replace models that can.",
+          "arxiv_id": "2612.17617",
+          "arxiv_url": "https://arxiv.org/abs/2612.17617",
+          "authors": [
+            "P. A. Schirmer"
+          ],
+          "bullets": [
+            "A thermal power-chip system is reduced exactly to a plate, line, and node, enabling transparent comparison of architectures.",
+            "MLPs, CNNs, LSTMs, convolutional LSTMs, Transformers, and FNOs are interpreted as impulse-response filters, learned stencils, or spectral filters.",
+            "The same physics yields errors spanning two orders of magnitude; a 609-weight CNN is reported to predict 60× more accurately than a 394,368-weight dense network.",
+            "Trained models recover encoded physical behavior, including diffusion-kernel moments and heat-capacity-like LSTM states, but some laws depend on activation choices.",
+            "The study argues that neural networks are best used as reduced-order models when explicit physics is unavailable, rather than replacing models that can be derived."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 10. Pruning of the current-driven 4 × 32 MLP (5664 weights without biases). (a) Unstructured magnitude pruning: one-shot without retraining and with fine-tuning (mean of 3 seeds); iterative pruning with rewinding to the initial weights (ticket) and the same masks with random weights (mean of 2 seeds). (b) Structured pruning of neurons with fine-tuning versus the same architecture trained from scratch. Dotted: dense network; dashed: standard deviation of θ (prediction of the mean).",
+              "figure_id": "figure-10-9",
+              "figure_number": "10",
+              "height": 252,
+              "image_path": "figures/2612.17617/figure-001.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 467
+            },
+            {
+              "caption": "Fig. 1. Physical system: semiconductor chips (red) on a copper heat spreader on a liquid-cooled cold plate (blue), and its exact reduction from 3D to 0D (bottom). The 2D plate follows from the small Biot number Bid across the thickness, the 1D line (dashed red) from losses that do not depend on y, and the 0D mean, a single RC element, from the area average. Colors of the boxes: topologies trained on each level.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 175,
+              "image_path": "figures/2612.17617/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 442
+            },
+            {
+              "caption": "Fig. 8. Ablation of the memory length (0D): test RMSE over the window W (MLP, linear least-squares (LS) FIR filter) or the receptive field Rf (TCN, L = 1, . . . , 6). Dotted red: lost share aW−1 (5), the largest truncation error in K.",
+              "figure_id": "figure-8-14",
+              "figure_number": "8",
+              "height": 260,
+              "image_path": "figures/2612.17617/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 486
+            },
+            {
+              "caption": "Fig. 5. LSTM cell [6], [23]. Blue boxes: layers with weights acting on [hn−1;Pn]; circles: element-wise operations. Thick red line: the cell state, which is only scaled by the forget gate and added to; it plays the role of the stored heat, the forget gate that of the decay a per sample, and in ⊙ gn that of the injected heat (IIR filter).",
+              "figure_id": "figure-5-11",
+              "figure_number": "5",
+              "height": 233,
+              "image_path": "figures/2612.17617/figure-004.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 433
+            },
+            {
+              "caption": "Fig. 4. CNN stepper (1D, 12 cells drawn). The temperature θn and the heating sn are convolved into C hidden channels and into the temperature change ∆θ. Red: the kernel, i.e., a learned stencil that is the same at every cell (local and homogeneous conduction). Dashed gray cells: mirrored ghost cells (adiabatic edges). In the rollout, θn+1 is fed back as the next input.",
+              "figure_id": "figure-4-5",
+              "figure_number": "4",
+              "height": 209,
+              "image_path": "figures/2612.17617/figure-005.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 432
+            },
+            {
+              "caption": "Fig. 3. Causal dilated convolutions of the TCN, drawn for L = 3 layers with K = 3 taps. Filled: the samples and intermediate values that reach the newest output; every node of a layer uses the same kernel (weight sharing). The memory doubles with every layer but ends at the receptive field Rf .",
+              "figure_id": "figure-3-8",
+              "figure_number": "3",
+              "height": 190,
+              "image_path": "figures/2612.17617/figure-006.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 431
+            },
+            {
+              "caption": "Fig. 2. MLP on a window of the losses. Left: a tapped delay line (z−1: onesample delay) forms the input window, followed by fully connected layers. Right: impulse response hk of the RC element; only the part inside the window (orange) can be represented, the tail (gray) is lost for any network size, i.e., the MLP is an FIR filter without heat capacity.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 165,
+              "image_path": "figures/2612.17617/figure-007.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 446
+            },
+            {
+              "caption": "Fig. 6. ConvLSTM unrolled over three steps (six cells drawn). The losses sn (dark: a chip) are the only input; the state is a stack of H cell maps c (back) and hidden maps h (front) on the grid, carried from step to step by the forget gate (red arrows, heat capacity and cooling). Red box: the neighborhood of K cells (drawn: K = 3) that reaches one cell of the next state (conduction); over n steps it grows to 2n+ 1 cells.",
+              "figure_id": "figure-6-12",
+              "figure_number": "6",
+              "height": 155,
+              "image_path": "figures/2612.17617/figure-008.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 442
+            },
+            {
+              "caption": "Fig. 9. Ablation of memory and conduction on the 1D line (mission). From left: normalized mean rise (exact: thick light line) and its error; error maps θ̂− θ (K) over x and t of the ConvLSTM, the LSTM per cell (K = 1, no conduction), and the CNN without memory, on a common scale.",
+              "figure_id": "figure-9-4",
+              "figure_number": "9",
+              "height": 148,
+              "image_path": "figures/2612.17617/figure-009.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 914
+            },
+            {
+              "caption": "Fig. 7. Common mission profile. Left: losses P (t) and exact normalized mean rise y(t). Middle and right: loss distribution of the 1D line (two hot spots) and the 2D plate (two chips).",
+              "figure_id": "figure-7-15",
+              "figure_number": "7",
+              "height": 111,
+              "image_path": "figures/2612.17617/figure-010.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 450
+            },
+            {
+              "caption": "TABLE III NETWORK TOPOLOGIES, SIZES, TRAINING, AND TEST DATA. TRAIN DATA: TRAJECTORIES × STEPS (FRESH: NEW RANDOM SEQUENCES IN EVERY ITERATION; POOL: DRAWN FROM FIXED TRAJECTORIES); IT.: ITERATIONS; B: BATCH SIZE; η: INITIAL LEARNING RATE; TEST: SEQUENCES × STEPS, FREE ROLLOUT FROM θ0 = 0; TRANSFER: UNSEEN DOMAIN, INPUT RANGE, OR SEQUENCE LENGTH 2T (TWICE THE TRAINING LENGTH).",
+              "figure_id": "table-III-1",
+              "figure_number": "III",
+              "height": 421,
+              "image_path": "figures/2612.17617/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1072
+            },
+            {
+              "caption": "TABLE IV ALL TOPOLOGIES ON THE COMMON MISSION: e0D AND FIELD RMSE (1D: OVER x AND t; 2D: OVER THE PLATE AT t = 3.44 S).",
+              "figure_id": "table-IV-3",
+              "figure_number": "IV",
+              "height": 411,
+              "image_path": "figures/2612.17617/table-012.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 474
+            },
+            {
+              "caption": "TABLE II PHYSICAL PARAMETERS (COPPER AT 300 K [21]) AND DERIVED QUANTITIES.",
+              "figure_id": "table-II-13",
+              "figure_number": "II",
+              "height": 243,
+              "image_path": "figures/2612.17617/table-013.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 524
+            },
+            {
+              "caption": "TABLE I TOPOLOGIES AND THE PHYSICAL PROPERTIES THEY REPRESENT.",
+              "figure_id": "table-I-6",
+              "figure_number": "I",
+              "height": 175,
+              "image_path": "figures/2612.17617/table-014.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 508
+            },
+            {
+              "caption": "TABLE V MINIMUM SIZE FOR THE CURRENT-DRIVEN RC ELEMENT: PARAMETERS np AND TEST RMSE.",
+              "figure_id": "table-V-10",
+              "figure_number": "V",
+              "height": 157,
+              "image_path": "figures/2612.17617/table-015.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 470
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.17617/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.17617",
+          "relevance": 5,
+          "selection_reason": "Analyzes model structure vs size for physical systems; includes pruning insights relevant to efficient AI.",
+          "summary_status": "generated",
+          "title": "Neural Networks for the Representation of Physical Systems: What Do They Learn?",
+          "tldr": "Neural-network accuracy for physical-system modeling depends primarily on whether the architecture encodes the system’s structure, not on network size.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "The key value (KV) cache of a large language model (LLM) dominates memory in long context inference. Eviction methods shrink it by keeping the same number of tokens for every input, although how much an input needs varies widely. We ask whether this budget can be set per input without training, and propose FitKV, which reads how strongly the final prompt queries agree on where to attend and sets a budget between a user given minimum and the full prompt. On ten long context datasets, from NarrativeQA and HotpotQA to TREC and PassageRetrieval, FitKV improves on the best fixed budget baseline in ten of twelve settings, and with a minimum of 128 tokens it stays within 0.6 points of the full cache on question answering with Qwen2.5 models, where the best baseline loses 4 to 7 points. The budgets that FitKV assigned show why: it keeps 65 to 87% of the prompt, and a fixed budget of 2,048 tokens comes within 0.5 points of its accuracy, so the gain reflects a larger cache and not a better allocation. The agreement signal varies little between inputs and does not track the cache that an input needs. Code is available at https://github.com/paultrust26/FitKV.",
+          "arxiv_id": "2612.17470",
+          "arxiv_url": "https://arxiv.org/abs/2612.17470",
+          "authors": [
+            "Paul Trust"
+          ],
+          "bullets": [
+            "Fixed KV-cache budgets waste memory because different inputs need different amounts of context.",
+            "FitKV uses agreement among final-prompt attention queries to choose a cache budget between a user-defined minimum and the full prompt, without training.",
+            "Across ten long-context datasets, it outperforms the best fixed-budget baseline in 10 of 12 settings.",
+            "With a 128-token minimum on Qwen2.5 question answering, it remains within 0.6 points of the full cache, while the best baseline falls 4–7 points behind.",
+            "Its gains mainly come from retaining more tokens—65–87% of the prompt—rather than allocating them more effectively; the agreement signal varies little and does not track per-input cache needs."
+          ],
+          "categories": [
+            "cs.CL",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of FitKV. (a) After the prompt pass over n tokens, the queries and the KV cache of every layer are available; the last third of the layers forms S. (b) In each late layer, the window queries t ∈ W attend to the context blocks j. (c) Each block receives a mean µ (ℓ) j and a standard deviation σ (ℓ) j of attention over the queries, and their ratio Dℓ measures how much the queries disagree on where to look. (d) The late layer average D̄ gives the routing scalar λ. (e) λ places the budget Bx of the input between the minimum B and the full length n (Eq. 7). (f) Every layer scores its blocks with the same statistics and a value term (Eq. 10) and keeps the top K = ⌊Bx/P ⌋ blocks, window included.",
+              "figure_id": "figure-2-24",
+              "figure_number": "2",
+              "height": 249,
+              "image_path": "figures/2612.17470/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 934
+            },
+            {
+              "caption": "Figure 1: How much cache does an example need? For each example of the six question answering tasks whose full cache score is above zero (1,487 of 2,748 examples; the full cache scores zero on 11 to 83% of the examples of a task), we find the smallest of the budgets 128, 512 and 2,048 at which SnapKV reproduces the full cache score, pooled over Qwen2.5-3B and Qwen2.5-7B. In the single document tasks, 5 to 14% of examples need only 128 tokens while 47 to 77% need more than 2,048.",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 245,
+              "image_path": "figures/2612.17470/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 444
+            },
+            {
+              "caption": "Figure 3: Effect of eviction on individual examples in Grid A, pooled over Qwen2.5-3B, Qwen2.5-7B and the six question answering tasks (2,748 examples per budget). Each bar splits the examples into those scored lower than with the full cache (red, with percentage), the same (grey) and higher (blue, with percentage).",
+              "figure_id": "figure-3-21",
+              "figure_number": "3",
+              "height": 251,
+              "image_path": "figures/2612.17470/figure-003.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 935
+            },
+            {
+              "caption": "Table 1: Grid A: mean score over the six question answering tasks for budgets B of 128, 512 and 2048 tokens per layer (higher is better). All rows of a column use identical examples. Bold: best compressed method; underline: second best.",
+              "figure_id": "table-1-23",
+              "figure_number": "1",
+              "height": 257,
+              "image_path": "figures/2612.17470/table-004.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 464
+            },
+            {
+              "caption": "Table 5: Grid C: additional baselines, mean score over the tasks on which all listed methods share identical examples; formatting as in Table 1. Tasks: Qwen2.5-3B, B = 256: NQA, MFQ, Mus, PCnt, PRe; B = 1024: NQA, MFQ, Mus. Llama-3.1-8B, both budgets: NQA, MFQ, Mus, TREC, TQA, PCnt, PRe. ReFreeKV uses B as a floor and may keep more tokens.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 279,
+              "image_path": "figures/2612.17470/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 402
+            },
+            {
+              "caption": "Table 4: Grid B: mean score over the tasks on which all listed methods share identical examples, for B of 256 and 1024; formatting as in Table 1. Tasks: Qwen2.53B, B = 256: all six QA tasks, TREC, TQA, PCnt, PRe; B = 1024: Qsp, MFQ, HQA, 2WM, Mus, TREC, TQA. Qwen2.5-7B, B = 256: MFQ, TREC, TQA, PCnt, PRe; B = 1024: NQA, MFQ, Mus, TREC, TQA, PCnt, PRe. Llama-3.1-8B, both budgets: all six QA tasks, TREC, TQA. Columns average different task sets and are not comparable with each other; no full cache run is available for Llama-3.1-8B.",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 194,
+              "image_path": "figures/2612.17470/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 464
+            },
+            {
+              "caption": "Table 19: Per task scores, Qwen2.5-7B, B = 256, on the tasks where all methods share identical examples; Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-19-17",
+              "figure_number": "19",
+              "height": 186,
+              "image_path": "figures/2612.17470/table-007.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 433
+            },
+            {
+              "caption": "Table 20: Per task scores, Qwen2.5-7B, B = 1024, on the tasks where all methods share identical examples; Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-20-18",
+              "figure_number": "20",
+              "height": 133,
+              "image_path": "figures/2612.17470/table-008.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 458
+            },
+            {
+              "caption": "Table 18: Per task scores, Qwen2.5-3B, B = 1024, on the tasks where all methods share identical examples; Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-18-14",
+              "figure_number": "18",
+              "height": 131,
+              "image_path": "figures/2612.17470/table-009.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 458
+            },
+            {
+              "caption": "Table 23: Per task scores, Qwen2.5-3B, B = 256, for the methods of Grid C, on the tasks where all methods share identical examples. Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-23-9",
+              "figure_number": "23",
+              "height": 248,
+              "image_path": "figures/2612.17470/table-010.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 419
+            },
+            {
+              "caption": "Table 26: Per task scores, Llama-3.1-8B, B = 1024, for the methods of Grid C, on the tasks where all methods share identical examples. Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-26-10",
+              "figure_number": "26",
+              "height": 187,
+              "image_path": "figures/2612.17470/table-011.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 461
+            },
+            {
+              "caption": "Table 25: Per task scores, Llama-3.1-8B, B = 256, for the methods of Grid C, on the tasks where all methods share identical examples. Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-25-11",
+              "figure_number": "25",
+              "height": 185,
+              "image_path": "figures/2612.17470/table-012.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 461
+            },
+            {
+              "caption": "Table 24: Per task scores, Qwen2.5-3B, B = 1024, for the methods of Grid C, on the tasks where all methods share identical examples. Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-24-12",
+              "figure_number": "24",
+              "height": 247,
+              "image_path": "figures/2612.17470/table-013.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 327
+            },
+            {
+              "caption": "Table 9: Notation. Every symbol keeps this meaning throughout the paper.",
+              "figure_id": "table-9-8",
+              "figure_number": "9",
+              "height": 494,
+              "image_path": "figures/2612.17470/table-014.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 448
+            },
+            {
+              "caption": "Table 3: Score against the cache kept, six question answering tasks, Grid A. Cache is the fixed budget B per layer for SnapKV and the mean Bx for FitKV (the logged examples of the six tasks; Qwen2.5-3B at B = 128 lacks MuSiQue); the full cache keeps the whole prompt.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 333,
+              "image_path": "figures/2612.17470/table-015.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 456
+            },
+            {
+              "caption": "Table 2: Cache kept by FitKV, from the budgets Bx logged for every example (ten task set, all examples run): mean prompt length n and mean budget Bx in tokens, the mean share of the prompt that is kept, its 10th to 90th percentile range, and the mean scalar λ. Bx < n and Bx ≥ B held for every example.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 261,
+              "image_path": "figures/2612.17470/table-016.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 456
+            },
+            {
+              "caption": "Table 7: Effect of the layers used to compute D̄ (Eq. 5): mean score over NQA, Qsp, HQA, 2WM and Mus, with identical examples in each column.",
+              "figure_id": "table-7-19",
+              "figure_number": "7",
+              "height": 200,
+              "image_path": "figures/2612.17470/table-017.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 419
+            },
+            {
+              "caption": "Table 10: Accuracy retained at B = 128, in percent of the full cache score, for single document QA (NQA, Qsp, MFQ), multi document QA (HQA, 2WM, Mus) and few shot tasks (TREC and TQA; TREC only for Qwen2.5-7B). Each value is the mean over the tasks of the category divided by the full cache mean over the same tasks. Values above 100 mean that the compressed cache scored higher than the full cache.",
+              "figure_id": "table-10-4",
+              "figure_number": "10",
+              "height": 169,
+              "image_path": "figures/2612.17470/table-018.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 467
+            },
+            {
+              "caption": "Table 12: Per task scores, Qwen2.5-3B, B = 512. All rows use identical examples; Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-12-22",
+              "figure_number": "12",
+              "height": 217,
+              "image_path": "figures/2612.17470/table-019.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 458
+            },
+            {
+              "caption": "Table 13: Per task scores, Qwen2.5-3B, B = 2048. All rows use identical examples; Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-13-20",
+              "figure_number": "13",
+              "height": 216,
+              "image_path": "figures/2612.17470/table-020.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 458
+            },
+            {
+              "caption": "Table 16: Per task scores, Qwen2.5-7B, B = 2048. All rows use identical examples; Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-16-13",
+              "figure_number": "16",
+              "height": 217,
+              "image_path": "figures/2612.17470/table-021.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 461
+            },
+            {
+              "caption": "Table 15: Per task scores, Qwen2.5-7B, B = 512. All rows use identical examples; Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-15-15",
+              "figure_number": "15",
+              "height": 216,
+              "image_path": "figures/2612.17470/table-022.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 461
+            },
+            {
+              "caption": "Table 14: Per task scores, Qwen2.5-7B, B = 128. All rows use identical examples; Avg. is the mean over the tasks shown and N is the number of examples per task.",
+              "figure_id": "table-14-16",
+              "figure_number": "14",
+              "height": 165,
+              "image_path": "figures/2612.17470/table-023.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 461
+            },
+            {
+              "caption": "Table 8: Hyperparameters of FitKV (top), of the baselines (middle) and of inference (bottom).",
+              "figure_id": "table-8-7",
+              "figure_number": "8",
+              "height": 366,
+              "image_path": "figures/2612.17470/table-024.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 401
+            }
+          ],
+          "first_seen_at": "2026-12-13T21:00:00-05:00",
+          "hero_figure": "figures/2612.17470/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.17470",
+          "relevance": 8,
+          "selection_reason": "Per-input KV cache budget allocation for long-context LLM inference; improves accuracy under memory constraints.",
+          "summary_status": "generated",
+          "title": "FitKV: Fitting the KV Cache Budget to Each Inputfor Long Context Inference",
+          "tldr": "FitKV adaptively sizes each input’s KV cache, often preserving near-full-cache accuracy, but its allocation signal does not reliably predict individual cache needs.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "paper_count": 9,
       "papers": [
@@ -69005,5 +71813,5 @@
   "schema_version": 1,
   "subtopic_id": "token-pruning-and-eviction",
   "topic_id": "efficient-ai",
-  "total_paper_count": 622
+  "total_paper_count": 636
 }

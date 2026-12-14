@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video World Models
 
-**657 papers total**
+**663 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-13 | [Action-Conditioned Video World Model as a Generalist Robotic Data Platform](https://arxiv.org/abs/2612.18985) | World Models: Video World Models, Interactive World Models | Echo-RoboWorld turns action-conditioned robot video generation into a reusable platform for pretraining and task fine-tuning. | 9 | 8 |
+| 2026-12-13 | [Topology Governs Steerability: Geometry and Causal Control of Physical Variables in V-JEPA 2](https://arxiv.org/abs/2612.18975) | World Models: Video World Models | Representation topology—not linear decodability—determines whether V-JEPA 2 can be causally steered, with on-manifold edits substantially outperforming straight-line interventions for direction control. | 8 | 8 |
+| 2026-12-13 | [DECODE: Decoupling Unpredictable Content from Drift in Self-Distillation for Long Autoregressive Video Generation](https://arxiv.org/abs/2612.18615) | World Models: Video World Models; Video Generation and Understanding: Autoregressive Video Models | DECODE improves long-horizon autoregressive video generation by separating unpredictable motion content from accumulated drift during self-distillation. | 9 | 8 |
+| 2026-12-13 | [WorldTriage: Typed Evidence Repair for Multimodal World Models](https://arxiv.org/abs/2612.18338) | World Models: Video World Models | WorldTriage selectively repairs supported multimodal observation corruptions at inference time, improving world-model predictions while leaving uncertain or unsupported cases unchanged. | 9 | 8 |
+| 2026-12-13 | [Back to Reverse-Time Dynamics: Quantifying Intrinsic Text-Conditioned Jailbreak Sensitivity in Text-to-Image Generative Models](https://arxiv.org/abs/2612.18001) | World Models: Video World Models | This work shows that intrinsic reverse-time generative dynamics can make text-to-image models sensitive to jailbreak-inducing text perturbations, even beyond specific attack strategies. | 7 | 7 |
+| 2026-12-13 | [Critical phase-field fracture dynamics learnt by fine-tuning vision transformers with crack driving forces](https://arxiv.org/abs/2612.17808) | World Models: Video World Models | Fine-tuning a physics-pretrained vision transformer with crack-driving information improves autoregressive surrogates for phase-field fracture, especially during early crack dynamics. | 6 | 7 |
 | 2026-12-12 | [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://arxiv.org/abs/2612.11222) | World Models: Video World Models, Interactive World Models | Seoul Drive Model creates a programmable simulation-and-video world of Seoul that captures both realistic streets and dynamic traffic behavior. | 8 | 8 |
 | 2026-12-10 | [Boosting Driving World Models with LiDAR Supervision](https://arxiv.org/abs/2612.17126) | World Models: Video World Models, Interactive World Models | JoLI improves action-conditioned driving world models by jointly generating RGB video and LiDAR range images, using LiDAR during training but not inference. | 8 | 8 |
 | 2026-12-10 | [DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation](https://arxiv.org/abs/2612.17071) | World Models: Video World Models, Interactive World Models | DriveVerse is an agentic driving world model that autonomously generates, simulates, and evaluates challenging interactive traffic scenarios in closed loop. | 8 | 8 |
