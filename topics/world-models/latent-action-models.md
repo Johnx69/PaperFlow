@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**219 papers total**
+**224 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-14 | [Don't Shoot from One End: A Preplay Planner for Frozen JEPA World Models](https://arxiv.org/abs/2612.21260) | Embodied AI: Robot Navigation; World Models: Latent Action Models | Preplay enables frozen JEPA world models to plan executable long-detour paths by verifying latent transitions before graph-based planning. | 9 | 8 |
+| 2026-12-14 | [$R^2$-WAM: Functional Reuse and Refinement of Historical Adaptations for WAMs](https://arxiv.org/abs/2612.20948) | World Models: Latent Action Models; Adaptation and Memory | $R^2$-WAM reuses and refines saved adapters across function-specific routes to improve few-shot adaptation of World-Action Models without historical data. | 9 | 9 |
+| 2026-12-14 | [Hierarchical Reinforcement Learning with Temporally-extended Latent Action World Models](https://arxiv.org/abs/2612.20272) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | A hierarchical RL framework uses temporally extended latent actions and world models to improve planning in long-horizon navigation and manipulation tasks. | 9 | 8 |
+| 2026-12-14 | [Forward Proposals, Backward Anchors: Bidirectional Planning in Hierarchical World Models](https://arxiv.org/abs/2612.19224) | World Models: Latent Action Models | FoBA improves hierarchical world-model planning by combining forward proposals with goal-conditioned backward anchors, substantially increasing success on blocked and difficult tasks without fine-tuning. | 9 | 8 |
+| 2026-12-14 | [JEPAGeneralist: Generalizing Action-Conditioned Latent World Models with Video Model Rewards](https://arxiv.org/abs/2612.19163) | World Models: Latent Action Models, Video World Models, Interactive World Models | JEPAGeneralist transfers broad motion knowledge from controllable video models into efficient action-conditioned JEPA world models without requiring video generation during inference. | 9 | 8 |
 | 2026-12-13 | [EmbodiChain: Generative Simulation and Model Learning for Physical AI](https://arxiv.org/abs/2612.18550) | Embodied AI: Robot Navigation, Robot Learning and Manipulation; World Models: Latent Action Models | EmbodiChain is an integrated platform that combines generative simulation, multiphysics modeling, and robot learning to build transferable Physical AI capabilities. | 9 | 8 |
 | 2026-12-13 | [ProtWorld: An Action-Conditioned World Model of Protein Molecular Dynamics](https://arxiv.org/abs/2612.18259) | World Models: Latent Action Models, Interactive World Models | ProtWorld learns discrete conformational actions from unlabeled MD to steer proteins toward selected metastable states and generate coarse trajectories at chosen physical times. | 8 | 8 |
 | 2026-12-13 | [Imagine Beyond, Plan the Next: Future-Context Planning with Latent World Models](https://arxiv.org/abs/2612.18243) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | Future Context Planning improves long-horizon visual planning by using predicted later states to generate executable intermediate subgoals. | 9 | 8 |
