@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**276 papers total**
+**277 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-15 | [NavMoments: Benchmarking Open-World Navigation Reasoning in Vision-Language Models](https://arxiv.org/abs/2612.25045) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | NavMoments benchmarks step-level open-world navigation reasoning in VLMs, revealing substantial real-world accuracy and latency challenges hidden by simulation. | 8 | 7 |
 | 2026-12-14 | [PIVOT: Local Adaptation with Global Intent for Human-Aware Vision-Language Navigation](https://arxiv.org/abs/2612.22486) | Embodied AI: Vision-Language Navigation | PIVOT enables robots to adapt to human interactions locally while preserving their global navigation intent and continuing toward the goal. | 9 | 8 |
 | 2026-12-14 | [DiscVLN: Discriminative Multi-Trajectory Joint Decision-Making for Continuous Vision-and-Language Navigation](https://arxiv.org/abs/2612.22428) | Embodied AI: Vision-Language Navigation | DiscVLN improves continuous vision-and-language navigation by jointly scoring multiple candidate action trajectories and switching among them when needed. | 9 | 8 |
 | 2026-12-14 | [Bridging the Reachability-Completion Gap in Active UAV Vision-Language Navigation: A Benchmark and Framework](https://arxiv.org/abs/2612.22279) | Embodied AI: Vision-Language Navigation | AirInspect and ActUAV address the gap between reaching a UAV navigation destination and acquiring task-valid visual evidence there. | 8 | 7 |

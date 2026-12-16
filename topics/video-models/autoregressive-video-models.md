@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**124 papers total**
+**126 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-15 | [MOSAICache: Heterogeneous Memory for Long-Video Generation](https://arxiv.org/abs/2612.23678) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | MOSAICache enables longer, more coherent video generation by combining compressed historical context with sparse full-resolution keyframes under a fixed memory budget. | 7 | 7 |
+| 2026-12-15 | [Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams](https://arxiv.org/abs/2612.12697) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Loxi-Edit enables real-time replacement of a performer in live video with a reference character while preserving motion, scene context, and temporal appearance consistency. | 8 | 8 |
 | 2026-12-14 | [Surround: Camera-Controllable 360{\\deg} Video Generation from Sparse Views via Persistent 3D Conditioning](https://arxiv.org/abs/2612.22924) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Surround generates camera-controllable 360° videos from unordered sparse perspective images by combining persistent 3D conditioning with a fine-tuned video diffusion model. | 8 | 8 |
 | 2026-12-14 | [StreamPart: Fine-Grained and Dynamic Pipeline Partitioning for Multi-GPU Streaming Video Diffusion](https://arxiv.org/abs/2612.22465) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | StreamPart enables faster, more scalable multi-GPU live video diffusion by finely and dynamically partitioning the pipeline, improving throughput and reducing startup delay. | 7 | 7 |
 | 2026-12-14 | [Reshaping RoPE Phase of Sink Frames for Consistent Autoregressive Video Generation](https://arxiv.org/abs/2612.21777) | Video Generation and Understanding: Autoregressive Video Models | RePhase RoPE mitigates sink collapse in autoregressive video generation by optimizing temporal RoPE phases and repeating low-frequency components to improve long-horizon quality and consistency. | 8 | 7 |

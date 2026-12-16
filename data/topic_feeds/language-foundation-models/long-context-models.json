@@ -1,6 +1,778 @@
 {
   "days": [
     {
+      "date": "2026-12-15",
+      "paper_count": 6,
+      "papers": [
+        {
+          "abstract": "Conventional key-value (KV) caches grow linearly in GPU memory with context length $T$. We introduce SpillKV, a four-tier memory architecture for hybrid recurrent-attention LLMs built on one principle: forgetting is affordable when information is recoverable. SpillKV bounds GPU memory and per-step cache reads to $O(1)$ across recent tokens (L0), a fixed recurrent summary (L1), and learned verbatim passages (L2), while mirroring the full transcript as host text (L3). Through frozen-prefill reinforcement learning over internal cache-status cues, the model learns to tell what it remembers from what has faded or overflowed--answering directly when facts fit in GPU memory, or searching L3 and re-reading excerpts without prefix recomputation. On Qwen3.5-9B and Qwen3.6-35B-A3B, SpillKV yields three findings: (i) general skill is preserved (comparable five-benchmark averages); (ii) forgetting stays recoverable across millions of tokens--reaching 8/9 boundary-exact (5/9 strict) paired 4M recall on 9B in flat GPU memory vs. 1/9 for 16x YaRN, and adaptively shifting 9B 1M lookups from 0% to 100% across 1--10,000 facts; and (iii) selective memory strengthens long-horizon agents, more than doubling 35B-A3B LongMemEval over a matched sliding-window agent (20.5 to 45.3 at $KV \\le 768$, ~130x smaller than 100K Full-GQA KV).",
+          "arxiv_id": "2612.24831",
+          "arxiv_url": "https://arxiv.org/abs/2612.24831",
+          "authors": [
+            "Yingming Mao, Siyuan Feng"
+          ],
+          "bullets": [
+            "Addresses the linear GPU-memory growth of conventional KV caches with context length.",
+            "Uses four memory tiers: recent tokens, recurrent summaries, learned verbatim passages, and a host-text transcript.",
+            "Trains models to recognize when information is retained or forgotten, then retrieve and reread needed excerpts without prefix recomputation.",
+            "Preserves general capabilities and supports recoverable recall across million-token contexts, including 4M-token tests.",
+            "Improves long-horizon agent performance over a matched sliding-window baseline while using far less KV memory."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Remember, Forget, and Remember Again in SpillKV. Left (Cognitive Motivation): Illustrated by “where did you have lunch 10 days ago?”, bounded internal memory remains effective because forgetting is affordable when information is recoverable—combining (1) salient encoding, (2) associative recall, (3) selective forgetting with coarse cues, and (4) conflict resolution. Right (Architecture): Constant 𝑂 (1) GPU HBM (L0 Working Memory, L1 Continuous Associative Memory, L2 Selective Verbatim Memory via GDN-guided KV selection; 73.5–76.9 MiB/req at prefill) paired with inexpensive𝑂 (𝑇) Host Shelf (L3 External Memory; ∼ 4–8 MB/1M text, ∼ 4,000×–8,000× smaller than 9B full KV). Paths (1)–(2) answer directly from state-gated L2/L1 memory; paths (3)–(4) invoke external search over L3; and the bottom emerald causal chain (5) appends retrieved excerpts into L0 first and updates L1 naturally through the forward pass (L3 → L0 → L1, zero prefix KV recomputation).",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 506,
+              "image_path": "figures/2612.24831/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1060
+            },
+            {
+              "caption": "Figure 3: Selective Recall Through 4M Tokens (𝐾𝑉≤768, Tool-Free L0+L1+L2). (a) 128K synthetic retrieval mean (96.7% on 9B; open diamond marks the 𝑛=3/task native-position 128K run on 35B-A3B) and 1M–4M passkey recall (5,461× GQA compression at 4M; 1M–2M show substring recall, while 9B 4M shows the 9-depth paired boundary-exact control). On the 9-depth paired 4M 9B control (10%–90% depth), compact pre-RoPE achieves 8/9 (88.9%) boundary-exact (5/9 strict) vs. 1/9 (11.1%) for 16× YaRN. (b) Constant allocated GPU memory (17.03 GiB) and prefill speed (18.5K tok/s) from 1M to 4M on one H100.",
+              "figure_id": "figure-3-2",
+              "figure_number": "3",
+              "height": 346,
+              "image_path": "figures/2612.24831/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1047
+            },
+            {
+              "caption": "Figure 5: External Recovery vs. Tool Cost and No-Tool Full-GQA References (𝐾𝑉≤768). (a) LongMemEval (𝑛=24) score vs. mean external tool calls/query, with dashed lines showing no-tool Full-GQA (𝑂 (𝑇)) references (56.7 on 35B 𝑛=24 / 58.0 on 𝑛=36; 42.5 on 9B 𝑛=36). On 35B-A3B, SpillKV RL reaches 45.3 (+24.8 pts over Frozen SlidingWin+L3, closing 68.5% of the gap to the Full-GQA reference). (b) Selected 9B benchmarks and LongMemEval subtypes from Table 4.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 340,
+              "image_path": "figures/2612.24831/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1048
+            },
+            {
+              "caption": "Figure 2: (a) GDN Signal Audit (Adapted Qwen3.5-4B, 4K 𝐾=16 multi-needle): Chunk-start write residual ˆ︁𝐼𝑡 (AUROC 0.246) and relative residual 𝐼rel (0.223) rank prose filler above inserted facts, and a DeltaS-inspired token proxy reaches 0.671, whereas the learned write gate 𝛽𝑡 reaches 0.786 on full spans (0.841 on key–value tokens). (b) Dual-Mode General-Capability Conservation (Qwen3.5-9B, 𝑛=64/task): Anchoring full-attention outputs yields a final logged training-batch KLid=0.0093 at step 320; Dual-Mode Full averages 84.38% across five subsets (vs. 82.50% stock, +1.88 pts), while bounded 𝐾𝑉=2048 retains 80.31%.",
+              "figure_id": "figure-2-6",
+              "figure_number": "2",
+              "height": 335,
+              "image_path": "figures/2612.24831/figure-004.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1048
+            },
+            {
+              "caption": "Figure 4: 1M Density Phase Transition and Observed Adaptive Switching (≈ 1M tokens, 𝐾𝑉≤768, Qwen3.5-9B). (a) L0+L1 alone fails verbatim 1M recall (0%); direct L0+L1+L2 (𝑆=4 direct-QA prompt) reaches 100% for 𝐾≤10 before dropping to 0% at 𝐾≥100; Full SpillKV L0–L3 (Adaptive RL, 𝑆=166) sustains 100% across all five sampled densities. (b) External L3 tool-call rate (mean calls annotated): Adaptive RL shifts from 0% (0.00×) at 𝐾=1 to 70% (0.70×) at 𝐾=10 and 100% (1.00×) for 𝐾≥100, whereas matched Frozen SlidingWin+L3 calls tools on 100% of queries (1.12×–2.19×) at every density.",
+              "figure_id": "figure-4-5",
+              "figure_number": "4",
+              "height": 331,
+              "image_path": "figures/2612.24831/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1048
+            },
+            {
+              "caption": "Figure 6: Appendix C: Single-H100 80 GiB Serving Prototypes (Qwen3.5-4B). (a) Steady-state decode throughput holds flat at 3,165– 3,398 tok/s across 4K–1M tokens (119.0× Full GQA at 1M, 𝑏=128 vs. 𝑏=2). (b) Maximum tested concurrency scales 64× in 24.67 GiB peak HBM. (c) Standalone 8-layer Triton decode kernel latency across 𝑏=1..128 (3.925 ms p50 at 𝑏=128, 𝑀=256).",
+              "figure_id": "figure-6-10",
+              "figure_number": "6",
+              "height": 298,
+              "image_path": "figures/2612.24831/figure-006.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 997
+            },
+            {
+              "caption": "Table 4: Evaluation of L3 External File Search (𝐾𝑉≤768, Decode L0 ≤ 3,072) with No-Tool Full-GQA References. Format: score (mean tool calls/query; or % using a tool on 1M rows). Tool-enabled SpillKV is compared primarily against matched-budget SlidingWin+L3; Full GQA Ref is a separate no-tool 𝑂 (𝑇) direct-prompt reference on the matched 𝑛=24 35B LongMemEval slice (9B full-pack references are 42.5 on LongMemEval 𝑛=36 and 90.0% on Code.Debug 𝑛=10). 9B RL uses 180 rollout groups (83 updates); 35B-A3B RL uses 60 groups (48 updates) under compact pre-RoPE. Baselines ran up to 3 tool rounds; public RL allowed up to 4 rounds (3 on 35B Code.Debug and LongMemEval). Dashes mark unmeasured cells.",
+              "figure_id": "table-4-11",
+              "figure_number": "4",
+              "height": 311,
+              "image_path": "figures/2612.24831/table-007.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 1040
+            },
+            {
+              "caption": "Table 7: Appendix C: Steady-State H100 80 GiB Decode Throughput Sweep (Hopper FLA + Triton Paged-Ring vs. Full GQA, Qwen3.5-4B). Synthetic cache population for 𝑏>1; TPOT is time-per-output-token (ms).",
+              "figure_id": "table-7-9",
+              "figure_number": "7",
+              "height": 303,
+              "image_path": "figures/2612.24831/table-008.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 706
+            },
+            {
+              "caption": "Table 1: Five-Benchmark General-Capability Conservation (𝑛=64/task). Means are computed from unrounded counts with half-up rounding; bold marks the best Full-GQA score (or tie) per model.",
+              "figure_id": "table-1-12",
+              "figure_number": "1",
+              "height": 197,
+              "image_path": "figures/2612.24831/table-009.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 936
+            },
+            {
+              "caption": "Table 6: Appendix A: Training-Free Heuristic L2 Scoring on Three THUDM LongBench Tasks (Qwen3.5-4B, 𝑛=16/task, 𝑇≤3,072). Budget 𝐾𝑉≤512 (65.5 MiB) unless noted.",
+              "figure_id": "table-6-3",
+              "figure_number": "6",
+              "height": 243,
+              "image_path": "figures/2612.24831/table-010.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 496
+            },
+            {
+              "caption": "Table 2: Tool-Free 128K Retrieval and 1M–4M Passkey Recall (𝐾𝑉≤768). 9B 128K uses 𝑛=10/task (0/3 question-only control); 35B 128K uses 𝑛=3/task native-position (†) vs. 𝑛=2/task frozen control (‡). 1M–2M rows report substring match (boundary-exact 9B 1M/2M are 33.3/66.7% for compact and 33.3/66.7% for unrotated/YaRN). ∗9-depth paired-input 4M 9B control (10%–90% depth: 1/9 YaRN vs. 8/9 boundary-exact / 5/9 strict compact pre-RoPE); 35B YaRN 4M midpoint probe is 1/1 with trailing echo. Dashes mark unmeasured cells.",
+              "figure_id": "table-2-1",
+              "figure_number": "2",
+              "height": 196,
+              "image_path": "figures/2612.24831/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 956
+            },
+            {
+              "caption": "Table 3: 1M Density Sweep (≈ 1M tokens, 𝐾𝑉≤768, Qwen3.5-9B). Format: Accuracy% (L3 lookup rate%; mean tool calls/query). Direct L0+L1+L2 (†) uses the 𝑆=4 (63 L2 pages) direct-QA prompt (neural prefix truncated at 𝐾=104; under the 𝑆=166 tool-aware prompt with execution disabled, direct accuracy is 0/20/0/0/0%). L0+L1 only, Adaptive RL, and matched Frozen SlidingWin+L3 share identical 𝑆=166 pinned sinks and strictly token-aligned 1,048,417–1,048,500 token streams (20.47–20.76 GiB peak HBM).",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 125,
+              "image_path": "figures/2612.24831/table-012.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 990
+            }
+          ],
+          "first_seen_at": "2026-12-15T21:00:00-05:00",
+          "hero_figure": "figures/2612.24831/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.24831",
+          "relevance": 9,
+          "selection_reason": "Four-tier memory architecture bounds KV cache to O(1) GPU memory and enables unbounded-context hybrid LLMs.",
+          "summary_status": "generated",
+          "title": "Forgetting Is Affordable When Information Is Recoverable: Unbounded-Context Hybrid LLMs with $O(1)$ GPU Memory",
+          "tldr": "SpillKV enables hybrid LLMs to handle millions-token contexts with constant GPU memory by selectively forgetting information while recovering it from host-stored transcripts.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "llm-memory",
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Rotary positional embeddings (RoPE) encode relative positions through rotations, while additive methods such as ALiBi and FoX explicitly control how attention decays with distance. Can we unify both mechanisms through a single transformation on the original head space, without extra dimensions or explicit bias matrices? We introduce \\textbf{\\IwaPE{}}, a positional encoding method based on the Iwasawa decomposition of the symplectic group $\\Sp(2,\\R)$. \\IwaPE{} uses rotations to encode relative positions and shears to produce content-dependent distance penalties. Its contextual variant, \\textbf{\\IwaPE{}-Ctx}, further allows the model to adjust the effective distance between tokens based on the intervening context. We show that intermediate elliptic transformations reduce to rotations under unconstrained linear projections, while even small deviations from a pure shear can reverse the distance penalty at long contexts. Together, these results motivate a simple design that assigns each two-dimensional block to either a rotation or a shear. We also develop a fused Triton attention kernel that avoids numerical cancellation in BF16 without materializing quadratic bias matrices. On $124\\text{M}$-parameter models trained on $1\\text{B}$ FineWeb-Edu tokens, \\IwaPE{} and \\IwaPE{}-Ctx outperform RoPE, FoX, and GRAPE-AP in validation perplexity and average zero-shot accuracy. When extending the context from $2\\text{K}$ to $16\\text{K}$, \\IwaPE{}-Ctx improves from $26.37$ to $24.94$ perplexity, while RoPE degrades from $28.10$ to $36.66$ and explicit-bias GRAPE-AP runs out of memory on a $24\\text{ GB}$ GPU. During training, \\IwaPE{} runs nearly twice as fast as GRAPE-AP with $46.9\\%$ less peak memory.",
+          "arxiv_id": "2612.24572",
+          "arxiv_url": "https://arxiv.org/abs/2612.24572",
+          "authors": [
+            "Zhongping Ji"
+          ],
+          "bullets": [
+            "Uses the Iwasawa decomposition of the symplectic group to combine rotations for relative positions with shears for content-dependent distance penalties.",
+            "IwaPE-Ctx adapts effective token distances based on intervening context.",
+            "A simple design assigns each two-dimensional block to either a rotation or a shear; a fused Triton kernel avoids quadratic bias matrices and BF16 cancellation.",
+            "On 124M-parameter models trained on 1B FineWeb-Edu tokens, both methods outperform RoPE, FoX, and GRAPE-AP in validation perplexity and average zero-shot accuracy.",
+            "For 2K-to-16K context extension, IwaPE-Ctx reaches 24.94 perplexity versus RoPE’s 36.66; IwaPE also runs nearly twice as fast as GRAPE-AP with 46.9% lower peak memory."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 4: Systems scaling on an RTX 4090 with BF16 mixed precision from L = 256 to L = 8,192 (8,192 tokens/step, compiled). (a) IwaPE retains 83.3% of native C++ FlashAttention-2 RoPE throughput at 8K and runs 2.86× faster than explicit-bias GRAPE-AP (+RoPE). (b) IwaPE and IwaPE-Ctx stay flat at 6.61 GB across a 32× length increase, saving 9.09 GB (57.9%) at 8K.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 347,
+              "image_path": "figures/2612.24572/figure-001.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 965
+            },
+            {
+              "caption": "Figure 3: FineWeb-Edu 124M pretraining (1.0B tokens, Ltrain = 2,048, BF16 mixed precision, single RTX 4090). (a) Held-out validation loss curves (inset zooms 0.55B to 1.0B tokens). IwaPE-Ctx and IwaPE stay below all baselines throughout training. (b) Zero-shot length extrapolation (2K → 16K). RoPE degrades at 16K and explicit-bias GRAPE-AP and FoX run out of memory on 24 GB, while IwaPE-Ctx and IwaPE decrease monotonically.",
+              "figure_id": "figure-3-4",
+              "figure_number": "3",
+              "height": 358,
+              "image_path": "figures/2612.24572/figure-002.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 965
+            },
+            {
+              "caption": "Figure 2: Elliptic Bounce diagnosis and RTX 4090 BF16 attention accuracy. (a) Analytical shear kernel −c ∆mn sinc(∆mnω0) (θ = 0.08). For ρ = 0.995, the coefficient reaches its minimum at L∗/2 ≈ 197, within the training window (Ltrain = 256), and changes sign at L∗ ≈ 393, beyond that window. (b) Empirical RTX 4090 BF16 attention error against FP32 across L = 256 → 8,192 (Section 4.3). Global BF16 shearing climbs to RMSE 0.360 at 8K, whereas tile-relative Triton evaluation stays flat at RMSE 1.26 × 10−3 (286× lower).",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 346,
+              "image_path": "figures/2612.24572/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 965
+            },
+            {
+              "caption": "Figure 1: Geometry of IwaPE on sp(2,R). (a) The (2 + 1)D Lorentzian light cone ∆ = θ2 − γ2 − a2 = 0. Inside (∆ > 0) lie elliptic orbits conjugate to the central rotary axis K = SO(2) (ρ = 0); on the parabolic boundary (∆ = 0, ρ = 1) lie nilpotent generators yielding unipotent shears N ; outside (∆ < 0) lie exponentially diverging hyperbolic flows. The outer ring (0.85 < ρ < 1) marks the Elliptic Bounce zone (Theorem 4.1). (b) Area-preserving (det = 1) phase-space orbits exp(mH)v0 plotted at equal 1:1 coordinate scale, deforming from an SO(2) unit circle (ρ = 0) through symplectic ellipses (0 < ρ < 1) to a unipotent shear line (ρ = 1).",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 358,
+              "image_path": "figures/2612.24572/figure-004.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 909
+            },
+            {
+              "caption": "Table 2: FineWeb-Edu 124M pretraining (1.0B tokens, Ltrain = 2,048, BF16 mixed precision, single RTX 4090). Best in bold, second best underlined. (a) Held-out perplexity across 1× to 8× (16K) context, training throughput, peak VRAM, and BF16 KV-cache ratio. (b) Zero-shot accuracy (%) across seven benchmarks.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 288,
+              "image_path": "figures/2612.24572/table-005.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 980
+            },
+            {
+              "caption": "Table 3: Systems scaling on an RTX 4090 with BF16 mixed precision (L = 256 → 8,192, fixed 8,192 tokens/step, compiled). IwaPE and IwaPE-Ctx maintain flat 6.61 GB peak VRAM across a 32× length increase while running up to 2.86× faster than explicit-bias GRAPE-AP (+RoPE) at 8K.",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 165,
+              "image_path": "figures/2612.24572/table-006.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 944
+            }
+          ],
+          "first_seen_at": "2026-12-15T21:00:00-05:00",
+          "hero_figure": "figures/2612.24572/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.24572",
+          "relevance": 8,
+          "selection_reason": "New positional encoding for LLMs unifying rotation and shear, improving perplexity and long-context extension.",
+          "summary_status": "generated",
+          "title": "IwaPE: Symplectic Positional Encoding via the Iwasawa Decomposition",
+          "tldr": "IwaPE unifies rotary position encoding and distance-based attention decay through rotations and shears within the original head space, improving long-context language-model performance and efficiency.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "large-language-models",
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Chunk-level sparse attention can relay each query block's route from the previous layer and block, score a few candidates exactly, and screen the other chunks with sign sketches for challengers that could still enter the route. Two costs remain: every block compares its sketch with every chunk, and full routes are recomputed at fixed anchors. We present Convoy, which screens a convoy of neighboring blocks, and the query heads that share their key-value head, once against a center sketch. By the triangle inequality of the Hamming distance, a chunk that fails the convoy's enlarged threshold fails every member's, so the admitted challengers, and hence the routes, are exactly those of per-block screening. Anchors become an online rent-or-buy decision within a factor two of the best schedule in hindsight, and in decoding the positions of one speculative verification step form a convoy. On Llama-3.1-8B-Instruct with DHSA routing at 128K tokens, Convoy needs 5.6$\\times$ fewer sketch comparisons than per-block screening, cuts router time per layer from 22.6 to 8.2 ms, raises the prefill speedup over dense attention from 2.29$\\times$ to 2.49$\\times$ with unchanged task scores, and lowers the router's cost in speculative decoding from 62 to 21 $\\mu$s per token.",
+          "arxiv_id": "2612.23940",
+          "arxiv_url": "https://arxiv.org/abs/2612.23940",
+          "authors": [
+            "Yuxuan Luo, Hao Liao, Jie Wu, Wei Song, Meng Zhan, Hui Wang"
+          ],
+          "bullets": [
+            "Reduces sketch comparisons 5.6× versus per-block screening.",
+            "Cuts router time per layer from 22.6 to 8.2 ms at 128K tokens on Llama-3.1-8B-Instruct with DHSA routing.",
+            "Improves prefill speedup over dense attention from 2.29× to 2.49× with unchanged task scores.",
+            "Reduces speculative-decoding router cost from 62 to 21 μs per token.",
+            "Anchor scheduling is within a factor of two of the best schedule in hindsight."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Convoy screening from 16K to 128K tokens: (a) reduction in sketch comparisons relative to per-row screening; (b) mean rows per convoy and survivor fraction. Values are in Table 5.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 223,
+              "image_path": "figures/2612.23940/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 424
+            },
+            {
+              "caption": "Figure 1: CONVOY on the toy examples of Appendix A. (a) Four neighboring query blocks lie within Hamming distance ρ = 57 of their convoy’s center sketch, and their screening thresholds are at most 431, so no chunk farther than 431 + 57 = 488 from the center can pass any of them: 34 of 40 chunks are pruned by one comparison each. (b) Screening each block alone compares 160 sketch pairs; the convoy compares 4 rows and 40 chunks with the center and checks the 6 survivors per row, 68 comparisons, and admits exactly the same challengers. (c) The extra cost of relaying grows with the layers since the last anchor; anchoring once it reaches the cost of a full route, A = 40, places 4 anchors in 24 layers at a total of 280, the best periodic schedule, against 312 for anchoring every four layers.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 218,
+              "image_path": "figures/2612.23940/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 910
+            },
+            {
+              "caption": "Table 4: Ablations at 128K tokens: sketch comparisons as a share of per-row screening, survivor fraction, router time per layer in ms, and TTFT speedup over dense attention. Every variant admits the same challengers as per-row screening.",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 217,
+              "image_path": "figures/2612.23940/table-003.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 427
+            },
+            {
+              "caption": "Table 2: Anchor schedules with convoy screening. The anchor count is per convoy per 32-layer pass; anchor work, relay and screening work, and router time are averages per layer in ms.",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 152,
+              "image_path": "figures/2612.23940/table-004.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 404
+            },
+            {
+              "caption": "Table 3: Speculative decoding with drafts of four tokens at 128K tokens: router time per token, tokens per second in verification, and acceptance rate.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 131,
+              "image_path": "figures/2612.23940/table-005.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 423
+            },
+            {
+              "caption": "Table 5: Convoy screening by context length: mean rows per convoy, survivor fraction, sketch comparisons as a share of per-row screening, and the resulting reduction.",
+              "figure_id": "table-5-5",
+              "figure_number": "5",
+              "height": 131,
+              "image_path": "figures/2612.23940/table-006.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 415
+            },
+            {
+              "caption": "Table 1: End-to-end prefill on Llama-3.1-8B-Instruct at 128K tokens. All sparse rows use the same DHSA routes up to the route misses of relayed screening, which CONVOY does not change; recall is the share of the full router’s route members found, router is the routing time per layer, aggregated over query blocks and key–value heads, anchors/4 anchors every four layers, and TTFT speedup is relative to dense attention.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 152,
+              "image_path": "figures/2612.23940/table-007.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 867
+            }
+          ],
+          "first_seen_at": "2026-12-15T21:00:00-05:00",
+          "hero_figure": "figures/2612.23940/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.23940",
+          "relevance": 8,
+          "selection_reason": "Group screening and anchor scheduling to reduce sparse attention routing cost.",
+          "summary_status": "generated",
+          "title": "Neighbors Share Challengers: Group Screening and Rent-or-Buy Anchors for Relayed Sparse Attention Routing",
+          "tldr": "Convoy accelerates relayed sparse-attention routing by screening neighboring blocks together and using rent-or-buy anchor scheduling without changing routes or task scores.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Hybrid sparse attention keeps skipped chunks visible through summaries, but summaries built from key statistics are Taylor expansions of a chunk's log-partition around the zero query, far from real queries. We present Facet, which expands each chunk's log-partition around an anchor query near the queries that use it. One exact attention row per query block gives every chunk the anchor's log-mass, tilted mean key and value, and curvature along the block's main query directions, from which every query of the block follows by a second-order expansion. Convexity yields a bracket at no extra cost: tangent planes bound the log-mass from below, a curvature bound bounds it from above, and the width shrinks with the squared distance to the nearest anchor; a second-order remainder bounds the value error. The brackets give a per-row output-error bound that decides which chunks to compute exactly. On Llama-3.1-8B-Instruct, Facet cuts the log-mass error of zero-query summaries from 0.091 to 0.014, beats them by 1.0 point on RULER-64K at equal cost, and stays within 0.2 points of dense attention at a 2.15$\\times$ prefill speedup while bounding the output error of every row by 0.20.",
+          "arxiv_id": "2612.23927",
+          "arxiv_url": "https://arxiv.org/abs/2612.23927",
+          "authors": [
+            "Yuchen Wang, Qisong Li, Xinyi Cao, Zihan Liu, Ming Zhang"
+          ],
+          "bullets": [
+            "Zero-query summaries can be inaccurate because their expansion point is far from real queries.",
+            "Facet uses one exact attention row per query block to estimate each chunk’s log-mass, tilted mean key/value, and curvature around an anchor query.",
+            "Second-order expansions approximate all block queries, while convexity-based brackets and remainder bounds estimate per-row output error.",
+            "Error bounds select which chunks require exact computation, reducing unnecessary attention work.",
+            "On Llama-3.1-8B-Instruct, Facet reduces log-mass error from 0.091 to 0.014, improves RULER-64K by 1.0 point at equal cost, and reaches 2.15× prefill speedup within 0.2 points of dense attention."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: (a) Mean absolute log-mass error of chunk summaries on two million query–chunk pairs. (b) RULER-64K against effective density as the tolerance η varies, with DHSA and the native and matched zero-query summaries for reference. (c) Mean output L2 error against the tolerance on the bound of Proposition 3. Values are in Appendix C.",
+              "figure_id": "figure-2-2",
+              "figure_number": "2",
+              "height": 258,
+              "image_path": "figures/2612.23927/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 916
+            },
+            {
+              "caption": "Figure 1: FACET on the toy chunk of Appendix A: seven clustered keys and one outlier key in two dimensions. (a) The chunk’s log-mass FC along a line of queries. The second-order expansion at the zero query, which is what key-moment summaries compute, drifts away from FC as the query moves; the tangent planes and curvature bounds at two anchors bracket FC (shaded), and the bracket closes at each anchor. (b) During decoding, a query that falls outside every anchor’s disk is reloaded exactly and becomes a new anchor; 12 queries cause 4 reloads, and every other query is summarized with a bracket narrower than 0.25. (c) For 40 queries around one anchor, the error of the anchored expansion stays below the bracket 1 2r 2∥a− a0∥2 and near zero, while the expansion at the zero query errs by up to 0.46 at any distance.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 253,
+              "image_path": "figures/2612.23927/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 902
+            },
+            {
+              "caption": "Table 3: Ablations on RULER-64K: accuracy, mean log-mass error, and exact and effective density. Random refinement replaces the order by βC with a random order and stops at the same tolerance; no G uses the anchor value v̄i and charges min(2rv, ∥Gip∥+ εGC); no clipping uses the unclipped estimate and loses the perrow bound.",
+              "figure_id": "table-3-4",
+              "figure_number": "3",
+              "height": 194,
+              "image_path": "figures/2612.23927/table-003.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 427
+            },
+            {
+              "caption": "Table 2: Decoding 256 tokens from 128K-token PG19 contexts with a 4GB GPU cache of exact chunks; PPL is PG19-128K perplexity. PCIe is the average transfer rate in GB/s; reloads is the average number of 256-token cold chunks reloaded per layer, key–value head, and generated token.",
+              "figure_id": "table-2-1",
+              "figure_number": "2",
+              "height": 175,
+              "image_path": "figures/2612.23927/table-004.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 433
+            },
+            {
+              "caption": "Table 4: Summary accuracy on two million query– chunk pairs: mean and largest absolute log-mass error, relative error of the chunk value, and bracket coverage.",
+              "figure_id": "table-4-5",
+              "figure_number": "4",
+              "height": 152,
+              "image_path": "figures/2612.23927/table-005.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 431
+            },
+            {
+              "caption": "Table 5: Error-tolerance scan: exact and effective density, mean output L2 error, and RULER-64K accuracy.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 133,
+              "image_path": "figures/2612.23927/table-006.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 419
+            },
+            {
+              "caption": "Table 1: Main results on Llama-3.1-8B-Instruct. The native zero-query summary uses the exact density of FACET and its own, lower overhead; the matched one refines more chunks to reach the effective density of FACET. Effective density adds anchor rows, summary construction and evaluation, and routing to exact density; speedup is in TTFT over dense attention on 100 RULER-64K prompts at batch size 1.",
+              "figure_id": "table-1-7",
+              "figure_number": "1",
+              "height": 184,
+              "image_path": "figures/2612.23927/table-007.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 946
+            }
+          ],
+          "first_seen_at": "2026-12-15T21:00:00-05:00",
+          "hero_figure": "figures/2612.23927/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.23927",
+          "relevance": 9,
+          "selection_reason": "Query-anchored tangent summaries for skipped chunks in long-context sparse attention.",
+          "summary_status": "generated",
+          "title": "Facet: Query-Anchored Tangent Summaries of Skipped Chunks for Long-Context Attention",
+          "tldr": "Facet improves long-context sparse attention by anchoring chunk summaries near their actual queries, enabling accurate attention estimates and selective exact computation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Sparse attention can reuse a decoding route across steps and prove it exact: chunk keys are frozen, so each omitted chunk's score is bounded by a line in the query's drift from an anchor. As the query moves, the bounds loosen, and the standard remedy rescores every chunk at a new anchor. We present Rebase, which never does. Bounds are attached to a few reference queries, and when a reference retires its bounds are rebased onto a newer one by the triangle inequality, without rescoring. Each step rescores only the chunks whose bound can reach the route's threshold within a lookahead, so the work follows how close chunks are to entering the route. Routes remain exactly those of scoring every chunk. We prove that rebased bounds stay valid and bound how often a chunk is rescored by its score gap, its norm, and the references' total drift. On Llama-3.1-8B-Instruct at 128K tokens, Rebase scores 72 of 2,048 chunks per step, against 174 for the best re-anchoring interval, with no full sweeps; it makes routing 9.6$\\times$ faster than full scoring and decoding 1.48$\\times$ faster, with unchanged task scores, and its scored share falls to 2.1% at 256K tokens.",
+          "arxiv_id": "2612.23896",
+          "arxiv_url": "https://arxiv.org/abs/2612.23896",
+          "authors": [
+            "Chenyu Hu, Ziming Qian, Yuhang Cao, Jie Zhou, Hao Lin, Xiaoyu Jiang"
+          ],
+          "bullets": [
+            "Sparse attention routes can be reused exactly when omitted chunks have valid score bounds.",
+            "Rebase updates bounds via the triangle inequality as references retire, avoiding rescoring at every new anchor.",
+            "Each step rescored only chunks that could reach the route threshold within a lookahead.",
+            "On Llama-3.1-8B-Instruct at 128K tokens, it scored 72 of 2,048 chunks per step and achieved 9.6× faster routing and 1.48× faster decoding than full scoring, with unchanged task scores.",
+            "At 256K tokens, the scored share fell to 2.1%; the method’s guarantees depend on score gaps, query norms, and cumulative reference drift."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: REBASE on the toy examples of Appendix A. (a) Score bounds of three omitted chunks as lines in the drift from the newest reference query. A chunk whose bound was set under an older reference is rebased by adding the distance between the references times its norm (dotted to plum); it needs no rescoring. At drift 0.08, its line is the closest to the threshold, so it is rescored, and its refreshed line (teal) moves away from it. (b) Chunks scored per step over 21 steps with 6 watched and 64 omitted chunks: re-anchoring every seven steps rescores all 64 (gray spikes), while refreshing at-risk chunks scores 1 to 6 extra chunks per step (teal). (c) The cumulative count is 318 with re-anchoring and 196 with REBASE, with identical routes.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 240,
+              "image_path": "figures/2612.23896/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 900
+            },
+            {
+              "caption": "Figure 3: Router latency per token at 128K tokens as the lookahead λ, the reference radius ρ, and the number of references Rmax vary; labels give the mean chunks scored per step, and circles mark the default. Values are in Table 6.",
+              "figure_id": "figure-3-2",
+              "figure_number": "3",
+              "height": 237,
+              "image_path": "figures/2612.23896/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 895
+            },
+            {
+              "caption": "Figure 2: (a) Chunks scored per step by REBASE against all chunks, from 32K to 256K tokens. (b) Router latency per generated token of full scoring and REBASE, with REBASE’s speedup. Values are in Table 5.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 254,
+              "image_path": "figures/2612.23896/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 426
+            },
+            {
+              "caption": "Table 1: Decoding at 128K tokens with Llama-3.1-8B-Instruct. Chunks scored per step are averages per layer and key–value head, out of 2,048; full sweeps per step count rescorings of every chunk; router latency is the routing time of the whole model per generated token.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 163,
+              "image_path": "figures/2612.23896/table-004.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 941
+            },
+            {
+              "caption": "Table 3: Top: decoding throughput in tokens per second across a batch, with 32K tokens of context per request on one A100-80GB GPU. Bottom: cost of a request joining a running batch, by an initial full rescoring or by building lines, watch set, and first reference from the prefill router’s scores, and the chunk dot products the latter adds.",
+              "figure_id": "table-3-7",
+              "figure_number": "3",
+              "height": 240,
+              "image_path": "figures/2612.23896/table-005.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 404
+            },
+            {
+              "caption": "Table 6: Values behind Figure 3: mean chunks scored per step and router latency per token for each lookahead λ, with the share of steps that still need a repair after the refresh, each reference radius ρ, and each number of references Rmax. The 99th-percentile scores for λ = 0 to 0.16 are 610, 320, 184, 128, and 196; the references created per 256 steps for ρ = 0.02 to 0.32 are 42, 25, 14, 7, and 4.",
+              "figure_id": "table-6-6",
+              "figure_number": "6",
+              "height": 206,
+              "image_path": "figures/2612.23896/table-006.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 436
+            },
+            {
+              "caption": "Table 2: Task quality: needle retrieval (NIAH) and PG19 perplexity (PPL) at 128K tokens, and LongBench.",
+              "figure_id": "table-2-8",
+              "figure_number": "2",
+              "height": 152,
+              "image_path": "figures/2612.23896/table-007.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 401
+            },
+            {
+              "caption": "Table 4: Components at 128K tokens: mean and 99thpercentile chunks scored per step, share of steps with a repair, router latency per token, and throughput; for the variant without at-risk refresh, repair counts steps whose initial test fails. No rebasing rescores the lines of a retiring reference; no prefill start pays a 12 ms full rescoring per joining request.",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 131,
+              "image_path": "figures/2612.23896/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 415
+            },
+            {
+              "caption": "Table 5: Values behind Figure 2: chunks per layer and key–value head, chunks scored per step by REBASE and their share, and router latency per generated token of full scoring and REBASE.",
+              "figure_id": "table-5-5",
+              "figure_number": "5",
+              "height": 131,
+              "image_path": "figures/2612.23896/table-009.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 407
+            }
+          ],
+          "first_seen_at": "2026-12-15T21:00:00-05:00",
+          "hero_figure": "figures/2612.23896/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.23896",
+          "relevance": 9,
+          "selection_reason": "Exact route reuse for sparse long-context decoding, improving attention efficiency.",
+          "summary_status": "generated",
+          "title": "Rebase, Don't Re-Anchor: Exact Route Reuse for Long-Context Decoding without Full Rescoring",
+          "tldr": "Rebase enables exact long-context sparse-attention routing without full rescoring by transferring score bounds between reference queries.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Standard autoregressive models tie context reading and target computation in one uniform stack, forcing memory/compute to scale symmetrically over long histories and prediction frontiers. Homogeneous looped Transformers relax fixed depth via weight reuse but repeat full-sequence passes and overwrite shared residual workspace. We introduce Asymmetric Two-Sweep Architecture (ATSA), a backbone-agnostic paradigm separating linear-time reading and exclusive prefix maintenance from target-selective latent refinement. Pass 1 processes all N tokens once via a linear-time recurrent encoder, a dense latent sweep over a shared procedure library, and exclusive FP32 prefix memory; Pass 2 gathers only M<<N targets and re-executes same procedure weights conditioned on prefix memory plus Pass-2-only sparse Mixture-of-Experts bank. We prove a bfloat16 stagnation bound requiring FP32 prefix-memory accumulation, and show convexly pooled shared-weight multi-workspace branches incur collinear terminal gradients; a collapse confirmed empirically (W=3 cosine similarity 0.99895). In matched 124M from-scratch study (1.0B FineWeb-Edu tokens), ATSA outperforms modernized Transformer by 1.67 FineWeb-Edu PPL, 2.74 WikiText-103 PPL, 4.31 PPL on 2x length extrapolation, and +2.4 pp on LAMBADA while tracking identical 3:1 single-pass hybrid within 0.19 PPL at fewer parameters (Sweep 2 contributing -9.62 PPL). At 0.88B scale, Sweep-2-only MoE shows growing causal reliance under Experts-Off interventions; post-RL verifiable accuracy doubles (6.0% to 13.4%) with 75.0% unseen-harness agentic transfer; Two-Sweep Jacobian Lens demonstrates 93.5%-100.0% cross-sweep causal edit survival (vs. 18.7% in homogeneous loops) while diagnosing why memory gain alpha=0.1 caps prefix-slot amplitude. Exact streaming primitives sustain zero-offload 256K-token training and 5.44x-5.67x faster margin-verified decoding on one 16 GiB GPU.",
+          "arxiv_id": "2612.23081",
+          "arxiv_url": "https://arxiv.org/abs/2612.23081",
+          "authors": [
+            "Keqin Xie"
+          ],
+          "bullets": [
+            "Processes all N context tokens once, then refines only M target positions (M≪N) using shared procedure weights and a sparse MoE bank.",
+            "Uses exclusive FP32 prefix memory; the paper proves this avoids bfloat16 accumulation stagnation and finds shared multi-workspace branches can collapse to nearly identical gradients.",
+            "In a matched 124M-parameter study, ATSA improves perplexity and LAMBADA accuracy over a modernized Transformer, while remaining within 0.19 PPL of an equivalent single-pass hybrid with fewer parameters.",
+            "At 0.88B scale, interventions show increasing causal reliance on Sweep-2 experts; post-RL verifiable accuracy rises from 6.0% to 13.4%.",
+            "Streaming primitives support zero-offload 256K-token training and report 5.44–5.67× faster margin-verified decoding on a 16 GiB GPU."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Asymmetric Two-Sweep Architecture (ATSA). Pass 1 (left) encodes all N input tokens once through a linear-time Source Encoder Esrc, projects a single shared causal KV archive, runs dense Sweep 1 through Lproc shared Procedure blocks P, and accumulates an exclusive Kslot-slot FP32 Prefix Memory M. Pass 2 (right) gathers only the M ≪ N target indices (M=1 at decode), injects M additively, and re-executes the same Procedure weights P alongside a Pass-2-only sparse SwiGLU MoE bank Bmoe (with optional dual 3D-RoPE sensory readers Rgist, Rfov for multimodal inputs).",
+              "figure_id": "figure-1-9",
+              "figure_number": "1",
+              "height": 405,
+              "image_path": "figures/2612.23081/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 955
+            },
+            {
+              "caption": "Figure 3: Sweep-2 sparse upcycling trajectories and causal Experts-Off impact. (a) Within-horizon validation loss change ∆Lval(t) = Lval(t) − Lval(0) alongside mean expert output projection Frobenius norm ∥Wdown∥F . (b) End-of-stage causal intervention Lfull − Loff (left axis, ×10−3 nats) paired with step-level normalized routing entropy Hnorm (right axis: median, IQR, min–max).",
+              "figure_id": "figure-3-3",
+              "figure_number": "3",
+              "height": 359,
+              "image_path": "figures/2612.23081/figure-002.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 960
+            },
+            {
+              "caption": "Figure 4: Two-Sweep Jacobian Lens readout and cross-sweep causal steering on frozen post-RL 0.88B ATSA. (a) Unwritten intermediate concept Top-5 recovery across all nine decoupled Pass 1, M, and Pass 2 channels compared against direct Logit Lens and permuted-state controls. (b) Cross-sweep sign-guarded causal steering flip rate (ϵrel=0.25) versus equal-norm random perturbations and the 18.7% Ouro homogeneous loop-overwrite baseline (Wang & Reid, 2026a).",
+              "figure_id": "figure-4-5",
+              "figure_number": "4",
+              "height": 330,
+              "image_path": "figures/2612.23081/figure-003.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 971
+            },
+            {
+              "caption": "Figure 5: Measured single-GPU streaming memory and margin-verified decode throughput. (a) Peak allocated and PyTorch reserved VRAM across all 1,500 logged upcycling steps on one 16 GiB GPU (0 B host swap, zero CPU offload). On-the-fly archive KV recomputation engages automatically above 128K, keeping 256K peak allocated VRAM (14.46 GiB) below 32K (14.76 GiB). (b) Batch-16 greedy decode throughput on the 200-task suite: incremental CUDA-Graph decoding with δ=0.0625 FP32 verification achieves 5.44×–5.67× speedup over uncached full-prefix recomputation while correcting 0.28%–0.32% near-tie tokens.",
+              "figure_id": "figure-5-10",
+              "figure_number": "5",
+              "height": 410,
+              "image_path": "figures/2612.23081/figure-004.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 962
+            },
+            {
+              "caption": "Table 9: Audited multi-stage training schedule and hyperparameters for the scaled 0.88B model.",
+              "figure_id": "table-9-7",
+              "figure_number": "9",
+              "height": 515,
+              "image_path": "figures/2612.23081/table-005.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 977
+            },
+            {
+              "caption": "Table 7: Strictly matched 124M architecture configurations for the FineWeb-Edu 1.0B ablation.",
+              "figure_id": "table-7-4",
+              "figure_number": "7",
+              "height": 114,
+              "image_path": "figures/2612.23081/table-006.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 976
+            },
+            {
+              "caption": "Table 4: Scaled 0.88B ATSA progression across verifiable, post-cutoff contamination-free, OOD agentic, and long-horizon memory suites. All checkpoints operate strictly without explicit chainof-thought (0.0% <think> leakage across all evaluations). Panel (a): Held-out single-turn (n=500) and multi-turn sandboxed agentic (n=302, pure verified Pass@1) accuracy, plus zero-shot transfer across unseen agentic harnesses (n=95: ID JSON/Linux vs. unseen XML/PowerShell and fenced-directive/aliased-tool Linux). Panel (b): Six post-cutoff external benchmarks (n=913) and 8K/32K M teacher-forced NLL (full vs. bypass_memory; exact multi-digit match is 0.0% across all stages). †Single-turn BBox IoU (0.0% → 22.2%) reflects prior-box mode collapse rather than genuine localization (see text); non-BBox single-turn Pass@1 (n=455) rises from 6.6% to 12.5% (Post-RLVR) and 11.0% (Post-Agentic RL).",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 221,
+              "image_path": "figures/2612.23081/table-007.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 980
+            },
+            {
+              "caption": "Table 8: Exact parameter and tensor accounting for the scaled 0.88B ATSA instantiation (401 tensors total).",
+              "figure_id": "table-8-6",
+              "figure_number": "8",
+              "height": 363,
+              "image_path": "figures/2612.23081/table-008.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 977
+            },
+            {
+              "caption": "Table 3: Staged long-context sparse upcycling (32K → 64K → 256K) and causal Experts-Off interventions. Each row evaluates held-out cross-entropy on its horizon-matched validation set; ∆LMoE = Lfull − Loff (negative = active experts help). Note that context horizon covaries with cumulative training tokens, and the 256K stage ran 24.9% of one epoch.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 163,
+              "image_path": "figures/2612.23081/table-009.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 980
+            },
+            {
+              "caption": "Table 2: Controlled 1,000-step workspace ablation (W=1 vs. W=3, identical token budgets). Evaluated on 266,621 held-out target tokens and a 200-task greedy math/code suite (uncached full-prefix decode). Paired exact two-sided p-values compare Pass@1 against W=1 (and W=3 full vs. children disabled).",
+              "figure_id": "table-2-1",
+              "figure_number": "2",
+              "height": 120,
+              "image_path": "figures/2612.23081/table-010.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 979
+            }
+          ],
+          "first_seen_at": "2026-12-15T21:00:00-05:00",
+          "hero_figure": "figures/2612.23081/hero.webp",
+          "novelty": 9,
+          "pdf_url": "https://arxiv.org/pdf/2612.23081",
+          "relevance": 8,
+          "selection_reason": "Proposes a new asymmetric two-sweep autoregressive architecture with latent recurrence and long-context efficiency, relevant to LLM architecture and long-context processing.",
+          "summary_status": "generated",
+          "title": "Decoupling Sequence Reading from Target-Selective Latent Recurrence via Asymmetric Two-Sweep Modelin",
+          "tldr": "ATSA decouples full-sequence reading from target-focused refinement, improving long-context language modeling and enabling efficient streaming and decoding.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "large-language-models",
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "paper_count": 9,
       "papers": [
@@ -23096,5 +23868,5 @@
   "schema_version": 1,
   "subtopic_id": "long-context-models",
   "topic_id": "language-foundation-models",
-  "total_paper_count": 238
+  "total_paper_count": 244
 }

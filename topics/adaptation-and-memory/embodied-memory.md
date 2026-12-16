@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied Memory
 
-**511 papers total**
+**516 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-15 | [Think, SteerACT, and Verify: Orchestrating Intent-Driven Robot Systems in Real Time](https://arxiv.org/abs/2612.24688) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | TSV is a lightweight, dual-timescale robot-control framework that freezes pretrained backbones while combining on-demand planning, fast action steering, and asynchronous verification for efficient long-horizon manipulation. | 8 | 7 |
+| 2026-12-15 | [PHASE: History-Aware Perception for Memory-Dependent Robot Manipulation](https://arxiv.org/abs/2612.24579) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | PHASE gives robot policies a compact history-aware visual memory, helping them distinguish identical views at different task stages without changing the host architecture. | 8 | 8 |
+| 2026-12-15 | [CROSS 2: Multi-Session Mapping with Change-Robust Relocalization](https://arxiv.org/abs/2612.23926) | Adaptation and Memory: Embodied Memory | CROSS 2 enables robust multi-session relocalization under illumination, seasonal, and layout changes by combining learned geometric registration with temporal verification. | 7 | 7 |
+| 2026-12-15 | [Construct3R: Constructivist Perception for Long-Sequence 3D Reconstruction](https://arxiv.org/abs/2612.23658) | 3D Vision; Adaptation and Memory: Embodied Memory | Construct3R enables long-sequence 3D reconstruction by building and updating a spatial memory atlas that links current observations with previously seen scene structure. | 7 | 7 |
+| 2026-12-15 | [CapabilityBench: A Persistent-Life Benchmark for Embodied Agent Capabilities](https://arxiv.org/abs/2612.23203) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | CapabilityBench evaluates embodied agents in persistent, evolving household environments that require memory, adaptation, and timely action beyond one-shot task execution. | 8 | 7 |
 | 2026-12-14 | [LinkAgent 1.0: Bridging Continuous Human-Robot Interaction and Long-Horizon Embodied Task Execution](https://arxiv.org/abs/2612.22771) | Embodied AI; Adaptation and Memory: Embodied Memory | LinkAgent 1.0 integrates multi-user dialogue tracking with adaptive, verifiable long-horizon robot task execution. | 8 | 7 |
 | 2026-12-14 | [FRAME: Fact-Grounded Reasoning and Arbitration for Multiple Embodied Agents on Edge Devices](https://arxiv.org/abs/2612.22655) | Embodied AI: Vision-Language-Action; Adaptation and Memory: Embodied Memory | FRAME enables small vision-language models on edge devices to coordinate embodied agents more effectively by jointly managing context, scheduling, dependencies, and resource conflicts. | 8 | 7 |
 | 2026-12-14 | [SemBridge: Shared Semantic Mapping for Navigation across Heterogeneous Robots](https://arxiv.org/abs/2612.22314) | Embodied AI: Robot Navigation; Adaptation and Memory: Embodied Memory | SemBridge enables heterogeneous robots to reuse shared semantic exploration experience for closed-loop navigation and cooperative search. | 8 | 8 |
