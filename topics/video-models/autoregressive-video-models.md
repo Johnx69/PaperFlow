@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**126 papers total**
+**129 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-16 | [Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation](https://arxiv.org/abs/2612.27215) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | Causal PDD enables real-time, few-step autoregressive video generation with improved quality, diversity, and long-horizon consistency. | 8 | 8 |
+| 2026-12-16 | [Raster or Random? Let the Data Decide](https://arxiv.org/abs/2612.26031) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | The best generation order depends on the data’s dependency structure: sequential orders suit language-like data, while random orders suit image-like or shuffled dependencies. | 5 | 8 |
+| 2026-12-16 | [Beyond-the-Window: Learning State Memory for Long-Horizo Streaming and Interactive Video Generation](https://arxiv.org/abs/2612.25314) | Video Generation and Understanding: Autoregressive Video Models | BeST extends autoregressive video generators with compact recurrent state memory to preserve visual context beyond bounded attention windows during long-horizon and interactive generation. | 7 | 7 |
 | 2026-12-15 | [MOSAICache: Heterogeneous Memory for Long-Video Generation](https://arxiv.org/abs/2612.23678) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | MOSAICache enables longer, more coherent video generation by combining compressed historical context with sparse full-resolution keyframes under a fixed memory budget. | 7 | 7 |
 | 2026-12-15 | [Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams](https://arxiv.org/abs/2612.12697) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Loxi-Edit enables real-time replacement of a performer in live video with a reference character while preserving motion, scene context, and temporal appearance consistency. | 8 | 8 |
 | 2026-12-14 | [Surround: Camera-Controllable 360{\\deg} Video Generation from Sparse Views via Persistent 3D Conditioning](https://arxiv.org/abs/2612.22924) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | Surround generates camera-controllable 360° videos from unordered sparse perspective images by combining persistent 3D conditioning with a fine-tuned video diffusion model. | 8 | 8 |

@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # LLM Memory
 
-**1017 papers total**
+**1023 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-16 | [Fast Weight External Memory](https://arxiv.org/abs/2612.27029) | Language Foundation Models: LLM Memory | Fast Weight External Memory lets fixed-window language models continually store and retrieve evicted information over long contexts without test-time gradient updates. | 8 | 7 |
+| 2026-12-16 | [Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents](https://arxiv.org/abs/2612.25873) | Language Foundation Models: Large Language Models, LLM Memory | MUTE jointly controls external memory and model parameters to unlearn targeted information while preserving agent utility. | 7 | 7 |
+| 2026-12-16 | [Knowing the Questions before the Exam: Enabling Selective Memory in Linear Attention Layers](https://arxiv.org/abs/2612.25687) | Language Foundation Models: LLM Memory | Linear-attention models can learn question-guided selective memory, but targeted adaptation is needed for question-first contexts to improve long-context recall. | 8 | 7 |
+| 2026-12-16 | [My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference in Agent Memory](https://arxiv.org/abs/2612.25673) | Language Foundation Models: LLM Memory | Agent memory systems often merge different people referred to with speaker-relative terms like “my brother,” causing cross-person factual errors. | 8 | 7 |
+| 2026-12-16 | [We Told It Not to Trust Itself, and It Did Anyway: Models Follow What Is Served Over What Is Written](https://arxiv.org/abs/2612.25252) | Language Foundation Models: LLM Memory | Models often follow the record most prominently served rather than written instructions to prioritize user-provided memory. | 6 | 6 |
+| 2026-12-16 | [From Cases to Criteria: Reusing Evaluation Knowledge for Task-Specific Rubric Generation](https://arxiv.org/abs/2611.25903) | Language Foundation Models: LLM Memory | RubricDuo reuses historical evaluation knowledge at the concept and criterion levels to generate more relevant, fine-grained rubrics for new queries. | 7 | 7 |
 | 2026-12-15 | [Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage Audit for Agent Memory](https://arxiv.org/abs/2612.25039) | Language Foundation Models: LLM Memory | LCM-X argues that losslessness must be demonstrated through occurrence-level transcript contracts and storage audits, not benchmark scores alone. | 6 | 6 |
 | 2026-12-15 | [Looped Delta N-gram: Recitation as the Address of a Forward-Written N-gram Memory](https://arxiv.org/abs/2612.24932) | Language Foundation Models: LLM Memory | Looped Delta N-gram uses autoregressive recitation to retrieve facts written into a sparse, frozen-backbone N-gram memory without requiring the original write-time phrasing. | 8 | 8 |
 | 2026-12-15 | [Forgetting Is Affordable When Information Is Recoverable: Unbounded-Context Hybrid LLMs with $O(1)$ GPU Memory](https://arxiv.org/abs/2612.24831) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | SpillKV enables hybrid LLMs to handle millions-token contexts with constant GPU memory by selectively forgetting information while recovering it from host-stored transcripts. | 9 | 8 |

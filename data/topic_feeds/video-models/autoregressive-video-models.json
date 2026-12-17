@@ -1,6 +1,816 @@
 {
   "days": [
     {
+      "date": "2026-12-16",
+      "paper_count": 3,
+      "papers": [
+        {
+          "abstract": "Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, however, can suffer from visual drift and large context requirements over long time horizons. While existing methods try to mitigate error accumulation by matching the distribution of a pretrained teacher on self-rollouts, they rely on additional distillation stages and trade sample diversity for quality. To tackle these, we introduce Causal Parallel Decoding Distillation (Causal PDD), a single-stage distillation framework that achieves superior quality and diversity by matching the chunk-wise trajectory of a causal teacher and the window-wise distribution of a bidirectional teacher. To bound the attention cost over long horizons while preserving distant details, we introduce a learnable KV compressor and selector that compress older frames and retrieve relevant history. Across text-to-video, camera-controlled image-to-video with viewpoint revisits, and depth-conditioned video-to-video generation, our method achieves state-of-the-art performance and long-horizon consistency in real time. Project Page: https://research.nvidia.com/labs/genair/causal-pdd",
+          "arxiv_id": "2612.27215",
+          "arxiv_url": "https://arxiv.org/abs/2612.27215",
+          "authors": [
+            "Chao Liu, Ying Shen, Shaowei Liu, Julius Berner, Amirmojtaba Sabour, Liyuan Zhu, Alex Trevithick, Rafa{\\l} Karp, Enting Liu, Shalini De Mello, Ismini Lourentzou, Arash Vahdat"
+          ],
+          "bullets": [
+            "Addresses visual drift and growing KV-cache costs in long-horizon causal video generation.",
+            "Uses single-stage distillation to match both causal teacher trajectories and bidirectional teacher window distributions.",
+            "Introduces a learnable KV compressor and selector to preserve relevant distant context while limiting attention cost.",
+            "Demonstrates state-of-the-art performance and real-time long-horizon consistency across text-to-video, camera-controlled image-to-video, and depth-conditioned video-to-video tasks."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Causal PDD. (a) The student generates a video chunk by chunk; each chunk runs 𝑁/𝐿 = 4 block steps from noise to a clean chunk, which is detached and committed to the KV-cache history of the following chunks. Each iteration trains one randomly selected block in all chunks; the other blocks run fused without gradients. (b) In the selected block, the chunk-wise trajectory loss regresses the student’s velocities onto those of a frozen causal teacher at the same intra-block states and history, and the window-wise marginal distribution matching scores the block endpoints of all chunks jointly with a frozen bidirectional teacher. Section B.5 details streaming training.",
+              "figure_id": "figure-2-8",
+              "figure_number": "2",
+              "height": 277,
+              "image_path": "figures/2612.27215/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 960
+            },
+            {
+              "caption": "Figure 3: KV compression and retrieval in a self-attention layer. The KV tokens of the sink frame and a sliding window of recent frames stay uncompressed, while each history chunk is compressed into fine KV tokens and one coarse summary token used only for retrieval. The selector scores the coarse tokens with a learnable token that attends to the current chunk, and the fine tokens of the top-𝑘 chunks (others faded) enter the causal attention together with the sink frame, sliding window, and current chunk. The selector is trained by a chunk-wise KL alignment of its scores to the full causal attention summed per chunk; camera-controlled models add the camera-frustum overlap with the current chunk as explicit scores.",
+              "figure_id": "figure-3-21",
+              "figure_number": "3",
+              "height": 271,
+              "image_path": "figures/2612.27215/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 979
+            },
+            {
+              "caption": "Figure 7: Training pipeline. Stage 1 optionally adds task-specific conditioning (camera control in our case, Sec. D.1) through bidirectional SFT, then applies causal SFT (Sec. D.3) at the default duration, with further SFT at longer durations and with memory (Sec. C.3) when applicable. Stage 2 applies Causal PDD (Sec. 4), with streaming at longer durations (Sec. B.5): the causal teacher initializes the student and provides the chunk-wise PD targets (green; with memory, the PD targets come from the stage before the memory SFT, Sec. 4.2), while the frozen bidirectional model or a larger T2V model serves as the DM teacher (teal). When a pretrained causal teacher is available, training can start directly at Stage 2 and can also use it as the DM teacher. Section D.4 summarizes the training hyperparameters.",
+              "figure_id": "figure-7-18",
+              "figure_number": "7",
+              "height": 94,
+              "image_path": "figures/2612.27215/figure-003.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 965
+            },
+            {
+              "caption": "Figure 6: Streaming training. (a) One video stream over consecutive iterations (rows) and the windows of its horizon (columns, 𝑆 = 3). Every iteration rolls out one window (blue; with gradients in student updates) on top of the stream’s history (dimmed), which is its detached KV cache and its committed clean latents, and then commits the window to the history; after the last window, the stream restarts with a new video. The causal teacher provides the PD targets given the full history, whereas the bidirectional teacher, the fake network, and the discriminator of the DM loss see the window alone. (b) The data-parallel ranks are staggered over the windows, so that every iteration trains all windows. For simplicity, the overlap of consecutive windows and the VAE round trip are not shown.",
+              "figure_id": "figure-6-2",
+              "figure_number": "6",
+              "height": 373,
+              "image_path": "figures/2612.27215/figure-004.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 983
+            },
+            {
+              "caption": "Figure 11: Isekai3D-Real revisits in V2V generation. Anchor (A), middle (M), and return (R) frames of three 15 s cases for the depth input, the simulator render, the causal baselines of Tab. 4, and Causal PDD without and with KV memory (Tab. 12b); the villa case and its frames are those of Fig. 14.",
+              "figure_id": "figure-11-9",
+              "figure_number": "11",
+              "height": 473,
+              "image_path": "figures/2612.27215/figure-005.webp",
+              "kind": "figure",
+              "page": 33,
+              "width": 973
+            },
+            {
+              "caption": "Figure 10: VACE-Bench examples. Frames at 1, 3, and 5 s of the depth input, the real video, the causal baselines of Tab. 4, and Causal PDD without and with KV memory, for three of the 20 clips of Tab. 12.",
+              "figure_id": "figure-10-10",
+              "figure_number": "10",
+              "height": 473,
+              "image_path": "figures/2612.27215/figure-006.webp",
+              "kind": "figure",
+              "page": 33,
+              "width": 970
+            },
+            {
+              "caption": "Figure 12: Diversity across random seeds on Wan2.1-T2V-14B. Each block shows one prompt with three random seeds (columns) of Self Forcing [46] (top) and Causal PDD (bottom); all frames of a block are taken at the same timestamp in the video. Causal PDD varies the scene layout, the shot scale, and the appearance of the subjects, whereas Self Forcing largely repeats them.",
+              "figure_id": "figure-12-7",
+              "figure_number": "12",
+              "height": 1170,
+              "image_path": "figures/2612.27215/figure-007.webp",
+              "kind": "figure",
+              "page": 34,
+              "width": 981
+            },
+            {
+              "caption": "Figure 13: Diversity across random seeds on MiniMax-H3. Each block shows one prompt with three random seeds (columns) of Self Forcing [46] (top), RAVEN [73] (middle), and Causal PDD (bottom) at the same timestamp in the video. Causal PDD produces more diverse viewpoints, shot scales, scene layouts, and subject appearances across seeds while preserving prompt alignment and visual quality.",
+              "figure_id": "figure-13-11",
+              "figure_number": "13",
+              "height": 1124,
+              "image_path": "figures/2612.27215/figure-008.webp",
+              "kind": "figure",
+              "page": 35,
+              "width": 981
+            },
+            {
+              "caption": "Figure 14: Isekai3D-Real revisits. Anchor (A, teal), middle (M, gray), and return (R, orange) frames of three 15 s cases for 13 baselines (action-controlled ones are marked), Causal PDD (ours), and Causal PDD + Memory (ours). The panels above the frames show the commanded camera path with the initial image and the A, M, and R frames of Causal PDD (ours): the camera position for the villa, and the viewing direction for the dungeon and the house, where the camera rotates in place. The return pose differs from the anchor pose by 5.45 cm and 1.57∘ (villa), 0.12∘ (dungeon), and 0.80∘ (house).",
+              "figure_id": "figure-14-15",
+              "figure_number": "14",
+              "height": 930,
+              "image_path": "figures/2612.27215/figure-009.webp",
+              "kind": "figure",
+              "page": 36,
+              "width": 980
+            },
+            {
+              "caption": "Figure 15: Additional Isekai3D-Real revisits. As Fig. 14, for pairs with anchors at 0.375 s (house), 0.3125 s (police department), and 0.25 s (office) and returns 12 s (house, police department) and 14.75 s (office) later. The house and police cameras rotate in place and return to within 2.6∘ of the anchor view; the office camera walks 8.63 m between anchor and return and comes back within 3.40 cm and 1.53∘.",
+              "figure_id": "figure-15-19",
+              "figure_number": "15",
+              "height": 930,
+              "image_path": "figures/2612.27215/figure-010.webp",
+              "kind": "figure",
+              "page": 37,
+              "width": 980
+            },
+            {
+              "caption": "Figure 16: WorldMemBench revisits. The camera rotates in place at 1∘ per frame: 80∘ to the left until the anchor (5 s), back to the initial view until the middle frame (10 s), and to the anchor view again until the return (15 s), whose commanded pose equals the anchor pose.",
+              "figure_id": "figure-16-1",
+              "figure_number": "16",
+              "height": 930,
+              "image_path": "figures/2612.27215/figure-011.webp",
+              "kind": "figure",
+              "page": 38,
+              "width": 980
+            },
+            {
+              "caption": "Figure 8: Training with and without the PD loss. The six VBench-Long metrics and the diversity of Tab. 5 for Causal PDD (blue circles) and the variant without ℒPD (orange squares) over the training iterations, with the raw student weights; the black diamond is the shared initialization. Bands show one standard error over the 128 prompts; each panel has its own vertical range.",
+              "figure_id": "figure-8-14",
+              "figure_number": "8",
+              "height": 178,
+              "image_path": "figures/2612.27215/figure-012.webp",
+              "kind": "figure",
+              "page": 28,
+              "width": 966
+            },
+            {
+              "caption": "Table 3: I2V comparison. WBench [135] reports quality, setting, interaction, consistency, and physical scores on its navigation (Navi) split. WorldMemBench [154] reports video quality (Vid.), static memory (Static), dynamic memory (Dyn.), and camera following (Cam); we redefine Cam as one minus the mean of the normalized translation and rotation pose errors, so that it lies in [0, 1] (Sec. E.1). Isekai3D-Real (Sec. E.1) reports LPIPS, DINOv2 similarity, and revisit pose accuracy (RPA@10, the fraction of revisit pairs below an angular pose error threshold, integrated over thresholds up to 10∘) between anchor and return frames at 15 s. Avg. is the mean of each benchmark’s metrics, using 1 − LPIPS for Isekai3D-Real. Type is camera (C) or action (A) control; for action-controlled models on Isekai3D-Real, we convert the camera path to actions, which can lead to inaccuracies. * and † mark baselines we evaluated on WBench and WorldMemBench, respectively; ‡ marks an unreleased causal checkpoint reported on WBench only.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 361,
+              "image_path": "figures/2612.27215/table-013.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 981
+            },
+            {
+              "caption": "Table 1: VBench and diversity. Top: 1.3B models; bottom: 14B models; all rows are evaluated by us on 5 s videos with the protocol of Sec. F.1. Div. measures the diversity using mean pairwise L2 distance between V-JEPA 2 [1] features over five seeds.",
+              "figure_id": "table-1-6",
+              "figure_number": "1",
+              "height": 219,
+              "image_path": "figures/2612.27215/table-014.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 483
+            },
+            {
+              "caption": "Table 6: Settings of the compared models. Default inference settings of the official releases, from the papers, code, and model cards, for the models of Tabs. 3, 4 and 12. Rows of one color build on the same pretrained model or on a variant of it. Backbone names this model, with its size where the name does not state it (for LTX-2.3, the size of its video stream; for Wan2.2-I2V-A14B, how many of its two experts the model uses; totals include the VACE blocks; layers that the students add are not counted). Resolution is width × height; for the Scope-VACE rows, resolution and frame rate are those of the base models. Latent compression is the VAE’s temporal × spatial downsampling, with the transformer’s patch size as a further factor in parentheses where it is not 1; Channels is the number of latent channels. Chunk size is in latent frames. ‡: the causal checkpoint is not released; backbone and chunk size are from the paper, the other settings from the released bidirectional model.",
+              "figure_id": "table-6-17",
+              "figure_number": "6",
+              "height": 463,
+              "image_path": "figures/2612.27215/table-015.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 989
+            },
+            {
+              "caption": "Table 12: V2V generation on VACE-Bench [53] and VACE-Bench-XL. Models and metrics as in Tab. 4; Sec. F.5 defines the metrics. The table adds the axes of the judge score, prompt alignment (PA), visual quality (VQ), and motion quality (MQ); the diversity with V-JEPA 2 features, for completeness (VideoMAE suits this setting better, Sec. 5.2); and the normalized average (Avg.) of VBench with its dimensions: aesthetic quality (Aes.), background consistency (Bg.), dynamic degree (Dyn.), imaging quality (Img.), motion smoothness (Smooth.), overall consistency (Cons.), subject consistency (Subj.), and temporal flickering (Flick.).",
+              "figure_id": "table-12-20",
+              "figure_number": "12",
+              "height": 313,
+              "image_path": "figures/2612.27215/table-016.webp",
+              "kind": "table",
+              "page": 31,
+              "width": 983
+            },
+            {
+              "caption": "Table 8: VLM judge scores and diversity on MiniMax-H3 for the three models of Sec. F.1: the released RAVEN checkpoint [73] (at 1376 × 768), our Self Forcing student, and Causal PDD (both at 1024 × 576). Top: 8 s videos, the release length of the RAVEN checkpoint; for the two students, the first 8 s of their 15 s videos. Bottom: 15 s videos, which RAVEN (†) generates by extrapolating beyond its 8 s release length. The judge criteria are framing stability (Frame), temporal stability (Flick.), texture (Tex.), and motion retention (Mot.) for quality; structure (Struct.), object permanence (Perm.), and motion naturalness (Nat.) for semantics; content (Cont.), shot scale and camera (Cam.), and motion extent (Ext.) for alignment with the prompt. Avg. is the mean of a group’s criteria, and Overall is the mean of the three averages. The last two columns report the diversity of Eq. (18) across the five seeds of a prompt, with the V-JEPA 2 and VideoMAE features of Tab. 7.",
+              "figure_id": "table-8-13",
+              "figure_number": "8",
+              "height": 241,
+              "image_path": "figures/2612.27215/table-017.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 979
+            },
+            {
+              "caption": "Table 11: Memory mechanisms on Loopcraft with the protocol and models of Sec. F.4. DINO is the DINOv2 similarity, and Matches the number of LightGlue matches. Shading ranks the memory mechanisms; the reference with full history is not ranked.",
+              "figure_id": "table-11-3",
+              "figure_number": "11",
+              "height": 229,
+              "image_path": "figures/2612.27215/table-018.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 977
+            },
+            {
+              "caption": "Table 7: Diversity across seeds (Eq. (18), 𝑀 = 5) of the models of Tab. 1 on their VBench videos (top: 1.3B; bottom: 14B).",
+              "figure_id": "table-7-16",
+              "figure_number": "7",
+              "height": 252,
+              "image_path": "figures/2612.27215/table-019.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 481
+            },
+            {
+              "caption": "Table 10: KV memory and SGF ablation (Sec. F.3). SGF: replay in the style of Self Gradient Forcing [158]; comp. & sel.: the compressors and the selector (Sec. C.3); Per-step: the selector’s selection is reused from the first block step of each chunk (✗, Sec. C.2). Qual., Int., and the Isekai3D-Real columns are those of Tab. 3; Spatial and Gated are the revisit consistency scores of WBench, and Geo. and Photo. its 3D consistency scores. Cell shading highlights the top-performing configurations within the compressed-memory group for each metric.",
+              "figure_id": "table-10-4",
+              "figure_number": "10",
+              "height": 213,
+              "image_path": "figures/2612.27215/table-020.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 985
+            },
+            {
+              "caption": "Table 9: WBench scores of the 15 s causal camera teacher and its two students (Sec. F.2).",
+              "figure_id": "table-9-12",
+              "figure_number": "9",
+              "height": 77,
+              "image_path": "figures/2612.27215/table-021.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 479
+            }
+          ],
+          "first_seen_at": "2026-12-16T21:00:00-05:00",
+          "hero_figure": "figures/2612.27215/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.27215",
+          "relevance": 8,
+          "selection_reason": "Distillation for few-step autoregressive video diffusion with KV compression fits video generation and efficient inference.",
+          "summary_status": "generated",
+          "title": "Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation",
+          "tldr": "Causal PDD enables real-time, few-step autoregressive video generation with improved quality, diversity, and long-horizon consistency.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion",
+                "autoregressive-video-models"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "The choice between autoregressive (AR) and masked diffusion models is one of the most consequential design decisions in generative modeling, and at its core is a difference in generation order: AR models generate tokens in a fixed sequential order, masked diffusion models in random order. Yet this choice is still made by convention and trial and error, because what determines the best order remains unclear. In this work, we show that the answer lies in the dependency structure of the data. We introduce a unified framework that makes order the only variable: a shared causal-attention architecture takes the token order as an explicit input, holds everything else fixed, and decouples the training order from the inference order. This enables a controlled comparison that most prior work, which varies the attention pattern, training objective, and decoding schedule simultaneously, does not make. We complement real data with linear dynamical systems (LDS) and their shuffled counterparts, controlled proxies whose dependencies are aligned or misaligned with the token order. Across modalities, the AR order wins on language and ordinary LDS, whereas random order wins on images and shuffled LDS: the best order is the one matched to the dependency structure of the data. Decoupling training from inference further reveals two distinct mechanisms: during training, order diversity acts as data augmentation on image-like data but not on language; during inference, scattered orders prevent the accumulation of distribution shift along the generation trajectory. An information-theoretic analysis on LDS explains how the augmentation benefit depends on the dependency structure. Together, these results explain why AR models dominate language while diffusion-style models excel on images, and they turn the choice of generation order from an empirical heuristic into a principled design decision for new modalities.",
+          "arxiv_id": "2612.26031",
+          "arxiv_url": "https://arxiv.org/abs/2612.26031",
+          "authors": [
+            "Lianghe Shi, GuangChen Li, Huijie Zhang, Yixuan Jia, Qing Qu"
+          ],
+          "bullets": [
+            "The study isolates generation order as the only changing factor using a shared causal-attention architecture with explicit order inputs.",
+            "It separates training order from inference order to distinguish their effects.",
+            "Autoregressive order performs best on language and ordinary linear dynamical systems; random order performs best on images and shuffled dynamical systems.",
+            "Order diversity helps training on image-like data, while scattered inference orders reduce distribution-shift accumulation.",
+            "Controlled dynamical-system analysis provides an information-theoretic explanation for when order diversity is beneficial."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: An illustration of the unified architecture. (a) Training: the tokens are permuted into the order Π𝑡 , each carrying its identity and target embeddings, and the model aims to predict the next token. (b) Inference: the sequence grows one token per step following the inference order, and each sampled token is appended with its own two embeddings. (c) Token generation across modalities: image patches are generated by iterative denoising, text tokens are sampled from a categorical distribution, and LDS tokens from a Gaussian distribution.",
+              "figure_id": "figure-2-33",
+              "figure_number": "2",
+              "height": 391,
+              "image_path": "figures/2612.26031/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 976
+            },
+            {
+              "caption": "Figure 1: Overview. Left: the dependency structure of the data (arrows) decides which order wins. In language and LDS, dependencies are sequential and AR order wins; in images and shuffled LDS, they link distant tokens (e.g., the sun and the trunk determine the shadow) and random order wins. Right: order plays different roles in training and inference. Training: random order narrows the train–test gap on CIFAR-10, but not on ClimbMix, where there is almost no gap. Inference: one random-order model is sampled in both orders; “shift spread” shows how perturbing one token (“+”) affects later tokens (Section 4.2.2). In AR order the shift accumulates and some samples collapse into near-constant images; random order mitigates both.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 1179,
+              "image_path": "figures/2612.26031/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 1075
+            },
+            {
+              "caption": "Figure 3: (a, d) Generalization gap on CIFAR-10, MAR-Tiny (36M parameters): teacher-forcing diffusion MSE on training (solid) and test (dashed) images versus training-set size, grouped by masked fraction 𝑓 , for the AR model (a) and the randommodel (d). (b, e) Test𝒦fwd versus model capacity on ordinary LDS (b) and shuffled LDS (e). (c) Test 𝒦fwd versus the dependency span 𝜈(𝜋) of partially shuffled LDS at fixed training-set size and model capacity. Legend labels in (b, c, e) read training order–inference order: Random–AR is the random model evaluated under the AR order.",
+              "figure_id": "figure-3-14",
+              "figure_number": "3",
+              "height": 407,
+              "image_path": "figures/2612.26031/figure-003.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 964
+            },
+            {
+              "caption": "Figure 13: Teacher-forcing test NLL per token versus model capacity on shuffled LDS with 𝑀 data permutations. Both models are evaluated under the AR order: AR–AR denotes AR training and RANDOM–AR denotes random-order training. Each panel corresponds to one pool size and uses its own vertical scale. Each configuration is a single run.",
+              "figure_id": "figure-13-15",
+              "figure_number": "13",
+              "height": 546,
+              "image_path": "figures/2612.26031/figure-004.webp",
+              "kind": "figure",
+              "page": 42,
+              "width": 938
+            },
+            {
+              "caption": "Figure 6: Closed-loop error injection on the FFHQ-32 random model, the counterpart of Figure 11. Top: response 𝑅(Δ) versus steps after injection. Bottom: response as a function of the grid offset from the injected cell (+); as in Figure 11, the AR and reverse maps show only the block that contains the later tokens, and gray marks offsets that no injection covers.",
+              "figure_id": "figure-6-28",
+              "figure_number": "6",
+              "height": 553,
+              "image_path": "figures/2612.26031/figure-005.webp",
+              "kind": "figure",
+              "page": 27,
+              "width": 918
+            },
+            {
+              "caption": "Figure 11: Closed-loop error injection on the CIFAR-10 random model (MAR-Base). Top: response 𝑅(Δ) versus steps after injection — scan orders amplify the injected error along the generation, scattered orders do not. Bottom: response as a function of the grid offset from the injected cell (+); the four maps share one color scale. Every scan-order injection hits the first token generated in a row, so the later tokens lie only below and to the right of it under AR, and only above and to the left under reverse; the maps show only this block. Under AR the influence grows along the scan direction; under random order it is uniform and isotropic. The fixed-random map is uneven because all trajectories share one permutation, so its 8 injections hit only 8 cells (gray: offsets that none of them covers). Figure 1 shows the AR map and the same block of the random map.",
+              "figure_id": "figure-11-16",
+              "figure_number": "11",
+              "height": 551,
+              "image_path": "figures/2612.26031/figure-006.webp",
+              "kind": "figure",
+              "page": 33,
+              "width": 918
+            },
+            {
+              "caption": "Figure 4: LDS with single-token conditioning. Random training broadens low-error conditional coverage, while ordinary AR training already learns the lag-1 conditional used by the AR order. (a,b) Teacher-forced estimates of test joint forward KL per token under common AR evaluation, comparing matched capacities.",
+              "figure_id": "figure-4-7",
+              "figure_number": "4",
+              "height": 284,
+              "image_path": "figures/2612.26031/figure-007.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 743
+            },
+            {
+              "caption": "Figure 8: Counterpart of Figure 3(a, d) on CIFAR-10 at MAR-Base (206M): teacher-forcing diffusion MSE on training images (solid) and test images (dashed) as a function of the training-set size, split by the masked fraction 𝑓 , for (a) the random model and (b) the AR model. Same update budget and vertical scale as Figure 3.",
+              "figure_id": "figure-8-9",
+              "figure_number": "8",
+              "height": 437,
+              "image_path": "figures/2612.26031/figure-008.webp",
+              "kind": "figure",
+              "page": 30,
+              "width": 962
+            },
+            {
+              "caption": "Figure 9: Data-regime sweep on CIFAR-10 at fixed capacity (MAR-Base, 156,000 gradient updates per run): (a) FID and (b)memorization score for the AR and random models as the training set grows from 256 to 50,000 images. The two dashed lines mark the boundaries between the three data regimes discussed in the text; the shaded band is the copying regime calibrated by the small-data runs.",
+              "figure_id": "figure-9-32",
+              "figure_number": "9",
+              "height": 389,
+              "image_path": "figures/2612.26031/figure-009.webp",
+              "kind": "figure",
+              "page": 31,
+              "width": 933
+            },
+            {
+              "caption": "Figure 12: Validation bpb (left) and training loss (right; exponential moving average of the per-step loss, in nats per token) of the four text models over 40 passes on the 225M-token ClimbMix subset, each under its own training order. Dots mark the best checkpoints, selected by the validation bpb.",
+              "figure_id": "figure-12-27",
+              "figure_number": "12",
+              "height": 366,
+              "image_path": "figures/2612.26031/figure-010.webp",
+              "kind": "figure",
+              "page": 41,
+              "width": 926
+            },
+            {
+              "caption": "Figure 5: Training-order pools and auxiliary-lag observations. (a,b)𝒦fwd under AR evaluation for single-token settings trainedwith finite random order pools; horizontal references show random and AR training. (c) Lag-1 test KL on LDS when the lag-1 training data are augmented with auxiliary sequences at lag 𝑘 ∈ {2, 4, 8}. A lag-𝑘 sequence consists of the subsampled states (𝑥1 , 𝑥1+𝑘 , 𝑥1+2𝑘 , . . . ). Points show the mean over three training seeds, and error bars denote ±1 standard deviation.",
+              "figure_id": "figure-5-8",
+              "figure_number": "5",
+              "height": 228,
+              "image_path": "figures/2612.26031/figure-011.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 946
+            },
+            {
+              "caption": "Figure 7: How the two stage-specific quantities are measured. (a) Teacher-forcing test MSE: the tokens of a test image are arranged in the inference order Π; every position is predicted from its ground-truth prefix and the diffusion noise-prediction MSE is averaged over positions and images. No rollout is involved, so this isolates the quality of the learned conditionals. (b) Closed-loop error injection: two rollouts share the inference order and all diffusion sampling noise; only the token sampled at step 𝑡0 receives a small kick 𝛿 𝜎data 𝜺. The token-wise deviation 𝐷(Δ) at every later step is caused solely by the injected error, including its compounding through the context; 𝑅(Δ) = 𝐷(Δ)/𝛿 and 𝐴 = ∑ Δ 𝑅(Δ) summarize the propagation.",
+              "figure_id": "figure-7-11",
+              "figure_number": "7",
+              "height": 485,
+              "image_path": "figures/2612.26031/figure-012.webp",
+              "kind": "figure",
+              "page": 29,
+              "width": 952
+            },
+            {
+              "caption": "Figure 10: Samples of the random-order CIFAR-10 model under (a) AR and (b) random inference order; each column shares the class label and sampling seed. Red frames mark collapsed samples (near-constant images, pixel standard deviation below 25 on the 0–255 scale).",
+              "figure_id": "figure-10-25",
+              "figure_number": "10",
+              "height": 178,
+              "image_path": "figures/2612.26031/figure-013.webp",
+              "kind": "figure",
+              "page": 32,
+              "width": 826
+            },
+            {
+              "caption": "Table 2: Teacher-forcing training and test losses. Top: diffusion MSE on CIFAR-10 and crossentropy in bpb on ClimbMix. Bottom: empirical forward KL𝒦fwd on shuffled and ordinary LDS. Rows indicate training order; column headers apply to both dataset blocks. Training losses are evaluated using the corresponding training order on training data; test losses are reported under the indicated inference orders. Values above 1000 are displayed as∞.",
+              "figure_id": "table-2-30",
+              "figure_number": "2",
+              "height": 409,
+              "image_path": "figures/2612.26031/table-014.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 980
+            },
+            {
+              "caption": "Table 1: End-to-end generation quality on language, images, and (shuffled) LDS. Top: ClimbMix MAUVE (↑) and ordinary-LDS reverse KL𝒦rev (↓). Bottom: FID (↓) on 50k generated CIFAR-10 images in pixel space and shuffled-LDS reverse KL (↓). Rows indicate training order; columns indicate inference order, with shared headers across both dataset blocks. Generation perplexity and sample entropy are given in Appendix A.10.",
+              "figure_id": "table-1-10",
+              "figure_number": "1",
+              "height": 438,
+              "image_path": "figures/2612.26031/table-015.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 822
+            },
+            {
+              "caption": "Table 3: Shift accumulation ?̄? and FID of the CIFAR-10 random model under four inference orders.",
+              "figure_id": "table-3-26",
+              "figure_number": "3",
+              "height": 164,
+              "image_path": "figures/2612.26031/table-016.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 262
+            },
+            {
+              "caption": "Table 10: Shift accumulation ?̄? and FID of the CIFAR-10 random model under six fixed-random permutations and the Halton order. Π̄0 is the permutation used in the rest of the paper; the last three rows repeat Table 3 for reference.",
+              "figure_id": "table-10-13",
+              "figure_number": "10",
+              "height": 390,
+              "image_path": "figures/2612.26031/table-017.webp",
+              "kind": "table",
+              "page": 34,
+              "width": 727
+            },
+            {
+              "caption": "Table 18: MAUVE (↑) of the 24-layer text models trained for 40 passes on a 225M-token ClimbMix subset, at their best checkpoints (rows: training order; columns: inference order). Compare Table 1.",
+              "figure_id": "table-18-20",
+              "figure_number": "18",
+              "height": 208,
+              "image_path": "figures/2612.26031/table-018.webp",
+              "kind": "table",
+              "page": 40,
+              "width": 606
+            },
+            {
+              "caption": "Table 19: Generation perplexity (↓) of the same models (rows: training order; columns: inference order). Real text scores 16.0. The fixed-random model degenerates into repetition under every order, which explains its low perplexity.",
+              "figure_id": "table-19-21",
+              "figure_number": "19",
+              "height": 208,
+              "image_path": "figures/2612.26031/table-019.webp",
+              "kind": "table",
+              "page": 40,
+              "width": 606
+            },
+            {
+              "caption": "Table 5: Closed-loop injection on the FFHQ-32 randommodel under four inference orders (𝛿 = 0.05), with the CIFAR-10 values of Table 9 repeated for reference. 𝑅: response in units of the kick, averaged over Δ = 1, . . . , 8 and over the final 8 generation steps; 𝐴: total response; ?̄?: mean response per downstream step; excess corr.: mean off-diagonal inter-token correlation of the generated samples minus that of real test images (FFHQ-32: 0.21; CIFAR-10: 0.29), computed as in Appendix A.7.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 203,
+              "image_path": "figures/2612.26031/table-020.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 979
+            },
+            {
+              "caption": "Table 14: Closed-loop injection on the 24-layer random-order text model under four inference orders. 𝐴: expected number of the 256 tokens changed by one injected error; median lag: generation steps until the two chains first differ; never: fraction of pairs that never diverge; ΔNLL: total oracle NLL damage of one injected error, in nats; rep-4: fraction of repeated 4-grams in the samples of that cell. The last three columns repeat the MMD2 of Table 15, the MAUVE of Table 1 and the generation perplexity of Table 13 for the same cells. ΔNLL orders the two two-sample distances; 𝐴 does not, and generation perplexity runs the other way.",
+              "figure_id": "table-14-31",
+              "figure_number": "14",
+              "height": 171,
+              "image_path": "figures/2612.26031/table-021.webp",
+              "kind": "table",
+              "page": 37,
+              "width": 980
+            },
+            {
+              "caption": "Table 11: The official bidirectional MAR-L (Li et al., 2024a) on ImageNet 256 × 256 under five inference orders: teacher-forcing MSE, shift accumulation ?̄?, and FID (50k samples, no classifierfree guidance). Compare Table 3.",
+              "figure_id": "table-11-12",
+              "figure_number": "11",
+              "height": 209,
+              "image_path": "figures/2612.26031/table-022.webp",
+              "kind": "table",
+              "page": 34,
+              "width": 668
+            },
+            {
+              "caption": "Table 16: Generation quality of the random-order text model under random and confidence-based decoding, with the ARmodel decoded in AR order as the reference. Entropy is the mean per-sample unigram entropy in nats. Bold: best model; italic: the better of the two decodings of the random model. The random and AR rows repeat Table 1 and Appendix A.10.",
+              "figure_id": "table-16-2",
+              "figure_number": "16",
+              "height": 183,
+              "image_path": "figures/2612.26031/table-023.webp",
+              "kind": "table",
+              "page": 38,
+              "width": 740
+            },
+            {
+              "caption": "Table 9: Full closed-loop injection statistics for the CIFAR-10 randommodel (MAR-Base) under four inference orders (𝛿 = 0.05). 𝑅: response in units of the kick, averaged overΔ = 1, . . . , 8 (immediately after injection) and over the final 8 generation steps; 𝐴: total response; ?̄?: mean response per downstream step; excess corr.: mean off-diagonal inter-token correlation of the generated samples minus that of real CIFAR-10 test images (0.29). The last column repeats the FID of the same model under the same inference order (from Table 1): stronger propagation goes with worse FID.",
+              "figure_id": "table-9-24",
+              "figure_number": "9",
+              "height": 169,
+              "image_path": "figures/2612.26031/table-024.webp",
+              "kind": "table",
+              "page": 32,
+              "width": 782
+            },
+            {
+              "caption": "Table 20: Training and validation bpb of the same models under their own training orders, at their best checkpoints. Gap: validation minus training bpb.",
+              "figure_id": "table-20-22",
+              "figure_number": "20",
+              "height": 171,
+              "image_path": "figures/2612.26031/table-025.webp",
+              "kind": "table",
+              "page": 40,
+              "width": 748
+            },
+            {
+              "caption": "Table 13: Generation perplexity / sample entropy of text samples from the 24-layer ClimbMixmodels (rows: training order; columns: inference order). Perplexity is measured under an independent oracle; entropy is the mean per-sample unigram entropy in nats. Real validation text: 16.0 / 4.77. †The fixed-random model degenerates into repetition under every order (entropy 1.2–1.5), so its low perplexity does not indicate quality.",
+              "figure_id": "table-13-23",
+              "figure_number": "13",
+              "height": 171,
+              "image_path": "figures/2612.26031/table-026.webp",
+              "kind": "table",
+              "page": 36,
+              "width": 736
+            },
+            {
+              "caption": "Table 8: Teacher-forcing diffusion MSE on ImageNet-100 (rows: training order). The training loss is evaluated under the training order on training images; test losses are evaluated on validation images under the indicated inference orders. Compare Table 2.",
+              "figure_id": "table-8-19",
+              "figure_number": "8",
+              "height": 182,
+              "image_path": "figures/2612.26031/table-027.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 627
+            },
+            {
+              "caption": "Table 15: UnbiasedMMD2 (×103, lower is better) between generated and real ClimbMix text (24- layer models) (rows: training order; columns: inference order), the check on Table 1. GPT-2-large features, RBF kernel with a bandwidth fixed across all cells. Two disjoint real sets of the same size score 0.6 and 1.2 against the reference, so that range is the floor at 𝑛 = 128, not 0.",
+              "figure_id": "table-15-3",
+              "figure_number": "15",
+              "height": 169,
+              "image_path": "figures/2612.26031/table-028.webp",
+              "kind": "table",
+              "page": 38,
+              "width": 594
+            },
+            {
+              "caption": "Table 7: FID (50k samples) on ImageNet-100 at 256 × 256, KL-16 latent space (rows: training order; columns: inference order). Compare Table 1.",
+              "figure_id": "table-7-18",
+              "figure_number": "7",
+              "height": 181,
+              "image_path": "figures/2612.26031/table-029.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 510
+            },
+            {
+              "caption": "Table 17: Teacher-forcing bpb and closed-loop injection of the random-order text model under random and confidence-based decoding. 𝐴: expected number of the 256 tokens changed by one injected error.",
+              "figure_id": "table-17-4",
+              "figure_number": "17",
+              "height": 112,
+              "image_path": "figures/2612.26031/table-030.webp",
+              "kind": "table",
+              "page": 38,
+              "width": 514
+            },
+            {
+              "caption": "Table 4: Teacher-forcing diffusion MSE on the FFHQ-32 test split (rows: training order; columns: inference order). Diagonal entries additionally show the training-set MSE in parentheses. Compare Table 2.",
+              "figure_id": "table-4-5",
+              "figure_number": "4",
+              "height": 169,
+              "image_path": "figures/2612.26031/table-031.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 790
+            },
+            {
+              "caption": "Table 12: FID (50k samples) of bidirectional and causal MAR trained with the same recipe, both with random-order training and generation.",
+              "figure_id": "table-12-17",
+              "figure_number": "12",
+              "height": 154,
+              "image_path": "figures/2612.26031/table-032.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 698
+            },
+            {
+              "caption": "Table 6: FID (50k samples) on FFHQ-32, pixel space (rows: training order; columns: inference order). Compare Table 1.",
+              "figure_id": "table-6-29",
+              "figure_number": "6",
+              "height": 169,
+              "image_path": "figures/2612.26031/table-033.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 606
+            }
+          ],
+          "first_seen_at": "2026-12-16T21:00:00-05:00",
+          "hero_figure": "figures/2612.26031/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.26031",
+          "relevance": 5,
+          "selection_reason": "Systematic study of AR vs masked-diffusion generation order matched to data dependency; transferable to video generation model design.",
+          "summary_status": "generated",
+          "title": "Raster or Random? Let the Data Decide",
+          "tldr": "The best generation order depends on the data’s dependency structure: sequential orders suit language-like data, while random orders suit image-like or shuffled dependencies.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion",
+                "autoregressive-video-models"
+              ],
+              "topic_id": "video-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Long-horizon video generation requires remembering more than the recent past. Autoregressive (AR) generators typically rely on bounded KV caches that discard older information, limiting visual consistency as generation continues. We present BeST (Beyond-the-Window State Memory), which complements local attention with a compact recurrent memory that preserves historical context beyond the attention window. BeST continuously updates this memory through joint associative learning with learnable proximity regularization, balancing new evidence against stored information without explicit decay. To effectively exploit the memory over extended generation, we first adapt it to a pretrained generator, then jointly optimize the generator and memory using distribution matching distillation (DMD). Our proposed mixed long-horizon training combines real-video-prefix continuations with self-generated streaming rollouts to mitigate distribution drift. Experiments on short-video, long-video, and interactive generation demonstrate improved visual quality and consistency while maintaining bounded memory cost. Project page: https://stopaimme.github.io/Beyond-the-Window/",
+          "arxiv_id": "2612.25314",
+          "arxiv_url": "https://arxiv.org/abs/2612.25314",
+          "authors": [
+            "Hongze Chen, Lunjie Zhu, Xingtong Ge, Runze Zhang, Weikai Chen, Keyang Luo, Yingda Yin, Xin Wang, Jun Zhang"
+          ],
+          "bullets": [
+            "Addresses historical-context loss in bounded KV-cache autoregressive video generation.",
+            "Combines local attention with recurrent memory updated through joint associative learning and learnable proximity regularization.",
+            "Adapts the memory to a pretrained generator, then jointly trains both with distribution matching distillation.",
+            "Uses mixed training with real-video-prefix continuations and self-generated streaming rollouts to reduce distribution drift.",
+            "Experiments report better visual quality and consistency across short-video, long-video, and interactive generation while keeping memory bounded."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Overview. (a) A causal video DiT generates chunks sequentially. Its attention layers combine a bounded local KV cache, consisting of the initial sink and a recent window, with a recurrent state memory. Each completed non-sink chunk is written into the state once, while chunk n reads Sn−1 throughout its denoising and is written into the state only after it is fully generated. (b) In every layer, softmax attention over the local cache and the state readout are independently gated and projected before being summed (Eq. (8)). (c) A context pass over the denoised chunk at t = 0 refreshes the local cache and yields the features for the joint state update in Eq. (5).",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 582,
+              "image_path": "figures/2612.25314/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1000
+            },
+            {
+              "caption": "Figure 3. Training pipeline. (a) Memory adaptation with the backbone frozen: Step 1 aligns each layer’s attention output with a fullattention teacher on the same input (Eq. (9)), and Step 2 aligns the final velocity while the student runs on its own features, cache, and state (Eq. (10)). (b) Short-sequence DMD trains the generator and memory on short rollouts. Mixed long-horizon DMD samples, for each episode, a real-video-prefix continuation or a streaming rollout with a prompt switch, applying DMD only to newly generated segments.",
+              "figure_id": "figure-3-13",
+              "figure_number": "3",
+              "height": 340,
+              "image_path": "figures/2612.25314/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1000
+            },
+            {
+              "caption": "Figure 5. Qualitative comparison on 60 s interactive generation. Each column shows one frame from a 10 s prompt segment, and red text marks newly introduced content. BeST follows prompt changes while maintaining character and scene consistency.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 536,
+              "image_path": "figures/2612.25314/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1029
+            },
+            {
+              "caption": "Figure 7. Qualitative comparison with ARL2 on 30 s generation. Each column samples a successive 5 s interval. The examples include (a) skiing, (b) a panda in a calculus class, and (c) a campfire in a snowy forest. Both ARL2 variants exhibit temporal drift in subject appearance or scene details, with particularly pronounced scene degradation in later frames. Our method better preserves subject and scene consistency over the sequence.",
+              "figure_id": "figure-7-3",
+              "figure_number": "7",
+              "height": 1146,
+              "image_path": "figures/2612.25314/figure-004.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 1029
+            },
+            {
+              "caption": "Figure 6. Qualitative ablation of the training strategy on 30 s generation. Memory adaptation limits distribution shift after introducing state memory, while mixed long-horizon DMD helps preserve visual quality.",
+              "figure_id": "figure-6-8",
+              "figure_number": "6",
+              "height": 346,
+              "image_path": "figures/2612.25314/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1029
+            },
+            {
+              "caption": "Figure 9. Additional qualitative ablations on 60 s interactive generation. Each column corresponds to one of six prompt segments; red text highlights the evolving instructions. The watchmaker and card-player examples show different degrees of character drift, scene inconsistency, and missed prompt changes across the four ablations. The full model better preserves the narrative’s characters and setting while following the updated prompts.",
+              "figure_id": "figure-9-6",
+              "figure_number": "9",
+              "height": 1141,
+              "image_path": "figures/2612.25314/figure-006.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 882
+            },
+            {
+              "caption": "Figure 8. Additional qualitative ablations on single-prompt 30 s generation. Each column samples a successive 5 s interval for (a) a Mars rover and (b) a bigfoot walking in a snowstorm; panel (c) continues on the following page. The memory ablations exhibit subject or scene drift; skipping adaptation changes visual style and subject depiction; using only self-generated long tuning reduces quality and, in some examples, visible motion. The full model better balances consistency, visual quality, and motion.",
+              "figure_id": "figure-8-14",
+              "figure_number": "8",
+              "height": 186,
+              "image_path": "figures/2612.25314/figure-007.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 519
+            },
+            {
+              "caption": "Figure 8. Additional qualitative ablations on single-prompt 30 s generation (continued). Panel (c) shows a panda cooking in a kitchen, with the same row order and temporal intervals as panels (a) and (b).",
+              "figure_id": "figure-8-10",
+              "figure_number": "8",
+              "height": 186,
+              "image_path": "figures/2612.25314/figure-008.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 519
+            },
+            {
+              "caption": "Table 1. Single-prompt 5 s generation evaluation on the official VBench prompt suite.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 232,
+              "image_path": "figures/2612.25314/table-009.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 2. Single-prompt 30 s generation evaluation on the official VBench-Long prompt suite.",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 190,
+              "image_path": "figures/2612.25314/table-010.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 6. Ablations on single-prompt 30 s generation. We report VBench-Long scores using the same protocol as the main paper. Best results are marked in bold.",
+              "figure_id": "table-6-12",
+              "figure_number": "6",
+              "height": 146,
+              "image_path": "figures/2612.25314/table-011.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 496
+            },
+            {
+              "caption": "Table 5. Comparison with ARL2 on single-prompt 30 s generation. We use the VBench-Long protocol from the main paper. Best and second-best results are marked in bold and underlined, respectively.",
+              "figure_id": "table-5-11",
+              "figure_number": "5",
+              "height": 142,
+              "image_path": "figures/2612.25314/table-012.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 496
+            },
+            {
+              "caption": "Table 7. Ablations on multi-prompt 60 s interactive generation on the MemFlow benchmark. Quality is evaluated over each complete video, while CLIP is evaluated against the corresponding prompt for each nominal 10 s segment. CLIP mean is the aggregate score before rounding the displayed segment values. Best results are marked in bold.",
+              "figure_id": "table-7-5",
+              "figure_number": "7",
+              "height": 171,
+              "image_path": "figures/2612.25314/table-013.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 1036
+            },
+            {
+              "caption": "Table 4. Ablation of the training strategy on 30 s generation. Our training strategy effectively integrates state memory into the pretrained video generator.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 56,
+              "image_path": "figures/2612.25314/table-014.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-16T21:00:00-05:00",
+          "hero_figure": "figures/2612.25314/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.25314",
+          "relevance": 7,
+          "selection_reason": "Long-horizon video generation with recurrent memory, fitting autoregressive video models.",
+          "summary_status": "generated",
+          "title": "Beyond-the-Window: Learning State Memory for Long-Horizo Streaming and Interactive Video Generation",
+          "tldr": "BeST extends autoregressive video generators with compact recurrent state memory to preserve visual context beyond bounded attention windows during long-horizon and interactive generation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "autoregressive-video-models"
+              ],
+              "topic_id": "video-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "paper_count": 2,
       "papers": [
@@ -12685,131 +13495,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. Overview of Reference Forcing. (a) Each chunk Xn is generated from the first chunk X0, the recent window, and noisy tokens, with the anchor path of (b) and the value correction of (c). (b) In every layer, the student adds an anchor path (LoRA on the query and keys, and the anchor gate w) to the frozen native attention and learns to match the prediction of a teacher whose anchor path is masked by the subject mask and the background flow. (c) Value correction moves the values of the drifted chunk Xn−2 toward their key-matched values in X0, with the anchor gate w learned in (b) as strength.",
-              "figure_id": "figure-2-5",
-              "figure_number": "2",
-              "height": 360,
-              "image_path": "figures/2611.21559/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 898
-            },
-            {
-              "caption": "Figure 3. Qualitative comparison. All methods share the prompt and first chunk; boxes mark subject changes, magnified in the zoom column. Left: the dark visor of the astronaut turns transparent in baselines but stays dark in Reference Forcing. Right: in baselines, the face of the woman becomes lighter and the strap on her left shoulder wider and brighter, whereas Reference Forcing keeps both.",
-              "figure_id": "figure-3-1",
-              "figure_number": "3",
-              "height": 428,
-              "image_path": "figures/2611.21559/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 893
-            },
-            {
-              "caption": "Figure 9. More qualitative comparisons (1/3). Layout as in Figure 3. The massive cloud figure turns into a thin figure in MemRoPE, LongLive-RAG, and ∞-RoPE and is blurred in Deep Forcing. Reference Forcing keeps its shape, color, and details from the first frame while it still moves.",
-              "figure_id": "figure-9-4",
-              "figure_number": "9",
-              "height": 734,
-              "image_path": "figures/2611.21559/figure-003.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 1051
-            },
-            {
-              "caption": "Figure 8. Gain of the anchor path. Top left: change of each metric relative to the default gain of 1. Top right: consistency (mean of subject, background, and L-Consistency) against motion (mean of dynamic degree and tracking strength), each normalized over the seven gains; the upper right is better. Bottom: the same prompt and initial noise with different gains. A higher gain gives more consistency and less motion: a low gain loses the church and the octopus, a high gain nearly freezes the scene, and the default keeps both moving.",
-              "figure_id": "figure-8-11",
-              "figure_number": "8",
-              "height": 295,
-              "image_path": "figures/2611.21559/figure-004.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 881
-            },
-            {
-              "caption": "Figure 4. Similarity to the first frame. DINOv2 similarity of the subject and the background to the first frame, averaged over MovieGen prompts, on LongLive (120 seconds) and on Self-Forcing (30 seconds). Base: LongLive and Self-Forcing without a long-video method. Arrows: the gap between Reference Forcing and Base at the last time.",
-              "figure_id": "figure-4-3",
-              "figure_number": "4",
-              "height": 188,
-              "image_path": "figures/2611.21559/figure-005.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 830
-            },
-            {
-              "caption": "Figure 12. Videos of different lengths generated by Reference Forcing. Each row shows seven frames evenly spaced over the video. From top to bottom: a 12-hour video and five 2-hour videos, each generated in one pass without restarts or stitching.",
-              "figure_id": "figure-12-10",
-              "figure_number": "12",
-              "height": 483,
-              "image_path": "figures/2611.21559/figure-006.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 896
-            },
-            {
-              "caption": "Figure 5. Consistency against motion. Change in LConsistency and tracking strength relative to LongLive (origin), with standard error. (a) The anchor path and value correction added one at a time. (b) Other ways to train the anchor path. (c) Other strengths of value correction. Only Reference Forcing raises L-Consistency substantially while keeping the motion of LongLive.",
-              "figure_id": "figure-5-7",
-              "figure_number": "5",
-              "height": 242,
-              "image_path": "figures/2611.21559/figure-007.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 453
-            },
-            {
-              "caption": "Figure 6. Flicker artifacts from correcting Xn−1. Frame-to-frame change of one video when value correction corrects Xn−1, or both Xn−1 and Xn−2, instead of Xn−2 only; gray lines mark chunk boundaries, and the images show the difference between the two frames at the dashed one. Correcting Xn−1 causes flicker at the chunk boundaries.",
-              "figure_id": "figure-6-8",
-              "figure_number": "6",
-              "height": 248,
-              "image_path": "figures/2611.21559/figure-008.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 395
-            },
-            {
-              "caption": "Figure 7. Anchor gate w on generated videos. Left: frames and w (orange) at 20, 40, and 60 seconds for a changing background (BG), appearing new subjects (New), and a changing pose (Pose). Right: distribution of w for subject tokens (Subj.), background tokens also visible in the first chunk (Bg.), and new content (New). w stays high on the subject and low on new content.",
-              "figure_id": "figure-7-9",
-              "figure_number": "7",
-              "height": 192,
-              "image_path": "figures/2611.21559/figure-009.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 883
-            },
-            {
-              "caption": "Table 1. Comparison on MovieGenBench. VBench-Long scores of 30-, 60-, and 120-second videos; all methods use the same KV cache capacity (12 latent frames) and start from the same noise. Rank: average rank over the six columns. Bold: best; underline: second.",
-              "figure_id": "table-1-12",
-              "figure_number": "1",
-              "height": 619,
-              "image_path": "figures/2611.21559/table-010.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 902
-            },
-            {
-              "caption": "Table 2. Pairwise evaluation by VLM judge and by user study. Percentage of comparisons in which Reference Forcing is preferred over each method on MovieGen prompts, with 95% confidence intervals. Bold marks values whose interval lies above 50. Both prefer Reference Forcing in consistency and motion against most methods.",
-              "figure_id": "table-2-2",
-              "figure_number": "2",
-              "height": 229,
-              "image_path": "figures/2611.21559/table-011.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 902
-            },
-            {
-              "caption": "Table 3. Matching accuracy of value correction. Matches between recent chunks and the first chunk in 64 videos generated by Reference Forcing, compared with optical flow from RAFT [41] with a forward-backward check. Precision: share of matches within one token of the token that the flow points to. Coverage: share of the tokens visible in the first chunk under the flow that are matched.",
-              "figure_id": "table-3-6",
-              "figure_number": "3",
-              "height": 109,
-              "image_path": "figures/2611.21559/table-012.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 544
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-16T21:00:00-05:00",
-          "hero_figure": "figures/2611.21559/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.21559",
           "relevance": 8,
@@ -12843,161 +13532,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. The top shows the overall inference pipeline, integrating denoising acceleration and KV cache optimization. The bottom illustrates three components. (a) CDR estimates clean latent updates from noise variations and shallow feature changes. (b) ORHR allocates historical KV reading budgets based on attention output perturbations. (c) CCSC reduces cache construction costs through content and coverage guided spatial token selection.",
-              "figure_id": "figure-2-12",
-              "figure_number": "2",
-              "height": 510,
-              "image_path": "figures/2611.21038/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 877
-            },
-            {
-              "caption": "Figure 3. Qualitative comparison of video generation results. We show four sampled frames for each prompt, comparing ScoutCache with the original backbones, Dummy Forcing, and Forcing-KV.",
-              "figure_id": "figure-3-8",
-              "figure_number": "3",
-              "height": 348,
-              "image_path": "figures/2611.21038/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 894
-            },
-            {
-              "caption": "Figure 5. Hyperparameter analysis of ScoutCache. (a,b) Tradeoff between Total Score and speedup under different normalized historical reading budgets B/(LH) on Self-Forcing and LongLive. (c-e) Effects of shallow feature projection dimension rs, staleness threshold A, and regularization scale λ/m on generation quality and speedup using Self-Forcing.",
-              "figure_id": "figure-5-14",
-              "figure_number": "5",
-              "height": 427,
-              "image_path": "figures/2611.21038/figure-003.webp",
-              "kind": "figure",
-              "page": 12,
-              "width": 826
-            },
-            {
-              "caption": "Figure 9. Analysis of historical KV reading effects on generation quality. (a) Consecutive reference frames and spatial changes in previousframe bias after restoring omitted historical KV reads. Blue and orange indicate increased and decreased bias, respectively. (b) Distribution of bias changes on Self-Forcing and LongLive, with percentages indicating the proportion of videos showing increased bias.",
-              "figure_id": "figure-9-7",
-              "figure_number": "9",
-              "height": 416,
-              "image_path": "figures/2611.21038/figure-004.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 740
-            },
-            {
-              "caption": "Figure 10. Additional qualitative comparison of video generation results.",
-              "figure_id": "figure-10-13",
-              "figure_number": "10",
-              "height": 1100,
-              "image_path": "figures/2611.21038/figure-005.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 944
-            },
-            {
-              "caption": "Figure 7. Mechanism analysis of ORHR. (a) Unequal historical KV dependence across Transformer layers and heads. (b) Attention output errors under uniform reading and ORHR with the same budget of 720 frame accesses. (c) Output NMSE across subsequent video chunks using the early calibrated allocation, demonstrating consistently lower errors without recalibration.",
-              "figure_id": "figure-7-11",
-              "figure_number": "7",
-              "height": 160,
-              "image_path": "figures/2611.21038/figure-006.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 398
-            },
-            {
-              "caption": "Figure 6. Mechanism analysis of CDR. (a) Spatial distribution of prediction error reduction compared with no update. (b) Contributions of known noise variations and shallow feature changes to error reduction. (c) Normalized update errors under different input configurations with the same frozen readout, showing the benefit of combining both inputs.",
-              "figure_id": "figure-6-10",
-              "figure_number": "6",
-              "height": 165,
-              "image_path": "figures/2611.21038/figure-007.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 373
-            },
-            {
-              "caption": "Figure 8. Mechanism analysis of CCSC. (a) Proxy mismatch under fixed spatial positions and content guided selection. (b) Spatial coverage under equal selection budgets, showing how spatial grouping avoids uncovered regions. (c) Accumulated coverage across latent frames, demonstrating how coverage priority refreshes previously unvisited positions.",
-              "figure_id": "figure-8-9",
-              "figure_number": "8",
-              "height": 155,
-              "image_path": "figures/2611.21038/figure-008.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 391
-            },
-            {
-              "caption": "Table 6. Detailed video quality scores on Self-Forcing. The 5s results report the VBench Quality, Semantic, and Total scores. The 30s, 60s, and 120s results report six VBench-Long dimensions and the Total Score.",
-              "figure_id": "table-6-6",
-              "figure_number": "6",
-              "height": 733,
-              "image_path": "figures/2611.21038/table-009.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 898
-            },
-            {
-              "caption": "Table 1. Quantitative comparison on Self-Forcing across different video durations. Latency is measured in seconds. ▲ indicates a Total Score higher than the original backbone. The best and second best results are highlighted in bold and underline, respectively.",
-              "figure_id": "table-1-2",
-              "figure_number": "1",
-              "height": 235,
-              "image_path": "figures/2611.21038/table-010.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 1048
-            },
-            {
-              "caption": "Table 4. Breakdown of diffusion generation time across different video durations on Self-Forcing and LongLive. All times are measured in seconds. Denoising includes historical KV reading, while Other includes online calibration and remaining overhead.",
-              "figure_id": "table-4-4",
-              "figure_number": "4",
-              "height": 821,
-              "image_path": "figures/2611.21038/table-011.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 498
-            },
-            {
-              "caption": "Table 7. Detailed video quality scores on LongLive. The 5s results report the VBench Quality, Semantic, and Total scores. The 30s, 60s, and 120s results report six VBench-Long dimensions and the Total Score.",
-              "figure_id": "table-7-15",
-              "figure_number": "7",
-              "height": 733,
-              "image_path": "figures/2611.21038/table-012.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 644
-            },
-            {
-              "caption": "Table 3. Ablation studies of ScoutCache on MovieGen. Additional evaluations verify the component contributions across video durations and backbones. Latency is measured in seconds.",
-              "figure_id": "table-3-1",
-              "figure_number": "3",
-              "height": 460,
-              "image_path": "figures/2611.21038/table-013.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 390
-            },
-            {
-              "caption": "Table 2. Quantitative comparison on LongLive across different video durations. Latency is measured in seconds. ▲ indicates a Total Score higher than the original backbone. The best and second best results are highlighted in bold and underline, respectively.",
-              "figure_id": "table-2-3",
-              "figure_number": "2",
-              "height": 168,
-              "image_path": "figures/2611.21038/table-014.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 1048
-            },
-            {
-              "caption": "Table 5. Comparison of KV cache construction strategies. Latency is measured in milliseconds.",
-              "figure_id": "table-5-5",
-              "figure_number": "5",
-              "height": 117,
-              "image_path": "figures/2611.21038/table-015.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 486
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-16T21:00:00-05:00",
-          "hero_figure": "figures/2611.21038/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2611.21038",
           "relevance": 7,
@@ -13038,71 +13576,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. Overview of the two-stage training pipeline of LiveView. Stage 1: We train a bidirectional camera-controlled V2V teacher, where Cross-Frame Injection interleaves synchronized source–target latents and camera ray embeddings. Stage 2: We distill the teacher into a few-step causal DiT via distribution matching distillation (DMD), enhanced with Cycle Streaming Tuning and Shared Relative RoPE (SR-RoPE) for stable long-horizon streaming generation.",
-              "figure_id": "figure-2-2",
-              "figure_number": "2",
-              "height": 442,
-              "image_path": "figures/2611.20461/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 983
-            },
-            {
-              "caption": "Figure 4. Qualitative comparison with state-of-the-art methods. The top is the short clip and the bottom is long clip.",
-              "figure_id": "figure-4-6",
-              "figure_number": "4",
-              "height": 594,
-              "image_path": "figures/2611.20461/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 984
-            },
-            {
-              "caption": "Figure 5. Qualitative ablation study on 177-frame videos. Red boxes highlight failure cases. Rows correspond to the settings in Table 2.",
-              "figure_id": "figure-5-4",
-              "figure_number": "5",
-              "height": 339,
-              "image_path": "figures/2611.20461/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 984
-            },
-            {
-              "caption": "Figure 3. Shared Relative RoPE. Each source–target pair shares the same temporal index. Here, f = fmax denotes the maximum temporal index, and R denotes the rotary operation in Eq. 1.",
-              "figure_id": "figure-3-1",
-              "figure_number": "3",
-              "height": 340,
-              "image_path": "figures/2611.20461/figure-004.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 464
-            },
-            {
-              "caption": "Table 1. Quantitative comparison with SOTA methods on short and long video clips. Our method maintains competitive visual quality and maintains accurate camera control while significantly reducing inference time. Best results are in bold and second best are underlined.",
-              "figure_id": "table-1-5",
-              "figure_number": "1",
-              "height": 581,
-              "image_path": "figures/2611.20461/table-005.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 1010
-            },
-            {
-              "caption": "Table 2. Ablation study in 177 frames. Rows (A–B) compare condition-injection strategies under the full pipeline; rows (C–F) ablate the two long-horizon designs on top of Cross-Frame Injection.",
-              "figure_id": "table-2-3",
-              "figure_number": "2",
-              "height": 309,
-              "image_path": "figures/2611.20461/table-006.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 998
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-16T21:00:00-05:00",
-          "hero_figure": "figures/2611.20461/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2611.20461",
           "relevance": 5,
@@ -13139,431 +13616,10 @@
             "cs.CL",
             "physics.chem-ph"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 36 OC20NEB median full-system RMSD for all reactions combined and for each reaction type. Methods are linear interpolation (grey), MIC linear interpolation (lavender), and Nahual best-of-1 (blue) and best-of-3 (green).",
-              "figure_id": "figure-36-23",
-              "figure_number": "36",
-              "height": 408,
-              "image_path": "figures/2611.19072/figure-001.webp",
-              "kind": "figure",
-              "page": 45,
-              "width": 794
-            },
-            {
-              "caption": "Figure 1 Nahual processes any sequence of text and 3D molecules via next-token prediction. A token (a,x) has a discrete part a (a word ID or atomic number) and a continuous part x ∈ R3 (zero-padding for words, atomic position for atoms). Nahual’s general structure allows it to be trained simultaneously on 12 different 3D chemistry tasks.",
-              "figure_id": "figure-1-10",
-              "figure_number": "1",
-              "height": 677,
-              "image_path": "figures/2611.19072/figure-002.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 984
-            },
-            {
-              "caption": "Figure 4 A single instance of Nahual solves a diverse set of 3D chemistry tasks: placing adsorbates on metal surfaces and in porous MOFs, MOF and molecular property prediction, conditional molecule generation, and nudged elastic band initialization. Prompts are shown verbatim.",
-              "figure_id": "figure-4-25",
-              "figure_number": "4",
-              "height": 637,
-              "image_path": "figures/2611.19072/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 984
-            },
-            {
-              "caption": "Figure 5 (a) QM9 property-conditional generation, scored by EGNN-MAE (lower is better), for GPT-5.4, the EGNN variant of PropMolFlow (Appendix Table 9), single-sample Nahual, and Nahual with self-reward@5. (b) COV-R on GEOM-DRUGS versus RMSD threshold, mean (blue) and median (orange) over the 932 test molecules, for Nahual (solid), DiTMC+PE(3)-L [67] (dashed), and DMT-L [68] at 0.75Å (stars). (c) QCG-10 EwT@10 by number of waters N . Nahual results are means over two seeds.",
-              "figure_id": "figure-5-37",
-              "figure_number": "5",
-              "height": 598,
-              "image_path": "figures/2611.19072/figure-004.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 972
-            },
-            {
-              "caption": "Figure 2 Next-token diffusion with Nahual. (left) Next-token diffusion provides both the clean current sequence and the noisy next sequence as input. Each token is noised at an independent timestep. (right) The first stack is an LLM-initialized Mixture-of-Transformers (MoT) [34]. It encodes the parallel discrete and continuous stream into hidden states hi+1 and predicts the next discrete token’s logits yi+1. A conditioning stem combines hi+1, the embedding of the predicted next discrete token ai+1, and a Fourier embedding of ti+1 into per-token conditioning vectors zi+1. The second stack is a causal diffusion denoiser modulated by per-token adaptive layer normalization.",
-              "figure_id": "figure-2-42",
-              "figure_number": "2",
-              "height": 404,
-              "image_path": "figures/2611.19072/figure-005.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 986
-            },
-            {
-              "caption": "Figure 3 A single instance of Nahual solves a diverse set of 3D chemistry tasks: transition-state search, noncovalent dimer assembly, building lanthanide coordination complexes, microsolvation with a variable number of waters, inorganic crystal structure prediction, and molecular conformer search. Prompts are shown verbatim.",
-              "figure_id": "figure-3-1",
-              "figure_number": "3",
-              "height": 877,
-              "image_path": "figures/2611.19072/figure-006.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 982
-            },
-            {
-              "caption": "Figure 27 ODAC25: median best-of-k adsorbate RMSD vs. sample budget. Figure28 ODAC25: median best-of-k full-system RMSD vs. sample budget.",
-              "figure_id": "figure-27-27",
-              "figure_number": "27",
-              "height": 285,
-              "image_path": "figures/2611.19072/figure-007.webp",
-              "kind": "figure",
-              "page": 40,
-              "width": 986
-            },
-            {
-              "caption": "Figure 15 LnQM connectivity match rate: Nahual (k=1) vs. Architector pipeline stages.",
-              "figure_id": "figure-15-8",
-              "figure_number": "15",
-              "height": 271,
-              "image_path": "figures/2611.19072/figure-008.webp",
-              "kind": "figure",
-              "page": 30,
-              "width": 668
-            },
-            {
-              "caption": "Figure 7 Next-token diffusion. Diffusion Loss [21] equips a transformer with a lightweight per-token diffusion head, but conditioning is bottlenecked through a fixed-size vector. Diffusion Forcing [24] lets the denoiser attend to the full sequence, but in training it sees only noisy context. Our proposed next-token diffusion grounds the transformer in the clean previous sequence and denoises only the next sequence.",
-              "figure_id": "figure-7-41",
-              "figure_number": "7",
-              "height": 423,
-              "image_path": "figures/2611.19072/figure-009.webp",
-              "kind": "figure",
-              "page": 20,
-              "width": 835
-            },
-            {
-              "caption": "Figure 18 Microsolvation (QCG-10) on three test prompts (one per column). Top row: xTB-CREST reference cluster. Bottom row: the Nahual prediction.",
-              "figure_id": "figure-18-30",
-              "figure_number": "18",
-              "height": 560,
-              "image_path": "figures/2611.19072/figure-010.webp",
-              "kind": "figure",
-              "page": 32,
-              "width": 986
-            },
-            {
-              "caption": "Figure 24 Alloy on three test prompts at the 25/50/75th percentile of adsorbate RMSD (one per column). Top row: Nahual prediction at k=1. Bottom row: ground-truth structure. Red/green/blue arrows mark the three lattice vectors and the wireframe box outlines the periodic cell.",
-              "figure_id": "figure-24-38",
-              "figure_number": "24",
-              "height": 560,
-              "image_path": "figures/2611.19072/figure-011.webp",
-              "kind": "figure",
-              "page": 37,
-              "width": 986
-            },
-            {
-              "caption": "Figure 25 FG on three test prompts at the 25/50/75th percentile of adsorbate RMSD (one per column). Top row: Nahual prediction at k=1. Bottom row: ground-truth functional-group adsorbate. Lattice arrows and wireframe box mark the periodic cell.",
-              "figure_id": "figure-25-39",
-              "figure_number": "25",
-              "height": 560,
-              "image_path": "figures/2611.19072/figure-012.webp",
-              "kind": "figure",
-              "page": 37,
-              "width": 986
-            },
-            {
-              "caption": "Figure 14 NCI Atlas dimer assembly on three test prompts (one per column). Top row: Nahual prediction (cyan) overlaid on the reference dimer. Bottom row: CREST prediction (yellow) overlaid on the same reference dimer.",
-              "figure_id": "figure-14-12",
-              "figure_number": "14",
-              "height": 558,
-              "image_path": "figures/2611.19072/figure-013.webp",
-              "kind": "figure",
-              "page": 29,
-              "width": 986
-            },
-            {
-              "caption": "Figure 29 ODAC25 adsorbate-in-MOF placements on three test prompts (one per column). Top row: Nahual prediction at k=1. Bottom row: ground-truth structure. Each prompt has several reference geometries, and we show the first. Lattice arrows and wireframe box mark the periodic cell.",
-              "figure_id": "figure-29-26",
-              "figure_number": "29",
-              "height": 558,
-              "image_path": "figures/2611.19072/figure-014.webp",
-              "kind": "figure",
-              "page": 40,
-              "width": 986
-            },
-            {
-              "caption": "Figure 12 NCI Atlas dimer RMSD: per-method box (top) and per-prompt CDF (bottom) on a shared log-RMSD axis.",
-              "figure_id": "figure-12-24",
-              "figure_number": "12",
-              "height": 520,
-              "image_path": "figures/2611.19072/figure-015.webp",
-              "kind": "figure",
-              "page": 28,
-              "width": 586
-            },
-            {
-              "caption": "Figure 23 Median best-of-k full-system RMSD vs. sample budget per subset (Alloy / FG / OCD).",
-              "figure_id": "figure-23-29",
-              "figure_number": "23",
-              "height": 245,
-              "image_path": "figures/2611.19072/figure-016.webp",
-              "kind": "figure",
-              "page": 36,
-              "width": 794
-            },
-            {
-              "caption": "Figure 9 Sequence-length distribution of the training mixture in tokens. The training data contain N = 1,396,153 sequences. Blue: unweighted raw corpus. Red: weighted, the distribution seen during training. Top: linear scale. Bottom: log scale.",
-              "figure_id": "figure-9-4",
-              "figure_number": "9",
-              "height": 535,
-              "image_path": "figures/2611.19072/figure-017.webp",
-              "kind": "figure",
-              "page": 25,
-              "width": 710
-            },
-            {
-              "caption": "Figure 8 Evaluation over training for next-token diffusion and DiffMLP (Appendix B.1), two seeds each, every 5,000 steps from 5K to 115K. Each task is evaluated on a fixed subset of at most 128 test prompts (10 molecules for GEOM-DRUGS), so values differ from Table 1. Crosses mark non-finite metrics from failed generations. OC20NEB pools the three reaction types.",
-              "figure_id": "figure-8-15",
-              "figure_number": "8",
-              "height": 1148,
-              "image_path": "figures/2611.19072/figure-018.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 796
-            },
-            {
-              "caption": "Figure 16 LnQM lanthanide complexes built from the natural-language description. Nahual prediction (cyan) overlaid on the LnQM ground-truth geometry.",
-              "figure_id": "figure-16-9",
-              "figure_number": "16",
-              "height": 413,
-              "image_path": "figures/2611.19072/figure-019.webp",
-              "kind": "figure",
-              "page": 30,
-              "width": 986
-            },
-            {
-              "caption": "Figure 30 MOF property prediction parity plots. Rows: GPT-5.4-high (3-shot) and Nahual. Columns: QMOF bandgap, CoRE MOF DB surface area, and CoRE MOF DB pore volume. The dashed line is y = x.",
-              "figure_id": "figure-30-33",
-              "figure_number": "30",
-              "height": 474,
-              "image_path": "figures/2611.19072/figure-020.webp",
-              "kind": "figure",
-              "page": 41,
-              "width": 794
-            },
-            {
-              "caption": "Figure 32 QM9 property prediction parity plots for Nahual, one panel per property. The dashed line is y=x. The few predictions outside the axes are drawn at the border.",
-              "figure_id": "figure-32-19",
-              "figure_number": "32",
-              "height": 433,
-              "image_path": "figures/2611.19072/figure-021.webp",
-              "kind": "figure",
-              "page": 42,
-              "width": 668
-            },
-            {
-              "caption": "Figure 13 NCI Atlas dimer RMSD: best-of-k scaling vs. sample budget. Left: mean. Right: median.",
-              "figure_id": "figure-13-13",
-              "figure_number": "13",
-              "height": 362,
-              "image_path": "figures/2611.19072/figure-022.webp",
-              "kind": "figure",
-              "page": 29,
-              "width": 794
-            },
-            {
-              "caption": "Figure 21 GEOM-DRUGS coverage versus threshold δ for Nahual on the 932 scored test molecules. Left: COV-R, the fraction of reference conformers within δÅ of some generated conformer. Right: COV-P, the fraction of generated conformers within δ of some reference. Blue is the mean over molecules and orange is the median. Nahual (solid) is averaged over two seeds. DiTMC+PE(3)-L (dashed) is extracted from the plots of Frank et al. [67], which stop at 1.5Å. Stars mark the published performance of DMT-L at the standard threshold of 0.75Å (dotted line).",
-              "figure_id": "figure-21-22",
-              "figure_number": "21",
-              "height": 330,
-              "image_path": "figures/2611.19072/figure-023.webp",
-              "kind": "figure",
-              "page": 35,
-              "width": 821
-            },
-            {
-              "caption": "Figure 33 QM9 conditional generation EGNN-MAE (lower is better). Nahual bars are means over two seeds, and PropMolFlow is its EGNN variant (Appendix Table 9).",
-              "figure_id": "figure-33-3",
-              "figure_number": "33",
-              "height": 330,
-              "image_path": "figures/2611.19072/figure-024.webp",
-              "kind": "figure",
-              "page": 43,
-              "width": 810
-            },
-            {
-              "caption": "Figure 17 Energy within Threshold (EwT) at k=1, k=3, and k=10 by number of waters N . Nahual with xTB relaxation beats the bulk-water cutout baseline at every N . Nahual bars are means over two seeds, and open circles mark bars of height zero.",
-              "figure_id": "figure-17-40",
-              "figure_number": "17",
-              "height": 312,
-              "image_path": "figures/2611.19072/figure-025.webp",
-              "kind": "figure",
-              "page": 31,
-              "width": 815
-            },
-            {
-              "caption": "Figure 19 MP-20 crystal structure prediction: best-of-k MatchRate scaling for Nahual against DiffCSP’s published k=1 / k=20 numbers.",
-              "figure_id": "figure-19-20",
-              "figure_number": "19",
-              "height": 404,
-              "image_path": "figures/2611.19072/figure-026.webp",
-              "kind": "figure",
-              "page": 33,
-              "width": 586
-            },
-            {
-              "caption": "Figure 34 QM9 conditional generation, one test prompt for each of α, ∆ϵ, ϵHOMO, ϵLUMO, µ, and Cv. For each property, the Nahual-generated molecule (Nahual) is shown above the QM9 molecule with the same target value (Ground truth).",
-              "figure_id": "figure-34-32",
-              "figure_number": "34",
-              "height": 964,
-              "image_path": "figures/2611.19072/figure-027.webp",
-              "kind": "figure",
-              "page": 44,
-              "width": 794
-            },
-            {
-              "caption": "Figure 11 T1x transition-state predictions. Nahual prediction (cyan) overlaid on the reference.",
-              "figure_id": "figure-11-34",
-              "figure_number": "11",
-              "height": 279,
-              "image_path": "figures/2611.19072/figure-028.webp",
-              "kind": "figure",
-              "page": 27,
-              "width": 986
-            },
-            {
-              "caption": "Figure 10 T1x transition-state RMSD on the test set of Duan et al., as per-prompt violins (top) and CDF (bottom) on a shared log-RMSD axis.",
-              "figure_id": "figure-10-35",
-              "figure_number": "10",
-              "height": 492,
-              "image_path": "figures/2611.19072/figure-029.webp",
-              "kind": "figure",
-              "page": 27,
-              "width": 552
-            },
-            {
-              "caption": "Figure 22 Median best-of-k adsorbate RMSD vs. sample budget per subset (Alloy / FG / OCD).",
-              "figure_id": "figure-22-28",
-              "figure_number": "22",
-              "height": 246,
-              "image_path": "figures/2611.19072/figure-030.webp",
-              "kind": "figure",
-              "page": 36,
-              "width": 794
-            },
-            {
-              "caption": "Figure 35 QM9 polarizability (α) sweep: Nahual-generated molecules for six target values of α, increasing from left to right. Molecules with larger α are typically larger, and the model recovers this trend without explicit supervision.",
-              "figure_id": "figure-35-31",
-              "figure_number": "35",
-              "height": 154,
-              "image_path": "figures/2611.19072/figure-031.webp",
-              "kind": "figure",
-              "page": 44,
-              "width": 794
-            },
-            {
-              "caption": "Figure 20 MP-20 crystal structure prediction. Nahual’s predicted unit cells, aligned to the Materials Project reference with StructureMatcher.",
-              "figure_id": "figure-20-21",
-              "figure_number": "20",
-              "height": 181,
-              "image_path": "figures/2611.19072/figure-032.webp",
-              "kind": "figure",
-              "page": 33,
-              "width": 986
-            },
-            {
-              "caption": "Figure 31 QM9 property prediction MAE@1 (lower is better) for Nahual, GPT-5.4-high (3-shot), and the EGNN regressor.",
-              "figure_id": "figure-31-17",
-              "figure_number": "31",
-              "height": 191,
-              "image_path": "figures/2611.19072/figure-033.webp",
-              "kind": "figure",
-              "page": 42,
-              "width": 794
-            },
-            {
-              "caption": "Table 1 A single generalist Nahual versus per-task baselines. Best per row in bold. Lower is better for ↓ and higher for ↑. Root-mean-square deviation (RMSD) is in Å. For “@k”, we sample k responses per test example and take the best score. Nahual entries report mean ± standard error over two training seeds. Task details, metric definitions, and more baselines are in Appendix G.",
-              "figure_id": "table-1-11",
-              "figure_number": "1",
-              "height": 775,
-              "image_path": "figures/2611.19072/table-034.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 956
-            },
-            {
-              "caption": "Table 2 Next-token diffusion versus a per-token MLP denoiser (DiffMLP). The models differ only in the denoiser. Entries are mean ± standard error over two training seeds under the protocol of Table 1. The better mean is in bold. †Includes one malformed DiffMLP prediction of 822 eV. Without it, the DiffMLP MAE is 0.467 eV.",
-              "figure_id": "table-2-7",
-              "figure_number": "2",
-              "height": 775,
-              "image_path": "figures/2611.19072/table-035.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 894
-            },
-            {
-              "caption": "Table 6 GEOM-DRUGS results, with parameter counts in parentheses. -R is recall and -P is precision. Best in bold, second best underlined. Baseline numbers are from the original papers. All methods use the 1,000-molecule test split of GeoMol and Torsional Diffusion. We follow the evaluation protocol of Torsional Diffusion, which skips molecules whose reference conformers do not match their SMILES, keeping only 932 molecules. Nahual is the mean over two seeds.",
-              "figure_id": "table-6-16",
-              "figure_number": "6",
-              "height": 389,
-              "image_path": "figures/2611.19072/table-036.webp",
-              "kind": "table",
-              "page": 34,
-              "width": 894
-            },
-            {
-              "caption": "Table 9 QM9 conditional generation EGNN-MAE. Baselines from EEGSDE to PropMolFlow are taken from Zeng et al. [82]. QM9 (lower-bound) is the EGNN’s error on ground-truth structures. Random and # Atoms are null baselines. Nahual (k=1) scores the first sample. Nahual (self-reward@5) draws 5 samples per prompt, predicts the property of each itself, and keeps the one closest to the target. Best per column among generation methods in bold.",
-              "figure_id": "table-9-2",
-              "figure_number": "9",
-              "height": 400,
-              "image_path": "figures/2611.19072/table-037.webp",
-              "kind": "table",
-              "page": 43,
-              "width": 690
-            },
-            {
-              "caption": "Table 7 Per-prompt failure-mode rates on the 270-prompt ODAC25 test split. Nahual entries are mean ± standard error over two training seeds. k=1 uses the first sample, and k=10 the sample with the lowest adsorbate RMSD. Steric clash: some adsorbate–framework distance is below 0.85× the sum of covalent radii. Adsorbate exploded : the largest intra-adsorbate distance exceeds the DFT reference maximum by more than 1Å. Adsorbate floats far : the closest adsorbate–framework distance exceeds 4Å.",
-              "figure_id": "table-7-14",
-              "figure_number": "7",
-              "height": 136,
-              "image_path": "figures/2611.19072/table-038.webp",
-              "kind": "table",
-              "page": 39,
-              "width": 518
-            },
-            {
-              "caption": "Table 3 Training data mixture used for the reported Nahual checkpoint.",
-              "figure_id": "table-3-36",
-              "figure_number": "3",
-              "height": 551,
-              "image_path": "figures/2611.19072/table-039.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 856
-            },
-            {
-              "caption": "Table 5 Inference cost of each evaluation for one checkpoint, as node-equivalent wall-clock on a 4×GB200 node (total GPU time divided by four).",
-              "figure_id": "table-5-6",
-              "figure_number": "5",
-              "height": 392,
-              "image_path": "figures/2611.19072/table-040.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 627
-            },
-            {
-              "caption": "Table 4 Test-set sizes used for evaluation.",
-              "figure_id": "table-4-5",
-              "figure_number": "4",
-              "height": 390,
-              "image_path": "figures/2611.19072/table-041.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 590
-            },
-            {
-              "caption": "Table 8 QM9 property prediction MAE@1 on the 13,083-molecule test split. EGNN is the pretrained property predictor of EEGSDE. GPT-5.4-high (3-shot) numbers are those of Table 1. Best per column in bold, lower is better.",
-              "figure_id": "table-8-18",
-              "figure_number": "8",
-              "height": 140,
-              "image_path": "figures/2611.19072/table-042.webp",
-              "kind": "table",
-              "page": 42,
-              "width": 710
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-16T21:00:00-05:00",
-          "hero_figure": "figures/2611.19072/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.19072",
           "relevance": 4,
@@ -16533,5 +16589,5 @@
   "schema_version": 1,
   "subtopic_id": "autoregressive-video-models",
   "topic_id": "video-models",
-  "total_paper_count": 126
+  "total_paper_count": 129
 }

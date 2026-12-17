@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**226 papers total**
+**230 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-16 | [PAWM+: A Policy-Agnostic Plug-in World Model for Generalist Production Scheduling via Latent Action Imagination](https://arxiv.org/abs/2612.26977) | World Models: Latent Action Models, Interactive World Models | PAWM+ is a single, plug-in world model that improves scheduling policies across multiple shop-scheduling variants by imagining candidate actions before execution. | 7 | 7 |
+| 2026-12-16 | [Time Is a Rotation: JEPA with Unitary Spectral Dynamics for Multivariate Time Series](https://arxiv.org/abs/2612.26644) | World Models: Latent Action Models | PhaseJEPA models multivariate time-series dynamics as continuous, optionally damped rotations of complex frequency-domain latents, enabling long-horizon and irregular-time prediction with interpretable frequency structure. | 8 | 9 |
+| 2026-12-16 | [Inertial-JEPA: Efficient Object-Centric World Modeling Based on Inertial Residuals](https://arxiv.org/abs/2612.26477) | World Models: Latent Action Models | Inertial-JEPA efficiently learns object interactions by modeling deviations from inertial motion rather than predicting routine motion directly. | 9 | 9 |
+| 2026-12-16 | [World-Model-Based System Identification and Adaptive Humanoid Control](https://arxiv.org/abs/2612.25700) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | WMsysID uses differentiable world models to rapidly identify changing robot dynamics and improve adaptive humanoid control from hardware data. | 9 | 9 |
 | 2026-12-15 | [From States to Transitions: Revisiting Representation Alignment in World-Action Models](https://arxiv.org/abs/2612.24271) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | DRAWAM improves robot manipulation robustness by aligning policies with latent action transitions rather than predicting appearance-entangled future pixels. | 8 | 8 |
 | 2026-12-15 | [Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space](https://arxiv.org/abs/2612.23913) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Latent Action Models | Cosmos-Latent-Policy turns a video world model’s latent states into an efficient robot action policy, avoiding costly video generation while achieving strong simulated and real-world performance. | 8 | 8 |
 | 2026-12-14 | [Don't Shoot from One End: A Preplay Planner for Frozen JEPA World Models](https://arxiv.org/abs/2612.21260) | Embodied AI: Robot Navigation; World Models: Latent Action Models | Preplay enables frozen JEPA world models to plan executable long-detour paths by verifying latent transitions before graph-based planning. | 9 | 8 |
