@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**246 papers total**
+**249 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-17 | [Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation](https://arxiv.org/abs/2612.29327) | Language Foundation Models: Long-Context Models | This work introduces an expert-reviewed benchmark, structured log-processing toolkit, and domain-specialized LLMs for subsurface well-log interpretation. | 6 | 6 |
+| 2026-12-17 | [Query-Aware Truncation and Evidence Recall for Long Inputs](https://arxiv.org/abs/2612.27807) | Language Foundation Models: Long-Context Models | Query-aware truncation that keeps question-matching chunks in their original order recovers most of the evidence lost by middle truncation, so long-context evaluations should report their overflow policy and evidence recall. | 7 | 7 |
+| 2026-12-17 | [Penro Loop: The Endless Ascent Inside a Finite Context Window](https://arxiv.org/abs/2612.27532) | Language Foundation Models: LLM Memory, Long-Context Models | Penro Loop is a training-free method that autonomously organizes, summarizes, and recalls agent context to reduce long-horizon inference costs without sacrificing—and sometimes improving—task accuracy. | 8 | 8 |
 | 2026-12-16 | [SinkLoop: Aligned Shallow-Prefill KV Reuse for Long-Context Recurrent-Depth Language ModelsZuowei Zhang, Xiaotian Li, Siyuan Li, Te Sun, Shipeng Luo, Chenghao Sun, Hanbo Song](https://arxiv.org/abs/2612.26528) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | SinkLoop accelerates long-context recurrent-depth language models by reusing shallow-prefill KV caches while preserving attention-sink behavior and selectively deepening important tokens. | 8 | 7 |
 | 2026-12-16 | [Multi-Head Signed-Palette Attention: O(T * K) Decayed Linear Sequence Mixing That Outperforms RoPE + FlashAttention with Zero-Shot 8x Length Extrapolation](https://arxiv.org/abs/2612.26243) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | Multi-Head Signed-Palette Attention replaces quadratic self-attention with an O(T·K) decayed memory mixer that reports better perplexity and 8× zero-shot length extrapolation than a RoPE+FlashAttention baseline. | 8 | 9 |
 | 2026-12-15 | [Forgetting Is Affordable When Information Is Recoverable: Unbounded-Context Hybrid LLMs with $O(1)$ GPU Memory](https://arxiv.org/abs/2612.24831) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | SpillKV enables hybrid LLMs to handle millions-token contexts with constant GPU memory by selectively forgetting information while recovering it from host-stored transcripts. | 9 | 8 |

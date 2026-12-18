@@ -1,6 +1,1188 @@
 {
   "days": [
     {
+      "date": "2026-12-17",
+      "paper_count": 7,
+      "papers": [
+        {
+          "abstract": "GPU graph-based ANNS exposes abundant parallelism in neighbor expansion and distance computation, but its per-query search loop is often limited by stateful candidate management. Generated candidates must claim query-local visited state, and promising candidates must update an ordered frontier that controls future expansion. These two paths introduce frequent serialization bottlenecks that conventional distance-centric GPU parallelism cannot solve. We present FlowShard, a CTA-local warp-sharded candidate-flow architecture that applies flow control before visited claiming and distributes the surviving work across independent state paths owned by warp shards and lanes. FlowShard performs warp-parallel flow-control testing, balanced exact-distance evaluation, and shard-local frontier maintenance within one query CTA. Active and deferred windows turn one centralized ordered frontier into multiple short, staged insertion paths. Across eight datasets on the RTX PRO 6000, FlowShard is up to 6.6x faster than the better of CAGRA and Jasper at 0.98 recall, and 2.7x faster in geometric mean for both k = 10 and k = 100 over the datasets on which FlowShard and a baseline both reach this recall. The A100 repeats the high-recall gain with a 2.5x geometric mean for k = 100.",
+          "arxiv_id": "2612.28755",
+          "arxiv_url": "https://arxiv.org/abs/2612.28755",
+          "authors": [
+            "Kejing Lu, Yusuke Matsui, Yoshiharu Ishikawa, Chuan Xiao, Jianbin Qin"
+          ],
+          "bullets": [
+            "Targets serialization from query-local visited-state claims and ordered frontier maintenance.",
+            "Uses warp-parallel flow-control testing before visited claiming, then distributes work across warp- and lane-owned state paths.",
+            "Combines balanced distance evaluation with shard-local frontier maintenance using active and deferred windows.",
+            "Across eight datasets, reaches up to 6.6× speedup over the better of CAGRA and Jasper at 0.98 recall on an RTX PRO 6000.",
+            "Also reports 2.5× geometric-mean speedup for k=100 at high recall on an A100."
+          ],
+          "categories": [
+            "cs.DC",
+            "cs.AI",
+            "cs.AR",
+            "cs.DB",
+            "cs.IR"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 1. Microarchitectural mapping of FlowShard within one query CTA (see Sec. III). The illustrated example contains s = 8 warp shards. Each represents one candidate at the corresponding pipeline stage. Each warp shard Wi owns τ = 2 micro-frontiers, Fi,1 and Fi,2, and each micro-frontier consists of an active window and a deferred window, each shown here with three candidate positions (m = 3).",
+              "figure_id": "figure-1-10",
+              "figure_number": "1",
+              "height": 567,
+              "image_path": "figures/2612.28755/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1017
+            },
+            {
+              "caption": "Fig. 3. Parallelism parameter model compared with measured QPS at k = 100. QPS is relative to the best of six (s, τ) configurations and geometrically averaged over the recall targets each configuration reaches. (a) Shard counts at τ = 2. Each line joins one dataset’s three shard counts in order of model score, normalized by the maximum score. (b) Micro-frontier counts at s = 8, one column per dataset, where Eq. (6) favors τ = 2.",
+              "figure_id": "figure-3-7",
+              "figure_number": "3",
+              "height": 411,
+              "image_path": "figures/2612.28755/figure-002.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 509
+            },
+            {
+              "caption": "Fig. 2. QPS versus recall across eight datasets on Blackwell (B), k = 10 and k = 100, and A100 (A), k = 100. Each curve fixes its index and sweeps search-time parameters. Gray dashed curves show lower-memory FlowShard, with configurations specified in Sec. VI-A. Cyan dash-dotted curves show FlowShard (RaBitQ), using a degree-16 graph for A100 DEEP100M. On A100 DEEP100M, both FlowShard (PKF) curves use D = 32 and L = 8, and the dashed curve uses a smaller visited table.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 988,
+              "image_path": "figures/2612.28755/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1061
+            },
+            {
+              "caption": "TABLE VI RESIDENT MEMORY BREAKDOWN AND EFFECT OF PROJECTION WIDTH ON FIXED GRAPHS AT k = 100. MEMORY (GIB) INCLUDES THE CUDA CONTEXT AND EXCLUDES SEARCH WORKSPACE. CAGRA USES THE SAME DEGREE D. TEST METADATA COMPRISES PACKED PROJECTION CODES AND BF16 CORRECTIONS. PASS RATE AND RECALL USE ef = 512. QPS IS IN THOUSANDS/S. BOLD L DENOTES THE DEFAULT PROJECTION WIDTH. – DENOTES AN UNREACHED TARGET.",
+              "figure_id": "table-VI-6",
+              "figure_number": "VI",
+              "height": 288,
+              "image_path": "figures/2612.28755/table-004.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 1076
+            },
+            {
+              "caption": "TABLE III DATASETS USED IN THE EVALUATION.",
+              "figure_id": "table-III-3",
+              "figure_number": "III",
+              "height": 214,
+              "image_path": "figures/2612.28755/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 484
+            },
+            {
+              "caption": "TABLE IV MAXIMUM MEASURED RECALL (%) ON THE RTX PRO 6000 WITHIN THE STATED SEARCH RANGES, AS (FLOWSHARD, CAGRA, JASPER).",
+              "figure_id": "table-IV-4",
+              "figure_number": "IV",
+              "height": 195,
+              "image_path": "figures/2612.28755/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 529
+            },
+            {
+              "caption": "TABLE VII RESIDENT INDEX MEMORY (GIB), INCLUDING THE CUDA CONTEXT, MEASURED AS IN TABLE VI. CAGRA USES DEGREE 64, AND FLOWSHARD USES THE CONFIGURATIONS IN SEC. VI-A.",
+              "figure_id": "table-VII-5",
+              "figure_number": "VII",
+              "height": 184,
+              "image_path": "figures/2612.28755/table-007.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 529
+            },
+            {
+              "caption": "TABLE V INDEX CONSTRUCTION TIME (S) ON THE RTX PRO 6000.",
+              "figure_id": "table-V-15",
+              "figure_number": "V",
+              "height": 176,
+              "image_path": "figures/2612.28755/table-008.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 529
+            },
+            {
+              "caption": "TABLE II FLOWSHARD STATE LAYOUT AND ACCESS SCOPE.",
+              "figure_id": "table-II-16",
+              "figure_number": "II",
+              "height": 154,
+              "image_path": "figures/2612.28755/table-009.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 524
+            },
+            {
+              "caption": "TABLE VIII VISITED AND VOLUME-MATCHED CONTROLS AT k = 100. HASH RATE KEEPS 1/4.5 OF CANDIDATES AND HASH EXACT APPROXIMATELY MATCHES FLOWSHARD’S EXACT-DISTANCE VOLUME. CLAIMS, EXACT EVALUATIONS, AND QPS AT ef = 512 ARE RATIOS TO FLOWSHARD AND RECALL IS ABSOLUTE. THE CLAIMS COLUMN COUNTS VISITED PROBES. SLOWDOWN RANGES USE RECALL TARGETS WITHIN BOTH MEASURED SWEEPS: 0.90, 0.95, 0.97, 0.98, AND 0.99 FOR ADDED CLAIMS, AND 0.90, 0.95, AND 0.98 FOR HASH CONTROLS. – INDICATES THAT NO TARGET LIES WITHIN BOTH SWEEPS. ALL RUNS USE RAW FP32 VECTORS AND 1,000 QUERIES ON THE SAME GRAPH WITHIN EACH DATASET.",
+              "figure_id": "table-VIII-2",
+              "figure_number": "VIII",
+              "height": 213,
+              "image_path": "figures/2612.28755/table-010.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 1076
+            },
+            {
+              "caption": "TABLE IX ABSOLUTE PHASE COSTS (MILLION CYCLES/QUERY) AND ELIGIBLE WARPS ON BLACKWELL, k = 100. PRE-EXACT COMPARES PLAIN/INLINE-ADDED-CLAIMS AT ef = 384. FRONTIER COORDINATION COMPARES SHARDED/CENTRALIZED LAYOUTS AT RECALL 0.98, EXCEPT GLOVE (0.95) AND AMAZONBOOKS (0.90), USING ONE THRESHOLD RULE. ELIGIBLE WARPS USE THE 128-QUERY PROFILE OF TABLE I.",
+              "figure_id": "table-IX-1",
+              "figure_number": "IX",
+              "height": 203,
+              "image_path": "figures/2612.28755/table-011.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 529
+            },
+            {
+              "caption": "TABLE X COMPLETE 2× 2 ABLATION AT MATCHED RECALL ON ALL EIGHT DATASETS. SLOWDOWN IS RELATIVE TO FLOWSHARD AT RECALL 0.98, EXCEPT AMAZONBOOKS (0.90). WITHIN EACH DATASET, ALL DESIGNS USE RAW FP32 VECTORS AND THE SAME QUERIES. QPS IS MEASURED WITHOUT INSTRUMENTATION AND INTERPOLATED LOGARITHMICALLY AT THE TARGET RECALL.",
+              "figure_id": "table-X-11",
+              "figure_number": "X",
+              "height": 229,
+              "image_path": "figures/2612.28755/table-012.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 1076
+            },
+            {
+              "caption": "TABLE XII WARP-SHARD LOAD BALANCE AT k = 100, ef = 512. ACTIVE SHARDS ARE AVERAGED OVER EPOCHS. LOAD COUNTS SUCCESSFULLY CLAIMED CANDIDATES PER SOURCE SHARD. RATIOS DIVIDE EACH QUERY’S MAXIMUM COUNT BY ITS MEAN ACROSS SHARDS. AVG. AND P95 REPORT THE MEAN AND 95TH PERCENTILE ACROSS QUERIES.",
+              "figure_id": "table-XII-12",
+              "figure_number": "XII",
+              "height": 203,
+              "image_path": "figures/2612.28755/table-013.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 529
+            },
+            {
+              "caption": "TABLE XI FRONTIER QUALITY AT k = 100, ef = 512. P95 IS THE 95TH PERCENTILE OF MEAN NORMALIZED RANKS PER QUERY. RECALL IS THE ACHIEVED MEAN AT THE FIXED BUDGET ± SAMPLE STANDARD DEVIATION OVER FIVE REPETITIONS.",
+              "figure_id": "table-XI-13",
+              "figure_number": "XI",
+              "height": 175,
+              "image_path": "figures/2612.28755/table-014.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 529
+            },
+            {
+              "caption": "TABLE XIII MULTI-CTA FLOWSHARD/CAGRA SPEEDUP ON BLACKWELL, k = 100, AT FLOWSHARD FRONTIER POINTS WITH RECALL ≥ 0.90 THAT CAGRA REACHES. CAGRA INCLUDES ALL THREE MODES AND USES DEGREE 64 ON EVERY DATASET.",
+              "figure_id": "table-XIII-14",
+              "figure_number": "XIII",
+              "height": 175,
+              "image_path": "figures/2612.28755/table-015.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 529
+            },
+            {
+              "caption": "TABLE I CONTROLLED GIST CHARACTERIZATION ON THE RTX PRO 6000 AT k = 100, SEARCH BUDGET ef = 384, AND 128 QUERIES. THE CENTRALIZED VARIANT USES AN OPTIMIZED CTA-WIDE BATCH MERGE. RATIOS ARE NORMALIZED TO FLOWSHARD; ELIGIBLE WARPS ARE ABSOLUTE.",
+              "figure_id": "table-I-8",
+              "figure_number": "I",
+              "height": 143,
+              "image_path": "figures/2612.28755/table-016.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 1076
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.28755/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.28755",
+          "relevance": 8,
+          "selection_reason": "Introduces FlowShard, a CTA-local warp-sharded architecture that breaks serialization bottlenecks in GPU graph-based search, improving efficiency through parallel candidate flow control.",
+          "summary_status": "generated",
+          "title": "FlowShard: Breaking Serialization Bottlenecks in GPU Graph-Based Search",
+          "tldr": "FlowShard reduces GPU graph-based approximate nearest-neighbor search bottlenecks by sharding candidate-flow control and frontier updates within each query CTA.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Linear attention replaces the growing key-value cache of Transformers with a fixed-size recurrent state, but repeatedly accessing this state can still incur substantial memory traffic during batched decoding. Low-rank approximation offers a natural way to reduce this cost. However, maintaining such representations online is challenging due to the cost of repeated singular value decompositions (SVDs). To address this, we introduce FastRebase, which selectively compresses recurrent states into a hybrid low-rank representation throughout inference without online SVDs. Our key insight is that rank allocation and subspace tracking can be decoupled. FastRebase uses decay-aware offline calibration to select heads for compression and determine their ranks. Its hybrid state combines a low-rank history with a residual buffer of recent key-value associations, enabling periodic rebasing that amortizes the cost of subspace updates over multiple decoding steps. At each rebase, FastRebase adapts the subspace to the input sequence using GPU-efficient projections and small-matrix solves. We implement FastRebase with custom Triton kernels and evaluate it on four linear attention models spanning scalar decay, diagonal decay, and delta-rule transitions. FastRebase reduces recurrent-state traffic by 67.1-86.8% while closely matching the dense baselines in zero-shot accuracy, long-context perplexity, and retrieval accuracy. At batch size 128 on an H100 GPU, the traffic reduction translates into 2.42-5.32x speedups for linear-attention recurrence and 1.49-2.39x for end-to-end decoding. These benefits extend to the Qwen3.5-9B hybrid model, where FastRebase accelerates decoding while maintaining near-dense quality.",
+          "arxiv_id": "2612.28739",
+          "arxiv_url": "https://arxiv.org/abs/2612.28739",
+          "authors": [
+            "Sangheon Lee, Hyuk-Jae Lee"
+          ],
+          "bullets": [
+            "Reduces recurrent-state memory traffic by 67.1–86.8% while closely preserving dense-baseline quality across zero-shot, long-context perplexity, and retrieval evaluations.",
+            "Uses decay-aware offline calibration to select compressible heads and assign ranks, separating rank allocation from subspace tracking.",
+            "Combines low-rank historical state information with a recent-association residual buffer, enabling periodic amortized rebasing.",
+            "GPU-efficient projections, small-matrix solves, and custom Triton kernels support efficient subspace adaptation during inference.",
+            "Reports 2.42–5.32× recurrence speedups and 1.49–2.39× end-to-end decoding speedups at batch size 128 on an H100; also benefits a Qwen3.5-9B hybrid model."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Low-rank structure and rank heterogeneity of recurrent states across layers and heads. (a) Per-model mean cumulative singular value energy. (b) Distribution of the η-energy rank at η=0.997. Per-sequence cumulative-energy curves are averaged over 128 sequences sampled from WikiText-2 (Merity et al., 2017). Parenthesized values denote the rank limit rmax =min(dk, dv).",
+              "figure_id": "figure-2-13",
+              "figure_number": "2",
+              "height": 234,
+              "image_path": "figures/2612.28739/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 825
+            },
+            {
+              "caption": "Figure 1: Fraction of decoding latency spent on linear-attention recurrence.",
+              "figure_id": "figure-1-8",
+              "figure_number": "1",
+              "height": 236,
+              "image_path": "figures/2612.28739/figure-002.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 371
+            },
+            {
+              "caption": "Figure 3: FastRebase end-to-end decoding speedup across batch sizes on an H100 GPU.",
+              "figure_id": "figure-3-17",
+              "figure_number": "3",
+              "height": 200,
+              "image_path": "figures/2612.28739/figure-003.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 350
+            },
+            {
+              "caption": "Table 1: Quality comparison and ablation of FastRebase. Ppl and Acc. denote WikiText-2 perplexity and zero-shot accuracy averaged over the seven tasks, respectively.",
+              "figure_id": "table-1-11",
+              "figure_number": "1",
+              "height": 222,
+              "image_path": "figures/2612.28739/table-004.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 677
+            },
+            {
+              "caption": "Table 5: Comparison with DeltaLog and DRRQR on GDN 1.3B. DeltaLog computes the same recurrence as the dense baseline. Wiki and B denote WikiText-2 and batch size, respectively.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 208,
+              "image_path": "figures/2612.28739/table-005.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 610
+            },
+            {
+              "caption": "Table 3: FastRebase state traffic and speedups relative to the dense baselines on an H100 GPU.",
+              "figure_id": "table-3-16",
+              "figure_number": "3",
+              "height": 191,
+              "image_path": "figures/2612.28739/table-006.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 410
+            },
+            {
+              "caption": "Table 2: AdaptiveRebase latency relative to dense baselines on an H100 GPU. Rebase latency is normalized to dense-state recurrence.",
+              "figure_id": "table-2-12",
+              "figure_number": "2",
+              "height": 151,
+              "image_path": "figures/2612.28739/table-007.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 377
+            },
+            {
+              "caption": "Table 12: Detailed zero-shot results and WikiText-2 perplexity for the quality comparison and ablation in Table 1.",
+              "figure_id": "table-12-10",
+              "figure_number": "12",
+              "height": 629,
+              "image_path": "figures/2612.28739/table-008.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 826
+            },
+            {
+              "caption": "Table 13: Detailed accuracy results on the six recall-intensive tasks (Arora et al., 2024b). Global η=0.997 denotes the global target setting in Appendix C.2. TQA denotes TriviaQA.",
+              "figure_id": "table-13-14",
+              "figure_number": "13",
+              "height": 326,
+              "image_path": "figures/2612.28739/table-009.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 682
+            },
+            {
+              "caption": "Table 7: Pretrained model checkpoints used in our experiments.",
+              "figure_id": "table-7-9",
+              "figure_number": "7",
+              "height": 130,
+              "image_path": "figures/2612.28739/table-010.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 502
+            },
+            {
+              "caption": "Table 6: Quality evaluation on Qwen3.5-9B. Wiki denotes WikiText-2.",
+              "figure_id": "table-6-7",
+              "figure_number": "6",
+              "height": 110,
+              "image_path": "figures/2612.28739/table-011.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 454
+            },
+            {
+              "caption": "Table 8: Effect of per-head rank allocation on model quality at η=0.997. For each model, the uniform profile assigns every head the ceiling of the mean calibrated rank. Ppl, Acc., and Recall denote WikiText-2 perplexity, average zero-shot accuracy, and average accuracy on the six recall-intensive tasks, respectively.",
+              "figure_id": "table-8-18",
+              "figure_number": "8",
+              "height": 160,
+              "image_path": "figures/2612.28739/table-012.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 618
+            },
+            {
+              "caption": "Table 11: Effect of the calibration dataset on the rank profile and model quality of FastRebase. Ppl and Acc. denote WikiText-2 perplexity and average zero-shot accuracy, respectively.",
+              "figure_id": "table-11-3",
+              "figure_number": "11",
+              "height": 160,
+              "image_path": "figures/2612.28739/table-013.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 614
+            },
+            {
+              "caption": "Table 9: Effect of selective compression and per-head targets on retrieval accuracy and recurrent-state traffic. Recall denotes average accuracy on the six recall-intensive tasks, and traffic is relative to the dense baseline.",
+              "figure_id": "table-9-4",
+              "figure_number": "9",
+              "height": 159,
+              "image_path": "figures/2612.28739/table-014.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 544
+            },
+            {
+              "caption": "Table 15: FastRebase end-to-end decoding speedups relative to the dense baselines across batch sizes on an H100 GPU.",
+              "figure_id": "table-15-1",
+              "figure_number": "15",
+              "height": 160,
+              "image_path": "figures/2612.28739/table-015.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 456
+            },
+            {
+              "caption": "Table 10: Rank profiles and state sizes under the global target η = 0.997 and FastRebase. Comp. denotes the fraction of compressed heads, and mean r denotes their mean rank. State size includes the residual buffer and is relative to the dense baseline.",
+              "figure_id": "table-10-5",
+              "figure_number": "10",
+              "height": 160,
+              "image_path": "figures/2612.28739/table-016.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 640
+            },
+            {
+              "caption": "Table 14: Latency breakdown (ms) of periodic rebasing in AdaptiveRebase over 64 decoding steps at batch size 128 on an H100 GPU.",
+              "figure_id": "table-14-2",
+              "figure_number": "14",
+              "height": 129,
+              "image_path": "figures/2612.28739/table-017.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 590
+            },
+            {
+              "caption": "Table 4: Average accuracy on six recall-intensive tasks with a 2K-token context.",
+              "figure_id": "table-4-15",
+              "figure_number": "4",
+              "height": 88,
+              "image_path": "figures/2612.28739/table-018.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 352
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.28739/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.28739",
+          "relevance": 8,
+          "selection_reason": "Compresses recurrent state in linear-attention decoding, reducing memory traffic; directly relevant to memory-efficiency and attention efficiency.",
+          "summary_status": "generated",
+          "title": "FastRebase: Online Low-Rank State Compression for Linear-Attention Decoding",
+          "tldr": "FastRebase accelerates linear-attention decoding by compressing recurrent states online into hybrid low-rank representations without repeated SVDs.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Spiking neural networks (SNNs) offer an energy-efficient backbone for event-based vision, where accurate recognition requires both spatial modeling of scene structure and temporal modeling of how events unfold. Spiking Transformers capture global spatial dependencies through self-attention, yet the dense pairwise query-key interactions of self-attention scale quadratically with the number of spatial tokens, ignore spike sparsity, and leave temporal information to the implicit dynamics of spiking neurons. This calls for a spike-compatible framework that couples efficient global spatial aggregation with explicit temporal modeling. To this end, we propose SpikeRWKV, which performs joint spatiotemporal modeling through weighted key-value (WKV) recurrence over binary spikes. Spatially, bidirectional WKV scans along two orthogonal axes aggregate global context with linear complexity. Along time, the Temporal WKV SCAN with learnable decay carries historical spike activity across timesteps in a recurrent state. Selective Spike Gating then introduces channel competition within each head, so that the aggregated responses are selectively transmitted as binary spikes. Experiments show that SpikeRWKV achieves the best accuracy on CIFAR10-DVS and N-Caltech101, matches or exceeds the strongest baselines on CIFAR-10, CIFAR-100, DVS-Gesture and N-CARS, and reaches the best ImageNet-1K accuracy at its $\\sim$16.6M-parameter budget.",
+          "arxiv_id": "2612.28671",
+          "arxiv_url": "https://arxiv.org/abs/2612.28671",
+          "authors": [
+            "Yusen Qiu, Long Chen, Jiangrong Shen, Hongming Xu, Shuo Yu, Qi Xu, Hongwei Ge"
+          ],
+          "bullets": [
+            "Replaces quadratic self-attention with bidirectional WKV scans along two spatial axes for global context aggregation.",
+            "Uses a Temporal WKV SCAN with learnable decay to explicitly retain historical spike activity across timesteps.",
+            "Applies Selective Spike Gating to enable channel competition and selectively transmit binary spikes.",
+            "Reports best accuracy on CIFAR10-DVS and N-Caltech101, competitive performance across several other benchmarks, and best ImageNet-1K accuracy at its approximately 16.6M-parameter budget."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3. Architecture of the SpikeRWKV block. Spike Time-Mixing combines the Temporal WKV SCAN for temporal integration and Bi-WKV aggregation for long-range spatial dependency modeling. Selective Spike Gating provides spike-compatible, input-dependent gating of aggregated responses. Spike Channel-Mixing integrates information across channels to further refine feature representation.",
+              "figure_id": "figure-3-10",
+              "figure_number": "3",
+              "height": 379,
+              "image_path": "figures/2612.28671/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1027
+            },
+            {
+              "caption": "Figure 2. Overview of SpikeRWKV. Three hierarchical stages progressively reduce spatial resolution and increase channel width through spiking patch embedding and downsampling (SPEDS). In the static models the first two stages use SpikeRWKV blocks for spatial–temporal aggregation and the final stage combines spiking self-attention and a spiking MLP; the event models are two-stage, with a single SpikeRWKV stage followed by spiking self-attention.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 356,
+              "image_path": "figures/2612.28671/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1020
+            },
+            {
+              "caption": "Figure 1. Top-1 accuracy against inference energy on ImageNet1K, with energy on a log scale. Circles mark directly trained spiking models, squares mark full-precision ANN transformers, the star marks SpikeRWKV, and the dashed line traces the Pareto frontier of the plotted models. SpikeRWKV lies on this frontier: it surpasses ViT-B/16 in accuracy at about one-twelfth of its energy (20.0 vs 254.84 mJ). Baseline energies follow their own accounting conventions, so the comparison is indicative rather than exact.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 344,
+              "image_path": "figures/2612.28671/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 440
+            },
+            {
+              "caption": "Figure 5. Timestep sensitivity on CIFAR10-DVS: (a) accuracy of the full model, the scan-free backbone and the reproduced TEFormer baseline; (b) energy (mJ).",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 152,
+              "image_path": "figures/2612.28671/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 397
+            },
+            {
+              "caption": "Figure 4. Top-1 accuracy (top) and gate firing rate (bottom) of the four gate-pooling variants on (a) CIFAR10-DVS and (b) CIFAR-10. LSE pooling gives the best accuracy at a firing rate below that of max pooling on both datasets.",
+              "figure_id": "figure-4-6",
+              "figure_number": "4",
+              "height": 229,
+              "image_path": "figures/2612.28671/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 395
+            },
+            {
+              "caption": "Table 3. Results on ImageNet-1K. Baseline entries are reported as tabulated in QKFormer [34]; the SpikeRWKV entry is reproduced. † Plug-in local receptive-field spiking attention on the same QKFormer backbone, with the fused local-receptive-field attention (LRF-SSA, memory O(d2)) and its neuron-dynamics reduction (LRF-Dyn, memory O(kd)) [33]; energy is not reported.",
+              "figure_id": "table-3-4",
+              "figure_number": "3",
+              "height": 365,
+              "image_path": "figures/2612.28671/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1036
+            },
+            {
+              "caption": "Table 2. Top-1 accuracy (%) on the event-based benchmarks. All entries are reproduced under our protocol except Spikformer, which is reported on the datasets it covers. The arch. column gives the number of stages and the channel width of each model.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 133,
+              "image_path": "figures/2612.28671/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1036
+            },
+            {
+              "caption": "Table 1. Top-1 accuracy (%) on CIFAR-10 and CIFAR-100. All entries are reproduced under our protocol except Spikformer, whose numbers are reported.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 136,
+              "image_path": "figures/2612.28671/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 4. Cumulative component ablation on CIFAR10-DVS: accuracy, firing rate, and estimated energy consumption.",
+              "figure_id": "table-4-3",
+              "figure_number": "4",
+              "height": 122,
+              "image_path": "figures/2612.28671/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 481
+            },
+            {
+              "caption": "Table 5. Scan direction ablation on CIFAR-10/CIFAR-100 at T=4. Energy is measured on the shared 32× 32 input and backbone.",
+              "figure_id": "table-5-8",
+              "figure_number": "5",
+              "height": 121,
+              "image_path": "figures/2612.28671/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 454
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.28671/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.28671",
+          "relevance": 9,
+          "selection_reason": "Proposes SpikeRWKV, a novel spiking neural network architecture for efficient spatiotemporal representation learning in event-based vision, addressing the quadratic complexity of self-attention and utilizing linear WKV recurrence.",
+          "summary_status": "generated",
+          "title": "SpikeRWKV: Efficient Spatiotemporal Representation Learning with Receptance Weighted Key-Value Modeling for Spiking Vision",
+          "tldr": "SpikeRWKV is a spike-compatible, linear-complexity architecture that jointly models spatial and temporal information for efficient spiking vision.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "3d-foundation-models"
+              ],
+              "topic_id": "3d-vision"
+            },
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Sparse attention prefilling methods report accuracy close to full attention on long-context benchmarks, which always place the question at the end of the prompt. We show that leading methods rely on this layout through rules that favor the last queries, some of them present only in the released code. On a benchmark that holds the data and the question fixed and appends up to 4k tokens after the question, methods that estimate their selection from the last queries lose a large part of their accuracy as soon as text follows the question. Interventions show that selection errors matter only on the rows carrying the question or its evidence, and only in the first half of the network. From this we derive PLACE, a top-k selector without positional prior. Once text follows the question, it keeps 94% and 102% of dense accuracy on two 1M-context models, against at most 68% and 92% for the baselines at the same density, and remains the most accurate at equal time-to-first-token.",
+          "arxiv_id": "2612.28503",
+          "arxiv_url": "https://arxiv.org/abs/2612.28503",
+          "authors": [
+            "Quang Nguyen, Cong Tran"
+          ],
+          "bullets": [
+            "Standard long-context benchmarks may hide reliance on rules favoring the final queries.",
+            "Appending up to 4k tokens after a fixed question causes large accuracy drops for last-query-based selectors.",
+            "Selection errors primarily affect rows containing the question or its evidence, and occur in the first half of the network.",
+            "PLACE is a top-k selector without a positional prior.",
+            "With post-question text, PLACE retains 94% and 102% of dense accuracy on two 1M-context models and is best at equal time-to-first-token."
+          ],
+          "categories": [
+            "cs.CL",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 1: Same data, same question; only the length of the text that follows the question changes. InfiniteBench kv_retrieval with keys at all depths, Qwen2.5-7B-Instruct-1M, every method at the same attention density as PLACE (about 9%). ProxyAttn and MInference are close to dense attention only when the question is last; 256 further tokens cost them half to two thirds of their accuracy. PLACE stays below dense attention but degrades with it.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 273,
+              "image_path": "figures/2612.28503/figure-001.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 466
+            },
+            {
+              "caption": "Fig. 4: Accuracy versus the number of tokens after the question (0 = question last), every baseline calibrated in every cell to the attention density of PLACE (≈10%, ±2.5%). Top: Qwen2.5-7B-Instruct-1M; bottom: GLM-4-9B-Chat-1M, for which dense attention fails kv_retrieval (Section III). Positions without a marker were not run; lines join the positions that were.",
+              "figure_id": "figure-4-11",
+              "figure_number": "4",
+              "height": 411,
+              "image_path": "figures/2612.28503/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1067
+            },
+            {
+              "caption": "Fig. 7: As Figure 4, with every baseline calibrated in every cell to the TTFT of PLACE (±3%, measured alone on one H100). Each panel has its own y-axis range.",
+              "figure_id": "figure-7-6",
+              "figure_number": "7",
+              "height": 411,
+              "image_path": "figures/2612.28503/figure-003.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 1067
+            },
+            {
+              "caption": "Fig. 3: Increase in the negative log-likelihood (NLL) of the dense model’s own answer, max(0,NLLB − NLLdense), when only one band B of layers is sparse (PLACE selection, α = 0.05) and all others are dense, on Qwen2.5-7B-Instruct-1M. (a) Bands of four layers; (b) bands of two layers around the split. Dots: mean over prompts; bars: 95% bootstrap interval; numbers: prompts whose NLL grows by more than 0.1. Two-layer bands show smaller effects than four-layer bands, since errors in adjacent layers compound; (b) locates the split, not the size of the effect.",
+              "figure_id": "figure-3-15",
+              "figure_number": "3",
+              "height": 269,
+              "image_path": "figures/2612.28503/figure-004.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1033
+            },
+            {
+              "caption": "Fig. 2: PLACE for one layer ℓ. (a) Four adjacent queries form a cluster c; their mean, rotated to the cluster center, is the fingerprint of each head. (b) In layers 0–13 the seven head fingerprints of a KV group are reduced to three weighted representatives by k-means; later layers use the group mean. (c) Each representative scores every candidate key with a softmax, normalized from every 16th candidate; the weighted sum over representatives and KV groups is ranked, and a position- and layer-dependent number of keys is kept. (d) The four queries of c (rows) attend to the sink tokens, the selected keys and their own cluster; no query is computed densely. Layers 15–27 skip (a)–(c) and reuse the set of layer 14.",
+              "figure_id": "figure-2-14",
+              "figure_number": "2",
+              "height": 295,
+              "image_path": "figures/2612.28503/figure-005.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1060
+            },
+            {
+              "caption": "Fig. 6: Budget allocation at 10% density. (a) αℓ chosen for every group of four layers. (b, c) Divergence of the whole sparse network from the dense one, on tokens that depend on distant context, relative to a uniform α at the same density, by genre of the documents. Two halves: the first half has twice the α of the second.",
+              "figure_id": "figure-6-12",
+              "figure_number": "6",
+              "height": 602,
+              "image_path": "figures/2612.28503/figure-006.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 509
+            },
+            {
+              "caption": "Fig. 5: TTFT on one H100 versus prompt length, HuggingFace Transformers; numbers give the speedup of PLACE over dense attention. Median over prompts, no other job on the GPU.",
+              "figure_id": "figure-5-9",
+              "figure_number": "5",
+              "height": 325,
+              "image_path": "figures/2612.28503/figure-007.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 512
+            },
+            {
+              "caption": "Fig. 8: Divergence of the whole sparse network against the sum of the group divergences, for 20 random allocations of α over groups of four layers (one dot each; mean over 15 documents). Dashed: equality. Ratio: total measured over total predicted; ρ: Spearman rank correlation across allocations.",
+              "figure_id": "figure-8-3",
+              "figure_number": "8",
+              "height": 273,
+              "image_path": "figures/2612.28503/figure-008.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 518
+            },
+            {
+              "caption": "TABLE II: Positioning against long-context benchmarks. Length: context length varied as a factor (in ours, the prompt grows only by the appended text). Q-pos: distance between question and generation point varied. Multi-req: requests share one context. Paired: methods compared with dense attention on the same samples.",
+              "figure_id": "table-II-8",
+              "figure_number": "II",
+              "height": 566,
+              "image_path": "figures/2612.28503/table-009.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 508
+            },
+            {
+              "caption": "TABLE VII: Accuracy (%) at equal time-to-first-token, by number of tokens after the question. Every baseline is calibrated in every cell to the TTFT of PLACE (within 3%). Bold: best sparse method. –: not run.",
+              "figure_id": "table-VII-5",
+              "figure_number": "VII",
+              "height": 502,
+              "image_path": "figures/2612.28503/table-010.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 490
+            },
+            {
+              "caption": "TABLE I: Where sparse prefill methods look, as found in their released code.",
+              "figure_id": "table-I-7",
+              "figure_number": "I",
+              "height": 212,
+              "image_path": "figures/2612.28503/table-011.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 1036
+            },
+            {
+              "caption": "TABLE IV: InfiniteBench, official prompts (accuracy, %). Bold: best sparse method.",
+              "figure_id": "table-IV-4",
+              "figure_number": "IV",
+              "height": 203,
+              "image_path": "figures/2612.28503/table-012.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 379
+            },
+            {
+              "caption": "TABLE V: RULER at 128k tokens (accuracy, %). S: niah_single; MK: niah_multikey; MV: multivalue; MQ: multiquery; VT: variable tracking; CWE/FWE: common/frequent words; QA: question answering. Bold: best sparse method (ties at 100 not marked).",
+              "figure_id": "table-V-10",
+              "figure_number": "V",
+              "height": 203,
+              "image_path": "figures/2612.28503/table-013.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 806
+            },
+            {
+              "caption": "TABLE VI: Cells with text after the question (8 for Qwen, 6 for GLM). Mean, worst: accuracy as a percentage of dense attention, averaged over the cells and in the worst cell. Gap: score of PLACE minus the baseline in points, pooled over the cells. Won/lost: cells in which PLACE is significantly more / less accurate.",
+              "figure_id": "table-VI-13",
+              "figure_number": "VI",
+              "height": 308,
+              "image_path": "figures/2612.28503/table-014.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 516
+            },
+            {
+              "caption": "TABLE III: Benchmark tasks: source, metric and median prompt length with the question last. Dense accuracy in every layout is given in Table VIII.",
+              "figure_id": "table-III-2",
+              "figure_number": "III",
+              "height": 130,
+              "image_path": "figures/2612.28503/table-015.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 488
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.28503/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.28503",
+          "relevance": 8,
+          "selection_reason": "Identifies positional bias in sparse attention prefilling and proposes a layout-robust token selector, directly relevant to efficient attention and long-context inference.",
+          "summary_status": "generated",
+          "title": "On the Bias of Sparse Attention Prefilling: Where the Question Sits Decides the Score",
+          "tldr": "Sparse attention methods can be biased toward questions at the prompt’s end; PLACE removes this positional bias and preserves accuracy when text follows the question.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Training large language models on sequences of one million tokens is now routine, but the blocks that process them are not: a single model may alternate between softmax attention, block-sparse attention driven by a learned indexer, linear attention with a chunked delta rule, a vision tower, and lookup tables holding tens of billions of parameters. Context parallelism (CP) is what makes such sequences fit. Different modules, however, require different dependencies and partitioning choices. We focus on the sequence each module's correct computation relies on. We formalize this dependency as a per-module contract, map six classes of model modules onto five CP schemes, and show that every class admits a formulation numerically exact with respect to the whole sequence, while the cost structures differ sharply. Because a real model uses several schemes in one training step, we state seven correctness conditions for composing them, each illustrated by an observed failure. We also address vision towers, which we shard by image, and lookup tables, which we shard by row; exchanging the tokens across each shard boundary keeps every n-gram window identical to the whole-sequence computation. For sparse attention we show how a global-index constraint forces selection into global coordinates, and give a localized formulation whose communication scales with the number of selected tokens, not with sequence length. Across seven models, we tailor the partitioning scheme to each model's structure in order to reach one million tokens: the reported runs select a scheme per module and reach 512K-1024K tokens within 30-60 GB per rank and, at equal sequence length, halves memory and step time relative to a single scheme.",
+          "arxiv_id": "2612.28227",
+          "arxiv_url": "https://arxiv.org/abs/2612.28227",
+          "authors": [
+            "Honghao Ma (Huawei Technologies), Hengmao Zhang (Huawei Technologies)"
+          ],
+          "bullets": [
+            "Different modules—dense and sparse attention, linear attention, vision towers, and lookup tables—require distinct dependency-aware partitioning strategies.",
+            "The work defines per-module dependency contracts, maps six module classes to five context-parallelism schemes, and establishes seven conditions for composing them correctly.",
+            "It provides exact formulations, including global-coordinate sparse selection, localized communication, image-sharded vision processing, and row-sharded lookup tables.",
+            "Across seven models, tailored schemes reached 512K–1024K tokens using 30–60 GB per rank; at equal sequence length, they reduced memory and step time by half versus a single scheme."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.DC",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Design overview: a contract records the data each module needs for correct computation; the runtime plan assigns each module a CP scheme and a communication group; a training step composes the modules’ outputs, state, and reductions.",
+              "figure_id": "figure-1-10",
+              "figure_number": "1",
+              "height": 541,
+              "image_path": "figures/2612.28227/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 924
+            },
+            {
+              "caption": "Figure 6: Mechanisms for controlling rank-local memory after context partitioning. The panels show chunked loss, MoE dispatch and visual positional interpolation, host-resident lookup with optional row sharding, restricted autotuning workspace, and chunked QSA scoring with sparse collection.",
+              "figure_id": "figure-6-4",
+              "figure_number": "6",
+              "height": 738,
+              "image_path": "figures/2612.28227/figure-002.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 942
+            },
+            {
+              "caption": "Figure 3: GDN state propagation: contrast sequential point-to-point state passing with all-gathered affine transitions and rank-ordered prefix composition.",
+              "figure_id": "figure-3-6",
+              "figure_number": "3",
+              "height": 379,
+              "image_path": "figures/2612.28227/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 974
+            },
+            {
+              "caption": "Figure 2: GDN causal convolution across context-parallel shards. For w = 4, each shard receives the three preceding tokens as a halo; rank 0 uses left padding, the halo is prepended before the causal convolution, and halo outputs are discarded while local outputs are retained. Packed document boundaries reset or pad the halo.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 304,
+              "image_path": "figures/2612.28227/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 887
+            },
+            {
+              "caption": "Figure 4: Packed causal attention across ranks. (a) The packed stream is split into variable-length query segments, one per rank, so a document may span rank boundaries. (b) Each rank’s queries attend to the keys of the same document that precede them. With a verified finite window, only the key rows reachable by at least one local query are exchanged; the complete prefix remains the correctness reference.",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 531,
+              "image_path": "figures/2612.28227/figure-005.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 933
+            },
+            {
+              "caption": "Table 5: Model-specific parallel strategies and partitioning dimensions. State refers to communication of recurrent dependencies, rather than necessarily partitioning the state matrix. PLE placement and row sharding depend on the configuration.",
+              "figure_id": "table-5-2",
+              "figure_number": "5",
+              "height": 422,
+              "image_path": "figures/2612.28227/table-006.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 932
+            },
+            {
+              "caption": "Table 3: The two schemes we use for causal-state modules. Both are exact with respect to computing on the whole sequence; they differ in what they cost and what they require. Path A uses the adopted all-gather, not the alternative point-to-point state chain.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 296,
+              "image_path": "figures/2612.28227/table-007.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 913
+            },
+            {
+              "caption": "Table 4: Model configurations of the 1024K runs. Layer and expert counts are given as the number used in the run over the total of the full model.",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 194,
+              "image_path": "figures/2612.28227/table-008.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 656
+            },
+            {
+              "caption": "Table 8: Runs before and after optimization. A dash indicates an unreported time. kvN denotes KV-AllGather on a group of N ; for Kimi K3 it is the same group as KCP. The FSDP shard count is the number of dies; dies beyond the CP degree run data-parallel replicas.",
+              "figure_id": "table-8-8",
+              "figure_number": "8",
+              "height": 304,
+              "image_path": "figures/2612.28227/table-009.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 980
+            },
+            {
+              "caption": "Table 7: 1024K runs of the other models. Layer and expert counts are in Table 4. An A3 machine has 8 NPUs and 16 dies and can be split into 16 ranks, one per die; an A5 machine has 8 NPUs.",
+              "figure_id": "table-7-11",
+              "figure_number": "7",
+              "height": 150,
+              "image_path": "figures/2612.28227/table-010.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 978
+            },
+            {
+              "caption": "Table 2: Selected documented capabilities. A check mark identifies coverage reported by the cited work or claimed by our implementation.",
+              "figure_id": "table-2-7",
+              "figure_number": "2",
+              "height": 213,
+              "image_path": "figures/2612.28227/table-011.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 818
+            },
+            {
+              "caption": "Table 6: Qwen3.5 1024K runs. 35B is MoE; 27B is dense.",
+              "figure_id": "table-6-12",
+              "figure_number": "6",
+              "height": 131,
+              "image_path": "figures/2612.28227/table-012.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 977
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.28227/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.28227",
+          "relevance": 8,
+          "selection_reason": "Addresses training efficiency for million-token LLMs by formalizing context parallelism dependencies for different module types, enabling exact parallelism across attention, vision towers, and lookup tables.",
+          "summary_status": "generated",
+          "title": "Composable and Exact Context Parallelism for Million-Token LLM Training",
+          "tldr": "A framework for composing exact context-parallelism schemes enables heterogeneous LLMs to train on sequences up to one million tokens efficiently.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Diffusion Transformer (DiT) architectures have demonstrated strong performance in video generation. However, the quadratic complexity of self-attention, coupled with iterative flow matching solvers, imposes prohibitive inference latency. Existing paradigms incur substantial computational redundancy: they perform static full-resolution processing across all layers and follow heuristic noise schedules, failing to exploit the highly non-uniform spatiotemporal information density of the generative ODE. Temporally, trajectory curvature provides an indicator of local integration difficulty. Spatially, layer-wise attention entropy characterizes the concentration of token interactions. Motivated by these observations, we propose \\method, a multi-resolution acceleration framework integrating Curvature-Adaptive Scheduling (CAS) and Entropy-Aware Sparse Linear Attention (EA-SLA). CAS uses curvature profiles to guide resolution-stage partitioning and integration-step allocation, while EA-SLA retains dense attention in selected high-entropy layers and applies sparse linear attention to the remaining layers. For 720p generation on a single NVIDIA H20 GPU, \\method achieves speedups of up to $12.42\\times$ on Wan2.1-14B and $7.53\\times$ on LingBot-1.3B, while keeping VBench scores within 1.79 and 0.94 points of dense inference, respectively.",
+          "arxiv_id": "2612.27995",
+          "arxiv_url": "https://arxiv.org/abs/2612.27995",
+          "authors": [
+            "Huimin Liu, Weibo Zhao, Lansong Diao, Yuxue Liu, Yicheng Ji, Bujiao Chen, Jiangsu Du, Nong Xiao, Wenchao Zhou"
+          ],
+          "bullets": [
+            "Targets excessive latency from quadratic self-attention and iterative flow-matching inference in video DiTs.",
+            "Curvature-Adaptive Scheduling (CAS) allocates integration steps and resolution stages according to trajectory difficulty.",
+            "Entropy-Aware Sparse Linear Attention (EA-SLA) preserves dense attention in high-entropy layers and sparsifies the rest.",
+            "At 720p on one NVIDIA H20, speedups reach 12.42× for Wan2.1-14B and 7.53× for LingBot-1.3B.",
+            "VBench remains within 1.79 and 0.94 points of dense inference for the two models, respectively."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 5: Qualitative comparison. MICA reduces visible structural artifacts in the presented examples while substantially lowering inference latency. Full prompts are provided in A.",
+              "figure_id": "figure-5-5",
+              "figure_number": "5",
+              "height": 332,
+              "image_path": "figures/2612.27995/figure-001.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 944
+            },
+            {
+              "caption": "Figure 1: Joint Spatio-Temporal Acceleration via MICA. Visual results on Wan (prompt: “A white rabbit in a forest.”; see A). MICA achieves a 12.42× speedup with a 1.79-point decrease in aggregate VBench score at 720p.",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 327,
+              "image_path": "figures/2612.27995/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 797
+            },
+            {
+              "caption": "Figure 2: Empirical trajectory curvature and layer-wise attention entropy. (a) Normalized trajectory curvature across the evaluated resolutions, with its center of mass annotated. (b) Layer-wise attention entropy averaged across 30 prompts during high-resolution integration steps.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 258,
+              "image_path": "figures/2612.27995/figure-003.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1052
+            },
+            {
+              "caption": "Figure 6: Speedup Scalability w.r.t. Video Length.",
+              "figure_id": "figure-6-6",
+              "figure_number": "6",
+              "height": 281,
+              "image_path": "figures/2612.27995/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 452
+            },
+            {
+              "caption": "Figure 4: Inference Speedup of Ablation Variants (Wan2.1 14B, 720p).",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 177,
+              "image_path": "figures/2612.27995/figure-005.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 438
+            },
+            {
+              "caption": "Table 1: Main Results: Generation Quality and Inference Speedup.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 213,
+              "image_path": "figures/2612.27995/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 968
+            },
+            {
+              "caption": "Table 2: Ablation Study on Generation Quality.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 158,
+              "image_path": "figures/2612.27995/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 968
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.27995/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.27995",
+          "relevance": 8,
+          "selection_reason": "Efficient inference for video diffusion transformers via sparse linear attention and adaptive resolution scheduling.",
+          "summary_status": "generated",
+          "title": "MICA: Multi-resolution Inference via Curvature-adaptive Scheduling and Entropy-aware Attention",
+          "tldr": "MICA accelerates high-resolution DiT video generation by adapting solver steps and attention resolution to temporal curvature and spatial attention entropy, achieving substantial speedups with small VBench drops.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Prompt-based contextual biasing, which gives a speech large language model (speech LLM) a list of relevant names in its prompt, improves automatic speech recognition, but current models are too large and too slow with long lists for devices such as wearables. We bring prompt-based biasing to a small streaming speech LLM through two parallel efforts. For accuracy, biasing supervised fine-tuning (SFT) on lists that mix true entities with many distractors is followed by biasing-aware reinforcement learning (RL) that rewards the right list entries and penalizes wrong ones. For efficiency, batch-shared lists let training utterances share one list, masked list attention exposes the list to only a few decoder layers, and a train-free per-step top-k retrieval keeps only the best-matching entries visible at each step. With 1000-entry lists, the model reduces word error rate (WER) by 10% on six public test sets, with 69% fewer entity-word errors, and by 46% on non-public test sets with each user's contact list, all relative to non-biasing baselines. On device with 4-bit weights, top-k retrieval makes each decoding step 1.9x faster than attending to the whole list, and without a list, the model stays within 0.2 WER points of a model trained without lists.",
+          "arxiv_id": "2612.27663",
+          "arxiv_url": "https://arxiv.org/abs/2612.27663",
+          "authors": [
+            "Mohammad Sadegh Rasooli, Chao-Wei Huang, Suwon Shon"
+          ],
+          "bullets": [
+            "Targets slow, oversized prompt-based biasing for wearable and other resource-constrained devices.",
+            "Combines distractor-heavy supervised fine-tuning with biasing-aware reinforcement learning.",
+            "Improves efficiency through shared-list training, masked list attention, and train-free per-step top-k retrieval.",
+            "With 1,000-entry lists, reduces WER by 10% on six public test sets and 46% on non-public contact-list tests, while cutting entity-word errors by 69%.",
+            "On-device 4-bit decoding is 1.9× faster with top-k retrieval than full-list attention; no-list WER remains within 0.2 points of a no-list-trained model."
+          ],
+          "categories": [
+            "cs.CL",
+            "cs.SD"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Model overview. The entity list sits in the system prompt but is visible only to four decoder layers. At inference, top-k retrieval keeps only the k highestscoring entries visible at each step after the first.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 338,
+              "image_path": "figures/2612.27663/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 457
+            },
+            {
+              "caption": "Figure 1: Motivating example. The user says “Call Mikayla”. Without the contact list, a speech LLM writes a common spelling such as Michaela, Makayla or Mikaela, so the call cannot be matched to a contact. With the contact list in its prompt, our streaming model writes the spelling of the stored contact.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 247,
+              "image_path": "figures/2612.27663/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 458
+            },
+            {
+              "caption": "Figure 3: On-device runtime for per-step top-k retrieval. (1) The retrieval head scores every entry of the list’s key/value bank, computed once per session, with the query of the previous step. (2) The keys and values of the k best entries, together with the separators between entries, are copied into a compact slot. (3) The decoding step attends to the instruction, the slot and the streaming context in the global layers, and to a recent window in the local layers.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 304,
+              "image_path": "figures/2612.27663/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 450
+            },
+            {
+              "caption": "Figure 4: Entity recall (whole entity transcribed correctly) with 1000-entry lists. The list lifts recall from 59–89% to 89–97%.",
+              "figure_id": "figure-4-5",
+              "figure_number": "4",
+              "height": 254,
+              "image_path": "figures/2612.27663/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 429
+            },
+            {
+              "caption": "Table 1: The two experimental setups. Both use the same 417M-parameter architecture, the same RL algorithm and the same reward form (§3.2.2).",
+              "figure_id": "table-1-10",
+              "figure_number": "1",
+              "height": 319,
+              "image_path": "figures/2612.27663/table-005.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 461
+            },
+            {
+              "caption": "Table 4: IS21 results with 1000-entry lists (N = 1000), in %. Systems: CPPN (Huang et al., 2023), DynVoc CTC and RNN-T (Sudo et al., 2024a), CTC-LLM (Yang et al., 2024), BR-ASR (Gong et al., 2025), SAP2-TPI (Rong et al., 2026), RLBR (Ren et al., 2026), GA-CE (Tang et al., 2024b), Zipformer with neural biasing (Huang et al., 2024), deep biasing with WFST fusion and with a biased NNLM (Le-WFST and Le-NNLM, Le et al., 2021a) and phoneme biasing with FST fusion (Qiu-FST, Qiu et al., 2023). Our systems are shaded. Bold marks the best value in each column, and underlining marks the best streaming system.",
+              "figure_id": "table-4-6",
+              "figure_number": "4",
+              "height": 175,
+              "image_path": "figures/2612.27663/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 458
+            },
+            {
+              "caption": "Table I2: Hard entities transcribed correctly with a list (normalized text, entities in bold, “. . . ” marks omitted words). Green bold: entities our model transcribes correctly with the list, and red italics mark wrong words written by the systems without a list. Whisper large-v2 was decoded only on CommonVoice.",
+              "figure_id": "table-I-4",
+              "figure_number": "I",
+              "height": 356,
+              "image_path": "figures/2612.27663/table-007.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 458
+            },
+            {
+              "caption": "Table 3: Average over the six public test sets, in %. Bold marks the best value per group.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 248,
+              "image_path": "figures/2612.27663/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 458
+            },
+            {
+              "caption": "Table 5: Non-public test sets with contact lists. WERR is relative to the no-list baseline (higher is better). Top32 uses a retrieval head chosen by the same train-free sweep. Full means all list entries are visible, and Nameonly covers utterances that are just a contact name.",
+              "figure_id": "table-5-8",
+              "figure_number": "5",
+              "height": 165,
+              "image_path": "figures/2612.27663/table-009.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 401
+            },
+            {
+              "caption": "Table 2: Entity test sets. Entities are the listed true entities, counted once per utterance (Table F6 counts every occurrence). Entity words are their share of all reference words. Spont. means spontaneous speech, and crowd means read and crowd-sourced.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 131,
+              "image_path": "figures/2612.27663/table-010.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 458
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.27663/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.27663",
+          "relevance": 7,
+          "selection_reason": "Streaming speech LLM with contextual biasing and efficiency via top-k retrieval and masked attention.",
+          "summary_status": "generated",
+          "title": "Streaming Contextual Biasing for On-Device Speech LLMs",
+          "tldr": "A compact streaming speech LLM uses accuracy-focused training and efficient list retrieval to deliver strong contextual biasing on-device.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "multimodal-large-language-models"
+              ],
+              "topic_id": "multimodal-foundation-models"
+            },
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "paper_count": 7,
       "papers": [
@@ -36150,261 +37332,10 @@
           "categories": [
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 5: DeiT memory consumption with different model and input sizes.",
-              "figure_id": "figure-5-2",
-              "figure_number": "5",
-              "height": 280,
-              "image_path": "figures/2611.22947/figure-001.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 826
-            },
-            {
-              "caption": "Figure 2: Memory and computational efficiency across sequence lengths (GPT2-S, A100 GPU). Markers and solid lines are measured; dashed lines are log-domain extrapolations beyond 16K tokens or past out-of-memory.",
-              "figure_id": "figure-2-1",
-              "figure_number": "2",
-              "height": 407,
-              "image_path": "figures/2611.22947/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 822
-            },
-            {
-              "caption": "Figure 6: Memory and computational efficiency across sequence lengths for ViT-B (top) and ViT-L (bottom), A100 GPU. The ordering matches ViT-S (Figure 1).",
-              "figure_id": "figure-6-19",
-              "figure_number": "6",
-              "height": 381,
-              "image_path": "figures/2611.22947/figure-003.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 822
-            },
-            {
-              "caption": "Figure 3: Standard LARA (top) vs. LARA++ (bottom). Same 16 query embeddings in both panels; colors mark proposal groups and ⋆ the landmark (group mean) defining each proposal. LARA groups contiguous positions, so each group mixes dissimilar queries and the landmarks collapse toward the global mean. LARA++ groups queries by similarity via greedy k-center clustering, giving tight groups with representative landmarks. The strip below each panel shows the group of each sequence position.",
-              "figure_id": "figure-3-20",
-              "figure_number": "3",
-              "height": 754,
-              "image_path": "figures/2611.22947/figure-004.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 331
-            },
-            {
-              "caption": "Figure 4: DINOv2 results across model scales. LARA++ (with 16 or 32 landmarks) closes the gap to softmax that standard LARA leaves open, and the gap narrows further with model capacity. On DINOv2-L, LARA++ (32) falls within 0.9 points of softmax on ImageNet classification and matches it on both semantic segmentation tasks, while reducing memory usage by approximately 2×. Memory includes the clustering stage; exact values are in Table 7. DINOv2-g results are in Table 17.",
-              "figure_id": "figure-4-4",
-              "figure_number": "4",
-              "height": 186,
-              "image_path": "figures/2611.22947/figure-005.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 824
-            },
-            {
-              "caption": "Figure 7: Memory and computational efficiency across sequence lengths for GPT2-M (top) and GPT2-L (bottom), A100 GPU. Markers and solid lines are measured; dashed lines are log-domain extrapolations.",
-              "figure_id": "figure-7-9",
-              "figure_number": "7",
-              "height": 793,
-              "image_path": "figures/2611.22947/figure-006.webp",
-              "kind": "figure",
-              "page": 18,
-              "width": 822
-            },
-            {
-              "caption": "Figure 1: Memory and computational efficiency across sequence lengths (ViT-S, A100 GPU).",
-              "figure_id": "figure-1-23",
-              "figure_number": "1",
-              "height": 196,
-              "image_path": "figures/2611.22947/figure-007.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 822
-            },
-            {
-              "caption": "Figure 8: Effect of landmark ratio on LARA++ efficiency. Number of landmarks (as fractions of sequence length: 1/64, 1/32, 1/16, 1/8) vs. LARA++ memory and computational time. Lower landmark ratios reduce memory but increase computation time. At 64K+, LARA++ achieves memory savings across all configurations, though time advantage only materializes for higher landmark ratios. All timings are full forward passes including the clustering stage. The legend label “LARA” refers to LARA++. Because the number of landmarks grows with N , the O(NC) clustering stage (Algorithm 1) is quadratic in N in this sweep.",
-              "figure_id": "figure-8-21",
-              "figure_number": "8",
-              "height": 161,
-              "image_path": "figures/2611.22947/figure-008.webp",
-              "kind": "figure",
-              "page": 20,
-              "width": 780
-            },
-            {
-              "caption": "Table 1: Top-1 ImageNet accuracy of distilled DeiT models. Linear attention methods consistently fail to recover softmax accuracy, leaving gaps of 1.8–10 points. LARA++ closes the gap to within 1.3 point.",
-              "figure_id": "table-1-3",
-              "figure_number": "1",
-              "height": 181,
-              "image_path": "figures/2611.22947/table-009.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 442
-            },
-            {
-              "caption": "Table 2: Accuracy at matched cost on DeiT. Columns 2–4: top-1 (%) / peak memory relative to the softmax teacher. Last column: DeiT-S/224 training step time; kernelized baselines use FLA kernels, and LARA++ includes clustering.",
-              "figure_id": "table-2-5",
-              "figure_number": "2",
-              "height": 150,
-              "image_path": "figures/2611.22947/table-010.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 522
-            },
-            {
-              "caption": "Table 5: Vision transformers at 1536px (N = 9217), time (ms) / peak memory (MB). FlashAttention is the fastest and lowest-memory method in every row.",
-              "figure_id": "table-5-24",
-              "figure_number": "5",
-              "height": 174,
-              "image_path": "figures/2611.22947/table-011.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 830
-            },
-            {
-              "caption": "Table 3: Ablation study on DeiT-small comparing LARA variants (single run, seed 0; see Table 4 for repeated runs).",
-              "figure_id": "table-3-7",
-              "figure_number": "3",
-              "height": 231,
-              "image_path": "figures/2611.22947/table-012.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 468
-            },
-            {
-              "caption": "Table 6: Causal language models, time (ms) / peak memory (MB). Bold marks the best time and the best memory in each row.",
-              "figure_id": "table-6-25",
-              "figure_number": "6",
-              "height": 226,
-              "image_path": "figures/2611.22947/table-013.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 826
-            },
-            {
-              "caption": "Table 4: Repeated runs on DeiT-S/224 (top-1 %, 28 landmarks for LARA variants). Mean ± sample standard deviation over three independent seeds.",
-              "figure_id": "table-4-6",
-              "figure_number": "4",
-              "height": 163,
-              "image_path": "figures/2611.22947/table-014.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 586
-            },
-            {
-              "caption": "Table 7: DINOv2: ImageNet top-1 (%) / peak memory (MB), including clustering.",
-              "figure_id": "table-7-18",
-              "figure_number": "7",
-              "height": 173,
-              "image_path": "figures/2611.22947/table-015.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 653
-            },
-            {
-              "caption": "Table 8: DeiT-S per-step training cost and forward-pass cost.",
-              "figure_id": "table-8-8",
-              "figure_number": "8",
-              "height": 129,
-              "image_path": "figures/2611.22947/table-016.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 610
-            },
-            {
-              "caption": "Table 9: Clustering cost of LARA++ on DINOv2 (forward pass).",
-              "figure_id": "table-9-12",
-              "figure_number": "9",
-              "height": 129,
-              "image_path": "figures/2611.22947/table-017.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 794
-            },
-            {
-              "caption": "Table 10: Hardware-level cost on DINOv2-L (N = 257, batch size 8, A100).",
-              "figure_id": "table-10-13",
-              "figure_number": "10",
-              "height": 110,
-              "image_path": "figures/2611.22947/table-018.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 756
-            },
-            {
-              "caption": "Table 13: Hyperparameters of DINOv2 experiments. A limited amount of data is used.",
-              "figure_id": "table-13-11",
-              "figure_number": "13",
-              "height": 110,
-              "image_path": "figures/2611.22947/table-019.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 698
-            },
-            {
-              "caption": "Table 16: Hyperparameters of DiJiang DeiT experiments.",
-              "figure_id": "table-16-10",
-              "figure_number": "16",
-              "height": 109,
-              "image_path": "figures/2611.22947/table-020.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 698
-            },
-            {
-              "caption": "Table 15: Hyperparameters of Hedgehog DeiT experiments.",
-              "figure_id": "table-15-14",
-              "figure_number": "15",
-              "height": 110,
-              "image_path": "figures/2611.22947/table-021.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 690
-            },
-            {
-              "caption": "Table 14: Semantic segmentation finetuning details. VOC2012: 2 000 training images; ADE20K: 20 000.",
-              "figure_id": "table-14-15",
-              "figure_number": "14",
-              "height": 77,
-              "image_path": "figures/2611.22947/table-022.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 644
-            },
-            {
-              "caption": "Table 12: Hyperparameters of DeiT experiments. DeiT-base-384 uses 0.25 of training data per distillation epoch.",
-              "figure_id": "table-12-17",
-              "figure_number": "12",
-              "height": 68,
-              "image_path": "figures/2611.22947/table-023.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 610
-            },
-            {
-              "caption": "Table 11: DINOv2 results per task: softmax / LARA++ (32 landmarks) / LARA++ (16 landmarks).",
-              "figure_id": "table-11-16",
-              "figure_number": "11",
-              "height": 37,
-              "image_path": "figures/2611.22947/table-024.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 610
-            },
-            {
-              "caption": "Table 17: DINOv2-g (1.1B parameters) distilled to LARA++ with 32 landmarks (ratio ≈ 1/8).",
-              "figure_id": "table-17-22",
-              "figure_number": "17",
-              "height": 89,
-              "image_path": "figures/2611.22947/table-025.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 448
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-17T21:00:00-05:00",
-          "hero_figure": "figures/2611.22947/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2611.22947",
           "relevance": 8,
@@ -36441,61 +37372,10 @@
             "cs.CV",
             "cs.SY"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. Training process comparison. Left: the flattening baselines, 2M2D2AT and the three conditions of 2MFM2AT; right: 2MFM2AFM and its PSD variant in three conditions. Circles, squares, triangles and stars mark epochs 5, 10, 20 and 40, respectively; the horizontal axis is cumulative training time.",
-              "figure_id": "figure-2-2",
-              "figure_number": "2",
-              "height": 443,
-              "image_path": "figures/2611.22061/figure-001.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 987
-            },
-            {
-              "caption": "Figure 1. Dual-Diagonal Wavefront Scan: black marks the anti-diagonal i+j on which h(i, j) resides, red the anti-diagonal i+j−1 read through Ã1(i, j)h(i−1, j) and Ã2(i, j)h(i, j−1), and blue the anti-diagonal i+j−2 read through Ã0(i, j)h(i−1, j−1)",
-              "figure_id": "figure-1-5",
-              "figure_number": "1",
-              "height": 249,
-              "image_path": "figures/2611.22061/figure-002.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 464
-            },
-            {
-              "caption": "Table 3. Test-set classification quality and inference performance",
-              "figure_id": "table-3-4",
-              "figure_number": "3",
-              "height": 514,
-              "image_path": "figures/2611.22061/table-003.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 1036
-            },
-            {
-              "caption": "Table 2. Training cost and validation quality",
-              "figure_id": "table-2-1",
-              "figure_number": "2",
-              "height": 488,
-              "image_path": "figures/2611.22061/table-004.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 1036
-            },
-            {
-              "caption": "Table 1. The three conditions of A0",
-              "figure_id": "table-1-3",
-              "figure_number": "1",
-              "height": 117,
-              "image_path": "figures/2611.22061/table-005.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 421
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-17T21:00:00-05:00",
-          "hero_figure": "figures/2611.22061/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.22061",
           "relevance": 7,
@@ -36529,291 +37409,10 @@
           "categories": [
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 4: Method overview. (a) InfLLM-V2 scores each block from mean-pooled keys, gathers the top-k blocks and attends to them in every head. (b) A needle probe, run once per checkpoint, compares the shipped selection with exact attention mass at the same budget, which explains the failure, and keeps the heads with the largest gain of fixing their selection. (c) In the flagged heads, full attention reads every block, and every other head keeps the shipped selector. A 4-bit scorer that keeps the shipped budget can replace full attention in those heads.",
-              "figure_id": "figure-4-21",
-              "figure_number": "4",
-              "height": 413,
-              "image_path": "figures/2611.21917/figure-001.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 746
-            },
-            {
-              "caption": "Figure 1: Where the selector forfeits the needle. Per key-value head, the needle recall that the shipped selector loses against exact mass, times the attention the head puts on the needle block, on calibration prompts at 32K, or 16K for Dash-8B and NSA-8B. The first group holds the five checkpoints of the MiniCPM4-8B lineage, with the InfLLM-V2 selector or the NOSA variant of it, head 0 above head 1. Dash-8B and NSA-8B share the backbone under other selectors, and the last band is Qwen3-8B under the SeerAttention-R gate, heads 0 to 7 from the top. Outlined heads are the heads that each model’s fixes use, the three blind heads in the lineage and the heads of the threshold rule on the other selectors. Scores at or below 10−4 share the lightest color.",
-              "figure_id": "figure-1-9",
-              "figure_number": "1",
-              "height": 593,
-              "image_path": "figures/2611.21917/figure-002.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 798
-            },
-            {
-              "caption": "Figure 7: Latency against the dense model on one H100. (a) TTFT of InfLLM-V2-8B at batch size one in CPM.cu, the inference engine that OpenBMB ships for these checkpoints. (b) Attention time of one decode step of 64 sequences over all 32 layers in the release’s kernels. The label above each bar of a fix is the share of the sparse model’s saving that it keeps.",
-              "figure_id": "figure-7-16",
-              "figure_number": "7",
-              "height": 396,
-              "image_path": "figures/2611.21917/figure-003.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 793
-            },
-            {
-              "caption": "Figure 2: Inside a blind head. One calibration prompt of InfLLM-V2-8B at 32K, ten teacherforced answer tokens. Top, the blind head L9.h0. Bottom, L26.h0, whose selector finds the needle. (a) Attention mass of the key blocks around the needle, averaged over the query heads of the group. Outlined blocks are read by the shipped selector and dotted blocks by exact mass selection. (b) At one answer token, the pooled score of every free block against its attention mass, the needle block in red, with the shipped cutoff dashed and the exact mass cutoff dotted. The blind head attends to the needle, but the pooled score leaves the needle block below the shipped cutoff, while exact mass keeps it.",
-              "figure_id": "figure-2-10",
-              "figure_number": "2",
-              "height": 549,
-              "image_path": "figures/2611.21917/figure-004.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 797
-            },
-            {
-              "caption": "Figure 5: The loss by needle depth. MK3 accuracy in five bands of the needle’s position in the prompt, at prompt lengths from 16K to 128K, for the shipped selector, full attention in the blind heads and full attention. The native range ends at 32K for InfLLM-V2-8B and at 64K for MiniCPM4.1-8B. About 40 prompts per cell, from the 200 prompts of the first seed at each length.",
-              "figure_id": "figure-5-14",
-              "figure_number": "5",
-              "height": 421,
-              "image_path": "figures/2611.21917/figure-005.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 795
-            },
-            {
-              "caption": "Figure 3: Pooling erases the needle’s lead on every probed token of the calibration prompts, InfLLM-V2-8B at 32K, in the query head of each group with the most needle mass. The horizontal axis is the needle block’s lead over the block at the selection cutoff under exact mass. The vertical axis is its lead under the pooled score. Both axes are in nats, the units of the natural logarithm (Cover & Thomas, 2006), so that each sign reproduces whether that selection keeps the needle. Where the selector finds the needle, the two leads move together. In the blind heads, the pooled lead stays near zero whatever the exact lead, and a quarter to more than half of the tokens fall in the shaded window of Proposition 1, kept by exact mass and lost by pooling.",
-              "figure_id": "figure-3-22",
-              "figure_number": "3",
-              "height": 406,
-              "image_path": "figures/2611.21917/figure-006.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 783
-            },
-            {
-              "caption": "Figure 6: How many heads carry the loss. The share of the gap between the shipped selector and full attention in every head that full attention in the top heads by fix gain closes on calibration prompts, at each step of the threshold sweep. The dashed line is the share ρ = 0.9, and the marked point is the count the rule keeps.",
-              "figure_id": "figure-6-20",
-              "figure_number": "6",
-              "height": 399,
-              "image_path": "figures/2611.21917/figure-007.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 794
-            },
-            {
-              "caption": "Figure 8: The deficit grows with the length (MK3 at the shipped budget, 200 prompts per point, 100 at 96K and 128K). The 16K, 24K and 48K points are draws of the same generator seed as the first seed at 32K and 64K, and the flagged heads are those calibrated at 32K. The shaded ranges lie beyond each model’s native range.",
-              "figure_id": "figure-8-18",
-              "figure_number": "8",
-              "height": 424,
-              "image_path": "figures/2611.21917/figure-008.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 794
-            },
-            {
-              "caption": "Table 3: What each fix gains and costs on InfLLM-V2-8B at 32K. MK3 and common word extraction (CWE) as mean over five seeds. PopQA, Natural Questions (NQ) and HotpotQA are HELMET’s retrieval-augmented question answering at its default size, 600 examples each from 100 questions for PopQA and NQ and from 200 for HotpotQA, every arm on H100. Bytes are read per cached token and decode step beyond the blocks every sparse method reads, as in Table 5, at 32K for the larger budget, whose extra blocks are a fixed count per step. The two rows marked 16 CWE heads run the scorer in the 16 heads calibrated on common word extraction’s own prompts.",
-              "figure_id": "table-3-2",
-              "figure_number": "3",
-              "height": 234,
-              "image_path": "figures/2611.21917/table-009.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 782
-            },
-            {
-              "caption": "Table 5: Against published selectors on the two checkpoints that Fu et al. (2026) evaluate, MK3 and the mean of RULER’s 12 tasks at the shipped budget. Quest scores a block by the bound from the per-channel extremes of its keys, Double Sparsity and Loki by the group’s attention on 16 label channels and on 32 principal directions chosen from each prompt’s own keys, all three in every head at the decode and question tokens, and SnapKV (Li et al., 2024) selects at decode the blocks that the last 32 prompt tokens attend to most. “Loki, flagged heads” acts at every token of the flagged heads at the scorer’s bytes. Bytes per cached token is what a method reads per cached token and decode step beyond the blocks every sparse method reads, and the whole cache for Dense.",
-              "figure_id": "table-5-23",
-              "figure_number": "5",
-              "height": 286,
-              "image_path": "figures/2611.21917/table-010.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 677
-            },
-            {
-              "caption": "Table 2: Multi-key retrieval (MK3) on the five seeds held out from every design choice, mean over five seeds. The first seed guided the design choices. “Full Attention, Flagged Heads” gives the flagged heads full attention at every token. “Decode”, “+ Question” and “Every Token” are the 4-bit scorer in the flagged heads at the decode tokens, also at the question tokens and at every token.",
-              "figure_id": "table-2-13",
-              "figure_number": "2",
-              "height": 234,
-              "image_path": "figures/2611.21917/table-011.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 748
-            },
-            {
-              "caption": "Table 7: OpenAI MRCR on the SeerAttention-R gates, by its official metric on all 593 prompts of its bins from 8K to 32K. The flagged heads are those of Table 6, chosen on synthetic multi-key prompts. “Random” is the mean over three random sets of as many heads, none of them flagged.",
-              "figure_id": "table-7-15",
-              "figure_number": "7",
-              "height": 216,
-              "image_path": "figures/2611.21917/table-012.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 722
-            },
-            {
-              "caption": "Table 1: Where the multi-key loss is made. Each row applies Equation 3 at the tokens and heads its label names and keeps the shipped selector elsewhere. Dense rows read every block without a selector. The mean over the five seeds held out from every design choice, 200 prompts each. In all tables, bold is the best number and underlined the second best, full attention excluded.",
-              "figure_id": "table-1-28",
-              "figure_number": "1",
-              "height": 225,
-              "image_path": "figures/2611.21917/table-013.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 830
-            },
-            {
-              "caption": "Table 4: Choosing a fix for an unknown workload on InfLLM-V2-8B at 32K. The fixes of Table 3 on 17 task types of the first seed, the 12 RULER tasks, HELMET’s PopQA, Natural Questions, HotpotQA and JSON key-value retrieval, and LongFuncEval. “Worst Change” is the largest loss against the shipped selector on any one task, with that task, and “Mean Change” averages the 17 tasks. “Beats Shipped” is the share of 10,000 random mixtures of the tasks in which the fix scores above the shipped selector, with weights drawn uniformly over the tasks and, after the slash, over the three benchmarks and then their tasks.",
-              "figure_id": "table-4-1",
-              "figure_number": "4",
-              "height": 194,
-              "image_path": "figures/2611.21917/table-014.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 794
-            },
-            {
-              "caption": "Table 6: The rule on other selector designs. The flagged heads are those above the threshold that closes ρ = 0.9 of the gap on calibration prompts, key-value heads for the block selectors and query heads for MoBA. “Full Attention” and “4-bit Scorer” are the two fixes in the flagged heads. The scorer acts at each release’s budget, at the decode tokens on Dash-8B and at every token on MoBA. “Echo” and “Random” give full attention to as many heads by RazorAttention’s echo score and at random. ‡NSA-8B ships no dense path, so its dense column selects every block.",
-              "figure_id": "table-6-19",
-              "figure_number": "6",
-              "height": 231,
-              "image_path": "figures/2611.21917/table-015.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 830
-            },
-            {
-              "caption": "Table 10: What the calibration source and the score decide on InfLLM-V2-8B. The heads that the forfeited attention flags from each source and the three best heads by each score, with MK3 at 32K for the scorer at every token of those heads. When no head is flagged, the scorer is the shipped selector.",
-              "figure_id": "table-10-8",
-              "figure_number": "10",
-              "height": 286,
-              "image_path": "figures/2611.21917/table-016.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 640
-            },
-            {
-              "caption": "Table 9: Three versions of the fix gain. The count the rule keeps, the first step of the √ 2 sweep that closes 90 percent of the gap on calibration prompts, for the first-order, complete and integrated versions of the fix gain, the last of them Equation 5.",
-              "figure_id": "table-9-7",
-              "figure_number": "9",
-              "height": 243,
-              "image_path": "figures/2611.21917/table-017.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 694
-            },
-            {
-              "caption": "Table 11: A scan without the probe. The gain in MK3 at 32K when one key-value head of InfLLMV2-8B gets full attention and the other 63 keep the shipped selector.",
-              "figure_id": "table-11-11",
-              "figure_number": "11",
-              "height": 130,
-              "image_path": "figures/2611.21917/table-018.webp",
-              "kind": "table",
-              "page": 22,
-              "width": 398
-            },
-            {
-              "caption": "Table 16: The calibration per checkpoint on one H100, over its 200 calibration prompts. The sweep step is the median over the steps that were run. “Gap Recovered” is the share of the logprobability gap between the shipped selector and full attention that the integrated gains of all units sum to.",
-              "figure_id": "table-16-24",
-              "figure_number": "16",
-              "height": 244,
-              "image_path": "figures/2611.21917/table-019.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 776
-            },
-            {
-              "caption": "Table 15: Share and step. The count the integrated rule keeps at each share with the step √ 2 and at each step with the share 0.9. MoBA’s sweep is not monotone in the count.",
-              "figure_id": "table-15-25",
-              "figure_number": "15",
-              "height": 253,
-              "image_path": "figures/2611.21917/table-020.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 694
-            },
-            {
-              "caption": "Table 19: Real data. LongFuncEval (Kate et al., 2025), LongCodeU (Li et al., 2025), RepoQA (Liu et al., 2024a), OpenAI MRCR (OpenAI, 2025) and OOLONG (Bertsch et al., 2025), each with its own data, prompts and metric. The scorer acts at every token of the three flagged heads.",
-              "figure_id": "table-19-4",
-              "figure_number": "19",
-              "height": 224,
-              "image_path": "figures/2611.21917/table-021.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 664
-            },
-            {
-              "caption": "Table 8: Selector settings of the lineage. The four checkpoints share the MiniCPM4-8B backbone, 32 layers of 32 query heads and 2 key-value heads of dimension 128. The selector scores keys mean-pooled over windows of 32 at a stride of 16, maps the window scores onto blocks of 64 tokens and always reads the initial block, a local window and the query’s own block. Tokens below the last column’s position attend densely.",
-              "figure_id": "table-8-27",
-              "figure_number": "8",
-              "height": 129,
-              "image_path": "figures/2611.21917/table-022.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 818
-            },
-            {
-              "caption": "Table 12: The rule on the lineage. The heads that the integrated fix gain ranks first on sixty calibration prompts, the count at the first step of its sweep that closes 90 percent of the gap on the 200 calibration prompts and the share of the gap closed there.",
-              "figure_id": "table-12-12",
-              "figure_number": "12",
-              "height": 131,
-              "image_path": "figures/2611.21917/table-023.webp",
-              "kind": "table",
-              "page": 22,
-              "width": 756
-            },
-            {
-              "caption": "Table 13: Proposition 1 on the probed tokens of InfLLM-V2-8B at 32K. “Sparse Recall” is the share of probed tokens on which the shipped selector keeps the needle block. In each head’s query head with the most needle mass, “Needle Key” is the median margin of the needle key over the other keys of its block and “Rest of Block” the median of those other keys over the head’s median window, in nats, and “Exact Keeps” and “Pooled Loses” are the shares of tokens on which exact block mass keeps the needle block and the pooled score loses it. The last two columns give how often the three query heads with the most needle mass rank the needle block among their own top free blocks.",
-              "figure_id": "table-13-17",
-              "figure_number": "13",
-              "height": 171,
-              "image_path": "figures/2611.21917/table-024.webp",
-              "kind": "table",
-              "page": 23,
-              "width": 830
-            },
-            {
-              "caption": "Table 14: Precision against resolution on InfLLM-V2-8B at 32K. Left, Proposition 2 against the probe on the five heads of Table 13. Predicted noise is √ D of the optimal uniform quantizer of a unit Gaussian, measured noise is the standard deviation of the logit error over that of the exact logits, and recall is the needle recall of the per-head criterion on the quantized keys minus that of exact mass. Right, keys averaged over windows of w tokens. MK3 is the criterion at the decode tokens of the flagged heads on each kind of key.",
-              "figure_id": "table-14-26",
-              "figure_number": "14",
-              "height": 150,
-              "image_path": "figures/2611.21917/table-025.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 586
-            },
-            {
-              "caption": "Table 20: Latency beside Figure 7, InfLLM-V2-8B on one H100. Left, the time per output token at batch size one in CPM.cu, to which the scorer is not ported. Right, the attention time of one prefill over all 32 layers in the release’s kernels, with the scorer at every prompt token.",
-              "figure_id": "table-20-5",
-              "figure_number": "20",
-              "height": 160,
-              "image_path": "figures/2611.21917/table-026.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 660
-            },
-            {
-              "caption": "Table 17: Where fixing the selector stops. MK3 on the first seed. Exact mass selects at every token and keeps the shipped budget. Where it falls short of full attention, the budget binds.",
-              "figure_id": "table-17-6",
-              "figure_number": "17",
-              "height": 140,
-              "image_path": "figures/2611.21917/table-027.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 744
-            },
-            {
-              "caption": "Table 18: Aggregation tasks on MiniCPM4.1-8B at 64K. RULER’s variable tracking and common word extraction on the first seed. Each fix acts in the three flagged heads or in their layers.",
-              "figure_id": "table-18-3",
-              "figure_number": "18",
-              "height": 108,
-              "image_path": "figures/2611.21917/table-028.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 714
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-17T21:00:00-05:00",
-          "hero_figure": "figures/2611.21917/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.21917",
           "relevance": 8,
@@ -48885,5 +49484,5 @@
   "schema_version": 1,
   "subtopic_id": "efficient-attention",
   "topic_id": "efficient-ai",
-  "total_paper_count": 470
+  "total_paper_count": 477
 }

@@ -1,6 +1,1565 @@
 {
   "days": [
     {
+      "date": "2026-12-17",
+      "paper_count": 6,
+      "papers": [
+        {
+          "abstract": "World action models (WAMs) jointly predict future video and actions, typically building on pretrained language-conditioned video models to yield generalist robot policies. Because WAMs are expensive to train, their numerous design choices remain largely under-studied, and new models often inherit them from prior work. We perform a large-scale study of WAMs, training over 200 policies and running over 3 million closed-loop trials on four benchmarks: LIBERO-based suites, RoboDojo, RoboLab, and MolmoSpaces. We first disentangle the three components that define WAMs: video pretraining, the joint video loss, and the conditioning of actions on the predicted future. Our findings show that, first, removing the video loss barely affects LIBERO but reduces RoboLab success from 38% to 3% when training on DROID. Second, video pretraining matters most under strong visual perturbations in low-data regimes, but its importance relative to the other components diminishes as data scales. Third, conditioning on future observations matters most for generalization. We also find that the choice of architecture for coupling video and action barely affects success but affects computational cost, whereas observation history and frozen vision-language model features strongly improve success. Visual representations also matter: heavy spatial compression in the video encoder hides the benefit of larger backbones, and semantic targets yield strong WAMs even without video pretraining. Combining these findings, our 1.3B WAM trained only on DROID reaches 49.9% on RoboLab and 53.6% on MolmoSpaces, ranking first on both and outperforming larger policies that rely on robot mid-training, with 15x less training compute than the next-best model. On RoboDojo, the same recipe ranks first among policies without robot pretraining. We hope that our findings and recipe help the community build strong and efficient WAMs.",
+          "arxiv_id": "2612.29375",
+          "arxiv_url": "https://arxiv.org/abs/2612.29375",
+          "authors": [
+            "Elie Aljalbout, Moritz Reuss, Alperen Degirmenci, Jenai Xuning Yang, Yashraj Narang, Fabio Ramos"
+          ],
+          "bullets": [
+            "WAMs are decomposed into video pretraining, joint video loss, and conditioning actions on predicted futures.",
+            "The video loss can be critical for some domains, while video pretraining helps most with strong visual perturbations and limited data.",
+            "Conditioning actions on future observations is especially important for generalization; observation history and frozen vision-language features also improve success.",
+            "Video-action coupling architecture has little effect on success but changes computational cost, while heavy spatial compression can hide benefits from larger video backbones.",
+            "A 1.3B-parameter model trained only on DROID ranks first on RoboLab and MolmoSpaces, using 15× less training compute than the next-best model."
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.AI",
+            "cs.CV",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 6 | The six studied WAM architectures differ in how they couple action prediction with the video model. In (a)–(c), the video backbone processes the actions directly. In (d)–(f), a separate action network predicts the actions.",
+              "figure_id": "figure-6-39",
+              "figure_number": "6",
+              "height": 491,
+              "image_path": "figures/2612.29375/figure-001.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 960
+            },
+            {
+              "caption": "Figure 4 | Video pretraining matters most under the visual perturbations of LIBERO, whereas the video loss matters most on RoboDojo and DROID. Each bar shows the success of a model with one component removed, as a percentage of full-WAM success (100%), so lower bars indicate a larger drop; absolute full-WAM success is given in parentheses. Removing the video loss also removes future conditioning, since no predicted future is left to condition on. LIBERO policies are evaluated in domain and on three perturbed variants, and RoboDojo policies in domain, both after 20k steps; DROID policies are evaluated zero-shot on RoboLab-120 and MolmoSpaces after 60k steps. Error bars show 95% Welch CIs over three seeds, normalized by full-WAM success.",
+              "figure_id": "figure-4-16",
+              "figure_number": "4",
+              "height": 282,
+              "image_path": "figures/2612.29375/figure-002.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 952
+            },
+            {
+              "caption": "Figure 5 | Only models that keep the video loss improve as training on DROID continues. Both models trained without the video loss stay below 8% success at every checkpoint, whereas the full WAM keeps improving to 60.6% and the model without video pretraining plateaus near 35%. RoboLab-40 success over 60k steps of training on DROID, evaluated every 10k steps; lines show the mean over three seeds and bands ±1 standard deviation.",
+              "figure_id": "figure-5-3",
+              "figure_number": "5",
+              "height": 275,
+              "image_path": "figures/2612.29375/figure-003.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 768
+            },
+            {
+              "caption": "Figure 28 | Video–action coupling choice barely changes peak performance. All five joint architectures train on DROID with the Wan 2.1 (1.3B) backbone under a matched setup across three seeds. Left: Peak RoboLab-120 success rate (R120 SR, 1,200 episodes, with 95% CI) and GPU-hours to reach that checkpoint (Hours to best: steps × s/step × 16 GB300 GPUs, mean ± s.d.). Right: RoboLab-40 success rate (800 episodes) over training steps (mean ± 1 s.d., with thin lines showing individual seeds).",
+              "figure_id": "figure-28-5",
+              "figure_number": "28",
+              "height": 308,
+              "image_path": "figures/2612.29375/figure-004.webp",
+              "kind": "figure",
+              "page": 43,
+              "width": 957
+            },
+            {
+              "caption": "Figure 8 | Higher spatial VAE compression hurts WAM performance, whereas larger DiT scale helps. (a) DROID-trained WAMs with randomly initialized 1.3B and 5B DiTs (conditioned on frozen RynnBrain features), each paired with either the Wan 2.1 or the Wan 2.2 VAE across two seeds. Here the VAE sets the token count, as the 8× spatial compression of the Wan 2.1 VAE yields 480 video tokens per latent and the 16× compression of the Wan 2.2 VAE yields 120. (b) Pretrained Wan 2.1 (1.3B) and Wan 2.2 (5B) WAMs with their native VAEs. Here the input image resolution sets the token count, as we halve the input resolution per side for Wan 2.1 to obtain 120 tokens and double it per side for Wan 2.2 to obtain 480 tokens. (c) Full RoboLab-120 success of the models in (a) and (b), evaluated at each seed’s best RoboLab-40 checkpoint (bar = seed mean, dots = seeds). Lines are the seed mean (two seeds in (a); three in (b)); band = seed range.",
+              "figure_id": "figure-8-18",
+              "figure_number": "8",
+              "height": 296,
+              "image_path": "figures/2612.29375/figure-005.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 977
+            },
+            {
+              "caption": "Figure 12 | One 1.3B recipe without robot pretraining ranks first on RoboLab-120 and on both MolmoSpaces evaluations, and first of four models without robot pretraining on RoboDojo. We show the success rates of our recipe (WAMology-1, green) against models with (grey) and without (hatched) robot pretraining or mid-training. RoboLab-120 includes open-weight policies that do not train on RoboLab data, and MolmoSpaces-CS denotes MolmoSpaces-CommonSense. Our results are self-evaluated, and baseline results are taken from the respective leaderboards and papers.",
+              "figure_id": "figure-12-34",
+              "figure_number": "12",
+              "height": 693,
+              "image_path": "figures/2612.29375/figure-006.webp",
+              "kind": "figure",
+              "page": 19,
+              "width": 913
+            },
+            {
+              "caption": "Figure 3 | Zero-shot evaluation on eight real-robot tasks. Each panel shows a representative initial condition and the language instruction provided to the policy. The tasks test manipulation in clutter, generalization to an unseen object (the black drill), precise placement, multi-step manipulation, tool use, pouring, and deformable-object manipulation. We evaluate all policies on a Franka arm in the DROID configuration [2], with two static external cameras and a wrist camera, without fine-tuning on data from this setup. For each task, all policies are evaluated on the same 20 initial conditions with varying object poses.",
+              "figure_id": "figure-3-11",
+              "figure_number": "3",
+              "height": 341,
+              "image_path": "figures/2612.29375/figure-007.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 975
+            },
+            {
+              "caption": "Figure 9 | Predicting DINOv2 features outperforms pixel-VAE latents under distribution shift and on 5B DROID. Top: 1.3B DiT at 20k steps on LIBERO and RoboDojo. Bottom: 5B DiT at 60k steps on DROID and RoboLab-40 training curves. Bars show three-seed means (dots = seeds; gains above bars mark 95% Welch CIs of DINOv2 over Wan VAE excluding zero); curves show mean ± 1 s.d.",
+              "figure_id": "figure-9-52",
+              "figure_number": "9",
+              "height": 570,
+              "image_path": "figures/2612.29375/figure-008.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 971
+            },
+            {
+              "caption": "Figure 13 | Our 1.3B recipe exceeds the success rate of the best open-weight policy on RoboLab120 with about 15 times less training compute. We plot success rate against robot-stage training compute (robot mid-training plus DROID training), estimated for every model as 6 · 𝑁 · 𝑇 backbone FLOPs (Appendix E.2). Our model is charged up to its evaluated checkpoint. Bars mark ranges where a training stage is only partly reported, and arrows mark lower bounds, where a training stage is unreported.",
+              "figure_id": "figure-13-50",
+              "figure_number": "13",
+              "height": 450,
+              "image_path": "figures/2612.29375/figure-009.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 667
+            },
+            {
+              "caption": "Figure 7 | Conditioning a WAM on a frozen VLM vs. a VLA baseline. (a) Intermediate features from four layers of frozen RynnBrain 1.1 (2B) (vision encoder and language model both frozen) pass through a trainable layer-fusion module into every second Video-DiT block via a zero-initialized cross-attention branch (shown here for MoT; the same branch attaches to Action Image). (b) Our VLA baseline drops the video DiT and future video prediction. It fine-tunes the full RynnBrain VLM (vision encoder and language model) together with a flow-matching action expert. In every block, the action expert cross-attends to a learned fusion of four LM layers.",
+              "figure_id": "figure-7-25",
+              "figure_number": "7",
+              "height": 268,
+              "image_path": "figures/2612.29375/figure-010.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 945
+            },
+            {
+              "caption": "Figure 20 | Overview of all camera canvases per benchmark. All camera views of a timestep are concatenated in pixel space into one image that the video VAE encodes in a single pass (drawn to scale). LIBERO places the agent and wrist views side by side (224×448). DROID places one exterior view next to the wrist view (192×640). RoboDojo places the 480×640 head view next to the two 240×240 wrist views stacked vertically (480×880), downscaled to 240×416 before the VAE. The same layout is used in training and evaluation.",
+              "figure_id": "figure-20-20",
+              "figure_number": "20",
+              "height": 227,
+              "image_path": "figures/2612.29375/figure-011.webp",
+              "kind": "figure",
+              "page": 33,
+              "width": 743
+            },
+            {
+              "caption": "Figure 10 | Observation history adds two clean context latents ahead of the three future video latents. Top: the timeline of a 15 Hz rollout marks the first episode frame, eight past frames ending at the current step 𝑡 and spaced 15 steps (1 s) apart, and twelve future frames spaced 3 steps (0.2 s) apart over a 36-step (2.4 s) horizon. Middle: without history, the current frame is encoded as one clean latent 𝑧0. Bottom: with history, we prepend the first episode frame and the past frames, following VPP2. The causal VAE encodes the first frame alone and then four frames per latent, so the context becomes three clean latents (𝑧0 to 𝑧2) and 𝑡 is the last frame of 𝑧2.",
+              "figure_id": "figure-10-36",
+              "figure_number": "10",
+              "height": 372,
+              "image_path": "figures/2612.29375/figure-012.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 967
+            },
+            {
+              "caption": "Figure 30 | We repeat the DROID comparison of Figure 9 with the 1.3B DiT, which uses the Wan 2.1 VAE for the Wan VAE model. Left: success after 60k steps of training on DROID; bars show the mean over three seeds and dots the individual seeds, and the number above the bars gives the gain of DINOv2 over the Wan VAE where its 95% Welch CI excludes zero. Right: RoboLab-40 success every 10k steps; lines show the mean and bands ±1 standard deviation. DINOv2 improves MolmoSpaces by 8.5 points, but its seeds vary strongly on RoboLab-120, and its RoboLab-40 curve stays within about two points of the Wan VAE from 20k steps on. With the 1.3B DiT, semantic features help only under the strongest distribution shift.",
+              "figure_id": "figure-30-40",
+              "figure_number": "30",
+              "height": 281,
+              "image_path": "figures/2612.29375/figure-013.webp",
+              "kind": "figure",
+              "page": 44,
+              "width": 974
+            },
+            {
+              "caption": "Figure 11 | Observation history improves or matches performance across challenging benchmarks, while slightly hurting saturated standard LIBERO. Success rate (%) of Action Image and MoT WAMs (Wan 2.1 1.3B) with single-frame input (No history) vs. our three-latent sparse history (History) across LIBERO (note the zoomed [95, 100] y-axis), LIBERO-Plus, RoboDojo, and zero-shot DROID real-to-sim evaluations on RoboLab-120 and MolmoSpaces (with frozen RynnBrain conditioning). Bars show seed means with ±1 s.d. error bars where multiple seeds are evaluated.",
+              "figure_id": "figure-11-22",
+              "figure_number": "11",
+              "height": 300,
+              "image_path": "figures/2612.29375/figure-014.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 907
+            },
+            {
+              "caption": "Figure 2 | Simulation benchmarks. Example scenes from the main static camera of each simulation benchmark: LIBERO (single-arm Franka; LIBERO-Long tasks shown, frames from the public demonstrations), RoboDojo (bimanual ARX-X5), RoboLab (Franka in the DROID setup, cluttered tabletop scenes) and MolmoSpaces (Franka in procedurally generated house scenes).",
+              "figure_id": "figure-2-2",
+              "figure_number": "2",
+              "height": 222,
+              "image_path": "figures/2612.29375/figure-015.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 964
+            },
+            {
+              "caption": "Figure 23 | We test whether RoboLab-40, the 40-task subset that we evaluate during training, ranks models in the same way as RoboLab-120. Each marker is one of 263 checkpoints from 58 DROID training runs evaluated on both benchmarks; filled markers use 10 RoboLab-120 episodes per task and hollow markers 20. The dashed line is the least-squares fit and the grey line is 𝑦 = 𝑥. Success on the two benchmarks correlates with Pearson 𝑟 = 0.98 and Spearman 𝜌 = 0.97, and RoboLab-120 success is about 0.71× RoboLab-40 success −4.5 points. RoboLab-40 follows RoboLab-120 closely enough to compare design choices during training, but not to rank models within a few points of each other.",
+              "figure_id": "figure-23-14",
+              "figure_number": "23",
+              "height": 303,
+              "image_path": "figures/2612.29375/figure-016.webp",
+              "kind": "figure",
+              "page": 39,
+              "width": 661
+            },
+            {
+              "caption": "Figure 21 | LIBERO-Plus and LIBERO-PRO mostly perturb the scene before the episode starts, whereas LIBERO-MAX changes it during the episode. All panels show the main static camera for the same LIBERO-Spatial task (“pick up the black bowl between the plate and the ramekin and place it on the plate”). LIBERO-Plus: the default scene and six of its seven perturbation dimensions. LIBERO-PRO: the clean scene and nine perturbation categories; for the runtime object move we show the scene before and after the move. LIBERO-MAX: the scene after each of the eight events. Before the event, the scene matches the clean LIBERO-PRO panel, except for the distractor burst, whose episode starts from a LIBERO-Plus object-layout variant. We omit the language perturbations of LIBERO-Plus and LIBERO-PRO, which leave the scene unchanged, and the object-shape category of LIBERO-PRO, whose rendered scene is identical to the clean scene in our evaluation. LIBERO-Plus panels are early frames of evaluation rollouts. LIBERO-PRO and LIBERO-MAX panels are rendered without a policy, so the robot is at its start pose, and each LIBERO-MAX event, which normally fires when the gripper approaches an object, is triggered manually.",
+              "figure_id": "figure-21-15",
+              "figure_number": "21",
+              "height": 577,
+              "image_path": "figures/2612.29375/figure-017.webp",
+              "kind": "figure",
+              "page": 34,
+              "width": 963
+            },
+            {
+              "caption": "Figure 29 | How far into the future and how densely should a WAM predict? RoboLab-40 success over training of the 1.3B Action Image WAM without VLM on DROID when we vary the number of future latents and the temporal stride between them (one seed, 800 episodes per point; bands are 95% Clopper–Pearson CIs). Green is the best setting, three latents at stride 3; the time in brackets is the span of the predicted video and the action chunk. (a) Going from two to three latents raises the mean success over 20k–60k steps from 47.2% to 55.0%, but a fourth latent lowers it to 47.0%. (b, c) A wider stride helps up to a point: with two latents, stride 4 beats stride 3 (49.2% vs. 47.2%) and stride 5 adds nothing (48.3%); with three latents, stride 3 beats stride 2 (46.2%), and strides 4 and 5 fall back to 49.3% and 50.5%. A longer predicted future helps up to about 2.4 s; adding more latents or spacing them further apart beyond that lowers success.",
+              "figure_id": "figure-29-41",
+              "figure_number": "29",
+              "height": 342,
+              "image_path": "figures/2612.29375/figure-018.webp",
+              "kind": "figure",
+              "page": 44,
+              "width": 937
+            },
+            {
+              "caption": "Figure 15 | Fused Token: actions are injected into the video tokens. The noisy actions are matched in time with one future latent each. Then they are embedded and added to every token of that latent through a learned per-token gate. By merging the tokens the DiT sequence keeps its video length unchanged (1920 tokens). The video DiT predicts the video velocity, while a 4-layer readout with 12 learned queries per latent cross-attends to the output video tokens and an MLP predicts the actions. Video and action share one noise level.",
+              "figure_id": "figure-15-9",
+              "figure_number": "15",
+              "height": 323,
+              "image_path": "figures/2612.29375/figure-019.webp",
+              "kind": "figure",
+              "page": 30,
+              "width": 975
+            },
+            {
+              "caption": "Figure 18 | Intermediate: a separate action DiT reads intermediate latent video features. The video DiT runs all 30 blocks to predict the video velocity. The latent tokens after block 18 are passed uncompressed to an ActionDiT, which cross-attends to them while denoising the actions. Text and proprioception reach it only through these features. The action loss updates video blocks 0–18 and the ActionDiT. Actions have their own noise level.",
+              "figure_id": "figure-18-38",
+              "figure_number": "18",
+              "height": 316,
+              "image_path": "figures/2612.29375/figure-020.webp",
+              "kind": "figure",
+              "page": 32,
+              "width": 967
+            },
+            {
+              "caption": "Figure 22 | RoboDojo ablations. Success rate (official aggregation) of the reference recipe (top, dashed line) and of each variant that changes one of its components; the grey number is the change in points. Reference: Wan2.1-1.3B from public weights, joint video–action loss, absolute 16-D end-effector actions, 32-step chunks (24 executed), history context (episode first frame plus 8 frames at 1 s stride), cosine LR decayed to the 20k stop, step-20k fast-EMA weights, 4 denoising steps; its bar is the mean of two training seeds (dots). Each variant is compared with its own matched reference run (same integration and seed), and its bar shows the reference SR minus that measured drop. Colors group the change: initialization and video coupling (green), context and conditioning (blue), action representation (grey), optimization and data (orange). All bars use the full RoboDojo Verified protocol (54 variants, 2,100 episodes, simulator IK; SE ≈0.9 points). Dots are individual comparisons (two integrations, two training seeds, or three integrations for history length) and the bar is their mean.",
+              "figure_id": "figure-22-21",
+              "figure_number": "22",
+              "height": 379,
+              "image_path": "figures/2612.29375/figure-021.webp",
+              "kind": "figure",
+              "page": 35,
+              "width": 786
+            },
+            {
+              "caption": "Figure 19 | SimpleWAM: the video DiT serves only as a feature encoder of the current observation. Only blocks 0–19 of the video DiT are kept, and they encode only the clean context latent at noise level 0. This encoding runs once per action chunk. An ActionDiT cross-attends to these features and to the text and proprioception while denoising the actions. No future video is predicted, and there is no video loss. This makes SimpleWAM an ablation of video prediction during training.",
+              "figure_id": "figure-19-37",
+              "figure_number": "19",
+              "height": 288,
+              "image_path": "figures/2612.29375/figure-022.webp",
+              "kind": "figure",
+              "page": 32,
+              "width": 969
+            },
+            {
+              "caption": "Figure 17 | MoT: a separate action expert shares attention with the video expert. The action expert (15 blocks, 𝑑=1024, initialized from the paired Wan blocks) processes 36 noisy action tokens. Action block 𝑗 joins the self-attention of video block 2𝑗; action tokens attend to the video tokens, but video tokens do not attend to the actions. Both experts receive the text and proprioception conditioning. Actions have their own noise level.",
+              "figure_id": "figure-17-48",
+              "figure_number": "17",
+              "height": 285,
+              "image_path": "figures/2612.29375/figure-023.webp",
+              "kind": "figure",
+              "page": 31,
+              "width": 969
+            },
+            {
+              "caption": "Figure 14 | Action Image: actions are repeated until they become one more video latent. The 36-step action chunk is flattened and repeated to fill a frame with the shape of a video latent. The unchanged video DiT denoises it together with the three future video latents. After denoising the actions are read back by averaging the copies. Video and context tokens do not attend to the action latent (mask: rows attend to columns). Action Image does not introduce any new DiT parameters.",
+              "figure_id": "figure-14-10",
+              "figure_number": "14",
+              "height": 283,
+              "image_path": "figures/2612.29375/figure-024.webp",
+              "kind": "figure",
+              "page": 30,
+              "width": 969
+            },
+            {
+              "caption": "Figure 16 | Token Sequence: actions are denoised as separate tokens in the video sequence. Each of the noisy action steps is linearly embedded into one token and appended to the 1920 video token sequence. The video DiT attends over all 1956 tokens, while video tokens keep Wan’s 3D rotary positions and action tokens use additional 1D position embeddings. Video and context tokens do not attend to the action tokens. A linear head projects the action tokens to the action sequence.",
+              "figure_id": "figure-16-47",
+              "figure_number": "16",
+              "height": 283,
+              "image_path": "figures/2612.29375/figure-025.webp",
+              "kind": "figure",
+              "page": 31,
+              "width": 969
+            },
+            {
+              "caption": "Figure 24 | We test whether evaluating the EMA weights instead of the raw training weights changes success. Each dot is one WAM checkpoint that we evaluated with both weights on the same benchmark, with the same open-loop horizon and number of denoising steps; it shows the EMA minus raw success rate in points with its 95% CI, and the dots are sorted by this difference. On RoboLab-40, the EMA weights are better for 89 of 93 checkpoints (median +9.4 points), and the CI excludes zero for 80 of them. On RoboLab-120, they are better for all three of our best checkpoints, by 4.9 to 6.3 points. EMA weights consistently outperform the raw training weights, so we evaluate only the EMA weights.",
+              "figure_id": "figure-24-13",
+              "figure_number": "24",
+              "height": 314,
+              "image_path": "figures/2612.29375/figure-026.webp",
+              "kind": "figure",
+              "page": 39,
+              "width": 809
+            },
+            {
+              "caption": "Figure 31 | We measure how easily the robot state can be read out of each target latent, and whether this readout transfers from real to simulated frames. Left: 𝑅2 of linear probes that predict the robot state from the last future latent of each target on 4,500 held-out DROID windows. Right: Pearson correlation on RoboLab frames of the same probes fit on real DROID frames. Error bars show 95% bootstrap CIs over episodes. DINOv2 gives the highest 𝑅2 for the end-effector and joint positions and transfers the joint positions best, whereas point tracks carry the most motion and transfer the joint motion best. Semantic features keep robot geometry readable across the real-to-sim shift, while point tracks keep only motion.",
+              "figure_id": "figure-31-23",
+              "figure_number": "31",
+              "height": 287,
+              "image_path": "figures/2612.29375/figure-027.webp",
+              "kind": "figure",
+              "page": 45,
+              "width": 879
+            },
+            {
+              "caption": "Figure 26 | Joint video supervision is essential on RoboLab-40, and conditioning actions on predicted future frames accounts for over half of its gain. RoboLab-40 success rate (%) at 60k DROID steps across eight initialization, supervision, and conditioning variants (solid bars: joint video + action loss; hatched bars: action loss only; dots: individual seeds, 𝑛=3 unless noted; whiskers: pooled 95% Clopper–Pearson CI). Dropping the video loss collapses every variant to 0.4%–6.7%, including frozen Wan (0.4%) and DROID video-fine-tuned Wan (5.8%). With joint video supervision, random initialization already reaches 34.7% and Wan pretraining lifts success to 60.6%, outperforming two-stage DROID video fine-tuning (49.2%), while restricting the action head to context latents (blind head, 27.9%) separates representation shaping (+26.4 points over 1.5%) from future-latent conditioning (+32.7 points).",
+              "figure_id": "figure-26-43",
+              "figure_number": "26",
+              "height": 311,
+              "image_path": "figures/2612.29375/figure-028.webp",
+              "kind": "figure",
+              "page": 41,
+              "width": 774
+            },
+            {
+              "caption": "Figure 27 | Offline action metrics do not predict closed-loop success. RoboLab-40 success rate (%) at 60k DROID steps against the training action loss (left, mean over steps 59k to 60k) and the held-out DROID action L1 error (right, mean over 10 sampled rollouts) for the variants of Figure 26. Each dot is one seed. Filled dots use the video and action losses, and hollow dots use the action loss only.",
+              "figure_id": "figure-27-42",
+              "figure_number": "27",
+              "height": 298,
+              "image_path": "figures/2612.29375/figure-029.webp",
+              "kind": "figure",
+              "page": 41,
+              "width": 781
+            },
+            {
+              "caption": "Figure 25 reports the success rates of the five world-modeling models of Table 14, from which Figure 4 computes the effect of each component. Figure 26 adds further initialization, supervision, and conditioning variants at 60k DROID steps on RoboLab-40, including two-stage DROID video fine-tuning and two control checks that motivate our five-model design. First, freezing the pretrained Wan backbone and training only the action head and conditioning adapters fails on RoboLab-40 (0.4%, one seed), so all five main models fine-tune the backbone. Second, dropping the video loss while leaving the action head attached to the future video slots collapses success to 1.5 ± 1.1% (Wan init, action loss only in Figure 26) because those slots receive no supervision during training. When we replace those untrained future slots with Gaussian noise at test time, RoboLab-40 success rises to 7.0 ± 1.1%, which matches our context-only No video loss model (6.4 ± 1.9%). Offline action metrics do not predict this ranking (Figure 27). Models trained with the action loss alone reach the lowest training action loss but the lowest success, and the blind-head model matches the held-out action error of the Wan-initialized model at less than half its success.",
+              "figure_id": "figure-25-30",
+              "figure_number": "25",
+              "height": 196,
+              "image_path": "figures/2612.29375/figure-030.webp",
+              "kind": "figure",
+              "page": 40,
+              "width": 926
+            },
+            {
+              "caption": "Figure 25 | Success rate of the five world-modeling models of Table 14. LIBERO benchmarks and RoboDojo after 20k training steps, RoboLab-120 and MolmoSpaces after 60k steps of training on DROID. Bars show the mean over three seeds and dots the individual seeds; Figure 4 shows the differences between the models.",
+              "figure_id": "figure-25-31",
+              "figure_number": "25",
+              "height": 196,
+              "image_path": "figures/2612.29375/figure-031.webp",
+              "kind": "figure",
+              "page": 40,
+              "width": 926
+            },
+            {
+              "caption": "Table 15 | Wan 2.2 (5B) improves the LIBERO family by up to 2.8 points (except with SimpleWAM), is within 0.5 points of Wan 2.1 (1.3B) on RoboDojo, and scores below it on all four DROID evaluations. We compare both pretrained models at their default resolution (480 tokens per latent for 1.3B, 120 tokens per latent for 5B) at the same training step, coupling architecture, and evaluation protocol, and report success rates (%). LIBERO-Plus uses two denoising steps and all other benchmarks use four. The LIBERO-PRO and LIBERO-MAX rows therefore differ from the two-step results of Tables 8 and 9. The DROID rows use MoT with frozen RynnBrain conditioning and history. All entries are means of three seeds unless marked. †Two seeds. ‡Best RoboLab-40 checkpoint of each seed, as in Section 5.4.",
+              "figure_id": "table-15-27",
+              "figure_number": "15",
+              "height": 492,
+              "image_path": "figures/2612.29375/table-032.webp",
+              "kind": "table",
+              "page": 55,
+              "width": 741
+            },
+            {
+              "caption": "Table 2 | All five architectures that keep future video prediction average within 2.1 points of each other. Dropping video prediction (SimpleWAM) lowers success on every benchmark. Success rate (%) with the Wan 2.1 (1.3B) backbone across the LIBERO family, RoboDojo, RoboLab-120 (RL-120), and MolmoSpaces (MolmoSp.), totaling ∼50k evaluation rollouts per seed (protocol details in Section 4.3). RL-120: mean over three seeds of each seed’s best checkpoint; MolmoSp.: mean over three seeds at 60k steps (SimpleWAM: 10k steps, see Appendix D.4). RoboDojo: official full protocol (2,100 episodes) at 20k steps. Avg.: equal-weight mean of the LIBERO-family average, RoboDojo, and RL-120.",
+              "figure_id": "table-2-26",
+              "figure_number": "2",
+              "height": 215,
+              "image_path": "figures/2612.29375/table-033.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 983
+            },
+            {
+              "caption": "Table 1 | Training data and evaluation benchmarks. Each model trains on one data source and is evaluated on the benchmarks in the same block.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 274,
+              "image_path": "figures/2612.29375/table-034.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 825
+            },
+            {
+              "caption": "Table 22 | Token count drives training compute across WAM design axes, whereas serving latency is governed by attention kernels and fixed encoder overheads. Tokens: video tokens denoised by the backbone plus action tokens (Action Image tiles the actions into one extra latent of 480 tokens; Fused Token adds none). Train TFLOPs: forward and backward pass of the denoiser plus the live frozen VAE (8.2 TFLOPs for 13 frames, 13.1 for 21 frames with history) and, where used, VLM encoding per training sample; text embeddings are cached. H100 latency: median end-to-end time per action chunk on one H100 with torch.compile, batch size 1, over 60 timed calls after 60 warm-up calls, all rows on one code revision. It includes VAE, text (about 16 ms) and, where used, VLM encoding (about 55 ms). benchmark is the setting of our simulation evaluations: four denoising steps and VAE encoding of the full clip (46 ms, 73 ms with history). deployed is a low-latency serving setting: two denoising steps and VAE encoding of the context frames only (6 ms, 33 ms with history). With 15 executed actions at 15 Hz and inference overlapped with execution, a call below about 470 ms gives uninterrupted control; every 1.3B configuration meets this on an H100 in both settings. In the deployed setting the frozen VLM encode is the largest fixed cost: it adds 52 ms to a 76 ms Action Image call. Latency repeats within about 20 ms between runs, so differences below that are not resolved. In the benchmark setting MoT has the fewest denoising FLOPs but the highest latency because its joint attention runs through masked FlexAttention. H100 mem.: peak allocated GPU memory of the server, including the text encoder and VAE. *As trained, with the full clip VAE-encoded; SimpleWAM reads only the context frame, and encoding that frame alone would lower this to about 3.6 TFLOPs. †Measured on a 10k-step checkpoint of the same architecture. ‡Two steps with the full-clip VAE encode; our server implements the context-only encode for MoT and Action Image only, so these rows are not comparable with the others in this column.",
+              "figure_id": "table-22-24",
+              "figure_number": "22",
+              "height": 475,
+              "image_path": "figures/2612.29375/table-035.webp",
+              "kind": "table",
+              "page": 60,
+              "width": 983
+            },
+            {
+              "caption": "Table 10 | RoboDojo simulation benchmark. Each cell is Score / SR (%), sorted by average score. Published entries are from the official RoboDojo Sim Leaderboard without agentic systems (update of 2026-",
+              "figure_id": "table-10-49",
+              "figure_number": "10",
+              "height": 733,
+              "image_path": "figures/2612.29375/table-036.webp",
+              "kind": "table",
+              "page": 52,
+              "width": 983
+            },
+            {
+              "caption": "Table 19 | We test whether probes fit on real DROID frames still hold on simulated RoboLab frames. Probes fit on 4,500 real DROID windows and evaluated on 1,452 RoboLab windows; “fit on RoboLab” is a probe fit and cross-validated on the RoboLab windows themselves and shows that the information is present in simulation. DINOv2 transfers the end-effector and joint positions best and point tracks transfer the joint and gripper motion best, whereas every position probe of the Wan VAE fails (𝑅2 ≤ −0.63). Robot geometry transfers best with DINOv2 features, and motion with point tracks. †The point-track model shares the Wan VAE context latent.",
+              "figure_id": "table-19-8",
+              "figure_number": "19",
+              "height": 618,
+              "image_path": "figures/2612.29375/table-037.webp",
+              "kind": "table",
+              "page": 58,
+              "width": 977
+            },
+            {
+              "caption": "Table 4 | WAMology-1 with observation history reaches the highest average success rate on the real robot. We report the success rate on each task over 20 initial conditions, the average success rate over all 160 trials, and the mean model inference time per action chunk on an NVIDIA GB300. History marks policies that condition on past observations. WAMology-1-DINO is trained from scratch on DROID and predicts DINOv2 features (Section 5.5). A pouring trial counts as a success when at least 80% of the beans reach the bowl. The best value in each column is in bold. Table 13 reports progress scores, motion metrics, and confidence intervals for each task.",
+              "figure_id": "table-4-6",
+              "figure_number": "4",
+              "height": 252,
+              "image_path": "figures/2612.29375/table-038.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 983
+            },
+            {
+              "caption": "Table 13 | Real-world results per task. Success rate (SR), progress score, end-effector speed, RMS jerk and model inference time per policy, with 95% bootstrap confidence intervals; the best value in each column of each task is in bold (ties all bold). For pouring, the first column is the mean share of the beans poured into the bowl instead of the success rate, and the score gives 0.1 for grasping the cup, 0.1 for tilting it and the rest in proportion to the share poured, with 80% or more counting as complete.",
+              "figure_id": "table-13-17",
+              "figure_number": "13",
+              "height": 1213,
+              "image_path": "figures/2612.29375/table-039.webp",
+              "kind": "table",
+              "page": 54,
+              "width": 983
+            },
+            {
+              "caption": "Table 3 | Frozen VLM conditioning improves zero-shot generalization to unseen objects and instructions, but brings no gain on benchmarks that reuse training instructions. Success rate (%) with the Wan 2.1 (1.3B) backbone, without (–) and with (+VLM) frozen RynnBrain 1.1 (2B) features and without observation history; mean over three seeds (RoboDojo: two). RL-120: RoboLab-120; Molmo-CS: MolmoSpaces-CommonSense. VLA fine-tunes the same RynnBrain end to end with an action head and no video model. Best result per benchmark in bold.",
+              "figure_id": "table-3-19",
+              "figure_number": "3",
+              "height": 161,
+              "image_path": "figures/2612.29375/table-040.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 975
+            },
+            {
+              "caption": "Table 7 | Evaluation results on LIBERO-Plus. Success rate (%) under seven perturbation dimensions (10,030 episodes in total). Baseline numbers are taken from the respective papers. Our rows (Ours) are world-action models built on Wan2.2-5B and Wan2.1-1.3B with six ways of integrating the action stream into the video model. All of them are fine-tuned only on the four LIBERO suites, starting from the pretrained video model without any robot pretraining (no DROID). We report the checkpoint after 5k training steps with fast EMA weights (decay 0.999) and two denoising steps. Each of our values is the mean over three training seeds (42, 43, 44); Avg is episode-weighted over all 10,030 episodes and given as mean ± standard deviation across seeds. Bold denotes the best and underline the second-best value in each column across all methods.",
+              "figure_id": "table-7-32",
+              "figure_number": "7",
+              "height": 152,
+              "image_path": "figures/2612.29375/table-041.webp",
+              "kind": "table",
+              "page": 49,
+              "width": 975
+            },
+            {
+              "caption": "Table 9 | Evaluation results on LIBERO-PRO. Success rate (%) under the four LIBERO-PRO generalization categories (object, position, semantic and task perturbations); Avg is their unweighted mean. Baseline numbers are taken from the respective papers. Our rows are world-action models on Wan2.2-5B and Wan2.1-1.3B with six action integrations, fine-tuned only on the four LIBERO suites from the pretrained video model without robot pretraining (no DROID), evaluated at the 5k-step checkpoint with fast EMA weights (decay 0.999) and two denoising steps. Values are means over three training seeds; Avg and Full PRO are given as mean ± standard deviation across seeds. Full PRO is our episode-weighted success over all twelve LIBERO-PRO categories (23,999 valid cases), which published methods do not report. Episodes the benchmark’s runtime object-move guard refused to run (at most 9 per checkpoint) are excluded from the denominator. †5B SimpleWAM is evaluated at its 10k checkpoint. Bold/underline: best/second best per column across all methods.",
+              "figure_id": "table-9-35",
+              "figure_number": "9",
+              "height": 152,
+              "image_path": "figures/2612.29375/table-042.webp",
+              "kind": "table",
+              "page": 51,
+              "width": 862
+            },
+            {
+              "caption": "Table 23 | Inputs to the compute estimate. 𝑁 is the trainable backbone size, and the last column is the result in ZFLOPs (1021 FLOPs). * plus the trainable action expert (about 0.25B parameters), which processes only the 36 action tokens and adds under 0.5% of the FLOPs. † tokens per sample unreported and assumed. ‡ an earlier training stage is unreported, so the total is a lower bound. S added on top of the VPP2 total.",
+              "figure_id": "table-23-12",
+              "figure_number": "23",
+              "height": 544,
+              "image_path": "figures/2612.29375/table-043.webp",
+              "kind": "table",
+              "page": 61,
+              "width": 843
+            },
+            {
+              "caption": "Table 18 | We probe how much robot state each frozen target latent encodes, compared with raw pixels and random features on the same token grid. Linear-probe 𝑅2 on 4,500 held-out DROID windows, for the context latent and the last future latent; Δ targets are the change from the first frame of the window to the last future latent, and all 95% CIs are within ±0.025. DINOv2 gives the highest 𝑅2 for every static state target, and point tracks give the highest 𝑅2 for every motion target. Semantic features encode robot geometry, and point tracks encode its motion. †The context latent of the point-track model is the Wan VAE latent.",
+              "figure_id": "table-18-7",
+              "figure_number": "18",
+              "height": 267,
+              "image_path": "figures/2612.29375/table-044.webp",
+              "kind": "table",
+              "page": 58,
+              "width": 954
+            },
+            {
+              "caption": "Table 5 | Shared hyperparameters. Settings common to all integrations on each benchmark; integrationspecific settings are listed in Table 6. A value centered across the three columns is identical for all benchmarks.",
+              "figure_id": "table-5-51",
+              "figure_number": "5",
+              "height": 1198,
+              "image_path": "figures/2612.29375/table-045.webp",
+              "kind": "table",
+              "page": 48,
+              "width": 962
+            },
+            {
+              "caption": "Table 17 | Per-task effect of observation history on RoboLab-40. Successes out of 20 episodes per task (800 in total) for DROID-trained Wan2.1-1.3B with RynnBrain at 20k steps, seed 42, fast EMA, 4 denoising steps. H24/H15: executed action-chunk length. Δ15 compares history and no history at the same chunk length (15); bold marks gains of at least 5 successes. Tasks are sorted by the combined gain of both integrations. The bottom rows average over all 800 episodes: episode duration (failed episodes run to the time limit), and two RoboLab grasp events, the gripper closing fully without an object and the target object being dropped.",
+              "figure_id": "table-17-4",
+              "figure_number": "17",
+              "height": 836,
+              "image_path": "figures/2612.29375/table-046.webp",
+              "kind": "table",
+              "page": 57,
+              "width": 687
+            },
+            {
+              "caption": "Table 8 | Evaluation results on LIBERO-MAX. Success rate (%) on the full max8000 track: Base is the unperturbed control episode and Dynamic the paired episode with a mid-episode perturbation; Δ is Dynamic minus Base, and Obs./Geom./App./Path give Δ per perturbation family (observation, geometry, appearance/clutter, path constraint); higher (less negative) is better. Baseline numbers are taken from the respective papers. Values are means over three training seeds on all 8,000 pairs; Base and Dynamic are given as mean ± standard deviation across seeds. †5B SimpleWAM is evaluated at its 10k checkpoint. Bold/underline: best/second best per column across all methods.",
+              "figure_id": "table-8-29",
+              "figure_number": "8",
+              "height": 152,
+              "image_path": "figures/2612.29375/table-047.webp",
+              "kind": "table",
+              "page": 50,
+              "width": 779
+            },
+            {
+              "caption": "Table 16 | Per-category effect of observation history. (a) RoboDojo full official protocol (2,100 episodes), Wan2.1-1.3B without VLM, 20k steps, fast EMA, 4 denoising steps, simulator IK; mean over two training seeds. Indented rows are the six memory tasks. (b) MolmoSpaces 9-task benchmark (8,915 episodes), zero-shot from DROID, Wan2.1-1.3B with RynnBrain, seed 42, fast EMA, 4 denoising steps. MoT: both arms at 30k steps; no history served with 24-step action chunks, history with 15 (each arm’s best). Δ = history minus no history; bold marks gains of at least 5 points.",
+              "figure_id": "table-16-44",
+              "figure_number": "16",
+              "height": 276,
+              "image_path": "figures/2612.29375/table-048.webp",
+              "kind": "table",
+              "page": 56,
+              "width": 983
+            },
+            {
+              "caption": "Table 20 | We probe the hidden states of the trained DiTs to test whether the target changes how much in-domain action information the policy has. 𝑅2 of linear probes on block outputs at noise level 𝜎 (block 15 feeds the action head) and 𝑅2 of the action chunks that each policy generates, on 4,500 held-out DROID windows; mean ± SD over three seeds. The Wan VAE model has the features from which actions and robot state are easiest to decode, and all four policies predict the actions about equally well (𝑅2 = 0.33–0.35). The advantage of DINOv2 under distribution shift does not come from more in-domain action information.",
+              "figure_id": "table-20-46",
+              "figure_number": "20",
+              "height": 195,
+              "image_path": "figures/2612.29375/table-049.webp",
+              "kind": "table",
+              "page": 59,
+              "width": 871
+            },
+            {
+              "caption": "Table 21 | No action representation is best across embodiments. Relative actions perform best on DROID, while absolute EE actions perform best on RoboDojo. DROID: RoboLab-40 success after 30k steps, 800 episodes per entry. RoboDojo: success rate after 20k steps on a development subset of 540 episodes (10 for each of the 54 task configurations), with simulator IK for EE actions; these numbers are not comparable with the full protocol of Table 10. All models use the same Wan 2.1 (1.3B) MoT recipe. †On RoboDojo, both EE models use EE proprioception and both joint models use joint proprioception. Seeds: two seeds per model, mean reported. DROID: relative joint 70.5 and 68.8, relative EE 69.5 and 67.0, relative EE with per-horizon normalization 68.5 and 66.6, absolute joint with joint proprioception 63.3 and 67.1, absolute EE with joint proprioception 64.4 and 65.1, absolute joint with EE proprioception 63.0 and 63.8, absolute EE with EE proprioception 62.0 and 65.1. RoboDojo: absolute EE 17.9 and 16.7, relative EE 10.7 and 8.6, absolute joint 4.3 and 3.3, relative joint 1.2 and 1.1.",
+              "figure_id": "table-21-45",
+              "figure_number": "21",
+              "height": 208,
+              "image_path": "figures/2612.29375/table-050.webp",
+              "kind": "table",
+              "page": 59,
+              "width": 777
+            },
+            {
+              "caption": "Table 14 | We study the three components that WAMs bundle together: (i) a pretrained video backbone, (ii) a video loss in addition to the action loss, and (iii) action generation conditioned on predicted future frames. To isolate these components, we compare five training and inference setups that combine them in different ways.",
+              "figure_id": "table-14-28",
+              "figure_number": "14",
+              "height": 163,
+              "image_path": "figures/2612.29375/table-051.webp",
+              "kind": "table",
+              "page": 55,
+              "width": 783
+            },
+            {
+              "caption": "Table 6 | Integration-specific settings on LIBERO. Shift values are the flow-matching timestep shifts for the video and action noise schedules. Micro-batch × accumulation always gives the global batch of 512 on 8 GPUs.",
+              "figure_id": "table-6-33",
+              "figure_number": "6",
+              "height": 150,
+              "image_path": "figures/2612.29375/table-052.webp",
+              "kind": "table",
+              "page": 49,
+              "width": 721
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.29375/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.29375",
+          "relevance": 9,
+          "selection_reason": "Large-scale study of world action models for robot policies, directly relevant to world modeling and embodied robot learning.",
+          "summary_status": "generated",
+          "title": "WAMology: What Matters in World Action Modeling",
+          "tldr": "A large-scale study identifies which design choices most influence world action model performance and proposes an efficient recipe that achieves top results with far less training compute.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "latent-action-models",
+                "video-world-models",
+                "interactive-world-models"
+              ],
+              "topic_id": "world-models"
+            }
+          ]
+        },
+        {
+          "abstract": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs. To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features. At each step, SwiftWAM advances dense near-term and sparse far-horizon slots with a single rolling denoising step and passes only the near-term plan to a language-blind inverse dynamics model (IDM), while natively supporting feature canonicalization and full-episode memory. On RoboTwin 2.0 C2R, SwiftWAM outperforms matched from-scratch baselines across clean, 2D-augmented, and same-trajectory 3D re-rendered protocols, reaching 78.7% average and surpassing several multi-billion pretrained models (including $\\pi_{0.5}$ fine-tuned on the same 3D re-rendered data). Across the LIBERO family, a 0.85B SwiftWAM outperforms all standard-trained pretrained models on natural-language paraphrasing without paraphrase augmentation (80.7%), matches or surpasses the 12.4B Fast-WAM across visual perturbation, relayout, and paraphrase suites, and reaches 97.1% on LIBERO-Para with SwiftWAM-Async. With full-episode history, a 55M-WM SwiftWAM reaches 66.4% on MIKASA-Robo-VLA hidden-cue tasks, outperforming the memory-augmented MME-VLA baseline (21.0%). Deployed on a single RTX 4090, a 0.63B SwiftWAM-Async runs closed-loop at 15-30 Hz, smoothly completing long-horizon manipulation tasks.",
+          "arxiv_id": "2612.29342",
+          "arxiv_url": "https://arxiv.org/abs/2612.29342",
+          "authors": [
+            "Hao Chen, Guodong Lv, Kewei Zhang, Wenbo Huang, Yintianrun Zhang, Daquan Zhou"
+          ],
+          "bullets": [
+            "Targets the latency of large pretrained WAMs, which limits high-frequency robot control.",
+            "Uses compact frozen visual features, rolling multi-horizon latent flow matching, and a language-blind inverse dynamics model.",
+            "Supports feature canonicalization and full-episode memory for robustness and hidden-cue tasks.",
+            "Achieves strong performance across RoboTwin 2.0, LIBERO, and MIKASA-Robo-VLA, including 97.1% on LIBERO-Para and 66.4% on hidden-cue tasks.",
+            "A 0.63B asynchronous variant runs at 15–30 Hz on a single RTX 4090 for long-horizon manipulation."
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2 Overview of SwiftWAM and SwiftWAM-Async. (a) A frozen-feature rolling multi-horizon world model produces near-term visual plans Ẑnear",
+              "figure_id": "figure-2-15",
+              "figure_number": "2",
+              "height": 626,
+              "image_path": "figures/2612.29342/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 979
+            },
+            {
+              "caption": "Figure 6 Controlled far-slot ablations across scales, conditioning forms, and benchmarks. Closed-loop success rates comparing matched models trained with (w/ Far) and without (w/o Far) sparse far-horizon slots under identical architectures, data, and IDMs (full numbers and statistical tests in Table 8, Appendix B).",
+              "figure_id": "figure-6-13",
+              "figure_number": "6",
+              "height": 379,
+              "image_path": "figures/2612.29342/figure-002.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 968
+            },
+            {
+              "caption": "Figure 1 SwiftWAM at a glance. Top: Real-time bimanual tabletop cleanup on COBOT MAGIC driven by a single RTX 4090 (0.63B SwiftWAM-Async). Bottom-left: Compact from-scratch architecture combining frozen visual features, 1-NFE rolling multi-horizon prediction, and a language-blind wrist Flow-IDM. Bottom-right: Crossbenchmark highlights on RoboTwin 2.0 C2R, zero-augmentation LIBERO-Para, and MIKASA-Robo-VLA hidden-cue memory (Ours uses SwiftWAM-Hist on MIKASA).",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 546,
+              "image_path": "figures/2612.29342/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 982
+            },
+            {
+              "caption": "Figure 5 Capacity scaling, task difficulty, and IDM sizing on RoboTwin 2.0. (a) WM parameter sweep under a fixed 127M IDM comparing SwiftWAM with and without far slots against scaled baselines. (b) Mean per-task scaling slopes βt across easy, medium, and hard task groups defined by 36-method leaderboard difficulty. (c) Matchedenvironment IDM sweep on a fixed 310.2M WM (plus 175.5M WM + 40M IDM).",
+              "figure_id": "figure-5-16",
+              "figure_number": "5",
+              "height": 330,
+              "image_path": "figures/2612.29342/figure-004.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 969
+            },
+            {
+              "caption": "Figure 3 Conditioning information across prediction and history horizons. (a) Normalized future conditional mutual information Î(c; zt+k | Rt)/Îmax across benchmarks, with circled 90% saturation horizons k90. (b) Future– past asymmetry Ifut(k) − Ipast(k) separating forward-planning suites from history-dependent MIKASA RC-Long. (c) Episode-start (d=0) 10-way instruction readability on PRO-Pos relayouts across slots. (d) End-effector layout sensitivity across target horizons alongside seed noise and contact keyframes.",
+              "figure_id": "figure-3-1",
+              "figure_number": "3",
+              "height": 591,
+              "image_path": "figures/2612.29342/figure-005.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 968
+            },
+            {
+              "caption": "Figure 4 Real-robot deployment on COBOT MAGIC with a single RTX 4090. (a–c) Tightly cropped rollouts across three multi-stage tasks with relative timestamps from motion onset. (d) Controlled real-robot success rates (evaluated over 7–32 trials per setting; 69 total), including dynamic hand-shift tracking. (e) Single RTX 4090 latency from uncompiled 7.5Hz to TensorRT FP8 30Hz.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 750,
+              "image_path": "figures/2612.29342/figure-006.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 969
+            },
+            {
+              "caption": "Figure 7 Trajectory bias toward training locations and the visual planning bottleneck. (a) Mean pullback projection onto the new-to-old target vector on PRO-Pos relayout failures, measuring trajectory bias toward the training location (inset: success vs. pull-back bin). (b) Test-time expert-frame oracle substitution on PRO-Pos comparing far-only and full oracles. (c) Closed-loop headroom from expert-frame oracle plans over learned WM plans across benchmarks.",
+              "figure_id": "figure-7-10",
+              "figure_number": "7",
+              "height": 353,
+              "image_path": "figures/2612.29342/figure-007.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 963
+            },
+            {
+              "caption": "Figure 8 Supplementary horizon-stride sweep and upper-end capacity scaling. (a) Fixed 3-slot far-horizon stride sweep on LIBERO Goal (3 seeds). (b) RoboTwin upper-end WM scaling flattens near 480M parameters even with +80k extra steps; inset decomposes the +13.8 pp 50-task Hard gain across width, training steps, and far slots (non-additive).",
+              "figure_id": "figure-8-7",
+              "figure_number": "8",
+              "height": 397,
+              "image_path": "figures/2612.29342/figure-008.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 962
+            },
+            {
+              "caption": "Table 1 RoboTwin 2.0 official C2R benchmark (50 tasks × 100 episodes for Easy and Hard). Pretrained Models use clean-50 (except π0.5 <3D>, fine-tuned on the identical 3D data); From Scratch trains all policy/WM weights from random init with tags <Clean> (clean-50), <2D> (+ 2D pixel aug.), and <3D> (+ clean-trajectory 3D re-rendering). LiLa-WAM-X and GAWM-X scale baseline parameters to match our WM backbone (∼0.48B); the bottom block aligns total trainable parameters (0.86B baselines vs. 0.61B single-IDM SwiftWAM). Bold / underlined: best / second-best among main From Scratch rows; ⋆: published/leaderboard figures [8, 12]. Hardware calibration, encoder ablations, and parameter counts are in Tables 4–5 and Appendix A.",
+              "figure_id": "table-1-14",
+              "figure_number": "1",
+              "height": 719,
+              "image_path": "figures/2612.29342/table-009.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 836
+            },
+            {
+              "caption": "Table 3 Long-context memory extension on MIKASA-Robo-VLA (14 tasks × 100 episodes, including 5 constructed visible-cue control variants, GAR-Vis). All models share the identical official evaluation seed stream; MME-VLA is reproduced (80k steps, frozen SigLIP, EMA 0.999) on the same openpi stack as π0.5. Hidden/Visible ≈ 0.33 corresponds to the 1/3 random-choice floor among three candidates. The bottom block evaluates WM-side memory ablations under a fixed single head-only IDM (seed counts and implementation details in Appendix A).",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 303,
+              "image_path": "figures/2612.29342/table-010.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 910
+            },
+            {
+              "caption": "Table 2 LIBERO benchmark family (SR in %). Tags denote training data: <Std> standard LIBERO (2k demos), <2D> + 2D pixel aug., <Synth> + ∼31k rendered DR/relayout/scene demos and text-only paraphrasing; for <Synth> models, Plus, PRO-Pos/Task/Sem, Para/Para†, and LGX† overlap with synthetic training perturbations. SwiftWAM <Synth> uses one fixed checkpoint with uniform canonicalization across all columns; LiLa-WAM trains per-suite models. Bold / underlined: best / second-best among From Scratch models; ⋆: published figures (4-suite OFTm for OpenVLA-OFT); ⋄: task-code policy (n/a where free text is unsupported). Protocol, hardware, and reproduction details are in Appendix A.",
+              "figure_id": "table-2-17",
+              "figure_number": "2",
+              "height": 874,
+              "image_path": "figures/2612.29342/table-011.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 852
+            },
+            {
+              "caption": "Table 8 Controlled far-slot ablations and exact task-cluster permutation tests (∗: Holm-adjusted p<.05). Every row holds architecture, data, IDM, and inference identical except removing sparse far slots (accompanying Figure 6).",
+              "figure_id": "table-8-6",
+              "figure_number": "8",
+              "height": 240,
+              "image_path": "figures/2612.29342/table-012.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 986
+            },
+            {
+              "caption": "Table 4 Core system design ablations (SR in %). Paired differences (Variant − Base) over matched instances; “RoboTwin subset” denotes a 50-task evaluation subset, and K-sample noise averaging (K=3, 8) adds only +0.5/ + 0.7pp over 1-IDM. Additional ablations appear in Appendix B.",
+              "figure_id": "table-4-9",
+              "figure_number": "4",
+              "height": 233,
+              "image_path": "figures/2612.29342/table-013.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 1006
+            },
+            {
+              "caption": "Table 5 Inference latency (B=1, p50 ms) and deployed parameter counts on idle B20Z and RTX 4090 GPUs. “Decision” is frame-to-action latency (client request p50 on RTX 4090), and “Per Step” divides total per-decision GPU compute by executed steps per call; uncompiled timings and module breakdowns appear in Appendix A.",
+              "figure_id": "table-5-3",
+              "figure_number": "5",
+              "height": 362,
+              "image_path": "figures/2612.29342/table-014.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 976
+            },
+            {
+              "caption": "Table 9 Core mechanism analysis: far-slot utilization, plan bottleneck, and surprise replanning (SR in %). All rows report paired differences (Variant − Base) over matched episodes; slashes separate metrics within the same comparison, and “+Recov.” adds a 10% recovery boost on RoboTwin. Statistical protocols appear in Appendix A.",
+              "figure_id": "table-9-11",
+              "figure_number": "9",
+              "height": 315,
+              "image_path": "figures/2612.29342/table-015.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 898
+            },
+            {
+              "caption": "Table 7 Additional ablations and architectural design choices across benchmarks.",
+              "figure_id": "table-7-4",
+              "figure_number": "7",
+              "height": 223,
+              "image_path": "figures/2612.29342/table-016.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 798
+            },
+            {
+              "caption": "Table 10 Evaluation sensitivity checks on RoboTwin 2.0. All three paired checks evaluate the same checkpoint against the 73.17% reference over 50 task clusters.",
+              "figure_id": "table-10-12",
+              "figure_number": "10",
+              "height": 104,
+              "image_path": "figures/2612.29342/table-017.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 986
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.29342/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.29342",
+          "relevance": 9,
+          "selection_reason": "Latent world-action model for real-time robot manipulation, directly relevant to embodied robot learning and world modeling.",
+          "summary_status": "generated",
+          "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+          "tldr": "SwiftWAM is a compact, from-scratch latent world-action model that enables fast, high-performing closed-loop robot manipulation on consumer GPUs.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "latent-action-models",
+                "video-world-models",
+                "interactive-world-models"
+              ],
+              "topic_id": "world-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Latent world-model planners succeed at short goal distances but fail at long ones, and hierarchical variants repair this failure by decomposing a distant goal into a sequence of latent subgoals. However, existing hierarchical planners make two decisions by fixed schedule rather than by evidence: they regenerate the subgoal sequence at every replanning step, even when the previous draft remains consistent with execution, and they decompose every goal, even when the executor could reach it directly. We introduce SURVEYOR, a training-free, plug-and-play decomposition layer that sits between an executor and a frozen world model and makes both decisions from the world model's own latents and predictions. A \\emph{drafter} proposes latent subgoals a fixed number of steps ahead; an \\emph{accept rule} reuses the remaining draft while the achieved latent state agrees with the subgoal just pursued; and an \\emph{arbiter} bypasses or retires drafting once the goal is predicted to be within the executor's reach. Both decisions use a tolerance calibrated offline from observation pairs that the benchmark's success criterion treats as equivalent. Extensive experiments over five executors, spanning sampling-based, gradient-based and amortized planners, and four environments show that SURVEYOR raises success at the longest PushT goal distance from below $10\\%$ to above $92\\%$ for every search-based executor while issuing up to two fifths fewer drafter calls than every-step drafting, and improves both the average and the worst-case success of all five executors over the seventeen combinations of environment and goal distance. Code is available at https://github.com/ssrhaso/surveyor",
+          "arxiv_id": "2612.28989",
+          "arxiv_url": "https://arxiv.org/abs/2612.28989",
+          "authors": [
+            "Hasaan Ahmad, Gaojie Jin, Zeyu Fu, Si-Yuan Lu, Lu Yin, Lu Liu, Tianjin Huang"
+          ],
+          "bullets": [
+            "Addresses fixed-schedule hierarchical planning, which replans unnecessarily and decomposes goals executors could reach directly.",
+            "Uses a drafter, an evidence-based accept rule, and an arbiter between a frozen world model and executor.",
+            "Calibrates decision tolerances offline from observation pairs considered equivalent by the benchmark.",
+            "Across five executors and four environments, improves average and worst-case success across all tested settings.",
+            "For the longest PushT distances, raises success from below 10% to above 92% for every search-based executor while reducing drafter calls by up to two fifths."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of SURVEYOR. Colour marks provenance: the frozen world-model stack (blue), the drafter G (grey) and the layer’s additions (amber). (a) At each replanning boundary the accept rule compares the achieved latent zt with the waypoint w just pursued; within the tolerance τ the next waypoint of the block B is used at no drafter cost (teal), and otherwise B is re-drafted from the achieved state (amber). (b) One draft of N waypoints is consumed across several boundaries. (c) The arbiter compares the reachability probe c∗ of a flat plan toward the goal with τ : it may route the episode to the executor alone at the first boundary, and it retires the drafter at the probe’s first later crossing, after which the executor targets zgoal. (d) In each environment τ (dot) is the median latent distance among states that the success criterion treats as equivalent (bar: p10 to p90).",
+              "figure_id": "figure-2-13",
+              "figure_number": "2",
+              "height": 573,
+              "image_path": "figures/2612.28989/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 814
+            },
+            {
+              "caption": "Figure 1: Success against goal distance, and at the two ends of the range. (a) Mean success of the four search executors: on PushT and Reacher SURVEYOR holds its success as the goal recedes while the vanilla executors fall; on Cube the gain is small, and on Two-Room it matches the vanilla executors at t=25 and gains beyond. (b) Every executor at the two ends of PushT and Reacher. Means over eight repeated runs; Appendix A gives every value.",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 508,
+              "image_path": "figures/2612.28989/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 827
+            },
+            {
+              "caption": "Figure 3: Cost per solved episode. Wall-clock seconds per episode divided by the success rate, at the longest goal distance of each environment on one NVIDIA A100, means over eight repeated runs, with the vanilla executor timed at the lookahead whose success Table 1 prints. The layer is cheaper where the circle lies to the left of the square; Appendix H gives the values.",
+              "figure_id": "figure-3-18",
+              "figure_number": "3",
+              "height": 291,
+              "image_path": "figures/2612.28989/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 827
+            },
+            {
+              "caption": "Figure 4: Success against goal distance. Each point is the mean over eight evaluation seeds with its standard error. On PushT the vanilla executor falls with distance whereas the full layer stays above 89% throughout; beyond two pooled standard errors it falls below the vanilla executor only over GC-IDM, by at most 1.2 points on PushT at t=25 and t=50 and by 1.9 to 5.7 points on Reacher at every distance. Hollow markers, beyond t=150, use held-out populations, smaller on PushT (Appendix E).",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 827,
+              "image_path": "figures/2612.28989/figure-004.webp",
+              "kind": "figure",
+              "page": 25,
+              "width": 827
+            },
+            {
+              "caption": "Table 1: Success and cost of each executor X , vanilla and under the full layer (X + SURVEYOR). Success rate (%) is the mean over eight repeated runs and over all goal distances of an environment: t=25, 50, 75, 100 and 150 on PushT and Cube, 25, 50, 100 and 150 on Reacher, and 25, 50 and 75 on Two-Room. Seconds per episode are wall-clock at the longest distance (t=150; Two-Room 75) on one NVIDIA A100, the vanilla executor timed at the lookahead whose success is printed; the call ratio is the number of drafter calls per replanning step while drafting at PushT t=150, one under every-step drafting. In each pair of rows the better value (higher success, fewer seconds) is bold on green, and where the two are equal the SURVEYOR value is on amber.",
+              "figure_id": "table-1-7",
+              "figure_number": "1",
+              "height": 327,
+              "image_path": "figures/2612.28989/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 826
+            },
+            {
+              "caption": "Table 2: Short- and long-range success of each executor X , vanilla and under the full layer. Success rate (%), the mean over eight repeated runs and over the short goal distances (t=25 and 50) or the long ones (t=75, 100 and 150; Reacher 100 and 150; Two-Room 75). In each pair of rows the higher value is bold on green, and where the two are equal the SURVEYOR value is on amber.",
+              "figure_id": "table-2-8",
+              "figure_number": "2",
+              "height": 327,
+              "image_path": "figures/2612.28989/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 660
+            },
+            {
+              "caption": "Table 3: All configurations on PushT. Success rate (%) by goal distance t, with the tolerance at its measured value τ=0.233. Mean over eight evaluation seeds with its standard error. Rows of the full layer are in bold; indented rows are its variants and controls (Appendix I).",
+              "figure_id": "table-3-12",
+              "figure_number": "3",
+              "height": 1063,
+              "image_path": "figures/2612.28989/table-007.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 818
+            },
+            {
+              "caption": "Table 8: Transferred against measured tolerance, full layer. In each pair of columns the left value is served at the tolerance of the earlier version of the experiments and the right value at the measured tolerance used throughout this paper. On Two-Room both columns read the arbiter against the accept rule’s tolerance, under which it does not act; Table 1 reads it against 1.323.",
+              "figure_id": "table-8-15",
+              "figure_number": "8",
+              "height": 336,
+              "image_path": "figures/2612.28989/table-008.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 806
+            },
+            {
+              "caption": "Table 4: All configurations on Reacher. Success rate (%) by goal distance t, with the tolerance at its measured value τ=0.106. Mean over eight evaluation seeds with its standard error. Rows of the full layer are in bold; indented rows are its variants and controls (Appendix I).",
+              "figure_id": "table-4-3",
+              "figure_number": "4",
+              "height": 1063,
+              "image_path": "figures/2612.28989/table-009.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 736
+            },
+            {
+              "caption": "Table 5: All configurations on Cube. Success rate (%) by goal distance t, with the tolerance at its measured value τ=0.794, on fixed populations in which the block moves at least 8 cm. Mean over eight evaluation seeds with its standard error. Rows of the full layer are in bold; indented rows are its variants and controls (Appendix I).",
+              "figure_id": "table-5-27",
+              "figure_number": "5",
+              "height": 877,
+              "image_path": "figures/2612.28989/table-010.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 768
+            },
+            {
+              "caption": "Table 6: All configurations on Two-Room. Success rate (%) by goal distance t, with the accept rule’s tolerance at its measured value τ=0.127 and the arbiter’s at τr=1.323. Mean over eight evaluation seeds with its standard error. Rows of the full layer are in bold; indented rows are its variants and controls (Appendix I).",
+              "figure_id": "table-6-20",
+              "figure_number": "6",
+              "height": 877,
+              "image_path": "figures/2612.28989/table-011.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 668
+            },
+            {
+              "caption": "Table 12: The two ends of the range. Success rate (%) at the shortest and the longest goal distance of each environment, for every executor and configuration. The full row is green where it beats the vanilla executor by more than two pooled standard errors and red where it loses by more; bold marks the best configuration in each block and column. All distances, with standard errors, are in Appendix A.",
+              "figure_id": "table-12-11",
+              "figure_number": "12",
+              "height": 638,
+              "image_path": "figures/2612.28989/table-012.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 756
+            },
+            {
+              "caption": "Table 11: Sensitivity of the full layer to the tolerance. Success rate (%) with the call ratio in parentheses, at the shortest and the longest goal distance. The columns marked lower end and upper end bound the 95% bootstrap interval of the measured tolerance; the remaining columns are the other readings of the equivalence described in the text. On Two-Room the columns vary the arbiter’s tolerance τr, measured in LeWM space, with the accept rule at τ=0.127.",
+              "figure_id": "table-11-4",
+              "figure_number": "11",
+              "height": 1136,
+              "image_path": "figures/2612.28989/table-013.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 552
+            },
+            {
+              "caption": "Table 22: All configurations over our GC-IDM reimplementation. Success rate (%) by goal distance t, mean over eight evaluation seeds with its standard error.",
+              "figure_id": "table-22-25",
+              "figure_number": "22",
+              "height": 636,
+              "image_path": "figures/2612.28989/table-014.webp",
+              "kind": "table",
+              "page": 31,
+              "width": 764
+            },
+            {
+              "caption": "Table 19: Cost of every configuration on Cube and Two-Room. At the longest goal distance (t=150 and t=75): success rate (SR, %), call ratio and wall-clock seconds per episode (s/ep) on one NVIDIA A100.",
+              "figure_id": "table-19-9",
+              "figure_number": "19",
+              "height": 638,
+              "image_path": "figures/2612.28989/table-015.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 744
+            },
+            {
+              "caption": "Table 17: What the arbiter does. Percentage of episodes that the full layer’s arbiter routed to the executor alone at the first replanning boundary, and percentage in which it retired the drafter later, at the shortest and the longest goal distance; means over eight evaluation seeds. The probe is computed by the shared CEM planner, so the routing rate is the same for every search executor and within three points of it for GC-IDM, whose retirement is logged as arrival at the goal.",
+              "figure_id": "table-17-22",
+              "figure_number": "17",
+              "height": 410,
+              "image_path": "figures/2612.28989/table-016.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 812
+            },
+            {
+              "caption": "Table 20: Cost per solved episode at the longest goal distance. Each executor X , vanilla and under the full layer (X + SURVEYOR), in each environment: success rate (SR, %), wall-clock seconds per episode (s/ep) and seconds per solved episode (s/solved, the seconds per episode divided by the success rate) on one NVIDIA A100. Bold marks the lower cost per solved episode of each pair.",
+              "figure_id": "table-20-10",
+              "figure_number": "20",
+              "height": 327,
+              "image_path": "figures/2612.28989/table-017.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 826
+            },
+            {
+              "caption": "Table 21: Cost per solved episode at the shortest goal distance. Each executor X , vanilla and under the full layer (X + SURVEYOR), in each environment: success rate (SR, %), wall-clock seconds per episode (s/ep) and seconds per solved episode (s/solved) on one NVIDIA A100. Bold marks the lower cost per solved episode of each pair.",
+              "figure_id": "table-21-5",
+              "figure_number": "21",
+              "height": 326,
+              "image_path": "figures/2612.28989/table-018.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 818
+            },
+            {
+              "caption": "Table 9: Drafting budget. Success rate (%) of the full layer, with its call ratio in parentheses, at the shortest and the longest goal distance, for budgets k around the served one, which is marked ∗. Mean over eight evaluation seeds.",
+              "figure_id": "table-9-19",
+              "figure_number": "9",
+              "height": 785,
+              "image_path": "figures/2612.28989/table-019.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 564
+            },
+            {
+              "caption": "Table 18: Cost of every configuration on PushT and Reacher. At the longest goal distance (t=150): success rate (SR, %), call ratio and wall-clock seconds per episode (s/ep) on one NVIDIA A100.",
+              "figure_id": "table-18-17",
+              "figure_number": "18",
+              "height": 743,
+              "image_path": "figures/2612.28989/table-020.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 736
+            },
+            {
+              "caption": "Table 23: All configurations over LeFlow. Success rate (%) by goal distance t, mean over eight evaluation seeds with its standard error. Vanilla LeFlow is shown at both of its horizons.",
+              "figure_id": "table-23-21",
+              "figure_number": "23",
+              "height": 720,
+              "image_path": "figures/2612.28989/table-021.webp",
+              "kind": "table",
+              "page": 32,
+              "width": 756
+            },
+            {
+              "caption": "Table 13: The executor’s search budget cut with everything else held fixed. Success rate (%) of the vanilla ten-step planner at t=25 and of every-step drafting over the same planner at t=150 (the two columns of each group), with the drafter, the populations and the seeds unchanged. Mean over eight evaluation seeds with its standard error.",
+              "figure_id": "table-13-16",
+              "figure_number": "13",
+              "height": 223,
+              "image_path": "figures/2612.28989/table-022.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 648
+            },
+            {
+              "caption": "Table 14: Demonstration frames as subgoals. Success rate (%) of each search executor when vanilla, under every-step drafting, and when the drafter is replaced by frames of the demonstration that produced the goal, served either on a fixed schedule or under the accept rule. Mean over eight evaluation seeds. Neither demonstration row is an upper bound (see the text).",
+              "figure_id": "table-14-23",
+              "figure_number": "14",
+              "height": 245,
+              "image_path": "figures/2612.28989/table-023.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 794
+            },
+            {
+              "caption": "Table 7: Measured tolerance per environment. The distribution of rel(E(o), E(o′)) over pairs of observations from different episodes that the stated equivalence treats as the same state. The tolerance is the median; the interval is a percentile bootstrap of the median over the pairs.",
+              "figure_id": "table-7-14",
+              "figure_number": "7",
+              "height": 150,
+              "image_path": "figures/2612.28989/table-024.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 822
+            },
+            {
+              "caption": "Table 10: Drafter training seeds. Success rate (%) of the full layer with the drafter of every other table (seed 42) and with two further drafters, mean over eight evaluation seeds with its standard error.",
+              "figure_id": "table-10-26",
+              "figure_number": "10",
+              "height": 109,
+              "image_path": "figures/2612.28989/table-025.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 672
+            },
+            {
+              "caption": "Table 15: Beyond t=150. Success rate (%) at each environment’s measured tolerance, with the t=150 cell of the same configuration for reference. The vanilla executor is the better of its two horizons per cell.",
+              "figure_id": "table-15-24",
+              "figure_number": "15",
+              "height": 192,
+              "image_path": "figures/2612.28989/table-026.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 794
+            },
+            {
+              "caption": "Table 16: Component ablation. For each executor, the mean / worst success rate (%) over the nine PushT and Reacher settings under every-step drafting, the blind chain, the accept rule and the full layer, and the call ratio of each at PushT t=150; every-step drafting is 1.00 by definition. Per-setting values are in Appendix A.",
+              "figure_id": "table-16-2",
+              "figure_number": "16",
+              "height": 182,
+              "image_path": "figures/2612.28989/table-027.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 822
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.28989/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.28989",
+          "relevance": 8,
+          "selection_reason": "Training-free decomposition layer for latent world-model planning, operating on latent subgoals and world-model predictions; fits latent action models.",
+          "summary_status": "generated",
+          "title": "SURVEYOR: Training-Free Decomposition for Long-Range Latent World-Model Planning",
+          "tldr": "SURVEYOR improves long-horizon latent world-model planning by adaptively reusing or skipping latent subgoal decomposition without additional training.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "latent-action-models"
+              ],
+              "topic_id": "world-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A$^2$-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A$^2$-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
+          "arxiv_id": "2612.28528",
+          "arxiv_url": "https://arxiv.org/abs/2612.28528",
+          "authors": [
+            "Jin Li, Yijun Shen, Mingxi Huang, Boyao Yang, Jingheng Ma, Zhiwei Yu, Sen Cui, Changshui Zhang"
+          ],
+          "bullets": [
+            "Problem: Expert demonstrations provide little variation in action choice, limiting generalization to goals beyond expert trajectories.",
+            "Method: Perturb expert commands during data collection to reveal alternative action consequences.",
+            "Method: Use inverse dynamics to infer executed actions during training and preserve action-sensitive representations.",
+            "Result: Across seven Meta-World tasks, success on beyond-expert goals increases from 23.9% to 71.9%.",
+            "Scope: The action-excitation strategy also transfers to other planners and world models."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Overview of A²-JEPA. (a) Expert demonstrations repeat nearly the same action in each state, while action excitation adds noise to the expert’s commands and records the executed actions. (b) During training, the predictor predicts the next embedding, and for action inference the IDM head predicts the executed action block At from two consecutive embeddings. (c) At test time, CEM plans toward the goal.",
+              "figure_id": "figure-2-10",
+              "figure_number": "2",
+              "height": 327,
+              "image_path": "figures/2612.28528/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 946
+            },
+            {
+              "caption": "Figure 1. Action excitation helps world models learn consequences and makes inverse dynamics effective. (a) Trained only on drawer-opening demonstrations, LeWM pulls the drawer further open when asked to close it. With action excitation, it closes the drawer. (b) Illustration of the cause. The expert-trained predictor wrongly places aclose farther from the goal Zg than aopen, so the planner selects aopen. With action excitation, its predictions are closer to the true dynamics. (c) Inverse dynamics (IDM) brings little gain with expert demonstrations, but with action excitation it improves success on base goals (along expert trajectories) and shifted goals (beyond them).",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 1236,
+              "image_path": "figures/2612.28528/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 1054
+            },
+            {
+              "caption": "Figure 4. Qualitative planning rollout on Window (object-reverse). Left: 50-step CEM trajectories from the same Start to Goal; the red border at t=50 marks a rollout that ends at the goal. Right: goal error max(hand,object) over planning steps, with the dashed line at the 5 cm hand tolerance. Both expert-trained models stall near the start and Action Excitation alone drifts away, while Action Excitation + IDM slides the window directly to the target.",
+              "figure_id": "figure-4-5",
+              "figure_number": "4",
+              "height": 252,
+              "image_path": "figures/2612.28528/figure-003.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 884
+            },
+            {
+              "caption": "Figure 5. Encoder-level mechanism evidence. (a) Frozen-encoder transfer: retraining a fresh predictor with forward loss alone recovers nearly all of the IDM gain while the excitation-only encoder stays collapsed. (b) Auxiliary losses on Window Action Excitation: FiLM, pixel reconstruction, and temporal regularization (TC) leave shifted-goal success low, whereas IDM lifts both splits. (c) Linear Ridge probe R2 for hand position and executed actions across all seven tasks: Action Excitation alone collapses both to near zero on Window and Door-lock, which IDM restores.",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 318,
+              "image_path": "figures/2612.28528/figure-004.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 927
+            },
+            {
+              "caption": "Figure 6. Executed-action labeling and collection-source trade-offs. (a) State coverage versus executed actions on Push and Drawer: keeping identical excited states while substituting expert commands (DART) removes nearly all shifted-goal gains even with IDM. (b) Collection-source trade-off at a matched episode budget relative to closed-loop Action Excitation + IDM at the origin: open-loop OU-mix and shuffled replay generally trade base-goal accuracy for shifted-goal gains and underperform on Bin-pick.",
+              "figure_id": "figure-6-3",
+              "figure_number": "6",
+              "height": 295,
+              "image_path": "figures/2612.28528/figure-005.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 893
+            },
+            {
+              "caption": "Figure 8. Qualitative rollouts across base, collapse-prone, and effector-only splits. Left: shared Start (t=0), 50-step CEM rollouts, and Goal, with colored borders at t=50 marking rollouts that end at the goal. Right: goal error max(hand,object) with the 5 cm hand tolerance dashed and the IDM error reduction shaded. (a) Window Base, (b) Door-lock Object-reverse, and (c) Plate-slide Effector-only.",
+              "figure_id": "figure-8-6",
+              "figure_number": "8",
+              "height": 821,
+              "image_path": "figures/2612.28528/figure-006.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 931
+            },
+            {
+              "caption": "Figure 3. Predicted action effects and candidate ranking of LeWM on shifted-goal states. (a) Magnitude ratio m and (b) direction cosine c between predicted and true terminal-embedding differences. (c) Best-candidate rate among 32 candidate action sequences. Error bars show 95% confidence intervals.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 244,
+              "image_path": "figures/2612.28528/figure-007.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 863
+            },
+            {
+              "caption": "Figure 7. Data scaling and perturbation strength. (a) Shifted-goal success with different numbers of demonstrations: training on 750 perturbed demonstrations already outperforms 6,000 expert demonstrations on both Push and Drawer. (b) Shifted-goal success under different noise strengths, where dose is the mean squared difference between executed actions and expert commands (0 for expert demonstrations).",
+              "figure_id": "figure-7-7",
+              "figure_number": "7",
+              "height": 208,
+              "image_path": "figures/2612.28528/figure-008.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 937
+            },
+            {
+              "caption": "Table 1. Data-collection, training, and evaluation settings for LeWM. All four LeWM variants share the same budget, architecture, optimizer, and CEM planner across the seven Meta-World tasks.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 412,
+              "image_path": "figures/2612.28528/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 973
+            },
+            {
+              "caption": "Table 3. Shifted-goal success (%) on Push and Drawer across planners, world models, and losses. In each pair of columns, the model is trained on expert demonstrations (Expert) or on the same number of perturbed demonstrations (Excitation), and bold marks the higher rate. Search methods plan on LeWM without IDM, while learned planners add their own action priors or policies. LeWM + IDM with Excitation is A²-JEPA. ∗SMWM drops SIGReg while keeping IDM; †evaluated on 100 test pairs per split.",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 40,
+              "image_path": "figures/2612.28528/table-010.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 973
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.28528/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.28528",
+          "relevance": 9,
+          "selection_reason": "Proposes A$^2$-JEPA to improve action dynamics learning in world models, specifically addressing the limitation of expert-trained models by learning consequences rather than just continuations.",
+          "summary_status": "generated",
+          "title": "A$^2$-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+          "tldr": "A²-JEPA helps JEPA world models learn action consequences—not just expert-action continuation—by combining action perturbation with inverse-dynamics supervision.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "latent-action-models"
+              ],
+              "topic_id": "world-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Robots can perform increasingly diverse manipulation tasks, yet bridging short action chunks and whole processes for long-horizon execution remains challenging. In this work, we propose a variational framework for the unsupervised discovery of action abstractions from unsegmented demonstrations. Our central insight is that an effective action abstraction should capture a manipulation segment that is both learnable by the action policy and consistent in its local kinematic process. To realize this, we jointly infer variable-length skill segments and assignments by coupling action reconstruction with shared motion templates. These discovered abstractions in turn supervise specialized action experts and a causal router, enabling adaptive, coherent skill execution across long horizons. On RoboTwin, our method discovers four reusable skills, each parameterized by a 65M-parameter MLP expert, achieving a 90.7% average success rate. Real-robot evaluations across four tasks further yield a 79.5% mean success rate, outperforming $\\pi_{0.5}$ by 14.5 percentage points while enabling multi-stage towel manipulation and few-shot cross-task adaptation.",
+          "arxiv_id": "2612.28315",
+          "arxiv_url": "https://arxiv.org/abs/2612.28315",
+          "authors": [
+            "Weiyuan Liu, Zhexi Wen, Zhi Hou, Bing Han, Zelin Nie, Zhibin Zhao, Xuefeng Chen"
+          ],
+          "bullets": [
+            "Addresses the challenge of connecting short action chunks into long-horizon manipulation processes.",
+            "Jointly infers variable-length skill segments and assignments using action reconstruction and shared motion templates.",
+            "Trains specialized action experts and a causal router for adaptive skill execution.",
+            "Discovers four reusable skills on RoboTwin, with 90.7% average success; real-robot evaluation reaches 79.5% mean success across four tasks.",
+            "Demonstrates multi-stage towel manipulation and few-shot cross-task adaptation, outperforming π₀.₅ by 14.5 percentage points in the reported comparison."
+          ],
+          "categories": [
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 2: Overview of our framework. (a) Kinematics-regularized abstraction discovery decomposes demonstrations into reusable skills. (b) Causal memory routing selects skill-conditioned experts and adapts the execution step.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 500,
+              "image_path": "figures/2612.28315/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1074
+            },
+            {
+              "caption": "Fig. 3: Real-world task execution with our method",
+              "figure_id": "figure-3-4",
+              "figure_number": "3",
+              "height": 266,
+              "image_path": "figures/2612.28315/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1076
+            },
+            {
+              "caption": "Fig. 1: Non-unique mapping between semantic skills and manipulation strategies: one semantic skill maps to diverse manipulation strategies (top), while different skills may share similar manipulation strategies (bottom).",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 298,
+              "image_path": "figures/2612.28315/figure-003.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 529
+            },
+            {
+              "caption": "Fig. 5: Few-shot transfer across tasks through skill abstraction reuse.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 277,
+              "image_path": "figures/2612.28315/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 529
+            },
+            {
+              "caption": "Fig. 7: t-SNE visualization of discovered action modes. Left: RoboTwin simulation data. Right: RoboDojo simulation data.",
+              "figure_id": "figure-7-6",
+              "figure_number": "7",
+              "height": 265,
+              "image_path": "figures/2612.28315/figure-005.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 529
+            },
+            {
+              "caption": "Fig. 8: Cross-expert action prediction TCP errors on RoboTwin (left) and RoboDojo (right). Rows denote discovered modes, and columns denote action experts.",
+              "figure_id": "figure-8-5",
+              "figure_number": "8",
+              "height": 196,
+              "image_path": "figures/2612.28315/figure-006.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 502
+            },
+            {
+              "caption": "Fig. 6: Few-shot cross-task adaptation on (a) package stowing and (b) tabletop tidying. Bars show success rates.",
+              "figure_id": "figure-6-8",
+              "figure_number": "6",
+              "height": 191,
+              "image_path": "figures/2612.28315/figure-007.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 508
+            },
+            {
+              "caption": "TABLE II: Simulation performance on RoboDojo. Entries report score / success rate (%); averages give equal weight to the five capability dimensions. Bold denotes the best value for each metric among the compared methods.",
+              "figure_id": "table-II-3",
+              "figure_number": "II",
+              "height": 265,
+              "image_path": "figures/2612.28315/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1076
+            },
+            {
+              "caption": "TABLE V: Expert organization on RoboTwin. Parameter counts refer to action models. Ours retains the initial mode assignments throughout policy learning.",
+              "figure_id": "table-V-13",
+              "figure_number": "V",
+              "height": 145,
+              "image_path": "figures/2612.28315/table-009.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 529
+            },
+            {
+              "caption": "TABLE IV: Discovery ablation on RoboDojo. Entries report score / success rate (%). All λ settings retain action reconstruction; λ = 0 removes the motion-template contribution. The final row removes action reconstruction. K denotes the retained skill count, and Mean averages the five task categories.",
+              "figure_id": "table-IV-11",
+              "figure_number": "IV",
+              "height": 156,
+              "image_path": "figures/2612.28315/table-010.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 1076
+            },
+            {
+              "caption": "TABLE I: Success rates (%) on RoboTwin. The average is computed from the two conditions and rounded to one decimal place.",
+              "figure_id": "table-I-2",
+              "figure_number": "I",
+              "height": 138,
+              "image_path": "figures/2612.28315/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 529
+            },
+            {
+              "caption": "TABLE VI: Progressive ablation of causal routing memory and posterior refinement on RoboDojo Long-Horizon tasks.",
+              "figure_id": "table-VI-12",
+              "figure_number": "VI",
+              "height": 81,
+              "image_path": "figures/2612.28315/table-012.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 529
+            },
+            {
+              "caption": "TABLE VII: Sensitivity to candidate mode capacity on RoboDojo. Active counts are averaged over three discovery runs.",
+              "figure_id": "table-VII-10",
+              "figure_number": "VII",
+              "height": 47,
+              "image_path": "figures/2612.28315/table-013.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 529
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.28315/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.28315",
+          "relevance": 9,
+          "selection_reason": "Unsupervised discovery of action abstractions for manipulation; fits latent action models and robot learning.",
+          "summary_status": "generated",
+          "title": "Unsupervised Discovery of Kinematics-Regularized Action Abstractions for Robotic Manipulation",
+          "tldr": "A variational framework discovers reusable, kinematics-consistent action abstractions from unsegmented demonstrations to support coherent long-horizon robotic manipulation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "latent-action-models"
+              ],
+              "topic_id": "world-models"
+            }
+          ]
+        },
+        {
+          "abstract": "LeWorldModel (LeWM) uses SIGReg to regularize visual embeddings toward a standard isotropic Gaussian, stabilizing latent dynamics. In high dimensions, embeddings concentrate on a thin Gaussian shell of radius $\\sqrt{d_z}$. Distant states are nearly orthogonal, so ambient $\\ell_2$ distances plateau near $\\sqrt{2d_z}$ and static angular distances saturate. We find that temporal progress remains recoverable from frozen embeddings even on this plateau. Building on this finding, we introduce LeShell, an offline latent planner for frozen single-step LeWM that requires no world-model retraining, rewards, or online interaction. LeShell leverages the goal-directed information retained in frozen embeddings to learn both action proposals and progress estimates from the same offline trajectories. Action-Proposal Beam Search uses a goal-conditioned Gaussian mixture $\\pi_\\theta$ to expand candidate trajectories in groups under a fixed budget. Progress-Aware Guidance uses a remaining-step estimator $V_\\phi$ for far-field pruning and ambient $\\ell_2$ distance for terminal alignment. Across all four LeWM benchmarks, LeShell improves mean closed-loop success over LeWM + CEM by 14.6-38.3 percentage points and achieves a $49.3\\times$ planning speedup (7.0 ms). As goal offsets increase, LeShell maintains high success rates and widens its lead over recent learned planners.",
+          "arxiv_id": "2612.27309",
+          "arxiv_url": "https://arxiv.org/abs/2612.27309",
+          "authors": [
+            "Kai Lv, Heng Fan, Xingping Dong"
+          ],
+          "bullets": [
+            "LeWM embeddings lie on a high-dimensional Gaussian shell, causing ambient distances and static angular metrics to saturate, yet temporal progress remains recoverable.",
+            "LeShell requires no world-model retraining, reward design, or online interaction.",
+            "It jointly learns goal-conditioned action proposals and progress estimates from offline trajectories.",
+            "Action-Proposal Beam Search expands candidate trajectories under a fixed budget, while Progress-Aware Guidance prunes and aligns candidates.",
+            "Across four benchmarks, it improves mean success over LeWM + CEM by 14.6–38.3 percentage points and achieves a 49.3× speedup; performance remains strong for larger goal offsets."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Closed-loop success and latency for selected worldmodel methods. Each vertical line connects a method’s four-task mean success rates at goal offsets of 25, 50, and 75 steps. Planning latency is measured per 25-step window.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 383,
+              "image_path": "figures/2612.27309/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 468
+            },
+            {
+              "caption": "Figure 5. Closed-loop trajectories of LeShell at the 75-step goal offset. Each row shows seven evenly spaced frames from a held-out episode. Final marks the end of the segment selected to illustrate alignment with the target image (Goal). The step count gives the length of the displayed segment. The lower panels show the same trajectories on schematic Gaussian shells.",
+              "figure_id": "figure-5-1",
+              "figure_number": "5",
+              "height": 718,
+              "image_path": "figures/2612.27309/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1012
+            },
+            {
+              "caption": "Figure 4. Offline training and planning in LeShell. (a) On the same offline trajectories, πθ learns from recorded actions and Vϕ from the remaining steps to the goal. (b) LeWM predicts the next state for each action proposed by πθ . At intermediate depths, each group retains the m trajectories with the lowest remaining-step estimates from Vϕ.",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 373,
+              "image_path": "figures/2612.27309/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 991
+            },
+            {
+              "caption": "Figure 1. Gaussian-shell geometry of frozen LeWorldModel latents across all four benchmarks (dz = 192). (a) Empirical embedding norms ∥z∥2 concentrate tightly around the shell radius √ dz ≈ 13.86. (b) Ambient ℓ2 distance increases monotonically near the goal (< √ dz) but flattens near the orthogonal plateau √ 2dz ≈ 19.60 as cos(zt, zg) → 0 (inset), matching cross-episode random pairs. (c) Real Push-T trajectories projected onto the shell with exact 192-D polar angles θt: distant states travel along the orthogonal equator before entering the near-goal cap. (d) Held-out predictions of a lightweight readout Vϕ(zt, zg) trained from offline hindsight pairs over frozen LeWM latents, recovering far-field progress ordering (∆t ∈ [15, 50], Spearman ρ = 0.64–1.00 vs. 0.28–0.88 for ℓ2; inset).",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 228,
+              "image_path": "figures/2612.27309/figure-004.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1010
+            },
+            {
+              "caption": "Figure 6. Test performance under different search configurations. (a–c) Sensitivity to the number of mixture components K, root branches B, and per-group width m. Shading marks the defaults selected on the validation set. The right axis shows mean planning latency at the 25-step offset. (d) Search strategies with fixed πθ and Vϕ. Success rates are averaged across four tasks and reported as mean ± std over five seeds.",
+              "figure_id": "figure-6-4",
+              "figure_number": "6",
+              "height": 261,
+              "image_path": "figures/2612.27309/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1011
+            },
+            {
+              "caption": "Figure 3. Geometric illustration of Proposition 2.1 on the Gaussian shell √ dzSdz−1. A zoomed meridian cross-section through the origin 0 and goal zg contrasts the 90◦ orthogonal equator (ℓ2 = √ 2dz , far-field distance ∥z − zg∥2 ∼ √ 2χdz ) with the 60◦ near-goal cap (ℓ2 < √ dz , cos θ > 1 2 ), aligned with the dz = 192 marginal density p(cos θ) of independent states.",
+              "figure_id": "figure-3-7",
+              "figure_number": "3",
+              "height": 490,
+              "image_path": "figures/2612.27309/figure-006.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 466
+            },
+            {
+              "caption": "Table 4. Shared LeShell hyperparameters across all four benchmarks.",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 324,
+              "image_path": "figures/2612.27309/table-007.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1017
+            },
+            {
+              "caption": "Table 3. Ablation of Action-Proposal Beam Search (πθ) and Progress-Aware Guidance (Vϕ with the √ dz terminal ℓ2 rule), reporting 4-task aggregate closed-loop success (5-seed mean ± std %; full per-task breakdown in Appendix C.1). Rows without Vϕ score candidates with ambient ℓ2.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 156,
+              "image_path": "figures/2612.27309/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 492
+            },
+            {
+              "caption": "Table 5. Closed-loop success (%) on the test set by task and goal offset. Each task column reports the mean over five seeds. The Avg. column reports the mean ± standard deviation of the four-task average across seeds.",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 202,
+              "image_path": "figures/2612.27309/table-009.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 1017
+            },
+            {
+              "caption": "Table 1. Closed-loop success (mean ± std % over 5 seeds, 1,000 episodes per offset) on TwoRoom (TR), Push-T (PT), Reacher (RE), and OGBench-Cube (CB), their four-task average (Avg.), and mean decision time per 25-step window at the standard offset. Bold and underline indicate the best and second-best success rates in each column.",
+              "figure_id": "table-1-10",
+              "figure_number": "1",
+              "height": 73,
+              "image_path": "figures/2612.27309/table-010.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1017
+            }
+          ],
+          "first_seen_at": "2026-12-17T21:00:00-05:00",
+          "hero_figure": "figures/2612.27309/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.27309",
+          "relevance": 7,
+          "selection_reason": "Latent planning on frozen world-model embeddings with action-proposal beam search and progress estimation.",
+          "summary_status": "generated",
+          "title": "LeShell: Planning on the Gaussian Shell of LeWorldModel",
+          "tldr": "LeShell turns frozen LeWorldModel embeddings into an efficient offline latent planner that substantially improves closed-loop planning success and speed.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "latent-action-models"
+              ],
+              "topic_id": "world-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "paper_count": 4,
       "papers": [
@@ -19299,121 +20858,10 @@
             "cs.LG",
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 5: Four metric trade-offs across the five evaluation domains. Each panel scatters one point per (method, domain) for the six methods over the five domains. Colour identifies the method; marker shape identifies the domain (legend below). WORD points carry a thicker outline. The desirable corner is bottom-right in every panel; panel (d) reverses the x-axis so lower Brier still points right.",
-              "figure_id": "figure-5-9",
-              "figure_number": "5",
-              "height": 570,
-              "image_path": "figures/2611.23192/figure-001.webp",
-              "kind": "figure",
-              "page": 19,
-              "width": 742
-            },
-            {
-              "caption": "Figure 2: WORD online inference on a 2-goal synthetic scenario. An agent (green) starts at the bottom of a 10× 10 world and must reach one of two goals separated by a circular obstacle; WORD maintains one denoising chain per candidate goal and updates a posterior as observations arrive. (a) Prior. Before any observation, the score network ϵθ shapes Gaussian noise into two obstacle-aware trajectory clusters, one towards each waypoint, and the goal prior is uniform. (b) Ambiguity. The agent has skirted the lower edge of the obstacle but its heading is still consistent with both goals; both clusters survive and the posterior remains nearly balanced. A filtering baseline would already have collapsed onto one mode here. (c) Observation guidance. Once the agent commits left of the obstacle, the score-guidance term ∇τ log p(Z | τ ) (orange) pins each chain to the observed path; the right cluster must arc awkwardly over the obstacle to remain reachable, and posterior mass shifts toward w1. (d) Commitment. As the agent approaches w1, the surviving chain dominates and the posterior collapses. Pseudocode is in algorithm 1.",
-              "figure_id": "figure-2-3",
-              "figure_number": "2",
-              "height": 316,
-              "image_path": "figures/2611.23192/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 854
-            },
-            {
-              "caption": "Figure 1: Online goal recognition at a real intersection (illustrative example). A pedestrian (blue dot, with an arrow indicating heading), assumed to be goaldirected, is partway along an observed trajectory (solid black) toward one of four candidate exits (colored stars); the unobserved future is dashed. At this point, the past path and the current heading remain consistent with two of the exits (green w1, red w2) so a faithful belief over the agent’s goal must keep both alive until later observations rule one out.",
-              "figure_id": "figure-1-2",
-              "figure_number": "1",
-              "height": 211,
-              "image_path": "figures/2611.23192/figure-003.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 449
-            },
-            {
-              "caption": "Table 4: Per-update wall-clock in milliseconds, mean over 10,000 updates. All methods within a scenario are timed on the same GPU.",
-              "figure_id": "table-4-11",
-              "figure_number": "4",
-              "height": 657,
-              "image_path": "figures/2611.23192/table-004.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 828
-            },
-            {
-              "caption": "Table 1: Simulation results. Bold marks the best entry in each column. Sim 3WP and Sim 4WP are non-complex domains; Sim 4WP-complex is the complex variant.",
-              "figure_id": "table-1-7",
-              "figure_number": "1",
-              "height": 434,
-              "image_path": "figures/2611.23192/table-005.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 782
-            },
-            {
-              "caption": "Table 3: Implementation hyperparameters used in WORD experiments.",
-              "figure_id": "table-3-1",
-              "figure_number": "3",
-              "height": 605,
-              "image_path": "figures/2611.23192/table-006.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 690
-            },
-            {
-              "caption": "Table 5: Ablation studies on WORD design choices, all runs on the 2WP environment. Default configuration shaded. CIs are bootstrap 95% over (episode, t) pairs from n = 5 seeds.",
-              "figure_id": "table-5-5",
-              "figure_number": "5",
-              "height": 404,
-              "image_path": "figures/2611.23192/table-007.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 486
-            },
-            {
-              "caption": "Table 2: Real-world results. Bold marks the best entry in each column. rounD vehicles aggregates the three roundabout locations; inD pedestrians aggregates the four intersections. Per-scene splits are in section F.2.",
-              "figure_id": "table-2-8",
-              "figure_number": "2",
-              "height": 202,
-              "image_path": "figures/2611.23192/table-008.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 830
-            },
-            {
-              "caption": "Table 6: Irrelevant distractor candidates added to the 2WP candidate set. Accuracy, CaW, and mean peak confidence of WORD.",
-              "figure_id": "table-6-6",
-              "figure_number": "6",
-              "height": 119,
-              "image_path": "figures/2611.23192/table-009.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 414
-            },
-            {
-              "caption": "Table 7: True goal removed from the candidate set (2WP, 200 episodes). With no correct candidate, lower confidence and higher entropy are better. Values at the final step, averaged over the two removed-goal conditions. Entropy uses the natural logarithm, so its maximum for three candidates is ln 3 ≈ 1.10 nats.",
-              "figure_id": "table-7-4",
-              "figure_number": "7",
-              "height": 142,
-              "image_path": "figures/2611.23192/table-010.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 736
-            },
-            {
-              "caption": "Table 8: Top-1 accuracy decomposed by recording location for the two real-world domains. Left: inD pedestrians, four signalized-intersection locations. Right: rounD vehicle traffic, three roundabout locations.",
-              "figure_id": "table-8-10",
-              "figure_number": "8",
-              "height": 199,
-              "image_path": "figures/2611.23192/table-011.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 735
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-17T21:00:00-05:00",
-          "hero_figure": "figures/2611.23192/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.23192",
           "relevance": 8,
@@ -19464,181 +20912,10 @@
             "cs.SY",
             "eess.SY"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1. Planner and accelerator design for efficient planning. (a) A sampling-based planning event: ①Planner samples P action sequences; ②P candidates roll out through H sequential predictor calls; ③Costs are evaluated; ④The planner refits N (µ, σ2) from the E elites. ①-④ are repeated for T iterations. (b) Standard CEM rolls out trajectories by sampling the action sequences independently. (c) The Candelta planner draws from the same sampling distribution as a reference forest: the action sequence of each child is coupled to that of its group’s root, while every sampled action sequence keeps the CEM marginal, creating hierarchically correlated candidate trajectories. (d) Each child activation is encoded against its root’s, and their roots against the mean candidate.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 437,
-              "image_path": "figures/2611.22483/figure-001.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 1017
-            },
-            {
-              "caption": "Figure 6. The Candelta accelerator. (a) The chip. Row units send term codes along the PE rows, and the weight stream sends lines down the PE columns. (b) One ∆-PE. The term code from the row unit gives the line, and for each lane i the bit position pi ∈ [0, 3], the sign si and a valid bit vi of its term. Lane i takes its weight of that line from the look-ahead buffer, shifts it by pi and applies si; it adds 0 if vi = 0. If the terms are in bits 4 to 7 (hi), one shift by 4 that all lanes share follows the adder tree.",
-              "figure_id": "figure-6-2",
-              "figure_number": "6",
-              "height": 325,
-              "image_path": "figures/2611.22483/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 1014
-            },
-            {
-              "caption": "Figure 10. Candelta is the fastest and most energy-efficient design on every model. Speedup (a) and energy (b) of each design against the dense INT8 accelerator of the same area (line at 1). Pragmatic runs on its own array, and the other policies run on the Candelta accelerator. On LeWM TwoRoom and Reacher, the previous-call set bits of the Deltoris-style policy are estimated from those of Push-T and Cube.",
-              "figure_id": "figure-10-5",
-              "figure_number": "10",
-              "height": 234,
-              "image_path": "figures/2611.22483/figure-003.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 1013
-            },
-            {
-              "caption": "Figure 2. Profile of the planning computation of three JEPA world models on an NVIDIA A40 GPU. (P = 300, H = 5, T = 30) (a) Time of each phase in one planning event (log scale). (b) Share of the event time that the predictor rollout uses (solid).",
-              "figure_id": "figure-2-11",
-              "figure_number": "2",
-              "height": 238,
-              "image_path": "figures/2611.22483/figure-004.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 485
-            },
-            {
-              "caption": "Figure 8. The Candelta planner removes most set bits once its children are coupled. Set bits per value in each CEM iteration (MAC-weighted). JEPA-WM and DINO-WM: Push-T.",
-              "figure_id": "figure-8-13",
-              "figure_number": "8",
-              "height": 252,
-              "image_path": "figures/2611.22483/figure-005.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 492
-            },
-            {
-              "caption": "Figure 3. Left: actions around the sampling mean (×) on a plane through two random directions drawn from the CEM sampling distribution. Right (1–6): 2-D PCA projection of the next-state latents that the predictor computes for these actions from the same current state, for six real LeWM CEM iterations on OGBench Cube (Park et al., 2025), each on its own scale.",
-              "figure_id": "figure-3-12",
-              "figure_number": "3",
-              "height": 239,
-              "image_path": "figures/2611.22483/figure-006.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 485
-            },
-            {
-              "caption": "Figure 11. Ablation. Speedup against the dense chip as each step is added on the Candelta accelerator. Row parts: the parent-first balance of Section 5.3 (LeWM only; the whole reference rows of DINO-WM and JEPA-WM fill their own row tiles).",
-              "figure_id": "figure-11-4",
-              "figure_number": "11",
-              "height": 236,
-              "image_path": "figures/2611.22483/figure-007.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 481
-            },
-            {
-              "caption": "Figure 7. Parent-first schedule. (a) Row tiles of one linear in execution order: on LeWM, split reference rows share row tile 0 with children; on DINO-WM and JEPA-WM, whole root rows fill the first row tiles. (b) Cycles of each PE row in LeWM row tile 0, with the mean-candidate row whole and split into 3 row parts.",
-              "figure_id": "figure-7-10",
-              "figure_number": "7",
-              "height": 221,
-              "image_path": "figures/2611.22483/figure-008.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 488
-            },
-            {
-              "caption": "Figure 4. (a) Impact to planning quality after applying quantization with the 95% CI. (b) Differential bit-level sparsity when encoded against a reference. Measured on Push-T (Chi et al., 2023).",
-              "figure_id": "figure-4-16",
-              "figure_number": "4",
-              "height": 192,
-              "image_path": "figures/2611.22483/figure-009.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 486
-            },
-            {
-              "caption": "Figure 9. Coupling start iteration and group size. Task success and sparsity gain over standard CEM on LeWM TwoRoom, against (a) the coupling start iteration (G = 32) and (b) the group size G.",
-              "figure_id": "figure-9-15",
-              "figure_number": "9",
-              "height": 181,
-              "image_path": "figures/2611.22483/figure-010.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 485
-            },
-            {
-              "caption": "Figure 5. Comparison between CEM and reference forest at one rollout step, in action space.",
-              "figure_id": "figure-5-17",
-              "figure_number": "5",
-              "height": 115,
-              "image_path": "figures/2611.22483/figure-011.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 490
-            },
-            {
-              "caption": "Table 4. Predictors of the evaluated world models. Latent shape: tokens × features of one observation at the encoder output. Parameters: the 6 transformer blocks, AdaLN included.",
-              "figure_id": "table-4-6",
-              "figure_number": "4",
-              "height": 192,
-              "image_path": "figures/2611.22483/table-012.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 479
-            },
-            {
-              "caption": "Table 3. Candelta against Jetson Thor with TensorRT.",
-              "figure_id": "table-3-3",
-              "figure_number": "3",
-              "height": 129,
-              "image_path": "figures/2611.22483/table-013.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 429
-            },
-            {
-              "caption": "Table 6. Equal-multiplier comparison. Speedup and energy of the Candelta accelerator against a dense array with the same multiplier count (64×32 = 2,048 INT8 MACs; 8 bit-serial lanes count as one MAC). Equal area (Section 6.3) is the main rule.",
-              "figure_id": "table-6-8",
-              "figure_number": "6",
-              "height": 202,
-              "image_path": "figures/2611.22483/table-014.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 454
-            },
-            {
-              "caption": "Table 5. Selected Candelta planner configurations. G: group size (JEPA-WM: G = 4 in iterations 0 to 7, then 32). τ/D: distance budget per value of the action sequence.",
-              "figure_id": "table-5-7",
-              "figure_number": "5",
-              "height": 171,
-              "image_path": "figures/2611.22483/table-015.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 283
-            },
-            {
-              "caption": "Table 1. Comparison between the ASICs. Power: average over one LeWM Cube planning event.",
-              "figure_id": "table-1-9",
-              "figure_number": "1",
-              "height": 110,
-              "image_path": "figures/2611.22483/table-016.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 470
-            },
-            {
-              "caption": "Table 2. The Candelta planner makes the operands much sparser with competitive task success. Success: the Candelta planner (Cand.), W8A8, ∆ = Cand. − standard CEM. Zero: allzero 4-value segments. JEPA-WM and DINO-WM: Push-T.",
-              "figure_id": "table-2-14",
-              "figure_number": "2",
-              "height": 60,
-              "image_path": "figures/2611.22483/table-017.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 492
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-17T21:00:00-05:00",
-          "hero_figure": "figures/2611.22483/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.22483",
           "relevance": 9,
@@ -19678,91 +20955,10 @@
           "categories": [
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2. Overview of ReLAP. Stage 1 learns temporally coherent latent actions from unlabeled human and robot video through local and recurrent prediction in frozen JEPA features. Stage 2 trains a vision-language model to predict the latent sequence from the current image and instruction under the frozen Stage-1 models. Stage 3 adds a flow-matching action expert of alternating DiT blocks conditioned on the VLM context, the predicted latent actions, and the current and predicted future JEPA features; the forward model stays trainable under the terminal feature loss.",
-              "figure_id": "figure-2-6",
-              "figure_number": "2",
-              "height": 358,
-              "image_path": "figures/2611.22077/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 822
-            },
-            {
-              "caption": "Fig. 4. Representative ReLAP rollouts on three LIBERO-Long tasks, viewed from the main camera. Each row shows six frames of one successful episode in temporal order.",
-              "figure_id": "figure-4-5",
-              "figure_number": "4",
-              "height": 341,
-              "image_path": "figures/2611.22077/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 552
-            },
-            {
-              "caption": "Fig. 1. (a) Conventional latent action models infer a latent action from an observed transition and reconstruct its immediate consequence. (b) ReLAP infers a sequence of continuous latent actions and recurrently rolls them out in JEPA feature space, allowing later prediction errors to supervise earlier latent actions and encouraging temporal coherence across the sequence.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 418,
-              "image_path": "figures/2611.22077/figure-003.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 425
-            },
-            {
-              "caption": "Fig. 3. Stage-1 video mixture. Outer ring: each source’s share of the 11.1M available 1.6-second training windows. Inner ring: its share of sampled training examples under the mixture weights.",
-              "figure_id": "figure-3-8",
-              "figure_number": "3",
-              "height": 266,
-              "image_path": "figures/2611.22077/figure-004.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 458
-            },
-            {
-              "caption": "TABLE III COMPARISION OF LATENT ACTION PROBES OF DIFFERENT LATENT ACTION METHODS ON LARY BENCHMARK [4]",
-              "figure_id": "table-III-2",
-              "figure_number": "III",
-              "height": 181,
-              "image_path": "figures/2611.22077/table-005.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 500
-            },
-            {
-              "caption": "TABLE IV LATENT ACTION PROBE ANALYSIS OF RELAP",
-              "figure_id": "table-IV-3",
-              "figure_number": "IV",
-              "height": 250,
-              "image_path": "figures/2611.22077/table-006.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 533
-            },
-            {
-              "caption": "TABLE I PERFORMANCE COMPARISON ON LIBERO.",
-              "figure_id": "table-I-7",
-              "figure_number": "I",
-              "height": 305,
-              "image_path": "figures/2611.22077/table-007.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 412
-            },
-            {
-              "caption": "TABLE II PERFORMANCE COMPARISON ON LIBERO PLUS.",
-              "figure_id": "table-II-4",
-              "figure_number": "II",
-              "height": 191,
-              "image_path": "figures/2611.22077/table-008.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 644
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-17T21:00:00-05:00",
-          "hero_figure": "figures/2611.22077/hero.webp",
+          "hero_figure": null,
           "novelty": 9,
           "pdf_url": "https://arxiv.org/pdf/2611.22077",
           "relevance": 9,
@@ -25622,5 +26818,5 @@
   "schema_version": 1,
   "subtopic_id": "latent-action-models",
   "topic_id": "world-models",
-  "total_paper_count": 230
+  "total_paper_count": 236
 }
