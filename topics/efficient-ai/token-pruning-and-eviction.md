@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Token Pruning and Eviction
 
-**692 papers total**
+**693 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [Pushing the Limits of Compression: Sub-1-Bit Conformer via Variable-Rank Binary Decomposition](https://arxiv.org/abs/2612.28813) | Efficient AI: Token Pruning and Eviction | LittleASR compresses Conformer-Transducers below 1 bit per parameter using sensitivity-guided, variable-rank binary decomposition while preserving recognition accuracy. | 7 | 6 |
 | 2026-12-17 | [PEAR-Go: Learning to Use Robots Efficiently](https://arxiv.org/abs/2612.29072) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Efficient AI: Token Pruning and Eviction | PEAR-Go makes robot-use agents more efficient by refining rewards and shortening inference context, reducing training and token costs while improving success rates. | 7 | 7 |
 | 2026-12-17 | [DiffContext: Learning Adaptive Budgets for Risk-Controlled Context Compression](https://arxiv.org/abs/2612.28907) | Efficient AI: Token Pruning and Eviction | DiffContext adaptively chooses per-input context budgets to reduce tokens while controlling the rate of harmful utility loss. | 8 | 7 |
 | 2026-12-17 | [SpikeRWKV: Efficient Spatiotemporal Representation Learning with Receptance Weighted Key-Value Modeling for Spiking Vision](https://arxiv.org/abs/2612.28671) | 3D Vision: 3D Foundation Models; Efficient AI: Token Pruning and Eviction, Efficient Attention | SpikeRWKV is a spike-compatible, linear-complexity architecture that jointly models spatial and temporal information for efficient spiking vision. | 9 | 8 |

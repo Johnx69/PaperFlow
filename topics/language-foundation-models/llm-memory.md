@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # LLM Memory
 
-**1038 papers total**
+**1040 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [History-Aware and Scope-Constrained Skill Evolution for Coding Agents](https://arxiv.org/abs/2612.28888) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | EvoGraph helps coding agents evolve reusable skills without knowledge degradation or cross-repository contamination by tracking skill history and repository scope. | 6 | 7 |
+| 2026-12-18 | [Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations](https://arxiv.org/abs/2612.28115) | Language Foundation Models: LLM Memory | Retrieval-augmented memory cannot reliably maintain current conversational validity because superseded commitments may retain retrieval support and outrank their replacements. | 7 | 6 |
 | 2026-12-17 | [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](https://arxiv.org/abs/2612.29081) | Language Foundation Models: LLM Memory | VAM selects memories by estimating their query-conditioned contribution to downstream task utility from existing execution trajectories, enabling low-overhead Top-K selection without learned selectors or extra rollouts. | 8 | 7 |
 | 2026-12-17 | [MemDirector: Instance-Conditioned Policy Routing for Adaptive Long-Term Memory Management](https://arxiv.org/abs/2612.29028) | Language Foundation Models: LLM Memory | MemDirector adaptively routes each memory instance to a structured policy, improving long-term LLM-agent memory management across diverse tasks without hand-crafted workflows. | 8 | 7 |
 | 2026-12-17 | [Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech](https://arxiv.org/abs/2612.28911) | Language Foundation Models: LLM Memory | ALICE is a modular full-duplex voice-agent runtime combining speculative speech, interruption-aware turn management, long-term memory, tool delegation, and expressive speech. | 6 | 7 |

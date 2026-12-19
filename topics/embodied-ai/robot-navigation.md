@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Navigation
 
-**1313 papers total**
+**1315 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [CrossViewReasoner: Spatial Reasoning for Active Perception](https://arxiv.org/abs/2612.28172) | Embodied AI: Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | CrossViewReasoner trains a VLM on hierarchical cross-view 3D spatial reasoning and transfers it via prompting to choose informative viewpoints for active localization and reconstruction. | 9 | 8 |
+| 2026-12-18 | [ATHENA: A Task-agnostic Harness for Embodied Navigation Agents](https://arxiv.org/abs/2612.27944) | Embodied AI: Vision-Language Navigation, Robot Navigation | ATHENA is a minimal, task-agnostic VLM harness using only perception and movement tools to support embodied navigation across diverse tasks. | 9 | 7 |
 | 2026-12-17 | [DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies](https://arxiv.org/abs/2612.29367) | Embodied AI: Robot Navigation; World Models: Video World Models, Interactive World Models | DangerWorld learns to generate controllable safe and unsafe driving futures, enabling safety-focused policy evaluation and fine-tuning that substantially reduces unsafe behavior. | 8 | 7 |
 | 2026-12-17 | [Tail2Drive: A Collaborative Benchmark for Long-Tail Driving](https://arxiv.org/abs/2612.29206) | Embodied AI: Robot Navigation | Tail2Drive is a collaborative CARLA benchmark showing that strong driving policies remain unreliable in rare, safety-critical situations. | 6 | 6 |
 | 2026-12-17 | [DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network](https://arxiv.org/abs/2612.29191) | Embodied AI: Robot Navigation; World Models: Video World Models, Interactive World Models | DualWM combines fast feature-space planning and high-quality video generation in one diffusion world model. | 9 | 8 |

@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Interactive World Models
 
-**1181 papers total**
+**1184 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](https://arxiv.org/abs/2612.29441) | Embodied AI: Robot Learning and Manipulation; World Models: Interactive World Models | MEO-WM enables more efficient and robust zero-shot robotic planning by jointly modeling multiple camera views with substantially lower computation. | 8 | 8 |
+| 2026-12-18 | [SuperDose: Sample-Efficient Treatment Learning Inside a Neural World Model for Mechanistic Physiological Models](https://arxiv.org/abs/2612.27897) | World Models: Interactive World Models | SuperDose learns treatment policies through a neural world model, reducing mechanistic-simulator use while handling simulators with unusable gradients. | 7 | 7 |
+| 2026-12-18 | [FleetAlign: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure](https://arxiv.org/abs/2612.23083) | Embodied AI; World Models: Interactive World Models | FleetAlign helps black-box embodied agents prevent subtle errors from compounding across physical handovers by planning for downstream feasibility under uncertain future inputs. | 8 | 7 |
 | 2026-12-17 | [WAMology: What Matters in World Action Modeling](https://arxiv.org/abs/2612.29375) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Video World Models, Interactive World Models | A large-scale study identifies which design choices most influence world action model performance and proposes an efficient recipe that achieves top results with far less training compute. | 9 | 8 |
 | 2026-12-17 | [DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies](https://arxiv.org/abs/2612.29367) | Embodied AI: Robot Navigation; World Models: Video World Models, Interactive World Models | DangerWorld learns to generate controllable safe and unsafe driving futures, enabling safety-focused policy evaluation and fine-tuning that substantially reduces unsafe behavior. | 8 | 7 |
 | 2026-12-17 | [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation](https://arxiv.org/abs/2612.29342) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Video World Models, Interactive World Models | SwiftWAM is a compact, from-scratch latent world-action model that enables fast, high-performing closed-loop robot manipulation on consumer GPUs. | 9 | 8 |

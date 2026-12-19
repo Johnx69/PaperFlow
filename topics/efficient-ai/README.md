@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient AI
 
-**3933 papers total**
+**3937 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [Pushing the Limits of Compression: Sub-1-Bit Conformer via Variable-Rank Binary Decomposition](https://arxiv.org/abs/2612.28813) | Efficient AI: Token Pruning and Eviction | LittleASR compresses Conformer-Transducers below 1 bit per parameter using sensitivity-guided, variable-rank binary decomposition while preserving recognition accuracy. | 7 | 6 |
+| 2026-12-18 | [Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression](https://arxiv.org/abs/2612.27765) | Efficient AI: KV Cache and Memory Efficiency | A continuation-aware KV-cache compression framework preserves future attention behavior better than methods optimized only for current outputs, reducing held-out next-token divergence by about 10%–12% under matched storage caps. | 9 | 8 |
+| 2026-12-18 | [SoloSpec: Turning Any LLM into Its Own Diffusion Drafter](https://arxiv.org/abs/2612.23239) | Efficient AI: KV Cache and Memory Efficiency | SoloSpec turns a frozen autoregressive LLM into its own speculative diffusion drafter using a small LoRA, enabling faster exact generation without a separate draft model. | 8 | 8 |
+| 2026-12-18 | [CMoE: Coarse-Grained Structured Sparsity in LLMs for Efficient Compute and Data Movement](https://arxiv.org/abs/2612.09817) | Efficient AI | CMoE uses token-routed, column-wise expert sparsity in LLM attention and feedforward layers to reduce inference compute and data movement while largely preserving perplexity. | 7 | 6 |
 | 2026-12-17 | [On Post-Hoc Dimensionality Reduction of Text Embeddings](https://arxiv.org/abs/2612.29450) | Efficient AI | A systematic study finds that post-hoc dimensionality reduction can make text embeddings more efficient, with the proposed geometry-preserving GeoPres method performing best on average across evaluated settings. | 5 | 6 |
 | 2026-12-17 | [DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models](https://arxiv.org/abs/2612.29415) | Efficient AI: KV Cache and Memory Efficiency | DuplexKV learns content- and speaker-aware KV-cache eviction for full-duplex speech models, improving reply quality under tight memory budgets, especially in long conversations. | 8 | 7 |
 | 2026-12-17 | [EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration](https://arxiv.org/abs/2612.29397) | Video Generation and Understanding: Video Understanding; Efficient AI: KV Cache and Memory Efficiency | EVidRL accelerates long-video reinforcement learning by coordinating computation reuse across training, rollout, and inference stages. | 7 | 7 |

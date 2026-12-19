@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**644 papers total**
+**645 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation](https://arxiv.org/abs/2612.29445) | Video Generation and Understanding: Video Diffusion | OctoPhys improves physically plausible video generation by disentangling simultaneous physical events and preventing their effects from interfering. | 7 | 7 |
 | 2026-12-17 | [RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking](https://arxiv.org/abs/2612.29448) | Video Generation and Understanding: Video Diffusion | RankGPO aligns deterministic video flow models efficiently by learning reward-based rankings among same-prompt samples instead of using stochastic policy-gradient rollouts. | 7 | 8 |
 | 2026-12-17 | [StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching](https://arxiv.org/abs/2612.29130) | Video Generation and Understanding: Video Diffusion | StereoGraft converts frozen text-to-video models into controllable stereo video generators without training by branching one view from another using depth-guided latent warping. | 7 | 7 |
 | 2026-12-17 | [JUMEAU: Joint Diffusion for Map-Ego Alignment in Urban Scene Generation](https://arxiv.org/abs/2612.29057) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion | JUMEAU jointly generates urban scene maps and driving videos with aligned structure and visual content, while enabling bidirectional map–image control. | 7 | 7 |

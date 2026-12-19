@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Vision
 
-**1738 papers total**
+**1743 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [Feed-forward Novel View Synthesis using Latent Representations for In-the-Wild Images](https://arxiv.org/abs/2612.29443) | 3D Vision: 3D Foundation Models | A new real-world NVS benchmark and latent-representation feed-forward model improve appearance handling and reduce transient artifacts across varied source views. | 6 | 6 |
+| 2026-12-18 | [LatentSurflo: Generative Model of Consistent 3D Surface Flows](https://arxiv.org/abs/2612.29386) | 3D Vision: 3D Foundation Models | LatentSurflo reconstructs complete, sharp 3D scenes from one or more unposed images by jointly modeling scene-level uncertainty and detailed surface geometry. | 7 | 8 |
+| 2026-12-18 | [SkyVGGT:Joint Metric 3D Reconstruction from Aerial Images and Satellite Maps](https://arxiv.org/abs/2612.28188) | 3D Vision: 3D Foundation Models | SkyVGGT jointly reconstructs metrically aligned 3D urban scenes from aerial images and satellite maps by bridging their different geometric distortions and scales. | 8 | 7 |
+| 2026-12-18 | [AutoHuman: Automatic MetaHuman Creation from a Smartphone Video](https://arxiv.org/abs/2612.21482) | 3D Vision | AutoHuman automatically creates a personalized MetaHuman from a single smartphone video captured in uncontrolled, real-world lighting. | 6 | 6 |
+| 2026-12-18 | [Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time](https://arxiv.org/abs/2612.15409) | 3D Vision: 3D Foundation Models; Video Generation and Understanding: Video Understanding | Aion builds a continuous-time 4D scene representation that unifies reconstruction, tracking, and forecasting from timestamped RGB frames. | 8 | 8 |
 | 2026-12-17 | [Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Autoencoding](https://arxiv.org/abs/2612.29421) | 3D Vision: 3D Foundation Models | ATOM adaptively allocates 3D tokens according to scene complexity, reducing computation while maintaining strong downstream performance. | 9 | 8 |
 | 2026-12-17 | [Juno: a Volumetric Foundation Model for Breast MRI](https://arxiv.org/abs/2612.29117) | 3D Vision: 3D Foundation Models | Juno is a self-supervised 3D foundation model for breast MRI that provides strong frozen-feature segmentation performance while revealing persistent challenges in lesion and molecular-subtype prediction. | 7 | 7 |
 | 2026-12-17 | [TETHER: Causal Plug-and-Play Refinement for Frozen Surgical Stereo Estimators](https://arxiv.org/abs/2612.29012) | 3D Vision | TETHER is a causal, estimator-agnostic refiner that improves frozen surgical stereo predictions by blending them with motion-aligned temporal memory. | 5 | 6 |

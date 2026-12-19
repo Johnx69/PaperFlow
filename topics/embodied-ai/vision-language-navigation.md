@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**284 papers total**
+**286 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [Frontier Vision-Language Models Exhibit Jagged Performance Across Varied Representations of the Same Task](https://arxiv.org/abs/2612.28098) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | Frontier vision-language models perform unevenly across representations of the same interactive maze task, with much weaker and more varied performance on visual interfaces than textual ones. | 9 | 8 |
+| 2026-12-18 | [ATHENA: A Task-agnostic Harness for Embodied Navigation Agents](https://arxiv.org/abs/2612.27944) | Embodied AI: Vision-Language Navigation, Robot Navigation | ATHENA is a minimal, task-agnostic VLM harness using only perception and movement tools to support embodied navigation across diverse tasks. | 9 | 7 |
 | 2026-12-17 | [When Maps Are Incomplete: Evaluating Vision-Language-Guided Navigation Against Nav2](https://arxiv.org/abs/2612.29172) | Embodied AI: Vision-Language Navigation | VLM-guided planners can help robots reinterpret routes when maps are incomplete, but Nav2 remains essential for reliable local execution. | 8 | 6 |
 | 2026-12-17 | [FedHVLN: Bridging Heterogeneous Models for Federated Vision-Language Navigation](https://arxiv.org/abs/2612.28974) | Embodied AI: Vision-Language Navigation | FedHVLN enables federated vision-language navigation across heterogeneous model architectures by sharing compatible language-side modules while keeping client-specific navigators. | 8 | 7 |
 | 2026-12-17 | [ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments](https://arxiv.org/abs/2612.28817) | Embodied AI: Vision-Language Navigation, Robot Navigation, Robot Learning and Manipulation | ARC-AGI-3D benchmarks how agents turn abstract goals into successful actions in simulated 3D environments, revealing a large gap to human performance and major difficulty with emergencies. | 8 | 7 |

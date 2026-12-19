@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Adaptation and Memory
 
-**2505 papers total**
+**2508 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [History-Aware and Scope-Constrained Skill Evolution for Coding Agents](https://arxiv.org/abs/2612.28888) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | EvoGraph helps coding agents evolve reusable skills without knowledge degradation or cross-repository contamination by tracking skill history and repository scope. | 6 | 7 |
+| 2026-12-18 | [Remembering with Foresight: Pseudo-Query Guided Memory for Streaming Video Understanding](https://arxiv.org/abs/2611.36475) | Multimodal Foundation Models: Multimodal Large Language Models; Adaptation and Memory: Test-Time Learning | PQ-MeM uses scene-aware pseudo-queries to build compact, anticipatory visual-textual memories for better streaming video question answering. | 9 | 8 |
+| 2026-12-18 | [Teaching Students to Stand on Their Own: Distilling Vision Foundation Models for Fine-Grained Few-Shot Class-Incremental Learning](https://arxiv.org/abs/2611.33749) | Adaptation and Memory: Continual and Online Learning | STAND distills vision foundation models into efficient students for fine-grained few-shot class-incremental learning while reducing forgetting and preserving recognition of new classes. | 8 | 7 |
 | 2026-12-17 | [Preserving Decisions, Not Gradients: Boundary-Margin Functional Memory for Replay-Free Continual Medical Image Segmentation](https://arxiv.org/abs/2612.29278) | Adaptation and Memory: Continual and Online Learning | BOUND-CL preserves prior boundary segmentation decisions during replay-free continual adaptation by constraining invariant margin-based changes in an affine head. | 7 | 7 |
 | 2026-12-17 | [DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training](https://arxiv.org/abs/2612.29272) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Continual and Online Learning | DexLoop is an asynchronous edge-cloud system that makes real-robot policy post-training faster, scalable, and resilient to client failures. | 9 | 8 |
 | 2026-12-17 | [Growing in the Right Coordinates: Schur-Gated Function-Preserving Network Expansion](https://arxiv.org/abs/2612.29153) | Adaptation and Memory: Continual and Online Learning | Sketch-Schur-OST expands trained networks without changing their current function by jointly selecting complementary directions and conditioning their optimization coordinates. | 5 | 6 |

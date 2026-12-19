@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Test-Time Learning
 
-**1039 papers total**
+**1040 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [Remembering with Foresight: Pseudo-Query Guided Memory for Streaming Video Understanding](https://arxiv.org/abs/2611.36475) | Multimodal Foundation Models: Multimodal Large Language Models; Adaptation and Memory: Test-Time Learning | PQ-MeM uses scene-aware pseudo-queries to build compact, anticipatory visual-textual memories for better streaming video question answering. | 9 | 8 |
 | 2026-12-17 | [Stability of deep test-time-training memories: divergence and silent collapse](https://arxiv.org/abs/2612.29065) | Adaptation and Memory: Test-Time Learning | Deep test-time-training memories can either diverge or silently lose capacity, but bounded writes, forgetting, and rank monitoring improve stability detection. | 8 | 7 |
 | 2026-12-17 | [URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes](https://arxiv.org/abs/2612.29055) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Continual and Online Learning | URA adapts simulated humanoid motion trackers to real robots using just minutes of real-world experience, without simulator retuning. | 8 | 8 |
 | 2026-12-17 | [EnergyGradMem: Learning an Energy Function for Test-Time Memory Writing](https://arxiv.org/abs/2612.28909) | Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | EnergyGradMem learns how to write compact test-time memories for query answering, achieving near-perfect recall up to 32 key–value pairs and improving 64-pair recall with better training and more optimization steps. | 7 | 8 |

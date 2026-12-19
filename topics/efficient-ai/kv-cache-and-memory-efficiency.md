@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # KV Cache and Memory Efficiency
 
-**1062 papers total**
+**1064 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression](https://arxiv.org/abs/2612.27765) | Efficient AI: KV Cache and Memory Efficiency | A continuation-aware KV-cache compression framework preserves future attention behavior better than methods optimized only for current outputs, reducing held-out next-token divergence by about 10%–12% under matched storage caps. | 9 | 8 |
+| 2026-12-18 | [SoloSpec: Turning Any LLM into Its Own Diffusion Drafter](https://arxiv.org/abs/2612.23239) | Efficient AI: KV Cache and Memory Efficiency | SoloSpec turns a frozen autoregressive LLM into its own speculative diffusion drafter using a small LoRA, enabling faster exact generation without a separate draft model. | 8 | 8 |
 | 2026-12-17 | [DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models](https://arxiv.org/abs/2612.29415) | Efficient AI: KV Cache and Memory Efficiency | DuplexKV learns content- and speaker-aware KV-cache eviction for full-duplex speech models, improving reply quality under tight memory budgets, especially in long conversations. | 8 | 7 |
 | 2026-12-17 | [EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration](https://arxiv.org/abs/2612.29397) | Video Generation and Understanding: Video Understanding; Efficient AI: KV Cache and Memory Efficiency | EVidRL accelerates long-video reinforcement learning by coordinating computation reuse across training, rollout, and inference stages. | 7 | 7 |
 | 2026-12-17 | [Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving](https://arxiv.org/abs/2612.29390) | Efficient AI: KV Cache and Memory Efficiency | Prefix-cache thrashing can make overloaded LLM-agent serving collapse into persistent cache misses, but concurrency caps and admission control prevent or recover from the failure. | 8 | 7 |

@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Learning and Manipulation
 
-**4354 papers total**
+**4357 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](https://arxiv.org/abs/2612.29441) | Embodied AI: Robot Learning and Manipulation; World Models: Interactive World Models | MEO-WM enables more efficient and robust zero-shot robotic planning by jointly modeling multiple camera views with substantially lower computation. | 8 | 8 |
+| 2026-12-18 | [VTL-GraphNet: A Graph-based Visual-Tactile-Language Fusion Framework with Derived High-level Semantic Priors](https://arxiv.org/abs/2612.21599) | Embodied AI: Robot Learning and Manipulation | VTL-GraphNet fuses visual, tactile, and LLM-derived semantic information with graph-based modeling to improve multimodal robotic object recognition. | 7 | 6 |
+| 2026-12-18 | [WARM-T: A Whole Arm Teleoperation Framework for Dexterous Manipulation and Robot Learning](https://arxiv.org/abs/2612.03667) | Embodied AI: Robot Learning and Manipulation | WARM-T enables intuitive whole-arm teleoperation of redundant robot arms by using virtual model control to bridge human–robot morphology differences. | 9 | 8 |
 | 2026-12-17 | [Hybrid Analytic Differentiability for Physics Simulation](https://arxiv.org/abs/2612.29429) | Embodied AI: Robot Learning and Manipulation | A hybrid gradient method computes stable, memory-efficient derivatives for GPU-batched MuJoCo simulations without changing their forward dynamics. | 7 | 8 |
 | 2026-12-17 | [What Your Policy Cannot See: Robot Data Curation via Observability Estimation](https://arxiv.org/abs/2612.29411) | Embodied AI: Robot Learning and Manipulation | FOCUS selects robot demonstrations whose policy observations contain sufficient action-relevant information, improving imitation-learning success while using fewer demonstrations. | 10 | 8 |
 | 2026-12-17 | [Benchmarking Embodied Fluid Intelligence](https://arxiv.org/abs/2612.29393) | Embodied AI: Robot Learning and Manipulation | Flint benchmarks embodied fluid intelligence with 283 first-person 3D physical puzzles, showing frontier-model success rising sharply from 25.6% to 98.1% while humans averaged 92.9%. | 8 | 6 |

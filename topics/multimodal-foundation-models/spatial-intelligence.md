@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Spatial Intelligence
 
-**1265 papers total**
+**1268 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language](https://arxiv.org/abs/2612.29442) | Multimodal Foundation Models: Spatial Intelligence | DriveMirror benchmarks how well coding agents can reconstruct or imagine executable, dynamic driving scenes from video, images, text, and trajectories. | 6 | 7 |
+| 2026-12-18 | [CrossViewReasoner: Spatial Reasoning for Active Perception](https://arxiv.org/abs/2612.28172) | Embodied AI: Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | CrossViewReasoner trains a VLM on hierarchical cross-view 3D spatial reasoning and transfers it via prompting to choose informative viewpoints for active localization and reconstruction. | 9 | 8 |
+| 2026-12-18 | [Frontier Vision-Language Models Exhibit Jagged Performance Across Varied Representations of the Same Task](https://arxiv.org/abs/2612.28098) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | Frontier vision-language models perform unevenly across representations of the same interactive maze task, with much weaker and more varied performance on visual interfaces than textual ones. | 9 | 8 |
 | 2026-12-17 | [HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks](https://arxiv.org/abs/2612.29099) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Multimodal Foundation Models: Spatial Intelligence | WorldRUA improves robot task generalization by explicitly modeling the robot, scene, and grasped objects to validate and correct actions during execution. | 9 | 9 |
 | 2026-12-17 | [Your Large Vision-Language Model Already Knows How to Localize Changes](https://arxiv.org/abs/2612.28977) | Multimodal Foundation Models: Multimodal Large Language Models, Spatial Intelligence | A training-free method reveals that a tiny subset of frozen LVLM attention heads already encodes spatial change information, enabling precise localization alongside semantic description. | 7 | 8 |
 | 2026-12-17 | [Native-RUA: Learning to Use Robots Beyond Action Policies](https://arxiv.org/abs/2612.28879) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Embodied Memory | Native-RUA is an open-weight robot-use agent that turns RGB observations and robot state into executable, revisable Python subgoals grounded in calibrated 3D geometry. | 9 | 8 |

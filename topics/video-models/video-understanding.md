@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Understanding
 
-**1111 papers total**
+**1113 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-18 | [CARDIO: An Echocardiography Foundation Model through Decoupled Self-supervised Learning of Cardiac Structure and Motion](https://arxiv.org/abs/2612.29373) | Video Generation and Understanding: Video Understanding | CARDIO is an echocardiography foundation model that separately learns cardiac structure and motion, achieving strong performance across downstream clinical tasks using only self-supervised pretraining. | 6 | 7 |
+| 2026-12-18 | [Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time](https://arxiv.org/abs/2612.15409) | 3D Vision: 3D Foundation Models; Video Generation and Understanding: Video Understanding | Aion builds a continuous-time 4D scene representation that unifies reconstruction, tracking, and forecasting from timestamped RGB frames. | 8 | 8 |
 | 2026-12-17 | [EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration](https://arxiv.org/abs/2612.29397) | Video Generation and Understanding: Video Understanding; Efficient AI: KV Cache and Memory Efficiency | EVidRL accelerates long-video reinforcement learning by coordinating computation reuse across training, rollout, and inference stages. | 7 | 7 |
 | 2026-12-17 | [Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction](https://arxiv.org/abs/2612.29005) | Video Generation and Understanding: Video Understanding | SubtleLens reframes nonverbal behavior analysis as active, context-grounded investigation of dyadic video, showing that evolving concise guidelines and tools improves detection and attribution across held-out dialogues. | 6 | 7 |
 | 2026-12-17 | [SGNet: A Scan-then-Gaze Network for Efficient Moving Object Detection in Satellite Videos](https://arxiv.org/abs/2612.28988) | Video Generation and Understanding: Video Understanding | SGNet efficiently detects moving objects in satellite videos by first scanning for likely targets, then refining only those sparse regions with motion-aware attention. | 5 | 5 |
