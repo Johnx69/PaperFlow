@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language-Action
 
-**1611 papers total**
+**1612 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [AVATAR: Accelerating Flow-Based Action Policies via Adaptive Velocity Allocation across Trajectory and Refinement](https://arxiv.org/abs/2612.20857) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Efficient AI | AVATAR is a training-free caching framework that accelerates flow-based robotic action inference by adaptively reducing redundant computation across both denoising and action-time dimensions. | 8 | 7 |
 | 2026-12-17 | [AMoMo: The Future as a Query for World Motion Models](https://arxiv.org/abs/2612.29449) | Embodied AI: Vision-Language-Action | AMoMo predicts contact points and future 3D motion from one RGB image plus a language instruction by querying future-token representations in a pretrained video diffusion transformer. | 8 | 8 |
 | 2026-12-17 | [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](https://arxiv.org/abs/2612.29351) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos | EgoCraft converts large-scale egocentric human videos into multimodal supervision for pretraining a vision-language-action robot model that transfers human manipulation experience to robots. | 9 | 8 |
 | 2026-12-17 | [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](https://arxiv.org/abs/2612.29333) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | WISP lets a vision-language model program a small dexterous-hand policy directly in weight space and refine it from rollout feedback without gradients, demonstrations, rewards, or per-step VLM queries. | 9 | 9 |

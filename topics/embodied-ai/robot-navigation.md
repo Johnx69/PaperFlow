@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Navigation
 
-**1315 papers total**
+**1317 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [Characterization and Modeling of Tire Compliance Effects on the Heading Error of Heavy Skid-Steer Robots Turning in Place](https://arxiv.org/abs/2612.00362) | Embodied AI: Robot Navigation | A body-level LuGre tire model captures compliance-induced heading errors when heavy skid-steer robots turn in place on rigid ground. | 8 | 7 |
+| 2026-12-19 | [Residual-Guided Lightweight Reinforcement Learning for Risk-Aware Trajectory Selection with a Frozen World Model](https://arxiv.org/abs/2611.22998) | Embodied AI: Robot Navigation | A lightweight PPO-based selector improves risk-aware trajectory choice using residual-guided exploration while deploying only a compact ranking network with a frozen world model. | 6 | 6 |
 | 2026-12-18 | [CrossViewReasoner: Spatial Reasoning for Active Perception](https://arxiv.org/abs/2612.28172) | Embodied AI: Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | CrossViewReasoner trains a VLM on hierarchical cross-view 3D spatial reasoning and transfers it via prompting to choose informative viewpoints for active localization and reconstruction. | 9 | 8 |
 | 2026-12-18 | [ATHENA: A Task-agnostic Harness for Embodied Navigation Agents](https://arxiv.org/abs/2612.27944) | Embodied AI: Vision-Language Navigation, Robot Navigation | ATHENA is a minimal, task-agnostic VLM harness using only perception and movement tools to support embodied navigation across diverse tasks. | 9 | 7 |
 | 2026-12-17 | [DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies](https://arxiv.org/abs/2612.29367) | Embodied AI: Robot Navigation; World Models: Video World Models, Interactive World Models | DangerWorld learns to generate controllable safe and unsafe driving futures, enabling safety-focused policy evaluation and fine-tuning that substantially reduces unsafe behavior. | 8 | 7 |

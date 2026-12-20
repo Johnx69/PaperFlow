@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Large Language Models
 
-**2981 papers total**
+**2982 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [Learning to Reason with Predictive Gains for Generative Recommendation](https://arxiv.org/abs/2611.21441) | Language Foundation Models: Large Language Models | GainReason improves reasoning-enhanced generative recommendation by rewarding each reasoning sentence according to its measurable contribution to next-item prediction. | 5 | 6 |
 | 2026-12-17 | [Joint Discrete Diffusion](https://arxiv.org/abs/2612.29437) | Language Foundation Models: Large Language Models | JoDD improves low-step discrete diffusion text generation by adding a small CRF head that models dependencies among missing tokens jointly and efficiently. | 9 | 8 |
 | 2026-12-17 | [Executable annotations of SAE features](https://arxiv.org/abs/2612.29416) | Language Foundation Models: Large Language Models | Executable monotone threshold annotations turn SAE feature descriptions into accurate per-token detectors, substantially improving natural-prevalence evaluation without using an LLM. | 8 | 9 |
 | 2026-12-17 | [Training Thermodynamic Language Models for Code by Semantic Mutational Learning](https://arxiv.org/abs/2612.29391) | Language Foundation Models: Large Language Models | codeTLM adds thermodynamics-inspired semantic scoring to a frozen code LLM, improving verification-free program selection, mutation survival prediction, and solution generation. | 7 | 8 |

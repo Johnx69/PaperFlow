@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Token Pruning and Eviction
 
-**693 papers total**
+**694 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [SkillZip Pro Max: Bridging the Last Gap from Skill Compression to Real Billing Cost Savings for Self-Evolving Agents](https://arxiv.org/abs/2612.28833) | Efficient AI: Token Pruning and Eviction, KV Cache and Memory Efficiency; Adaptation and Memory: Continual and Online Learning | SkillZip Pro MAX reduces real serving costs by compressing evolving agent skills while preserving inference-cache reuse. | 6 | 4 |
 | 2026-12-18 | [Pushing the Limits of Compression: Sub-1-Bit Conformer via Variable-Rank Binary Decomposition](https://arxiv.org/abs/2612.28813) | Efficient AI: Token Pruning and Eviction | LittleASR compresses Conformer-Transducers below 1 bit per parameter using sensitivity-guided, variable-rank binary decomposition while preserving recognition accuracy. | 7 | 6 |
 | 2026-12-17 | [PEAR-Go: Learning to Use Robots Efficiently](https://arxiv.org/abs/2612.29072) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Efficient AI: Token Pruning and Eviction | PEAR-Go makes robot-use agents more efficient by refining rewards and shortening inference context, reducing training and token costs while improving success rates. | 7 | 7 |
 | 2026-12-17 | [DiffContext: Learning Adaptive Budgets for Risk-Controlled Context Compression](https://arxiv.org/abs/2612.28907) | Efficient AI: Token Pruning and Eviction | DiffContext adaptively chooses per-input context budgets to reduce tokens while controlling the rate of harmful utility loss. | 8 | 7 |

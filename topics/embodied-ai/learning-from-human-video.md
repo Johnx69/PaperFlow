@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**456 papers total**
+**457 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play](https://arxiv.org/abs/2611.24836) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models, Interactive World Models | DiWALI uses inferred latent actions from human videos to train and improve robot manipulation policies in a learned world model, reducing reliance on action-labeled robot data. | 9 | 8 |
 | 2026-12-17 | [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](https://arxiv.org/abs/2612.29351) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos | EgoCraft converts large-scale egocentric human videos into multimodal supervision for pretraining a vision-language-action robot model that transfers human manipulation experience to robots. | 9 | 8 |
 | 2026-12-17 | [RoboForcing: Streaming Action-Conditioned World Models across Embodiments](https://arxiv.org/abs/2612.28590) | Embodied AI: Learning from Human Videos; World Models: Video World Models, Interactive World Models | RoboForcing is a streaming action-conditioned video world model that unifies human and robot interactions and generates controllable future observations efficiently across embodiments. | 8 | 8 |
 | 2026-12-17 | [MetHoR: Metric Hand Motion Reconstruction from Egocentric Videos](https://arxiv.org/abs/2612.28413) | Embodied AI: Learning from Human Videos | MetHoR reconstructs metric 3D hand motion despite hands entering or leaving egocentric video frames, substantially improving world-space accuracy. | 8 | 7 |

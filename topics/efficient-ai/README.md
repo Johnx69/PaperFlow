@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient AI
 
-**3937 papers total**
+**3939 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [SkillZip Pro Max: Bridging the Last Gap from Skill Compression to Real Billing Cost Savings for Self-Evolving Agents](https://arxiv.org/abs/2612.28833) | Efficient AI: Token Pruning and Eviction, KV Cache and Memory Efficiency; Adaptation and Memory: Continual and Online Learning | SkillZip Pro MAX reduces real serving costs by compressing evolving agent skills while preserving inference-cache reuse. | 6 | 4 |
+| 2026-12-19 | [AVATAR: Accelerating Flow-Based Action Policies via Adaptive Velocity Allocation across Trajectory and Refinement](https://arxiv.org/abs/2612.20857) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Efficient AI | AVATAR is a training-free caching framework that accelerates flow-based robotic action inference by adaptively reducing redundant computation across both denoising and action-time dimensions. | 8 | 7 |
 | 2026-12-18 | [Pushing the Limits of Compression: Sub-1-Bit Conformer via Variable-Rank Binary Decomposition](https://arxiv.org/abs/2612.28813) | Efficient AI: Token Pruning and Eviction | LittleASR compresses Conformer-Transducers below 1 bit per parameter using sensitivity-guided, variable-rank binary decomposition while preserving recognition accuracy. | 7 | 6 |
 | 2026-12-18 | [Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression](https://arxiv.org/abs/2612.27765) | Efficient AI: KV Cache and Memory Efficiency | A continuation-aware KV-cache compression framework preserves future attention behavior better than methods optimized only for current outputs, reducing held-out next-token divergence by about 10%–12% under matched storage caps. | 9 | 8 |
 | 2026-12-18 | [SoloSpec: Turning Any LLM into Its Own Diffusion Drafter](https://arxiv.org/abs/2612.23239) | Efficient AI: KV Cache and Memory Efficiency | SoloSpec turns a frozen autoregressive LLM into its own speculative diffusion drafter using a small LoRA, enabling faster exact generation without a separate draft model. | 8 | 8 |

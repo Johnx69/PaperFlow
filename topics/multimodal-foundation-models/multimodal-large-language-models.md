@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Large Language Models
 
-**2109 papers total**
+**2110 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [On Demand, Not Uniformity: Adaptive Expert Orchestration for Multimodal Continual Instruction Tuning](https://arxiv.org/abs/2611.23865) | Multimodal Foundation Models: Multimodal Large Language Models; Adaptation and Memory: Continual and Online Learning | CIRA-MoE adaptively adds and weights experts according to task- and token-specific needs to improve multimodal continual instruction tuning. | 8 | 7 |
 | 2026-12-18 | [Remembering with Foresight: Pseudo-Query Guided Memory for Streaming Video Understanding](https://arxiv.org/abs/2611.36475) | Multimodal Foundation Models: Multimodal Large Language Models; Adaptation and Memory: Test-Time Learning | PQ-MeM uses scene-aware pseudo-queries to build compact, anticipatory visual-textual memories for better streaming video question answering. | 9 | 8 |
 | 2026-12-18 | [VGR-Searcher: Enhancing Visually Grounded Reasoning for Multimodal Search Agents](https://arxiv.org/abs/2611.35691) | Multimodal Foundation Models: Multimodal Large Language Models | VGR-Searcher trains multimodal search agents to iteratively inspect visual clues and integrate evidence across searches for more reliable visual reasoning. | 8 | 7 |
 | 2026-12-17 | [What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models](https://arxiv.org/abs/2612.29446) | Multimodal Foundation Models: Multimodal Large Language Models | A grounded curriculum makes self-evolving multimodal models more reliable by replacing consensus-based self-labels with visual evidence and progress-based question selection. | 7 | 7 |

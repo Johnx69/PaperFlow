@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # KV Cache and Memory Efficiency
 
-**1064 papers total**
+**1065 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [SkillZip Pro Max: Bridging the Last Gap from Skill Compression to Real Billing Cost Savings for Self-Evolving Agents](https://arxiv.org/abs/2612.28833) | Efficient AI: Token Pruning and Eviction, KV Cache and Memory Efficiency; Adaptation and Memory: Continual and Online Learning | SkillZip Pro MAX reduces real serving costs by compressing evolving agent skills while preserving inference-cache reuse. | 6 | 4 |
 | 2026-12-18 | [Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression](https://arxiv.org/abs/2612.27765) | Efficient AI: KV Cache and Memory Efficiency | A continuation-aware KV-cache compression framework preserves future attention behavior better than methods optimized only for current outputs, reducing held-out next-token divergence by about 10%–12% under matched storage caps. | 9 | 8 |
 | 2026-12-18 | [SoloSpec: Turning Any LLM into Its Own Diffusion Drafter](https://arxiv.org/abs/2612.23239) | Efficient AI: KV Cache and Memory Efficiency | SoloSpec turns a frozen autoregressive LLM into its own speculative diffusion drafter using a small LoRA, enabling faster exact generation without a separate draft model. | 8 | 8 |
 | 2026-12-17 | [DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models](https://arxiv.org/abs/2612.29415) | Efficient AI: KV Cache and Memory Efficiency | DuplexKV learns content- and speaker-aware KV-cache eviction for full-duplex speech models, improving reply quality under tight memory budgets, especially in long conversations. | 8 | 7 |

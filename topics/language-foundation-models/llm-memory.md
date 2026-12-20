@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # LLM Memory
 
-**1040 papers total**
+**1041 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems](https://arxiv.org/abs/2612.28144) | Language Foundation Models: LLM Memory | Consolidating sources in agent memory can cause revoked information to persist or valid information to be deleted because systems fail to track claim-level source support. | 7 | 7 |
 | 2026-12-18 | [History-Aware and Scope-Constrained Skill Evolution for Coding Agents](https://arxiv.org/abs/2612.28888) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | EvoGraph helps coding agents evolve reusable skills without knowledge degradation or cross-repository contamination by tracking skill history and repository scope. | 6 | 7 |
 | 2026-12-18 | [Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations](https://arxiv.org/abs/2612.28115) | Language Foundation Models: LLM Memory | Retrieval-augmented memory cannot reliably maintain current conversational validity because superseded commitments may retain retrieval support and outrank their replacements. | 7 | 6 |
 | 2026-12-17 | [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](https://arxiv.org/abs/2612.29081) | Language Foundation Models: LLM Memory | VAM selects memories by estimating their query-conditioned contribution to downstream task utility from existing execution trajectories, enabling low-overhead Top-K selection without learned selectors or extra rollouts. | 8 | 7 |

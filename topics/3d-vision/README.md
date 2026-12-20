@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Vision
 
-**1743 papers total**
+**1744 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [Seeing Rooms as Lines: Online Floorplan Reconstruction from Unposed RGB Streams](https://arxiv.org/abs/2612.26163) | 3D Vision | An online floorplan-centric method reconstructs connected multi-room layouts from unposed monocular RGB streams by jointly refining walls, camera poses, and depth scales. | 6 | 6 |
 | 2026-12-18 | [Feed-forward Novel View Synthesis using Latent Representations for In-the-Wild Images](https://arxiv.org/abs/2612.29443) | 3D Vision: 3D Foundation Models | A new real-world NVS benchmark and latent-representation feed-forward model improve appearance handling and reduce transient artifacts across varied source views. | 6 | 6 |
 | 2026-12-18 | [LatentSurflo: Generative Model of Consistent 3D Surface Flows](https://arxiv.org/abs/2612.29386) | 3D Vision: 3D Foundation Models | LatentSurflo reconstructs complete, sharp 3D scenes from one or more unposed images by jointly modeling scene-level uncertainty and detailed surface geometry. | 7 | 8 |
 | 2026-12-18 | [SkyVGGT:Joint Metric 3D Reconstruction from Aerial Images and Satellite Maps](https://arxiv.org/abs/2612.28188) | 3D Vision: 3D Foundation Models | SkyVGGT jointly reconstructs metrically aligned 3D urban scenes from aerial images and satellite maps by bridging their different geometric distortions and scales. | 8 | 7 |

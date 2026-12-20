@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # World Models
 
-**2147 papers total**
+**2148 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play](https://arxiv.org/abs/2611.24836) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models, Interactive World Models | DiWALI uses inferred latent actions from human videos to train and improve robot manipulation policies in a learned world model, reducing reliance on action-labeled robot data. | 9 | 8 |
 | 2026-12-18 | [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](https://arxiv.org/abs/2612.29441) | Embodied AI: Robot Learning and Manipulation; World Models: Interactive World Models | MEO-WM enables more efficient and robust zero-shot robotic planning by jointly modeling multiple camera views with substantially lower computation. | 8 | 8 |
 | 2026-12-18 | [Do LLMs Need a Domain? Learning Action Models for Generalized Planning](https://arxiv.org/abs/2612.28069) | World Models: Latent Action Models | Learned action models can largely replace expert-written domain models for LLM-based generalized planning, improving over trajectories alone while avoiding the poor performance of LLM-generated models. | 8 | 7 |
 | 2026-12-18 | [SuperDose: Sample-Efficient Treatment Learning Inside a Neural World Model for Mechanistic Physiological Models](https://arxiv.org/abs/2612.27897) | World Models: Interactive World Models | SuperDose learns treatment policies through a neural world model, reducing mechanistic-simulator use while handling simulators with unusable gradients. | 7 | 7 |

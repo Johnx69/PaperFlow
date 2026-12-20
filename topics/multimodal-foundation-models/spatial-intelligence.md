@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Spatial Intelligence
 
-**1268 papers total**
+**1269 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning](https://arxiv.org/abs/2612.13697) | Multimodal Foundation Models: Spatial Intelligence | GeoCompass is a camera-aware vision-language model that combines camera geometry, 3D scene understanding, and language reasoning for improved spatial perception from images. | 10 | 9 |
 | 2026-12-18 | [DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language](https://arxiv.org/abs/2612.29442) | Multimodal Foundation Models: Spatial Intelligence | DriveMirror benchmarks how well coding agents can reconstruct or imagine executable, dynamic driving scenes from video, images, text, and trajectories. | 6 | 7 |
 | 2026-12-18 | [CrossViewReasoner: Spatial Reasoning for Active Perception](https://arxiv.org/abs/2612.28172) | Embodied AI: Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | CrossViewReasoner trains a VLM on hierarchical cross-view 3D spatial reasoning and transfers it via prompting to choose informative viewpoints for active localization and reconstruction. | 9 | 8 |
 | 2026-12-18 | [Frontier Vision-Language Models Exhibit Jagged Performance Across Varied Representations of the Same Task](https://arxiv.org/abs/2612.28098) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | Frontier vision-language models perform unevenly across representations of the same interactive maze task, with much weaker and more varied performance on visual interfaces than textual ones. | 9 | 8 |

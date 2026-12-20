@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Adaptation and Memory
 
-**2508 papers total**
+**2510 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-19 | [SkillZip Pro Max: Bridging the Last Gap from Skill Compression to Real Billing Cost Savings for Self-Evolving Agents](https://arxiv.org/abs/2612.28833) | Efficient AI: Token Pruning and Eviction, KV Cache and Memory Efficiency; Adaptation and Memory: Continual and Online Learning | SkillZip Pro MAX reduces real serving costs by compressing evolving agent skills while preserving inference-cache reuse. | 6 | 4 |
+| 2026-12-19 | [On Demand, Not Uniformity: Adaptive Expert Orchestration for Multimodal Continual Instruction Tuning](https://arxiv.org/abs/2611.23865) | Multimodal Foundation Models: Multimodal Large Language Models; Adaptation and Memory: Continual and Online Learning | CIRA-MoE adaptively adds and weights experts according to task- and token-specific needs to improve multimodal continual instruction tuning. | 8 | 7 |
 | 2026-12-18 | [History-Aware and Scope-Constrained Skill Evolution for Coding Agents](https://arxiv.org/abs/2612.28888) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | EvoGraph helps coding agents evolve reusable skills without knowledge degradation or cross-repository contamination by tracking skill history and repository scope. | 6 | 7 |
 | 2026-12-18 | [Remembering with Foresight: Pseudo-Query Guided Memory for Streaming Video Understanding](https://arxiv.org/abs/2611.36475) | Multimodal Foundation Models: Multimodal Large Language Models; Adaptation and Memory: Test-Time Learning | PQ-MeM uses scene-aware pseudo-queries to build compact, anticipatory visual-textual memories for better streaming video question answering. | 9 | 8 |
 | 2026-12-18 | [Teaching Students to Stand on Their Own: Distilling Vision Foundation Models for Fine-Grained Few-Shot Class-Incremental Learning](https://arxiv.org/abs/2611.33749) | Adaptation and Memory: Continual and Online Learning | STAND distills vision foundation models into efficient students for fine-grained few-shot class-incremental learning while reducing forgetting and preserving recognition of new classes. | 8 | 7 |
