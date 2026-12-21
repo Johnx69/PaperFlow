@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**238 papers total**
+**241 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-20 | [A Minimal Action-Conditioned Energy-Based Predictive Model Learns a Filtering-Sufficient Latent State from a Single Scalar Observation](https://arxiv.org/abs/2612.30235) | World Models: Latent Action Models | A compact action-conditioned energy-based model can infer a planning-sufficient latent state from a single aliased light reading, closely approximating an exact Bayesian filter on a ring task. | 8 | 8 |
+| 2026-12-20 | [Action-coordinate world models for precise control from offline data](https://arxiv.org/abs/2612.29612) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | Action-coordinate world models reshape latent representations so precise goals become easier to reach and plan from offline visual data. | 8 | 8 |
+| 2026-12-20 | [TokCap: All-in-Tokens Real-Time World-Grounded Video Motion Capture](https://arxiv.org/abs/2612.19271) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | TokCap is a real-time streaming monocular motion-capture system that represents motion as tokens and reconstructs smooth, world-aligned human motion as the camera moves. | 8 | 8 |
 | 2026-12-19 | [DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play](https://arxiv.org/abs/2611.24836) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models, Interactive World Models | DiWALI uses inferred latent actions from human videos to train and improve robot manipulation policies in a learned world model, reducing reliance on action-labeled robot data. | 9 | 8 |
 | 2026-12-18 | [Do LLMs Need a Domain? Learning Action Models for Generalized Planning](https://arxiv.org/abs/2612.28069) | World Models: Latent Action Models | Learned action models can largely replace expert-written domain models for LLM-based generalized planning, improving over trajectories alone while avoiding the poor performance of LLM-generated models. | 8 | 7 |
 | 2026-12-17 | [WAMology: What Matters in World Action Modeling](https://arxiv.org/abs/2612.29375) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Video World Models, Interactive World Models | A large-scale study identifies which design choices most influence world action model performance and proposes an efficient recipe that achieves top results with far less training compute. | 9 | 8 |

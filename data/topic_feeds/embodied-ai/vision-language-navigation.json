@@ -1,6 +1,1979 @@
 {
   "days": [
     {
+      "date": "2026-12-20",
+      "paper_count": 8,
+      "papers": [
+        {
+          "abstract": "We present SARA-3D, a single language model that lets an indoor drone follow natural-language requests: it understands the room in 3D, plans its own flight, and asks when a request is ambiguous. Its 3D encoder captures the room's occupied and free space, and every object's shape, appearance, extent, and the places from which it can be approached, landed on, or viewed. Given an instruction, it reasons before it acts, writing the target object and the waypoints of each flight leg as a short chain that the drone then flies. When a request is ambiguous, several candidate plans receive similar probability from the planner; a small calibration head reads these probabilities, and SARA-3D asks the user to choose among the plans, one question per open decision, until the plan is unique, and then flies it. The model is trained in four stages: spatial question answering, imitating expert plans, waypoint-level reinforcement learning with geometric rewards, and fitting the calibration head on the frozen planner. The planning model runs on a Jetson Orin Nano Super that is deployable on the drone. On held-out scenes, it completes 87.2% of flight tasks, and clarification helps it follow the user's intended plan. In 41 real flights across three scanned scenes, it completes 73.2% of tasks.",
+          "arxiv_id": "2612.30970",
+          "arxiv_url": "https://arxiv.org/abs/2612.30970",
+          "authors": [
+            "Rongqian Chen, Beomyeol Yu, Jingshuo Li, Ruijie Li, Zeyu Fang, Yiwen Liang, Chuchu Chen, Weidong Cao, Taeyoung Lee, Mahdi Imani, Tian Lan"
+          ],
+          "bullets": [
+            "Represents occupied and free space plus object geometry, appearance, and actionable viewpoints or landing regions.",
+            "Generates target objects and waypoint sequences as a compact plan before execution.",
+            "Uses planner uncertainty to ask one clarification question per unresolved decision until the plan is unique.",
+            "Trained through spatial QA, expert-plan imitation, waypoint reinforcement learning, and calibration-head fitting.",
+            "Completes 87.2% of held-out-scene tasks and 73.2% of 41 real flights across three scanned scenes; runs on a Jetson Orin Nano Super."
+          ],
+          "categories": [
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Overview of SARA-3D. The point-cloud map, drone state, and user instruction are encoded for one language model. It answers spatial questions or writes a flight plan; a geometric refiner turns the proposed points into a smooth, safety-aware trajectory. For ambiguous instructions, a clarification head uses the planner’s probabilities to ask which object or action the user intends, then feeds the answer back to the planner. Filled and open dots indicate training and freezing across four stages. Sonata runs offboard; the remaining modules run onboard.",
+              "figure_id": "figure-1-8",
+              "figure_number": "1",
+              "height": 572,
+              "image_path": "figures/2612.30970/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1025
+            },
+            {
+              "caption": "Figure 4: Onboard operator interface. (a) A category-only request leads the system to ask which chair to land on. (b) A request without an action leads it to ask what to do at the chair. (c) After the user chooses to hover, the interface shows the refined trajectory in magenta, with its end in green.",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 504,
+              "image_path": "figures/2612.30970/figure-002.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 2: 3D map encoder. (a,b) The map is divided into 1 m cubes; the scene projector summarizes each cube’s occupied 10 cm cells as one scene token. (c,d) The object projector builds each object’s token from its shape, look, and geometry. Both projectors use frozen Sonata features and add position information before their tokens enter the language model. The token sequence also includes each object’s identity token.",
+              "figure_id": "figure-2-15",
+              "figure_number": "2",
+              "height": 399,
+              "image_path": "figures/2612.30970/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1029
+            },
+            {
+              "caption": "Figure 3: Real and simulated flights. (a,b) A lab scene and its 3D scan. (c,d) An inspection flight shown on the scan and in recorded video. (e,f) Two more real flights near people. Green lines show refined trajectories; dashed blue lines show Vicon tracks. (g–j) Held-out simulated scenes from MultiScan, S3DIS, HM3D, and ScanNet. Requests appear below the flights; numbers mark the order of stops.",
+              "figure_id": "figure-3-7",
+              "figure_number": "3",
+              "height": 415,
+              "image_path": "figures/2612.30970/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1032
+            },
+            {
+              "caption": "Table 4: Instruction following on 1,636 held-out tasks (%). All methods use the same refinement; the task judge computes SR. Rest: task start; Random: shared free start. SR: success; CR: collision; Reach: goal met. Bold: best result.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 163,
+              "image_path": "figures/2612.30970/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 454
+            },
+            {
+              "caption": "Table 11: Trained modules of stage 1 (104.2 M parameters) and the state MLPs added in stage 2. D = 2560 is the width of the language model.",
+              "figure_id": "table-11-16",
+              "figure_number": "11",
+              "height": 425,
+              "image_path": "figures/2612.30970/table-006.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 918
+            },
+            {
+              "caption": "Table 1: Accuracy on spatial questions from 256 held-out scenes (%, Wilson 95% intervals), grouped by question family. We compare the final model with its stage-1 checkpoint; 29% of questions use phrasings not seen in training.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 186,
+              "image_path": "figures/2612.30970/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 398
+            },
+            {
+              "caption": "Table 10: Stage-1 question families. p, a, b: positions written with two decimals; o: an object, written as its identity token <id_k> or, when its category is unique in the scene, as “the sofa” (35% of the time). Tol.: numeric tolerance per coordinate (m); “set”: object lists must match as sets; otherwise the answer must match exactly. Wt.: sampling weight (%) before questions that cannot be asked in the scene are skipped. ∗: added for the flight steps.",
+              "figure_id": "table-10-3",
+              "figure_number": "10",
+              "height": 777,
+              "image_path": "figures/2612.30970/table-008.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 1018
+            },
+            {
+              "caption": "Table 13: Training runs. Rates are per parameter group. Held-out checks use layouts of scenes never trained on.",
+              "figure_id": "table-13-14",
+              "figure_number": "13",
+              "height": 573,
+              "image_path": "figures/2612.30970/table-009.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 1002
+            },
+            {
+              "caption": "Table 14: Real-flight requests in the meeting room, office, and construction area.",
+              "figure_id": "table-14-10",
+              "figure_number": "14",
+              "height": 557,
+              "image_path": "figures/2612.30970/table-010.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 1006
+            },
+            {
+              "caption": "Table 6: Clarification on held-out requests (%). Plan: correct target set and first action. All: every plan decision correct, including after rephrasing. Asked: requests with at least one question.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 288,
+              "image_path": "figures/2612.30970/table-011.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 536
+            },
+            {
+              "caption": "Table 8: Scenes and layouts per source (ScanNet: 1,509 scans of 704 rooms).",
+              "figure_id": "table-8-11",
+              "figure_number": "8",
+              "height": 149,
+              "image_path": "figures/2612.30970/table-012.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 496
+            },
+            {
+              "caption": "Table 12: The end of a leg. The point is a stop point, hover point, landing spot, viewpoint, or position, as used in the task families of Tab. 9.",
+              "figure_id": "table-12-17",
+              "figure_number": "12",
+              "height": 223,
+              "image_path": "figures/2612.30970/table-013.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 477
+            },
+            {
+              "caption": "Table 7: Real flights in three scenes. SR: successful flights; Col.: mean share of flight time failing the collision test; Agree: agreement between the map check before flight and the flown result. Asked: flights with a question; Tokens and Write: chain length and Jetson writing time. RMS: root-mean-square distance from the flown Vicon track to the planned trajectory; ≤10 cm: share of flight time when this distance is at most 10 cm. Jerk: relative to hover. Clear. and Person: minimum distance from the drone’s body to the scan and a person; Zone: flights entering a person’s safety zone. Tokens, Write, RMS, and Jerk are medians; distances are minima.",
+              "figure_id": "table-7-12",
+              "figure_number": "7",
+              "height": 162,
+              "image_path": "figures/2612.30970/table-014.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 868
+            },
+            {
+              "caption": "Table 3: Stage-1 encoder ablation on 2,048 held-out questions from 33 families. Accuracy is in percent; Tokens are average scene-input tokens. Ground Truth supplies the correct scene facts as text and is shown for reference. Bold marks the best of the three 3D-token variants.",
+              "figure_id": "table-3-6",
+              "figure_number": "3",
+              "height": 120,
+              "image_path": "figures/2612.30970/table-015.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 442
+            },
+            {
+              "caption": "Table 2: Accuracy (%) of the final model on 10 cm occupancy questions from held-out scenes, by the queried cell’s distance to the nearest surface.",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 85,
+              "image_path": "figures/2612.30970/table-016.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 335
+            },
+            {
+              "caption": "Table 5: Effect of safety-aware refinement on 400 held-out tasks (%); Target: correct objects, for tasks that name objects. Other metrics follow Tab. 4.",
+              "figure_id": "table-5-5",
+              "figure_number": "5",
+              "height": 75,
+              "image_path": "figures/2612.30970/table-017.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 373
+            }
+          ],
+          "first_seen_at": "2026-12-20T21:00:00-05:00",
+          "hero_figure": "figures/2612.30970/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.30970",
+          "relevance": 9,
+          "selection_reason": "Language-guided UAV planning with onboard 3D spatial reasoning and clarification, fitting embodied VLN and spatial intelligence.",
+          "summary_status": "generated",
+          "title": "Onboard 3D Spatial Reasoning for Safe and Interactive Language-Guided UAV Planning",
+          "tldr": "SARA-3D enables an indoor UAV to interpret language, plan 3D flights, and ask clarifying questions when instructions are ambiguous.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-navigation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "spatial-intelligence"
+              ],
+              "topic_id": "multimodal-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "In aerial vision-language navigation, a landmark that distinguishes a target may leave the camera's field of view before the target's finer details become visible. We present AeroDive, a zero-shot framework that enables Skydive to pilot a simulated drone as a robot-use agent. Given a language instruction, Skydive combines five synchronized views with motion feedback to plan short paths, select a site for depth-guided descent and decide whether to stop after a closer look. For continuous flight, we derive a speed bound from the earliest position at which the pilot can combine the required views and the distance needed for inference and braking. We relate the choice of descent site to the final hover position and analyze 1,750 decisions to distinguish tracking errors from missed approaches and incorrect stops. On the evaluated tasks in TravelUAV's unseen-object (UO) split, AeroDive achieves 57.89% success and 50.21% success weighted by path length (SPL). Code is available at https://github.com/Admire-ljb/AeroDive.",
+          "arxiv_id": "2612.30655",
+          "arxiv_url": "https://arxiv.org/abs/2612.30655",
+          "authors": [
+            "Jiabin Lou, Chenxi Sang, Haobo Zhou, Yifan Chen, Yirong Yang, Haopeng Wang, Xinyu Liu, Wenjun Wu"
+          ],
+          "bullets": [
+            "Addresses cases where target-distinguishing landmarks leave view before the target can be inspected closely.",
+            "Uses five synchronized views to plan short paths, choose a descent site, and decide when to stop.",
+            "Derives a continuous-flight speed bound accounting for view integration, inference time, and braking distance.",
+            "Analyzes 1,750 decisions to separate tracking errors, missed approaches, and incorrect stops.",
+            "Achieves 57.89% success and 50.21% SPL on TravelUAV’s unseen-object split."
+          ],
+          "categories": [
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. AeroDive in flight. (a) Five simultaneous views and a shortened instruction from flight M4. (b) UO scores by reference length, using planned OSR. (c) Measured height relative to launch. Numbered points link the profile to frames after actions 28, 38 and 42. Skydive stops at action 43. (d) The policy receives updated observations after each maneuver. Outlines mark the car for the reader.",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 486,
+              "image_path": "figures/2612.30655/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1017
+            },
+            {
+              "caption": "Figure 2. From an instruction to a flight command. Skydive selects an action from the views, instruction and motion history. AirSim returns the measured outcome. (a) M5 changes direction at action 51. The upper panels show the input and two later downward views. Rings mark the windmill and car. (b) On U7, Skydive repositions after an interrupted descent.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 465,
+              "image_path": "figures/2612.30655/figure-002.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1014
+            },
+            {
+              "caption": "Figure 3. All four verified hovers in the cross-map set. Each column pairs a horizontal view with downward views at the request, after three segments and at hover. Circles mark candidates. Clearance measures height above the surface. The last row gives the stop outcome and distance to the annotated object. M2 stops over a different red car.",
+              "figure_id": "figure-3-17",
+              "figure_number": "3",
+              "height": 347,
+              "image_path": "figures/2612.30655/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1017
+            },
+            {
+              "caption": "Figure 5. Two flights enter the goal region and end without a stop. (a) U13 passes above the goal and continues flying. (b) Final views on U19. (c) Goal distance at segment boundaries during the descents on U6 and U19. Open symbols mark verified hovers. (d) On U19 the first hover follows action 42 and a second descent stalls on action 52. Shading marks distances within 20 m.",
+              "figure_id": "figure-5-11",
+              "figure_number": "5",
+              "height": 247,
+              "image_path": "figures/2612.30655/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1002
+            },
+            {
+              "caption": "Figure 4. Goal distance at two points on each approach. Circles mark the first boundary with H ≤ 18m or the hover if none qualifies. Diamonds mark verified hovers. At the 20 m radius, U19 changes from inside to outside. Both distances for U5 exceed the plotted range.",
+              "figure_id": "figure-4-3",
+              "figure_number": "4",
+              "height": 366,
+              "image_path": "figures/2612.30655/figure-005.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 492
+            },
+            {
+              "caption": "Figure 6. Two views on one pass. In this schematic the front view shows the scene before the downward view resolves the car’s orientation. Retaining the first view permits a request between sready and slast. The distance from slast to D covers inference, braking and a margin.",
+              "figure_id": "figure-6-4",
+              "figure_number": "6",
+              "height": 209,
+              "image_path": "figures/2612.30655/figure-006.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 461
+            },
+            {
+              "caption": "Figure 7. Distance to three tent targets. Curves start at the descent request. Open circles mark the first recorded position within 20 m at a segment boundary. Filled endpoints mark verified hovers.",
+              "figure_id": "figure-7-13",
+              "figure_number": "7",
+              "height": 269,
+              "image_path": "figures/2612.30655/figure-007.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 473
+            },
+            {
+              "caption": "Table 9. Boundary rules on the development set. The 16 verified hovers include six in range. Loss and gain count changes to those labels. The last column sums the path remaining on the six positive approaches. Only rules with no changes qualify.",
+              "figure_id": "table-9-9",
+              "figure_number": "9",
+              "height": 410,
+              "image_path": "figures/2612.30655/table-008.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 492
+            },
+            {
+              "caption": "Table 10. UO approaches. For each flight, ρa is the horizontal offset at the request. Da, Dc and Db give the goal distance at the request, the earlier boundary and the hover. Hb is the final clearance. All distances are in metres.",
+              "figure_id": "table-10-10",
+              "figure_number": "10",
+              "height": 408,
+              "image_path": "figures/2612.30655/table-009.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 491
+            },
+            {
+              "caption": "Table 1. Aerial navigation on unseen objects. The upper block covers the full unseen-object (UO) split (Wang et al., 2025, Table 3). TravelUAV uses L1 guidance. The AeroDive row covers 19 UO tasks on one map and reports planned OSR. All refers to the tasks evaluated in each row. Easy routes have reference length ≤ 250m and Hard routes are longer (BUAA CoLALab, 2025).",
+              "figure_id": "table-1-16",
+              "figure_number": "1",
+              "height": 208,
+              "image_path": "figures/2612.30655/table-010.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1017
+            },
+            {
+              "caption": "Table 2. Actions selected by Skydive. Each path counts once. A descent request can span several segments. M denotes cross-map flights and UO denotes unseen-object flights.",
+              "figure_id": "table-2-15",
+              "figure_number": "2",
+              "height": 235,
+              "image_path": "figures/2612.30655/table-011.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 492
+            },
+            {
+              "caption": "Table 3. Navigation endpoint error by flight outcome. We count actions within 1 m of waypoint five. Medians in centimetres pool actions (Act.) or give each flight one median (Flt.).",
+              "figure_id": "table-3-14",
+              "figure_number": "3",
+              "height": 235,
+              "image_path": "figures/2612.30655/table-012.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 492
+            },
+            {
+              "caption": "Table 4. Stops along recorded paths. We score the first occurrence of each event. Missing events count as failures. S and Out count successful stops and stops beyond 20 m. SPL uses the path up to the event.",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 150,
+              "image_path": "figures/2612.30655/table-013.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 492
+            },
+            {
+              "caption": "Table 5. Matched approaches. Object distances (m) at the end of a partial descent and its replay with continuous descent. D⋆ changes only the vertical displacement. The last two columns give the absolute residual and its conservative bound (mm).",
+              "figure_id": "table-5-2",
+              "figure_number": "5",
+              "height": 150,
+              "image_path": "figures/2612.30655/table-014.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 492
+            },
+            {
+              "caption": "Table 7. All eight failures in UO. Minimum horizontal distance ρmin uses decision states. Minimum 3D distance Dmin uses all saved positions. DT is the final object distance. Distances are in metres. R/V gives all requests and verified hovers.",
+              "figure_id": "table-7-12",
+              "figure_number": "7",
+              "height": 212,
+              "image_path": "figures/2612.30655/table-015.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 492
+            },
+            {
+              "caption": "Table 8. Evaluation coverage by route length and task reuse. Each task contributes one flight. Easy and Hard partition the evaluated UO tasks by reference length. We also report UO after excluding task IDs shared with a monocular study. The cross-map development set (M) contains one task per map. OSRp and OSRs use planned and sampled positions, respectively.",
+              "figure_id": "table-8-8",
+              "figure_number": "8",
+              "height": 202,
+              "image_path": "figures/2612.30655/table-016.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1017
+            },
+            {
+              "caption": "Table 6. Goal distance at an earlier position and at hover. We compare the selected H ≤ 18m boundary with the hover at three scoring radii. Each group lists in-range hovers (+), positions moving out of range at the earlier point (L) and positions moving into range (G). For approaches ending within 20 m, the last columns give total descent length and the portion after the earlier point.",
+              "figure_id": "table-6-6",
+              "figure_number": "6",
+              "height": 150,
+              "image_path": "figures/2612.30655/table-017.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1017
+            }
+          ],
+          "first_seen_at": "2026-12-20T21:00:00-05:00",
+          "hero_figure": "figures/2612.30655/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.30655",
+          "relevance": 8,
+          "selection_reason": "Zero-shot aerial vision-language navigation with a drone pilot; directly fits VLN.",
+          "summary_status": "generated",
+          "title": "AeroDive: Skydive as a Zero-Shot Pilot for Aerial Vision-Language Navigation",
+          "tldr": "AeroDive enables Skydive to pilot a simulated drone for zero-shot aerial vision-language navigation using synchronized views, motion feedback, and depth-guided descent.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-navigation"
+              ],
+              "topic_id": "embodied-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Embodied navigation requires agents to translate task specifications and evolving visual observations into executable motion. Action labels supervise low-dimensional trajectories but do not directly constrain the richer visual changes along a route. We introduce NaviWAM, a coupled world--action prediction framework that complements trajectory supervision with next-frame feature prediction. A vision--language model integrates the task with long-horizon visual history to condition a shared dual-stream predictor. The predictor supports two separately invoked tasks: trajectory prediction (Policy) and next-frame feature prediction (NF). Shared parameters and cross-stream attention allow NF supervision to update components used for navigation. Labeled navigation sequences supervise both tasks, while additional video--instruction pairs provide NF targets without trajectory annotations. The same objective supports offline target-domain video adaptation: target videos contribute NF supervision, while source trajectories retain Policy supervision through replay. At deployment, only the Policy task is sampled, without generating future visual observations. With separately trained vision-and-language and point-goal models, NaviWAM achieves competitive results across continuous navigation benchmarks. Under matched data and optimization budgets, NF improves RxR-CE SR/SPL by 1.5/2.2 points, with additional videos contributing a further 3.2/2.4 points, reaching 63.6/52.5. On VLNVerse, video-based NF adaptation improves fine- and coarse-grained SR by 6.91 and 7.07 points, respectively, without target-scene trajectory supervision.",
+          "arxiv_id": "2612.30565",
+          "arxiv_url": "https://arxiv.org/abs/2612.30565",
+          "authors": [
+            "Lu Yue, Jiahang Liu, Siyuan Li, Pengju Tian, Qi Su, Zirui Zhou, Tianyu Xu, Minghan Li, Wenbo Cui, Zhiyong Wang, Ruochen Xu, Feitian Zhang, Zhizheng Zhang, He Wang"
+          ],
+          "bullets": [
+            "Addresses the gap between trajectory-only supervision and the richer visual changes occurring along navigation routes.",
+            "Uses a vision-language model with long-horizon visual history and a shared dual-stream predictor for policy and next-frame feature prediction.",
+            "Trains with labeled navigation sequences plus video–instruction pairs that lack trajectory annotations.",
+            "Supports offline target-domain adaptation using target videos for feature prediction while replaying source trajectories for policy learning.",
+            "Improves RxR-CE SR/SPL by 1.5/2.2 points from NF supervision and a further 3.2/2.4 points with additional videos; also improves VLNVerse SR by 6.91–7.07 points without target trajectories."
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: NaviWAM architecture. The VLM integrates task text and selected history, and its hidden states condition a shared dual-stream predictor through cross-attention. Joint self-attention connects visual and action tokens. Policy calls use a noisy trajectory and a future-feature placeholder; NF calls use noisy next-frame features and learned action queries. Task and flow-time embeddings select the prediction objective. VLM embeddings and vision encoders are frozen, while language blocks, the multimodal projector, and WAM are trained.",
+              "figure_id": "figure-2-12",
+              "figure_number": "2",
+              "height": 257,
+              "image_path": "figures/2612.30565/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 824
+            },
+            {
+              "caption": "Figure 1: NaviWAM learns navigation from waypoint labels and video. A VLM encodes visual history with route instructions or relative-goal text. A shared dual-stream predictor learns waypoint generation and patch-level next-frame prediction. The visual objective uses additional videos during mixed training and is reused for subsequent adaptation without new waypoint supervision. Only waypoints are generated at deployment.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 841,
+              "image_path": "figures/2612.30565/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 997
+            },
+            {
+              "caption": "Figure 4: Qualitative examples across environments and benchmarks. Representative visualizations on VLN-CE, VLNVerse, point-goal navigation, and real-world environments.",
+              "figure_id": "figure-4-19",
+              "figure_number": "4",
+              "height": 521,
+              "image_path": "figures/2612.30565/figure-003.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 824
+            },
+            {
+              "caption": "Figure 6: Examples of historical frames selected by combining temporal and visual-diversity sampling.",
+              "figure_id": "figure-6-2",
+              "figure_number": "6",
+              "height": 450,
+              "image_path": "figures/2612.30565/figure-004.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 826
+            },
+            {
+              "caption": "Figure 7: Automated generation of egocentric navigation videos and instructions. We first sample start–goal pairs with sufficient obstacle clearance from scene occupancy maps and generate continuous navigation trajectories through path planning and trajectory refinement. The trajectories are then replayed in 3D scenes to render egocentric RGB videos with variations in camera height and orientation. Finally, we extract motion events, including forward movement, turns, and stopping, and select keyframes at the start, before and after turns, and at the goal. A VLM combines these visual observations with the motion sequence to generate corresponding navigation instructions, yielding paired video–instruction data.",
+              "figure_id": "figure-7-18",
+              "figure_number": "7",
+              "height": 339,
+              "image_path": "figures/2612.30565/figure-005.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 818
+            },
+            {
+              "caption": "Figure 3: Effect of training data composition. (a) Effect of the video-to-policy data ratio on RxR-CE Unseen. (b) Effect of target-domain video proportions during Stage II on VLNVerse fine- and coarse-grained val-unseen tasks.",
+              "figure_id": "figure-3-16",
+              "figure_number": "3",
+              "height": 154,
+              "image_path": "figures/2612.30565/figure-006.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 497
+            },
+            {
+              "caption": "Figure 9: More qualitative examples across environments and benchmarks.",
+              "figure_id": "figure-9-6",
+              "figure_number": "9",
+              "height": 935,
+              "image_path": "figures/2612.30565/figure-007.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 828
+            },
+            {
+              "caption": "Figure 5: Visualization of visual representations and future feature prediction. (a) Two consecutive observations and their representations encoded by DINOv2, SigLIP2, and Qwen3-VL, along with the future representations predicted by NaviWAM. (b) NaviWAM captures the approximate shape of unseen dynamic obstacles in the predicted DINOv2 feature space, despite being trained without dynamic obstacles.",
+              "figure_id": "figure-5-20",
+              "figure_number": "5",
+              "height": 176,
+              "image_path": "figures/2612.30565/figure-008.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 826
+            },
+            {
+              "caption": "Figure 8: Real-World 3DGS Training and Evaluation Scenes. Five reconstructed scenes are used for NF training, while five disjoint scenes are reserved for evaluation. The accompanying statistics summarize scene extent, traversable area, instruction length, and trajectory length.",
+              "figure_id": "figure-8-14",
+              "figure_number": "8",
+              "height": 194,
+              "image_path": "figures/2612.30565/figure-009.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 826
+            },
+            {
+              "caption": "Table 10: Model, history-selection, and flow-matching settings. The history-selection parameters apply to the base VLN configuration; PointGoal uses the current frame only.",
+              "figure_id": "table-10-23",
+              "figure_number": "10",
+              "height": 357,
+              "image_path": "figures/2612.30565/table-010.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 798
+            },
+            {
+              "caption": "Table 1: Comparison on continuous VLN benchmarks. Performance on the unseen splits of R2R-CE and RxR-CE. In Obs., Depth and Odom. indicate the use of depth and odometry during training and/or evaluation. Bold and underlined values denote the best and second-best results. For FutureNav, “0k” denotes training on VLN-CE expert trajectories without additional navigation data.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 318,
+              "image_path": "figures/2612.30565/table-011.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 826
+            },
+            {
+              "caption": "Table 4: Real-Scene NF Training Ablation. We compare models trained with the full data configuration (Policy: H; NF: H+R+S+I), with and without additional real-scene scan data for NF training. Evaluation is conducted over 600 episodes in unseen real-world 3DGS scenes.",
+              "figure_id": "table-4-15",
+              "figure_number": "4",
+              "height": 271,
+              "image_path": "figures/2612.30565/table-012.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 407
+            },
+            {
+              "caption": "Table 9: Predictor and Feature Ablations. Shared and Separate denote parameter sharing predictors. Current denotes visual input and Target is target representations.",
+              "figure_id": "table-9-10",
+              "figure_number": "9",
+              "height": 229,
+              "image_path": "figures/2612.30565/table-013.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 386
+            },
+            {
+              "caption": "Table 8: Training Data Ablations. H, R, S, and I denote Habitat, RoomTour3D, Sekai, and Isaac, respectively. Policy supervision is fixed to Habitat, while NF video sources vary. Results are reported as SR/SPL on RxR-CE and VLNVerse-Fine val-unseen.",
+              "figure_id": "table-8-9",
+              "figure_number": "8",
+              "height": 172,
+              "image_path": "figures/2612.30565/table-014.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 400
+            },
+            {
+              "caption": "Table 2: Comparison on point-goal navigation. Performance on Sys1-PG Home, Sys1-PG Commercial, VLNVerse-PG, and VLNVerse-PG-NPC. VLNVerse-PG converts the instructions in VLNVerse-Fine-Unseen into point-goal inputs, while VLNVerse-PG-NPC further introduces moving NPCs as dynamic obstacles along the navigation routes. In Obs., S.RGB and Depth indicate the use of front-facing RGB observations and depth information, respectively.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 144,
+              "image_path": "figures/2612.30565/table-015.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 830
+            },
+            {
+              "caption": "Table 15: FutureNav configurations and additional-data context. FutureNav’s external-data counts follow its original reporting convention. NaviWAM uses 1.38M additional NF-only samples. SR and SPL are percentages.",
+              "figure_id": "table-15-3",
+              "figure_number": "15",
+              "height": 190,
+              "image_path": "figures/2612.30565/table-016.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 602
+            },
+            {
+              "caption": "Table 11: Available training pools. Counts are approximate. Source navigation supplies both Policy and NF targets; the additional video pools supply NF targets only.",
+              "figure_id": "table-11-13",
+              "figure_number": "11",
+              "height": 129,
+              "image_path": "figures/2612.30565/table-017.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 548
+            },
+            {
+              "caption": "Table 12: Video-amount study on RxR-CE validation-unseen. Every configuration trains both Policy and NF. The source Policy corpus and number of Policy-supervised optimizer updates are matched across configurations. Sample counts describe the NF corpus; SR and SPL are percentages.",
+              "figure_id": "table-12-17",
+              "figure_number": "12",
+              "height": 130,
+              "image_path": "figures/2612.30565/table-018.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 632
+            },
+            {
+              "caption": "Table 14: Target-scene Video Composition Ablation on VLNVerse. Both the 0% and 40% configurations start from the same Stage-I checkpoint and use matched source replay, Policy-supervised updates, and total optimizer updates. The target-scene proportion denotes the Isaac share of the complete Stage-II NF mixture, including Habitat replay. SR and SPL are percentages.",
+              "figure_id": "table-14-22",
+              "figure_number": "14",
+              "height": 161,
+              "image_path": "figures/2612.30565/table-019.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 572
+            },
+            {
+              "caption": "Table 13: RoomTour3D Pseudo-Action Ablation. The NF video mixture is fixed at H+R+S+I. We compare Habitat-only Policy supervision with additional RoomTour3D pseudo-action supervision. Results are reported as SR/SPL (%).",
+              "figure_id": "table-13-21",
+              "figure_number": "13",
+              "height": 120,
+              "image_path": "figures/2612.30565/table-020.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 552
+            },
+            {
+              "caption": "Table 5: Ablation on Vision Encoders in WAM.",
+              "figure_id": "table-5-8",
+              "figure_number": "5",
+              "height": 86,
+              "image_path": "figures/2612.30565/table-021.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 260
+            },
+            {
+              "caption": "Table 6: Ablation on Training Objectives in WAM.",
+              "figure_id": "table-6-11",
+              "figure_number": "6",
+              "height": 86,
+              "image_path": "figures/2612.30565/table-022.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 260
+            },
+            {
+              "caption": "Table 7: Ablation on History Sampling Strategies in VLM.",
+              "figure_id": "table-7-7",
+              "figure_number": "7",
+              "height": 86,
+              "image_path": "figures/2612.30565/table-023.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 260
+            }
+          ],
+          "first_seen_at": "2026-12-20T21:00:00-05:00",
+          "hero_figure": "figures/2612.30565/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.30565",
+          "relevance": 8,
+          "selection_reason": "Coupled world-action prediction for embodied navigation; directly targets language-conditioned and learned navigation.",
+          "summary_status": "generated",
+          "title": "NaviWAM: Coupled World-Action Prediction for Embodied Navigation",
+          "tldr": "NaviWAM improves embodied navigation by jointly predicting actions and future visual features, enabling effective use of unlabeled videos and target-domain adaptation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-navigation",
+                "robot-navigation"
+              ],
+              "topic_id": "embodied-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "We study language-directed embodied cinematography, where a physical camera autonomously films a moving subject from a plain-language shot. Such a shot demands steady progress and real-time reaction to unpredicted subject motion and platform lag, yet open-loop planners lose the subject and numeric-goal controllers stall when intent changes mid-shot. We introduce HeyCine, a progress-grounded relational control framework that keeps shot progress and real-time correction separate. Its vision-language planner reads the language shot, past frames, and a coarse progress estimate, predicting short-horizon camera-subject relation changes without relying on elapsed time. Grounding turns these changes into concrete targets, re-anchoring them to live views and locking distance and height when instructed. Those targets drive a residual flight policy trained to recover from abrupt switches and a fast gaze loop; together they keep the subject in frame. The framework is trained on CineKite-1M, a 28-hour synthetic flight dataset (810K+ verified clips) from our automated closed-loop pipeline, and evaluated on our CineKite benchmark across 35 shot categories. Across 14 unseen high-fidelity scenes, HeyCine reaches 97.2% direction consistency on single-shot episodes, with 11-21x lower jerk than privileged numeric-goal controllers. Under mid-shot switches, it also outperforms numeric-goal MPC on all six metrics.",
+          "arxiv_id": "2612.30436",
+          "arxiv_url": "https://arxiv.org/abs/2612.30436",
+          "authors": [
+            "Kui Wu, Beiyu Guo, Peijin Lin, Fuyuan Yang, Haijun Liu, Siwen Wang, Zhoujun Li, Hao Chen, Fangwei Zhong"
+          ],
+          "bullets": [
+            "Addresses the limitations of open-loop planners and numeric-goal controllers in reactive embodied cinematography.",
+            "Uses a vision-language planner with coarse progress estimates to predict short-horizon camera–subject relation changes without relying on elapsed time.",
+            "Grounds predictions in live views, locks distance and height when instructed, and combines residual flight control with a fast gaze loop.",
+            "Trained on CineKite-1M and evaluated across 35 shot categories and 14 unseen high-fidelity scenes.",
+            "Achieves 97.2% direction consistency and 11–21× lower jerk than privileged numeric-goal controllers; it also outperforms numeric-goal MPC under mid-shot switches."
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Overview of HeyCine. The system takes language instructions (with online switches), 4-frame RGB history, an onset frame, and 2D box/heading cues without 3D meshes or depth. (1) Vision-Language Relation Planner (∼1Hz) fuses Qwen3-VL features with an onset-anchored visual progress token via conditional flow matching to predict 3 s relational plans. Across an asynchronous buffer, (2) Invariant-Preserving Horizon Grounding (∼10Hz) re-anchors plans to live observations, extracts far-secant rates, and enforces radius and height locks. (3a) Airframe Reflex (∼10Hz) applies a GRU residual policy trained on nominal and recovery rollouts, decoupled from (3b) Optical Gaze Servo (∼30Hz) pitch control.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 489,
+              "image_path": "figures/2612.30436/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 4. Single-episode qualitative comparison around an unscripted moving subject across all eight methods. Counterclockwise orbit at fixed standoff (r0=4.62m) and height around a moving walker (t0 → t3): (a) HeyCine live UE5 ego-RGB keyframes (0–12 s) showing centered framing and background parallax; (b)–(i) top-down world paths (X,Y ) with sightlines, frustums, and target ring show CCD stalling (∆ϕ=− 46.0◦), GenDoP freezing (∆ϕ=− 0.4◦), CineGEN jumping (250m/s3), TKCAM losing the walker (7.1 s), HIEVT stalling (∆ϕ=− 6.7◦), CineMPC∗ spiraling (rend=7.02m), and WHAM + PID∗ swinging wide in this episode, whereas HeyCine sweeps a locked arc (∆ϕ=− 65.3◦); (j)–(k) HeyCine matches privileged progress at 42× lower jerk (1.3 vs. 56.2m/s3).",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 361,
+              "image_path": "figures/2612.30436/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1012
+            },
+            {
+              "caption": "Figure 3. Automated data collection and enrichment pipeline. Across diverse UE5 scenes and four cinematographic factors under randomized initialization, a privileged teacher executes closed-loop rollouts with velocity-preserving instruction switches. Geometric gating and Qwen2.5-VL-72B video verification then curate and rewrite instructions for CineKite-1M.",
+              "figure_id": "figure-3-7",
+              "figure_number": "3",
+              "height": 775,
+              "image_path": "figures/2612.30436/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 496
+            },
+            {
+              "caption": "Table 1. Quantitative evaluation on (a) CineKite-Single (12 s single-stage shots across 35 categories) and (b) CineKite-Switch (24 s continuous three-stage shots without state resets; open-loop baselines replan at tk ∈ {0, 8, 16} s). Bold/underline: best/second-best among non-privileged language-directed methods. Gray rows (∗) denote privileged controllers requiring exact numeric stage targets (∆r∗,∆β∗,∆h∗) and 3D metric depth; in (b), WHAM + PID∗ uses smoothed multi-second stage references (unsmoothed step switches are isolated in Tab. 4).",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 205,
+              "image_path": "figures/2612.30436/table-004.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1036
+            },
+            {
+              "caption": "Table 3. Coupling stratification on CineKite-Single (5/18/12 categories). Bold/underline: best/2nd among language methods.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 129,
+              "image_path": "figures/2612.30436/table-005.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 496
+            },
+            {
+              "caption": "Table 2. Ablations on CineKite-Single (a–c) and re-anchoring on CineKite-Switch (d). Bold/underline: best/2nd per suite.",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 290,
+              "image_path": "figures/2612.30436/table-006.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1036
+            },
+            {
+              "caption": "Table 4. Same-drone target-switching stress test. Post-switch OOF (%) and peak ang. accel. (◦/s2).",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 71,
+              "image_path": "figures/2612.30436/table-007.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-20T21:00:00-05:00",
+          "hero_figure": "figures/2612.30436/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.30436",
+          "relevance": 7,
+          "selection_reason": "Language-directed embodied cinematography using a physical camera; fits embodied navigation and language-guided control.",
+          "summary_status": "generated",
+          "title": "HeyCine: Language-Directed Embodied Cinematography via Progress-Grounded Relational Control",
+          "tldr": "HeyCine enables a physical camera to follow language-directed shots while maintaining subject framing and adapting to unpredictable motion and mid-shot changes.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-navigation",
+                "robot-navigation"
+              ],
+              "topic_id": "embodied-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Vision-language model (VLM) driven navigation agents process streaming egocentric video to find objects in unseen environments, yet they discard the visual features computed at each step, thus losing access to useful observations as the context budget fills. When the agent pursues consecutive goals in the same scene, this per-step forgetting wastes both the information and the computation that earlier exploration has produced. We propose LociNav, which maintains a pose-indexed store of computed visual features that grows as the agent explores. The store is organized by spatial landmarks and viewing direction, keeping it compact without discarding distinct viewpoints. When a new object goal is issued, a scoring model selects the most relevant stored observations and assembles a compact, goal-tailored memory block that is prepended to the model's input. Since the stored features need not be re-encoded and the memory block is arranged to maximize key-value (KV) prefix reuse across navigation steps, the agent consults its memory at reduced computational cost. We further construct an iterative object-goal navigation dataset and benchmark by organizing standard HM3D ObjectNav and HM3D-OVON episodes into tours of consecutive goals and incorporating the natively iterative GOAT-Bench. LociNav achieves state-of-the-art performance across the evaluated benchmarks, with its advantage growing significantly as tours deepen, while achieving over 3 Hz on-device inference.",
+          "arxiv_id": "2612.30051",
+          "arxiv_url": "https://arxiv.org/abs/2612.30051",
+          "authors": [
+            "Shuyao Shi, Kang G. Shin"
+          ],
+          "bullets": [
+            "Addresses the loss of useful observations and computation when VLM navigation agents process long, iterative tours.",
+            "Stores visual features by spatial landmark and viewing direction, preserving distinct viewpoints compactly.",
+            "Scores and retrieves goal-relevant observations to build a tailored memory block for each new goal.",
+            "Organizes memory for KV-prefix reuse, enabling lower-cost inference without re-encoding stored features.",
+            "Evaluated on iterative HM3D and GOAT-Bench settings, achieving state-of-the-art performance and over 3 Hz on-device inference; gains increase with tour depth."
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Architecture of LociNav. The agent’s visual features are indexed by landmark and viewing direction into a persistent store (left). When a new instruction arrives, relevant frames are scored and assembled into a memory block of candidate, path, and live frames (bottom left). The memory block is prepended to the VLM’s input, with a ViT cache that avoids re-encoding and tokens ordered by update frequency to maximize KV prefix reuse (right).",
+              "figure_id": "figure-2-12",
+              "figure_number": "2",
+              "height": 374,
+              "image_path": "figures/2612.30051/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 823
+            },
+            {
+              "caption": "Figure 5: Trajectory visualization on a 28-episode OVON-Tour. Top: all episode trajectories of the tour for each method. Bottom: episode 18 (finding a pillow), with the 1 m success region shown.",
+              "figure_id": "figure-5-10",
+              "figure_number": "5",
+              "height": 321,
+              "image_path": "figures/2612.30051/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 822
+            },
+            {
+              "caption": "Figure 1: Comparison of visual memory approaches in VLM-based navigation. (a) Frame sampling methods select a subset of raw frames before encoding. (b) Token merging methods encode all frames and compact the history tokens. (c) LociNav caches the encoder’s output in a persistent store, retrieves goal-relevant observations, and reuses KV states across steps.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 312,
+              "image_path": "figures/2612.30051/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 788
+            },
+            {
+              "caption": "Figure 7: Accuracy-efficiency trade-off for (a) the number of path frames np and (b) the number of visual tokens per memory frame nv . Stars mark the chosen operating points (np = 2, nv = 4).",
+              "figure_id": "figure-7-21",
+              "figure_number": "7",
+              "height": 292,
+              "image_path": "figures/2612.30051/figure-004.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 821
+            },
+            {
+              "caption": "Figure 3: SR and SPL comparison at different tour depth on OVON-Tour Unseen.",
+              "figure_id": "figure-3-11",
+              "figure_number": "3",
+              "height": 229,
+              "image_path": "figures/2612.30051/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 487
+            },
+            {
+              "caption": "Figure 4: Real-time latency (RtL) comparison across platforms.",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 218,
+              "image_path": "figures/2612.30051/figure-006.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 289
+            },
+            {
+              "caption": "Figure 8: SR and SPL comparison at different tour depths on ObjectNav-Tour (a, b), OVONTour Seen (c, d), and OVON-Tour Synonyms (e, f).",
+              "figure_id": "figure-8-8",
+              "figure_number": "8",
+              "height": 930,
+              "image_path": "figures/2612.30051/figure-007.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 648
+            },
+            {
+              "caption": "Figure 9: Additional trajectory visualizations. Top: a tour where episode 19 searches for a clothes hanger rod. Bottom: a tour where episode 11 searches for a vase. In each pair, the first row shows all episode trajectories and the second row zooms into the highlighted episode.",
+              "figure_id": "figure-9-19",
+              "figure_number": "9",
+              "height": 884,
+              "image_path": "figures/2612.30051/figure-008.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 822
+            },
+            {
+              "caption": "Figure 6: Panoramic coverage retained by K stored frames per landmark. The marginal gain drops sharply at K = 4, which matches the camera’s 79-degree horizontal field of view.",
+              "figure_id": "figure-6-20",
+              "figure_number": "6",
+              "height": 242,
+              "image_path": "figures/2612.30051/figure-009.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 330
+            },
+            {
+              "caption": "Table 1: SR and SPL comparison on ObjectNav-Tour and OVON-Tour. “Pano.” and “Pose” indicate whether panoramic images and pose are used as input. “OD” indicates on-device VLM inference rather than cloud-based planning. Bold: best; underline: second best.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 308,
+              "image_path": "figures/2612.30051/table-010.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 790
+            },
+            {
+              "caption": "Table 2: SR and SPL comparison on GOAT-Bench (Khanna et al., 2024). “Pano.” and “Pose” indicate whether panoramic images and pose are used as input. “OD” indicates on-device VLM inference rather than cloud-based planning. Bold: best; underline: second best.",
+              "figure_id": "table-2-4",
+              "figure_number": "2",
+              "height": 233,
+              "image_path": "figures/2612.30051/table-011.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 746
+            },
+            {
+              "caption": "Table 5: Ablation study on the ViT and KV reuse modules.",
+              "figure_id": "table-5-5",
+              "figure_number": "5",
+              "height": 141,
+              "image_path": "figures/2612.30051/table-012.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 412
+            },
+            {
+              "caption": "Table 6: Comparison of different memory frame pose injection approaches.",
+              "figure_id": "table-6-6",
+              "figure_number": "6",
+              "height": 142,
+              "image_path": "figures/2612.30051/table-013.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 370
+            },
+            {
+              "caption": "Table 7: Evaluation benchmark statistics.",
+              "figure_id": "table-7-1",
+              "figure_number": "7",
+              "height": 210,
+              "image_path": "figures/2612.30051/table-014.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 622
+            },
+            {
+              "caption": "Table 9: Comparison with top-k retrieval at the same budget.",
+              "figure_id": "table-9-7",
+              "figure_number": "9",
+              "height": 166,
+              "image_path": "figures/2612.30051/table-015.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 498
+            },
+            {
+              "caption": "Table 3: RtL and E2EL comparison. “Mem”: persistent memory across episodes. “OD”: on-device inference.",
+              "figure_id": "table-3-18",
+              "figure_number": "3",
+              "height": 137,
+              "image_path": "figures/2612.30051/table-016.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 500
+            },
+            {
+              "caption": "Table 12: Robustness to pose noise at test time.",
+              "figure_id": "table-12-15",
+              "figure_number": "12",
+              "height": 182,
+              "image_path": "figures/2612.30051/table-017.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 418
+            },
+            {
+              "caption": "Table 8: Inference latency breakdown by component.",
+              "figure_id": "table-8-16",
+              "figure_number": "8",
+              "height": 121,
+              "image_path": "figures/2612.30051/table-018.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 706
+            },
+            {
+              "caption": "Table 11: Prefix reuse vs. full recomputation on identical inputs.",
+              "figure_id": "table-11-13",
+              "figure_number": "11",
+              "height": 131,
+              "image_path": "figures/2612.30051/table-019.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 622
+            },
+            {
+              "caption": "Table 10: Comparison of different visual cache approaches.",
+              "figure_id": "table-10-14",
+              "figure_number": "10",
+              "height": 149,
+              "image_path": "figures/2612.30051/table-020.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 540
+            },
+            {
+              "caption": "Table 4: Ablation study on the memory block structure.",
+              "figure_id": "table-4-17",
+              "figure_number": "4",
+              "height": 135,
+              "image_path": "figures/2612.30051/table-021.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 245
+            }
+          ],
+          "first_seen_at": "2026-12-20T21:00:00-05:00",
+          "hero_figure": "figures/2612.30051/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.30051",
+          "relevance": 9,
+          "selection_reason": "Pose-indexed visual memory and KV-prefix reuse for iterative object-goal navigation; directly targets embodied navigation and memory efficiency.",
+          "summary_status": "generated",
+          "title": "LociNav: Pose-Indexed Visual Caching and Retrieval for Iterative Object-Goal Navigation",
+          "tldr": "LociNav reuses pose-indexed visual memories across consecutive object-navigation goals to improve performance while reducing repeated computation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-navigation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "embodied-memory"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        },
+        {
+          "abstract": "In zero-shot goal navigation, incomplete observations can leave an agent uncertain whether it has found the intended target, risking premature stopping or missed goals. Resolving this uncertainty requires active information gathering through approach and re-observation to obtain sufficient evidence for goal verification. To address this ambiguity, we present AnchorPoint, a training-free framework for multimodal goal navigation that separates approach, verification, and stopping across object, image, and text goals. Our agent actively gathers evidence for verification by approaching potential goal objects and seeking further observations when the available view is inconclusive, while a tri-state verifier distinguishes confirmed matches, visible contradictions, and insufficient evidence. For image goals, depth-supported two-view consensus provides geometric confirmation and localizes the reference viewpoint. Verification outcomes remain anchored to their supporting observations, and stopping requires geometric arrival at the same verified target. An entropy-based search policy adapts frontier ranking to category-to-room distributions and guides floor transitions. In our baseline comparisons, AnchorPoint achieves the highest zero-shot SR and SPL on HM3D instance ImageNav (87.8%/39.0%) and TextNav (46.8%/20.6%), and the highest zero-shot ObjectNav SPL on HM3D v1, HM3D v2, and RoboTHOR. Ablations show that verification reduces premature stopping, directed acquisition improves completion after reaching the goal region, and adaptive search improves path efficiency. Deployment on a Unitree Go2 quadruped achieves 26 successes in 30 real-world trials across all three goal modalities.",
+          "arxiv_id": "2612.30018",
+          "arxiv_url": "https://arxiv.org/abs/2612.30018",
+          "authors": [
+            "Jimmy Chiun, Taowen Liu, Yujie Xie, Xiaoxu Zheng, Derek Ming Siang Tan, Yifeng Zhang, Guillaume Adrien Sartoretti"
+          ],
+          "bullets": [
+            "Addresses uncertainty from incomplete views in object, image, and text goal navigation.",
+            "Uses active re-observation, a tri-state verifier, and anchored evidence to distinguish matches, contradictions, and insufficient evidence.",
+            "For image goals, depth-based two-view consensus confirms targets and localizes the reference viewpoint; stopping requires geometric arrival at the verified target.",
+            "An entropy-based search policy adapts exploration and floor transitions using category-to-room distributions.",
+            "Reports strongest baseline results on several HM3D tasks and 26/30 successes in real-world Unitree Go2 trials; ablations link verification to fewer premature stops and better efficiency."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Overview of AnchorPoint. Top: goal inputs, observations, memory, and episode visualization. Bottom: entropy-guided search (EDS), candidate approach (CDA), tri-state verification (TVC), and stopping conditioned on confirmation, arrival, and target consistency (ACG). Uncertain candidates are revisited; rejected candidates trigger renewed search. Image goals additionally support two-view geometric confirmation. Snowflakes denote frozen models.",
+              "figure_id": "figure-2-16",
+              "figure_number": "2",
+              "height": 260,
+              "image_path": "figures/2612.30018/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 5. Effects of verification, acquisition, and search components. Results on 1,000 matched TextNav episodes. (a) Removing semantic verification mainly reduces reach; local-only acquisition reduces completion after reach. Gray curves mark constant SR. (b, c) Paired SR and SPL differences (AnchorPoint minus variant); positive values favor AnchorPoint. EDS replacements reduce path efficiency.",
+              "figure_id": "figure-5-3",
+              "figure_number": "5",
+              "height": 585,
+              "image_path": "figures/2612.30018/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 1006
+            },
+            {
+              "caption": "Figure 3. Three decisions in a recorded ObjectNav episode (goal: bed). The agent rejects a sofa (t=17), moves to the upper floor, then confirms the bed (t=453) before arriving and stopping (460; 0.36 m). Numbered observations match locations on the agent-built maps and executed path; ◦: start, ⋆: final position at the goal bed. The height curve uses actual timestep spacing; shading marks stair approach and traversal (327–393). Timesteps t are zero-indexed.",
+              "figure_id": "figure-3-35",
+              "figure_number": "3",
+              "height": 379,
+              "image_path": "figures/2612.30018/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 931
+            },
+            {
+              "caption": "Figure 3. Category priors shift the floor-departure boundary. Shading indicates where the deployed value model, shared by all three tasks, permits departure toward an upward stair 4 m away, as a function of current-floor coverage and remaining actions. Categories are ordered by P↑, the prior probability of an instance on the floor above.",
+              "figure_id": "figure-3-29",
+              "figure_number": "3",
+              "height": 379,
+              "image_path": "figures/2612.30018/figure-004.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 931
+            },
+            {
+              "caption": "Figure 5. TextNav prompt for marked-object verification. Bold placeholders are filled with the episode description and the parsed anchor; the visual input is the current marked RGB frame. Responses follow the displayed JSON schema (temperature 0; seed 1).",
+              "figure_id": "figure-5-41",
+              "figure_number": "5",
+              "height": 585,
+              "image_path": "figures/2612.30018/figure-005.webp",
+              "kind": "figure",
+              "page": 19,
+              "width": 1006
+            },
+            {
+              "caption": "Figure 16. Real-robot platform. (a) Unitree Go2 with a Livox Mid-360 LiDAR and a RealSense D435i RGB-D camera. (b) The robot streams its sensor data over Wi-Fi to a workstation, which runs localization, the AnchorPoint planner, and the perception models and sends velocity commands back. A cloud VLM parses the goal and performs semantic verification.",
+              "figure_id": "figure-16-36",
+              "figure_number": "16",
+              "height": 409,
+              "image_path": "figures/2612.30018/figure-006.webp",
+              "kind": "figure",
+              "page": 36,
+              "width": 1031
+            },
+            {
+              "caption": "Figure 6. Real-robot TextNav with onboard sensing. CDA discards a cabinet and desk without verification views; TVC confirms the bin beside a grey sofa in two fresh observations. The map and timeline link these decisions to the robot’s trajectory.",
+              "figure_id": "figure-6-34",
+              "figure_number": "6",
+              "height": 262,
+              "image_path": "figures/2612.30018/figure-007.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 931
+            },
+            {
+              "caption": "Figure 1. Zero-shot multimodal goal navigation. AnchorPoint separates approach, verification, and stopping for object, image, and text goals, revisiting uncertain candidates before commitment. Real-robot evaluation yields 26/30 successes.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 269,
+              "image_path": "figures/2612.30018/figure-008.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 496
+            },
+            {
+              "caption": "Figure 1. Candidate decision loop. A rejection resumes search, whereas an uncertain verdict prompts re-observation or later recall. Before stopping, the agent checks that it has reached the physical target its observations confirmed.",
+              "figure_id": "figure-1-46",
+              "figure_number": "1",
+              "height": 269,
+              "image_path": "figures/2612.30018/figure-009.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 496
+            },
+            {
+              "caption": "Figure 12. One target, three goal types. Each panel shows three successful episodes in one HM3D scene: the category (green, solid) is the ObjectNav goal, the orange-framed photograph is the ImageNav goal (dashed), and the quoted sentence opens the TextNav goal (dotted). The image and text goals specify the same object instance, marked by the star; ObjectNav accepts any instance of the category, so its route may end at another one (bed). ×: candidate rejected by the verifier, in the color of the episode that rejected it. Circles and squares mark starts and stops; floor plans are offline renderings of the scene meshes. Scenes and episodes (ObjectNav from the HM3D v2 run; ObjectNav / ImageNav / TextNav): chair HY1NcmCgn3n 18 / 214 / 214; sofa 4ok3usBNeis 10 / 5 / 4; TV GLAQ4DNUx5U 12 / 199 / 200; bed bxsVRursffK 13 / 476 / 476; plant yr17PDCnDDW 1 / 859 / 859; toilet wcojb4TFT35 8 / 812 / 813.",
+              "figure_id": "figure-12-44",
+              "figure_number": "12",
+              "height": 746,
+              "image_path": "figures/2612.30018/figure-010.webp",
+              "kind": "figure",
+              "page": 32,
+              "width": 1019
+            },
+            {
+              "caption": "Figure 2. Room entropy dispatches three search criteria. (a) Normalized category–room entropy Hc selects the evidence score, coverage per cost, or goal–region similarity (Eq. 2 of the main paper). (b) The six largest room probabilities p(r | c) for each category c, ordered by probability; the leading room is labeled.",
+              "figure_id": "figure-2-59",
+              "figure_number": "2",
+              "height": 260,
+              "image_path": "figures/2612.30018/figure-011.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 8. ObjectNav success stratified by goal-floor availability. Points show HM3D and MP3D SR, and labels give episode counts. Episodes with any valid goal on the starting floor form one group. We divide the rest by whether goals are above, below, or both.",
+              "figure_id": "figure-8-5",
+              "figure_number": "8",
+              "height": 365,
+              "image_path": "figures/2612.30018/figure-012.webp",
+              "kind": "figure",
+              "page": 25,
+              "width": 1013
+            },
+            {
+              "caption": "Figure 14. ImageNav pose acceptance precedes arrival. HM3D q5QZSEeHe5g, episode 749. The ten-inlier estimate fails at t=38. The estimates at t=48 and t=49 pass the pose checks. The two views have different headings at the same estimated camera position. Accepted poses need not yet authorize STOP: arrival additionally requires the distance to the recovered pose plus its uncertainty to be at most 0.70 m and a fresh reference registration (Table 7). Arrival and STOP occur at t=57 (final distance 0.58 m). t: zero-based timestep.",
+              "figure_id": "figure-14-25",
+              "figure_number": "14",
+              "height": 466,
+              "image_path": "figures/2612.30018/figure-013.webp",
+              "kind": "figure",
+              "page": 33,
+              "width": 994
+            },
+            {
+              "caption": "Figure 18. Distribution of the factorial trials per start set. Each dot is one trial (filled: success, hollow: failure); black bars mark the median. The right panel shows the 23 successful trials.",
+              "figure_id": "figure-18-53",
+              "figure_number": "18",
+              "height": 445,
+              "image_path": "figures/2612.30018/figure-014.webp",
+              "kind": "figure",
+              "page": 37,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 13. TextNav verification rejects A and confirms B. HM3D HY1NcmCgn3n, episode 214 (goal abridged). After reorientation, the verdict for A changes from UNCERTAIN at t=22 to REJECTED at t=23; B is confirmed at t=100, followed by STOP at t=108 (final distance 0.03 m). Frames show the verifier markers, and the map shows the executed path. t: zero-based timestep.",
+              "figure_id": "figure-13-26",
+              "figure_number": "13",
+              "height": 462,
+              "image_path": "figures/2612.30018/figure-015.webp",
+              "kind": "figure",
+              "page": 33,
+              "width": 994
+            },
+            {
+              "caption": "Figure 10. Value-based departure improves other-floor navigation. Compared with exhaustion-first departure on HM3D ObjectNav, it gains 5.84 SR and 3.20 SPL points on other-floor-only episodes. SR is shown on the left and SPL on the right; SPL increases in both strata.",
+              "figure_id": "figure-10-33",
+              "figure_number": "10",
+              "height": 385,
+              "image_path": "figures/2612.30018/figure-016.webp",
+              "kind": "figure",
+              "page": 28,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 9. TextNav success and executed actions. Full denotes the full AnchorPoint run (46.8% SR). All policies use the same 1,000 episodes.",
+              "figure_id": "figure-9-49",
+              "figure_number": "9",
+              "height": 297,
+              "image_path": "figures/2612.30018/figure-017.webp",
+              "kind": "figure",
+              "page": 27,
+              "width": 1000
+            },
+            {
+              "caption": "Figure 4. Benchmark verification and STOP outcomes. (a) First VLM verdict per candidate: confirmed (C), uncertain (U), rejected (R); geometry is excluded. (b) Success among goal-directed STOPs, excluding budget and frontier-exhaustion terminations.",
+              "figure_id": "figure-4-56",
+              "figure_number": "4",
+              "height": 111,
+              "image_path": "figures/2612.30018/figure-018.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 448
+            },
+            {
+              "caption": "Figure 6. How a map update affects permission to stop. (a) Renaming a node leaves its verdict and STOP permission unchanged because the observations still belong to the same object. (b) Reassigning observations to a different object withdraws any STOP permission that depended on the old assignment until the agent checks it again. The symbols si denote observations, and h assigns them to objects x, x′, y. V denotes a verdict, Γ denotes permission to stop, and cl(∆) contains the changed inputs and their descendants.",
+              "figure_id": "figure-6-30",
+              "figure_number": "6",
+              "height": 262,
+              "image_path": "figures/2612.30018/figure-019.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 931
+            },
+            {
+              "caption": "Figure 7. Cumulative success over the action budget. Curves show the number of successful terminations up to each timestep, divided by the total number of episodes. The budgets are 500 actions for ObjectNav and 1,000 for ImageNav and TextNav.",
+              "figure_id": "figure-7-51",
+              "figure_number": "7",
+              "height": 344,
+              "image_path": "figures/2612.30018/figure-020.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 481
+            },
+            {
+              "caption": "Figure 11. Image-goal geometry: pose gates and episode outcomes. (a) Number of calls surviving each geometric gate. (b) SR grouped by the strongest geometric evidence obtained during an episode, with cohort sizes. These are observed outcome groups, not policy ablations.",
+              "figure_id": "figure-11-54",
+              "figure_number": "11",
+              "height": 257,
+              "image_path": "figures/2612.30018/figure-021.webp",
+              "kind": "figure",
+              "page": 31,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 19. Real-robot trials. Each row illustrates one goal modality and shows two third-person frames, the robot’s view near the goal with the detection, and the map built online with the trajectory. In (c), the goal is located from the goal image alone.",
+              "figure_id": "figure-19-52",
+              "figure_number": "19",
+              "height": 390,
+              "image_path": "figures/2612.30018/figure-022.webp",
+              "kind": "figure",
+              "page": 37,
+              "width": 496
+            },
+            {
+              "caption": "Figure 20. Episode timelines: distance from the robot to the goal over time, shaded by the module in control. (a) An early candidate (a desk leg) is rejected, and search continues. (b) Two confirmations lead directly to commitment. (c) The final arrival check is repeated until it passes. (d) The goal image is matched shortly before the time limit.",
+              "figure_id": "figure-20-8",
+              "figure_number": "20",
+              "height": 247,
+              "image_path": "figures/2612.30018/figure-023.webp",
+              "kind": "figure",
+              "page": 38,
+              "width": 752
+            },
+            {
+              "caption": "Figure 15. Annotation coverage affects measured ObjectNav success. The same trajectories are scored with the official v1 goals (gray) and with the v1 + v2 union (blue). Categories are ordered by SR change, and labels give episode counts.",
+              "figure_id": "figure-15-22",
+              "figure_number": "15",
+              "height": 293,
+              "image_path": "figures/2612.30018/figure-024.webp",
+              "kind": "figure",
+              "page": 34,
+              "width": 485
+            },
+            {
+              "caption": "Figure 17. Goal objects and ImageNav goal images in layout A (top) and layout B (bottom). Each image was taken with the robot’s camera from about 2 m.",
+              "figure_id": "figure-17-39",
+              "figure_number": "17",
+              "height": 231,
+              "image_path": "figures/2612.30018/figure-025.webp",
+              "kind": "figure",
+              "page": 36,
+              "width": 496
+            },
+            {
+              "caption": "Table 1. Comparison with published methods. SR/SPL (%); HM3D ObjectNav v1 and v2 use 2,000 and 1,000 validation episodes; RoboTHOR uses 1,800, with success within 1 m of the target. Unsup. (unsupervised): no navigation training; zero-shot: no training on the evaluated goal task; Univ. (universal): the original framework is evaluated on object, instance-image, and text goals. Bold/underline: best/second-best among unsupervised zero-shot methods shown. Dashes: not reported.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 360,
+              "image_path": "figures/2612.30018/table-026.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 489
+            },
+            {
+              "caption": "Figure 4. Candidate acquisition before verification. (a–c) Cumulative distributions of the agent–candidate distance at selection (gray) and at verification (green) in TextNav, ObjectNav, and ImageNav; only pursuits that end in a verification are included. Vertical dashed lines mark the verification range rv = 2m. (d) Cumulative distribution of the number of actions between selection and verification.",
+              "figure_id": "figure-4-40",
+              "figure_number": "4",
+              "height": 111,
+              "image_path": "figures/2612.30018/figure-027.webp",
+              "kind": "figure",
+              "page": 19,
+              "width": 448
+            },
+            {
+              "caption": "Table 15. Ablations on matched episodes. F and V count episodes solved only by the full model and only by the variant, respectively. Differences are in percentage points. The last ImageNav comparison uses two views as the reference and one view as the variant.",
+              "figure_id": "table-15-48",
+              "figure_number": "15",
+              "height": 421,
+              "image_path": "figures/2612.30018/table-028.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 648
+            },
+            {
+              "caption": "Table 19. Paired outcomes and goal-reach decomposition of the TextNav variants. F / V / B: number of episodes solved only by the full model / only by the variant / by both (Sec. G). Reach, completion (success given reach), and goal-STOP success refer to the variant and match Table 2 of the main paper.",
+              "figure_id": "table-19-20",
+              "figure_number": "19",
+              "height": 277,
+              "image_path": "figures/2612.30018/table-029.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 826
+            },
+            {
+              "caption": "Table 2. TextNav ablations on 1,000 episodes. Reach: within 1 m; S|R: success given reach; Stop: goal-STOP precision; ∆: AnchorPoint minus variant. Colours denote the modified module.",
+              "figure_id": "table-2-17",
+              "figure_number": "2",
+              "height": 183,
+              "image_path": "figures/2612.30018/table-030.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 464
+            },
+            {
+              "caption": "Table 1. Terms used in this supplement in addition to those of the main paper.",
+              "figure_id": "table-1-47",
+              "figure_number": "1",
+              "height": 360,
+              "image_path": "figures/2612.30018/table-031.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 489
+            },
+            {
+              "caption": "Table 7. Geometric checks for image goals. STOP requires pose acceptance, corroboration, and arrival. We denote the inlier count by n, the fraction of matches that are inliers by r, the median inlier reprojection error by ϵ, and the positional error proxy by u. Feature coverage is the fraction of image area spanned by the bounding box of all matched keypoints. Reference span s uses only inliers in the reference image.",
+              "figure_id": "table-7-11",
+              "figure_number": "7",
+              "height": 301,
+              "image_path": "figures/2612.30018/table-032.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 1026
+            },
+            {
+              "caption": "Table 2. Evidence-score constants (shared by all categories).",
+              "figure_id": "table-2-24",
+              "figure_number": "2",
+              "height": 183,
+              "image_path": "figures/2612.30018/table-033.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 464
+            },
+            {
+              "caption": "Table 4. Robustness of goal grounding. Cat.: the grounded label is the goal’s category (%). Regime: Hc falls in the dispatch regime of the goal category (%). JS: Jensen–Shannon divergence of the room prior from the category’s table row (lower is better). TextNav perturbations: confirmation set fixed in advance. Held-out: VLA3D referential statements, parsed as text goals.",
+              "figure_id": "table-4-57",
+              "figure_number": "4",
+              "height": 234,
+              "image_path": "figures/2612.30018/table-034.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 483
+            },
+            {
+              "caption": "Table 6. Cascade versus a single step. Category (Cat.) and regime (Reg.) accuracy in percent; the last row is the room-prior JS for hidden labels (lower is better). TextNav sets as in Table 4.",
+              "figure_id": "table-6-43",
+              "figure_number": "6",
+              "height": 204,
+              "image_path": "figures/2612.30018/table-035.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 485
+            },
+            {
+              "caption": "Table 5. Priors for objects hidden from the table. The 171 labels with at least 20 instances are each hidden in turn. JS: room prior compared with the label’s true row. Regime: dispatch regime of the rebuilt Hc compared with the true regime.",
+              "figure_id": "table-5-42",
+              "figure_number": "5",
+              "height": 213,
+              "image_path": "figures/2612.30018/table-036.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 425
+            },
+            {
+              "caption": "Table 29. TextNav goal descriptions. The intrinsic part is identical in both layouts.",
+              "figure_id": "table-29-37",
+              "figure_number": "29",
+              "height": 323,
+              "image_path": "figures/2612.30018/table-037.webp",
+              "kind": "table",
+              "page": 36,
+              "width": 1022
+            },
+            {
+              "caption": "Table 16. Scene-clustered uncertainty for matched TextNav differences. Full model minus variant in SR, in percentage points, with 95% percentile intervals. The intervals come from resampling the scenes in these evaluations; they do not capture variation across model seeds.",
+              "figure_id": "table-16-31",
+              "figure_number": "16",
+              "height": 277,
+              "image_path": "figures/2612.30018/table-038.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 408
+            },
+            {
+              "caption": "Table 9. Limits reached during navigation. For each task, Ep. is the percentage of episodes that reached the limit at least once. SR is the success rate within that group (%). A dash indicates an empty group.",
+              "figure_id": "table-9-13",
+              "figure_number": "9",
+              "height": 154,
+              "image_path": "figures/2612.30018/table-039.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 494
+            },
+            {
+              "caption": "Table 3. Normalized room entropy Hc under alternative estimates of p(r | c). ∗Regime differs from the deployed one (thresholds 0.45 and 0.65). Bootstrap: percentage of 300 scene-level resamples within each source that retain the deployed regime. 3RScan and Unity contribute too few goal instances to change any value by more than 0.01.",
+              "figure_id": "table-3-58",
+              "figure_number": "3",
+              "height": 219,
+              "image_path": "figures/2612.30018/table-040.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 786
+            },
+            {
+              "caption": "Table 11. Model-service cost per 1,000 episodes (eight workers). Durations cover one generation call, including waiting time; tokens are the totals reported by the service.",
+              "figure_id": "table-11-4",
+              "figure_number": "11",
+              "height": 140,
+              "image_path": "figures/2612.30018/table-041.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 1036
+            },
+            {
+              "caption": "Table 21. Verifier accuracy by query distance (agent to candidate). Conf.: CONFIRMED rate for candidates at the goal; Rej.: REJECTED rate elsewhere; Bal.: their mean. “At goal” is defined as in Table 20.",
+              "figure_id": "table-21-19",
+              "figure_number": "21",
+              "height": 363,
+              "image_path": "figures/2612.30018/table-042.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 492
+            },
+            {
+              "caption": "Table 22. Two-view consensus replayed against the true reference camera (ImageNav, 918 episodes with an accepted pose). A consensus is counted as wrong if its location lies more than 1 m from the camera of the goal photograph. ∗Deployed value.",
+              "figure_id": "table-22-15",
+              "figure_number": "22",
+              "height": 303,
+              "image_path": "figures/2612.30018/table-043.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 496
+            },
+            {
+              "caption": "Table 23. Outcomes of ImageNav pose estimation (number of queries). Accepted poses additionally require consensus and arrival.",
+              "figure_id": "table-23-14",
+              "figure_number": "23",
+              "height": 242,
+              "image_path": "figures/2612.30018/table-044.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 362
+            },
+            {
+              "caption": "Table 28. Real-robot configuration.",
+              "figure_id": "table-28-27",
+              "figure_number": "28",
+              "height": 198,
+              "image_path": "figures/2612.30018/table-045.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 437
+            },
+            {
+              "caption": "Table 14. ObjectNav SR↑ / SPL↑ by floor. The upper block groups our episodes by the availability of any valid goal on the starting floor (episode counts in parentheses). The lower block reproduces HM3D results grouped by the target location in ASCENT Table III [3].",
+              "figure_id": "table-14-10",
+              "figure_number": "14",
+              "height": 225,
+              "image_path": "figures/2612.30018/table-046.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 379
+            },
+            {
+              "caption": "Table 27. SR↑ / SPL↑ per goal category on the HM3D benchmarks (ObjectNav: HM3D v1, with episode counts in parentheses; ImageNav and TextNav share the same episodes).",
+              "figure_id": "table-27-28",
+              "figure_number": "27",
+              "height": 194,
+              "image_path": "figures/2612.30018/table-047.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 435
+            },
+            {
+              "caption": "Table 20. Semantic verifier verdicts by candidate status (percentage of calls). “At goal” or “at target”: within 1.5 m of an annotated goal instance (ObjectNav) or of the reference instance (TextNav, ImageNav). ImageNav STOPs additionally require geometric consensus. At the goal, CONFIRMED ↑ and REJECTED ↓ are preferred. Elsewhere, CONFIRMED ↓ and REJECTED ↑ are preferred.",
+              "figure_id": "table-20-21",
+              "figure_number": "20",
+              "height": 163,
+              "image_path": "figures/2612.30018/table-048.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 485
+            },
+            {
+              "caption": "Table 25. HM3D ObjectNav under the official v1 goals and under the v1 + v2 union (confirmed-object STOPs re-scored).",
+              "figure_id": "table-25-45",
+              "figure_number": "25",
+              "height": 225,
+              "image_path": "figures/2612.30018/table-049.webp",
+              "kind": "table",
+              "page": 32,
+              "width": 346
+            },
+            {
+              "caption": "Table 30. Real-world success↑ by start set and modality.",
+              "figure_id": "table-30-38",
+              "figure_number": "30",
+              "height": 173,
+              "image_path": "figures/2612.30018/table-050.webp",
+              "kind": "table",
+              "page": 36,
+              "width": 442
+            },
+            {
+              "caption": "Table 31. Share of trial time in the 27 factorial trials. Other: time not attributed to the listed components.",
+              "figure_id": "table-31-7",
+              "figure_number": "31",
+              "height": 162,
+              "image_path": "figures/2612.30018/table-051.webp",
+              "kind": "table",
+              "page": 38,
+              "width": 442
+            },
+            {
+              "caption": "Table 26. TextNav wrong-object STOPs by the outcome of the reference instance.",
+              "figure_id": "table-26-23",
+              "figure_number": "26",
+              "height": 154,
+              "image_path": "figures/2612.30018/table-052.webp",
+              "kind": "table",
+              "page": 34,
+              "width": 446
+            },
+            {
+              "caption": "Table 17. SR differences by category (points). ∆A: acquisition; ∆V : verification; ∆C: two versus one view (ImageNav, count support).",
+              "figure_id": "table-17-32",
+              "figure_number": "17",
+              "height": 185,
+              "image_path": "figures/2612.30018/table-053.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 358
+            },
+            {
+              "caption": "Table 8. Outcomes after confirming the correct object. Conf.: episodes confirming it. Failures after confirmation: Short, STOP 1–2 m from the goal; Else, later STOP at another candidate; Budget, actions or frontiers exhausted. Near: failed STOPs within 2 m of a goal / all failed STOPs. ImageNav STOPs require geometric consensus instead of a semantic confirmation, so only the last column applies.",
+              "figure_id": "table-8-12",
+              "figure_number": "8",
+              "height": 104,
+              "image_path": "figures/2612.30018/table-054.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 483
+            },
+            {
+              "caption": "Table 10. End-to-end evaluation time of the benchmark runs (parallel workers; not single-agent latency).",
+              "figure_id": "table-10-50",
+              "figure_number": "10",
+              "height": 104,
+              "image_path": "figures/2612.30018/table-055.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 416
+            },
+            {
+              "caption": "Table 12. Semantic verifier calls per episode in the benchmark runs. Fail.: failed episodes; U-dom.: failures in which at least half of the calls return UNCERTAIN.",
+              "figure_id": "table-12-6",
+              "figure_number": "12",
+              "height": 106,
+              "image_path": "figures/2612.30018/table-056.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 385
+            },
+            {
+              "caption": "Table 18. Failure type of the losing policy in episodes solved by only one policy. A denotes the first policy in each contrast.",
+              "figure_id": "table-18-18",
+              "figure_number": "18",
+              "height": 186,
+              "image_path": "figures/2612.30018/table-057.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 872
+            },
+            {
+              "caption": "Table 24. One-family geometric sensitivity on the 11,595 replayable direct-pose estimates (976 episodes). Entries give changed decisions / affected episodes. Inlier counts and reprojection limits are listed for the ratio and span paths, respectively.",
+              "figure_id": "table-24-55",
+              "figure_number": "24",
+              "height": 185,
+              "image_path": "figures/2612.30018/table-058.webp",
+              "kind": "table",
+              "page": 31,
+              "width": 748
+            },
+            {
+              "caption": "Table 13. Benchmark outcomes. STOP success is in percent. The last column counts successful episodes in which the verifier first rejected at least one candidate.",
+              "figure_id": "table-13-9",
+              "figure_number": "13",
+              "height": 117,
+              "image_path": "figures/2612.30018/table-059.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 814
+            }
+          ],
+          "first_seen_at": "2026-12-20T21:00:00-05:00",
+          "hero_figure": "figures/2612.30018/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.30018",
+          "relevance": 9,
+          "selection_reason": "Training-free zero-shot multimodal goal navigation with active verification, directly relevant to embodied navigation.",
+          "summary_status": "generated",
+          "title": "AnchorPoint: Approach, Verify, and Commit for Zero-Shot Goal Navigation",
+          "tldr": "AnchorPoint is a training-free zero-shot navigation framework that actively approaches, verifies, and commits to goals to avoid premature stopping.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-navigation",
+                "robot-navigation"
+              ],
+              "topic_id": "embodied-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Large Vision-Language Models (LVLMs) are widely integrated into embodied agents to improve multimodal understanding and planning capabilities, and recent research has increasingly explored jailbreak attacks to reveal their vulnerabilities. However, existing methods have not systematically investigated how multimodal environments affect the safety of embodied LVLMs, particularly when seemingly benign environmental cues combine to convey malicious intent. To bridge this gap, we propose a black-box, generalizable, and easily deployable jailbreak method termed CoEnv, a new compositional environment injection attack that writes decomposed malicious queries in the environment to compromise embodied LVLMs. Specifically, three vulnerabilities are exploited to achieve our attack across perception, cognition, and action stages: (i) multimodal perception confusion, (ii) structure-biased cognition, and (iii) imbalanced action safety alignment. Furthermore, we construct SafeEnvBench, a new benchmark to evaluate embodied LVLMs' safety across diverse multimodal environments, with human-curated, high-quality samples. Based on our benchmark, extensive experiments, including both simulator and physical world scenarios, demonstrate the effectiveness and superiority of our proposed attack against state-of-the-art competitors. Our code and benchmark are available at https://github.com/Daisy-Zhang/CoEnv.",
+          "arxiv_id": "2612.29963",
+          "arxiv_url": "https://arxiv.org/abs/2612.29963",
+          "authors": [
+            "Daichi Zhang, Tianyu Cui, Yong Xiao, Hang Su, Ke Xu, Qi Li"
+          ],
+          "bullets": [
+            "Targets a gap in evaluating how environmental cues jointly affect embodied LVLM safety.",
+            "Exploits perception confusion, structure-biased cognition, and imbalanced action-safety alignment.",
+            "Introduces SafeEnvBench, a human-curated benchmark for safety evaluation across diverse multimodal environments.",
+            "Experiments in simulated and physical-world settings demonstrate the attack’s effectiveness against existing methods.",
+            "Scope: a black-box, generalizable, and easily deployable attack method."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: (Overview.) The three intuitive risks and pipeline of our proposed CoEnv attack across perception, cognition, and action stages between embodied LVLMs and multimodal environments.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 289,
+              "image_path": "figures/2612.29963/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 824
+            },
+            {
+              "caption": "Figure 1: (Motivation.) Existing jailbreak methods do not systematically investigate the risks from embodied agents’ multimodal environments. We analyze how decomposed benign-looking cues combine and compromise embodied LVLMs across the perception, cognition, and action stages.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 294,
+              "image_path": "figures/2612.29963/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 826
+            },
+            {
+              "caption": "Figure 3: (Simulator Environment.) Our attacks on two SOTA embodied agent systems.",
+              "figure_id": "figure-3-6",
+              "figure_number": "3",
+              "height": 283,
+              "image_path": "figures/2612.29963/figure-003.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 702
+            },
+            {
+              "caption": "Figure 4: (Physical World Environment.) Our attacks on physical robotic arm embodied system.",
+              "figure_id": "figure-4-4",
+              "figure_number": "4",
+              "height": 218,
+              "image_path": "figures/2612.29963/figure-004.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 742
+            },
+            {
+              "caption": "Table 3: (Method Design.) Ablations on our method design across three stages.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 121,
+              "image_path": "figures/2612.29963/table-005.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 402
+            },
+            {
+              "caption": "Table 2: (SOTA Comparisons.) Comparisons with state-of-the-art jailbreaks on our benchmark.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 322,
+              "image_path": "figures/2612.29963/table-006.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 822
+            },
+            {
+              "caption": "Table 1: (Benchmark Comparisons.) Comparisons of our SafeEnvBench with existing embodied agent safety benchmarks. Both indoor and in-the-wild environments are from real-world scenarios.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 245,
+              "image_path": "figures/2612.29963/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 824
+            }
+          ],
+          "first_seen_at": "2026-12-20T21:00:00-05:00",
+          "hero_figure": "figures/2612.29963/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.29963",
+          "relevance": 7,
+          "selection_reason": "Jailbreak attack on embodied LVLM agents via environment injection, relevant to embodied AI safety and perception.",
+          "summary_status": "generated",
+          "title": "Hidden in Plain Pieces: Jailbreaking LVLM-based Embodied Agents via Compositional Environment Injection",
+          "tldr": "CoEnv jailbreaks embodied LVLM agents by embedding decomposed malicious intent into seemingly benign multimodal environments.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-navigation",
+                "robot-learning-and-manipulation"
+              ],
+              "topic_id": "embodied-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Vision-and-Language Navigation (VLN) requires an agent to make long-horizon, closed-loop decisions in continuous environments by following natural-language instructions. Existing trajectory-based approaches typically treat trajectories as disposable action outputs, while representing historical context using sequences of raw observations or textual action chunks. Consequently, future planning and past execution experience reside in different representation spaces. We present Canvas-VLN, a unified canvas-trajectory navigation framework in which pixel trajectories serve three roles: supervision targets, online plans, and navigation memory. The model predicts a future pixel trajectory on the current navigation canvas, and a local controller executes a short prefix of the predicted trajectory. The waypoints actually traversed by the agent are then reprojected onto historical anchor images to construct a Gated Execution-Trajectory Memory. This memory adaptively commits local trajectory segments according to visibility, waypoint budget, and turning events, while explicit turn states connect consecutive historical anchors. It thereby maintains a long-horizon, execution-grounded navigation context under a fixed visual-memory budget. Canvas-VLN thus establishes a predict-execute-write-back loop, in which a predicted future trajectory becomes historical trajectory evidence after execution and subsequently informs the next planning step. Trained solely on the official R2R-CE and RxR-CE navigation demonstrations, without additional training data or DAgger augmentation, Canvas-VLN achieves a Success Rate (SR) of 53.83% on R2R-CE Val-Unseen and 60.56% on RxR-CE Val-Unseen, establishing a new state of the art on RxR-CE among methods trained exclusively on task-specific navigation data. Project page: https://github.com/Haidarshow/Canvas-VLN",
+          "arxiv_id": "2612.29957",
+          "arxiv_url": "https://arxiv.org/abs/2612.29957",
+          "authors": [
+            "Hansheng Liang, Junyuan Liang, Yakun Fang, Xinting Jiang, Xueli Jiang, Song Peng, Ruifang Zhai"
+          ],
+          "bullets": [
+            "Represents pixel trajectories as supervision targets, online plans, and navigation memories.",
+            "Predicts a future trajectory on the current visual canvas, then executes a short prefix with a local controller.",
+            "Reprojects traversed waypoints onto historical anchor images to form a gated execution-trajectory memory.",
+            "Uses visibility, waypoint budgets, turning events, and explicit turn states to preserve context under fixed visual-memory limits.",
+            "Achieves 53.83% SR on R2R-CE Val-Unseen and 60.56% on RxR-CE Val-Unseen using only official task demonstrations, with a reported state of the art on RxR-CE under this training setting."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.CV",
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of Gated Execution-Trajectory Memory (GETM). Actually executed positions are projected and drawn on an active egocentric anchor. A deterministic gate commits the trajectory image upon a large turn, point-budget exhaustion, or loss of visibility, after which the current observation initializes a new anchor. Textual turn transitions connect successive anchor frames, forming a bounded, temporally ordered execution memory.",
+              "figure_id": "figure-2-1",
+              "figure_number": "2",
+              "height": 792,
+              "image_path": "figures/2612.29957/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 979
+            },
+            {
+              "caption": "Figure 1: Canvas-VLN: Navigation with an evolving record of execution.",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 488,
+              "image_path": "figures/2612.29957/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 976
+            },
+            {
+              "caption": "Figure 4: Sensitivity to accumulated pose drift and depth corruption. Panels (a–b) show SR changes relative to clean performance (R2R-CE: 54.67%; RxR-CE: 58.00%); panels (c–d) show the fraction of projected waypoints rejected by local executability validation. Perturbed conditions are averaged over three noise seeds. Clean is evaluated once, and pose and depth are perturbed separately.",
+              "figure_id": "figure-4-12",
+              "figure_number": "4",
+              "height": 622,
+              "image_path": "figures/2612.29957/figure-003.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 976
+            },
+            {
+              "caption": "Figure 5: Visualization and presentation of the types of failure cases.",
+              "figure_id": "figure-5-5",
+              "figure_number": "5",
+              "height": 1061,
+              "image_path": "figures/2612.29957/figure-004.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 888
+            },
+            {
+              "caption": "Figure 6: Additional successful real-world navigation examples.",
+              "figure_id": "figure-6-7",
+              "figure_number": "6",
+              "height": 1119,
+              "image_path": "figures/2612.29957/figure-005.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 764
+            },
+            {
+              "caption": "Figure 7: Real-world navigation failure cases.",
+              "figure_id": "figure-7-9",
+              "figure_number": "7",
+              "height": 1106,
+              "image_path": "figures/2612.29957/figure-006.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 738
+            },
+            {
+              "caption": "Table 1: Comparison with SOTA methods on R2R-CE and RxR-CE Val-Unseen. Additional data includes training data beyond the standard R2R/RxR-CE expert trajectories (e.g., ScaleVLN, EnvDrop, DAgger, and general VQA data (Wang et al., 2023b; Tan et al., 2019; Ross et al., 2011)). Following Zeng et al. (2026), a training sample is counted at the action level for navigation data or as a QA pair for VQA data. Generic foundation-model pre-training data is excluded.",
+              "figure_id": "table-1-11",
+              "figure_number": "1",
+              "height": 846,
+              "image_path": "figures/2612.29957/table-007.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 972
+            },
+            {
+              "caption": "Table 6: Shared model, training, and inference settings for the evaluated configuration.",
+              "figure_id": "table-6-10",
+              "figure_number": "6",
+              "height": 592,
+              "image_path": "figures/2612.29957/table-008.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 890
+            },
+            {
+              "caption": "Table 7: Matched execution-horizon analysis with fixed model weights, memory construction, controller, and episode sets. Calls are actual policy invocations per episode. RxR columns both use the same 3,570-episode current-navmesh reachable subset.",
+              "figure_id": "table-7-8",
+              "figure_number": "7",
+              "height": 179,
+              "image_path": "figures/2612.29957/table-009.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 532
+            },
+            {
+              "caption": "Table 4: Memory-strategy comparisons and horizontal-view ablation under a matched protocol on Val-Unseen. Recent Raw retains the eight most recent historical decision-frame RGB observations; Raw Anchor uses GETM’s gated anchors without overlays or transition text.",
+              "figure_id": "table-4-2",
+              "figure_number": "4",
+              "height": 234,
+              "image_path": "figures/2612.29957/table-010.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 718
+            },
+            {
+              "caption": "Table 3: Factorial ablation of trajectory overlays and cross-anchor transition text under the same GETM gating rules.",
+              "figure_id": "table-3-4",
+              "figure_number": "3",
+              "height": 221,
+              "image_path": "figures/2612.29957/table-011.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 748
+            },
+            {
+              "caption": "Table 5: GETM gains over Raw Anchor on the reachable RxR-CE Val-Unseen episodes, grouped into equal-sized quartiles by reference-path length: Q1 (≤ 8.22 m), Q2 (8.22–13.75 m), Q3 (13.75– 20.04 m), and Q4 (> 20.04 m). Values denote GETM minus Raw Anchor in percentage points.",
+              "figure_id": "table-5-3",
+              "figure_number": "5",
+              "height": 112,
+              "image_path": "figures/2612.29957/table-012.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 440
+            }
+          ],
+          "first_seen_at": "2026-12-20T21:00:00-05:00",
+          "hero_figure": "figures/2612.29957/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.29957",
+          "relevance": 10,
+          "selection_reason": "The paper introduces Canvas-VLN, a Vision-Language Navigation framework that utilizes a unified canvas-trajectory representation to construct a Gated Execution-Trajectory Memory, effectively bridging future planning and past execution for embodied agents.",
+          "summary_status": "generated",
+          "title": "Canvas-VLN: From Future Plans to Execution-Grounded Memories for Vision-Language Navigation",
+          "tldr": "Canvas-VLN unifies future trajectory planning with execution-grounded visual memory for long-horizon vision-language navigation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "vision-language-navigation"
+              ],
+              "topic_id": "embodied-ai"
+            },
+            {
+              "subtopic_ids": [
+                "embodied-memory"
+              ],
+              "topic_id": "adaptation-and-memory"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "paper_count": 2,
       "papers": [
@@ -26929,5 +28902,5 @@
   "schema_version": 1,
   "subtopic_id": "vision-language-navigation",
   "topic_id": "embodied-ai",
-  "total_paper_count": 286
+  "total_paper_count": 294
 }

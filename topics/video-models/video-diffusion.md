@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**645 papers total**
+**651 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-20 | [StyleRecall: Long-Term Appearance Consistency for Rendered Video Stylization](https://arxiv.org/abs/2612.31079) | Video Generation and Understanding: Video Diffusion | StyleRecall improves long-term appearance consistency in video stylization by retrieving and fusing relevant stylized patches from historical views. | 7 | 7 |
+| 2026-12-20 | [ViSPaC: Visual Spatial Pose Codec for Camera-Controlled Video Generation](https://arxiv.org/abs/2612.30852) | Video Generation and Understanding: Video Diffusion | ViSPaC improves camera-controlled video generation by encoding camera trajectories as visual landmark projections that jointly support motion control and pose recovery. | 7 | 7 |
+| 2026-12-20 | [A Bias-Variance Perspective on Diffusion Models and Flow Matching](https://arxiv.org/abs/2612.30701) | Video Generation and Understanding: Video Diffusion | A bias–variance analysis shows that flow matching can be more accurate with limited data, while diffusion score matching may prevail as sample size grows. | 4 | 7 |
+| 2026-12-20 | [Reveris: Adaptive Reference Conditioning for Few-Step Visual Effect Transfer](https://arxiv.org/abs/2612.30295) | Video Generation and Understanding: Video Diffusion | Reveris transfers visual effects from reference videos to new subjects and scenes using adaptive conditioning and a distilled four-step generator. | 7 | 7 |
+| 2026-12-20 | [PhysEvent: Learning Physical Dynamics from Privileged Event Observations](https://arxiv.org/abs/2612.30109) | World Models: Video World Models; Video Generation and Understanding: Video Diffusion | PhysEvent improves physically plausible image-to-video generation by distilling interaction-aware guidance from a privileged teacher that sees future event frames, while the student uses only the initial image and text. | 7 | 8 |
+| 2026-12-20 | [EnactPhys: Executing Evolving Physical Processes in Video Diffusion](https://arxiv.org/abs/2612.29952) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion | EnactPhys makes video diffusion execute parameter-controlled physical processes by explicitly modeling evolving object states and interactions. | 8 | 8 |
 | 2026-12-18 | [OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation](https://arxiv.org/abs/2612.29445) | Video Generation and Understanding: Video Diffusion | OctoPhys improves physically plausible video generation by disentangling simultaneous physical events and preventing their effects from interfering. | 7 | 7 |
 | 2026-12-17 | [RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking](https://arxiv.org/abs/2612.29448) | Video Generation and Understanding: Video Diffusion | RankGPO aligns deterministic video flow models efficiently by learning reward-based rankings among same-prompt samples instead of using stochastic policy-gradient rollouts. | 7 | 8 |
 | 2026-12-17 | [StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching](https://arxiv.org/abs/2612.29130) | Video Generation and Understanding: Video Diffusion | StereoGraft converts frozen text-to-video models into controllable stereo video generators without training by branching one view from another using depth-guided latent warping. | 7 | 7 |

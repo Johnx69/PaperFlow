@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**457 papers total**
+**461 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-20 | [ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback](https://arxiv.org/abs/2612.31059) | Embodied AI: Learning from Human Videos; World Models: Interactive World Models | ExecWorld builds simulation-ready worlds from embodied videos by iteratively executing tasks, analyzing structured feedback, and refining the world and policies. | 8 | 8 |
+| 2026-12-20 | [UniHand2Rob: Contact-Guided Cross-Morphology Latent Space for Unified Hand-to-Robot Dexterous Manipulation](https://arxiv.org/abs/2612.30212) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | UniHand2Rob transfers human dexterous manipulation across different robot hands by generating shared object-centric contact trajectories and decoding them into morphology-specific joint motions. | 9 | 8 |
+| 2026-12-20 | [Learning World Dynamics from Deblurring Discrepancy for Hand Trajectory Prediction](https://arxiv.org/abs/2612.30000) | Embodied AI: Learning from Human Videos; World Models | DynamicHand uses deblurring discrepancies to extract motion cues and improve egocentric hand-trajectory prediction in blurred, dynamic interaction scenes. | 7 | 7 |
+| 2026-12-20 | [Evaluating Situated Affordances in Egocentric Video](https://arxiv.org/abs/2612.29982) | Embodied AI: Learning from Human Videos | EgoAffordance benchmarks whether multimodal models can identify goal-relevant object parts and track action possibility and completion over time in egocentric video. | 8 | 7 |
 | 2026-12-19 | [DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play](https://arxiv.org/abs/2611.24836) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models, Interactive World Models | DiWALI uses inferred latent actions from human videos to train and improve robot manipulation policies in a learned world model, reducing reliance on action-labeled robot data. | 9 | 8 |
 | 2026-12-17 | [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](https://arxiv.org/abs/2612.29351) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos | EgoCraft converts large-scale egocentric human videos into multimodal supervision for pretraining a vision-language-action robot model that transfers human manipulation experience to robots. | 9 | 8 |
 | 2026-12-17 | [RoboForcing: Streaming Action-Conditioned World Models across Embodiments](https://arxiv.org/abs/2612.28590) | Embodied AI: Learning from Human Videos; World Models: Video World Models, Interactive World Models | RoboForcing is a streaming action-conditioned video world model that unifies human and robot interactions and generates controllable future observations efficiently across embodiments. | 8 | 8 |
