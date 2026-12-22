@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**129 papers total**
+**132 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-21 | [CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation](https://arxiv.org/abs/2612.34071) | Embodied AI: Robot Learning and Manipulation; Video Generation and Understanding: Autoregressive Video Models | CoSiT enables robots to learn from simulated trial-and-error and transfer that experience to real manipulation, reducing real-world execution effort. | 9 | 8 |
+| 2026-12-21 | [GLARE-Face: Global-to-Local DINO-Guided Visual Autoregressive Blind Face Restoration](https://arxiv.org/abs/2612.32835) | Video Generation and Understanding: Autoregressive Video Models | GLARE-Face improves blind face restoration by combining global-to-local DINO guidance with a context-aware visual autoregressive refinement process. | 8 | 7 |
+| 2026-12-21 | [WorldZero: Mastering Camera Control from Its Own Dreams](https://arxiv.org/abs/2612.31390) | World Models: Video World Models, Interactive World Models; Video Generation and Understanding: Autoregressive Video Models | WorldZero improves camera control in autoregressive video world models by training on supervision generated from the model’s own rollouts. | 8 | 8 |
 | 2026-12-16 | [Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation](https://arxiv.org/abs/2612.27215) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | Causal PDD enables real-time, few-step autoregressive video generation with improved quality, diversity, and long-horizon consistency. | 8 | 8 |
 | 2026-12-16 | [Raster or Random? Let the Data Decide](https://arxiv.org/abs/2612.26031) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | The best generation order depends on the data’s dependency structure: sequential orders suit language-like data, while random orders suit image-like or shuffled dependencies. | 5 | 8 |
 | 2026-12-16 | [Beyond-the-Window: Learning State Memory for Long-Horizo Streaming and Interactive Video Generation](https://arxiv.org/abs/2612.25314) | Video Generation and Understanding: Autoregressive Video Models | BeST extends autoregressive video generators with compact recurrent state memory to preserve visual context beyond bounded attention windows during long-horizon and interactive generation. | 7 | 7 |

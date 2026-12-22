@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**241 papers total**
+**243 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-21 | [Language-Reasoning JEPA: A Latent World Model for Planning over Language](https://arxiv.org/abs/2612.35332) | World Models: Latent Action Models | LR-JEPA learns a latent world model that predicts the outcomes and remaining difficulty of language-reasoning steps, enabling planning before actions are executed. | 8 | 9 |
+| 2026-12-21 | [Ego-LAM: Learning Action-Grounded Latent Actions from Egocentric Human Videos for Robot Manipulation](https://arxiv.org/abs/2612.32128) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models | Ego-LAM grounds latent actions from unlabeled egocentric videos directly in an executable robot action vocabulary, substantially improving visual-to-action reconstruction. | 9 | 7 |
 | 2026-12-20 | [A Minimal Action-Conditioned Energy-Based Predictive Model Learns a Filtering-Sufficient Latent State from a Single Scalar Observation](https://arxiv.org/abs/2612.30235) | World Models: Latent Action Models | A compact action-conditioned energy-based model can infer a planning-sufficient latent state from a single aliased light reading, closely approximating an exact Bayesian filter on a ring task. | 8 | 8 |
 | 2026-12-20 | [Action-coordinate world models for precise control from offline data](https://arxiv.org/abs/2612.29612) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | Action-coordinate world models reshape latent representations so precise goals become easier to reach and plan from offline visual data. | 8 | 8 |
 | 2026-12-20 | [TokCap: All-in-Tokens Real-Time World-Grounded Video Motion Capture](https://arxiv.org/abs/2612.19271) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | TokCap is a real-time streaming monocular motion-capture system that represents motion as tokens and reconstructs smooth, world-aligned human motion as the camera moves. | 8 | 8 |

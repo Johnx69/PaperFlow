@@ -1,6 +1,2034 @@
 {
   "days": [
     {
+      "date": "2026-12-21",
+      "paper_count": 8,
+      "papers": [
+        {
+          "abstract": "A token mixer should provide a global receptive field and input-dependent mixing at tractable cost: convolution, with its local, static kernel, offers neither, and self-attention offers both at a cost quadratic in the number of tokens. Frequency-domain convolution attains a global receptive field at $O(N\\log N)$, but its filter is fixed after training. Conditioning the filter pointwise on the input admits two constructions: the filter may be generated in frequency from the spectrum, or in space from the signal and then transformed. A linear generator cannot distinguish the two, and the choice between them has gone unexamined. Here we show that once the generator is nonlinear the two constructions are no longer interchangeable, and adopt the spatial one: Fluxer generates a full-resolution kernel as a pointwise projection of the input, so that the mixing amounts to a bilinear interaction between two nonlinear views of a single feature map. Three separations position Fluxer relative to static spectral filters, local convolution, and frequency-pointwise masks; our experiments bear most on the last: in the same backbone, a frequency-pointwise generator recovers only a small part of the gap between a static filter and Fluxer on ImageNet-1K. As a drop-in backbone, Vision Fluxer (ViF) achieves the most favorable accuracy--compute trade-off among representative single-stream hierarchical backbones on classification, detection, and segmentation, indicating that convolution, once equipped with a dynamic global kernel, constitutes a competitive foundation.",
+          "arxiv_id": "2612.35230",
+          "arxiv_url": "https://arxiv.org/abs/2612.35230",
+          "authors": [
+            "Chenheng Xu, Dan Wu, Ying Nian Wu, Yixin Zhu"
+          ],
+          "bullets": [
+            "Targets the tension between convolution’s local, static mixing and self-attention’s global but quadratic-cost mixing.",
+            "Generates a full-resolution spatial kernel pointwise from the input, then uses frequency-domain convolution for global interaction at tractable cost.",
+            "Shows that spatially generated and frequency-generated dynamic filters differ once the generator is nonlinear.",
+            "Experiments indicate frequency-pointwise generation captures only a small portion of Fluxer’s advantage over static filtering on ImageNet-1K.",
+            "As a drop-in hierarchical backbone, ViF performs competitively for classification, detection, and segmentation."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 4: Architecture of the ViF backbone. ViF is an otherwise standard four-stage hierarchical backbone whose only non-standard component is the token mixer. a An overlapped convolutional stem reduces the H ˆ W ˆ 3 input to H{4 ˆ W {4 ˆ C, after which four stages each stack the number of ViF blocks marked ˆL in the figure; stride-2 overlapped downsampling separates consecutive stages, halving the resolution and doubling the width at every transition. b The ViF block places the Fluxer layer and a gated MLP in prenormalized residual branches. c Within the Fluxer layer, a single linear projection yields the signal u (linear, depthwise convolution, SiLU, normalization), the kernel c (linear, SiLU, normalization), and the gate z (linear, depthwise convolution, SiLU), with the nonlinearity marked σ in the figure. The signal and kernel spectra are multiplied element-wise, realizing Eq. (1), and the gate modulates the inverse transform before the output projection. The kernel is the one branch carrying no spatial convolution, a choice we argue for below.",
+              "figure_id": "figure-4-8",
+              "figure_number": "4",
+              "height": 277,
+              "image_path": "figures/2612.35230/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 818
+            },
+            {
+              "caption": "Figure 5: Kernel-branch ablations and substitutions for ViF-T on ImageNet-1K. A frequency-pointwise generator recovers 0.1 point of the 0.7-point gap between a static filter and ours, and a phase-discarding one 0.3 point. Left: the model is retrained from scratch with one change at a time, first to how the per-image filter is produced, then to which component is removed, then to whether the convolution wraps; the dashed line is the full model. Middle and right: the trained model is evaluated with the kernel branch redirected and the signal and gate branches taken from the evaluated image, first with substitutes ordered by the structure they carry, then with the derangement confined to one stage. The middle panel reports points given up against the control of each evaluation set, all 50,000 images left of the divider and a 2000-image class-paired subset right of it, where a same-class kernel (filled) sits inside a random one (dashed).",
+              "figure_id": "figure-5-5",
+              "figure_number": "5",
+              "height": 326,
+              "image_path": "figures/2612.35230/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 825
+            },
+            {
+              "caption": "Figure 6: Resolution transfer and whole-backbone throughput. The 224 checkpoint runs at every resolution from 128 to 512 without a parameter being changed, and at its training resolution it outruns ConvNeXt and Swin at every scale. Left: ImageNet-1K top-1 for ViF-T evaluated at every multiple of 32, the total stride of the backbone, with no fine-tuning and no resampling of any weight; the maximum lies above the training resolution for the reason given in the text. Right: whole-backbone throughput at 3 ˆ 224 ˆ 224 with batch 128, where every bar is our own measurement on one H100 under a single protocol, so that the four families are directly comparable. We use bfloat16 and report the median of three passes, each with 20 warm-up and 50 timed iterations.",
+              "figure_id": "figure-6-7",
+              "figure_number": "6",
+              "height": 298,
+              "image_path": "figures/2612.35230/figure-003.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 825
+            },
+            {
+              "caption": "Figure 1: ImageNet-1K accuracy and compute. Each point represents one of the 45 backbones in Table 1 at 224 ˆ 224. Among these models, none matches ViF-T below 8.0G FLOPs, 1.7 times its budget, or reaches ViFB at any budget shown. Some models outside this comparison exceed ViF-B.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 344,
+              "image_path": "figures/2612.35230/figure-004.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 345
+            },
+            {
+              "caption": "Figure 3: Cost of the mixing step relative to ours, at five input resolutions. Each operator shown is slower than ours at every resolution on this node, and the margin widens with resolution; at 224 the order depends on the node. Each is timed at width 96 and batch 1 on one H100, in its own process, as the median of nine repeats, with the projections every mixer pays kept outside the timed region; transforms run in float32, scans and attention in bfloat16.",
+              "figure_id": "figure-3-6",
+              "figure_number": "3",
+              "height": 369,
+              "image_path": "figures/2612.35230/figure-005.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 412
+            },
+            {
+              "caption": "Figure 2: Intrinsic single-layer receptive fields of six token mixers. Reach and adaptivity are independent axes: making a local kernel dynamic does not enlarge its reach, and a scan makes that reach directional. Each mixer is randomly initialized and probed identically, with the center output back-propagated to the input and the per-pixel gradient magnitude plotted on a γ “ 0.25 scale so that the weak global fields remain visible. t99 denotes the smallest centered square, as a fraction of the image width, that holds 99% of the influence mass, and CV denotes the coefficient of variation of the map over 72 inputs, which is exactly zero for an inputindependent operator. The scan orders the two-dimensional grid causally, so the 49% of tokens after the center in raster order have exactly zero influence, which a centered-square statistic cannot register: the t99 reported for the scan therefore overstates its reach.",
+              "figure_id": "figure-2-4",
+              "figure_number": "2",
+              "height": 163,
+              "image_path": "figures/2612.35230/figure-006.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 818
+            },
+            {
+              "caption": "Table 2: Object detection and instance segmentation on COCO, and semantic segmentation on ADE20K. ViF leads on box AP, mask AP, and mIoU at every scale and under every protocol, tying MogaNet-B on box AP at the small scale under 3ˆ. Detection uses Mask R-CNN (He et al., 2017) with FLOPs at 800 ˆ 1280; segmentation uses UPerNet (Xiao et al., 2018) for 160K iterations with FLOPs at 512 ˆ 2048. On detection, SS and MS refer to the scale augmentation of the 1ˆ and 3ˆ schedules; on segmentation, to single- and multiscale testing. Missing entries are marked “–”. Baseline values follow Lou & Yu (2025) except for MambaOut and the segmentation results for ConvNeXt-B and VMamba-B, which come from the original papers.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 567,
+              "image_path": "figures/2612.35230/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 826
+            },
+            {
+              "caption": "Table 1: Image classification on ImageNet-1K at 224 ˆ 224 resolution. ViF attains the best top-1 accuracy among the backbones compared, at all three scales. Within each scale, backbones are ordered by publication year and alphabetically within a year; a backbone is listed only when its authors report all three scales, so that every family appears at every scale. Type names the token mixer rather than the network, which is why ViF is listed as a convolution: a dynamic global convolution is still one.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 451,
+              "image_path": "figures/2612.35230/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 827
+            }
+          ],
+          "first_seen_at": "2026-12-21T21:00:00-05:00",
+          "hero_figure": "figures/2612.35230/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.35230",
+          "relevance": 5,
+          "selection_reason": "Dynamic global receptive field token mixer at O(N log N) cost is an efficient attention-alternative architecture.",
+          "summary_status": "generated",
+          "title": "Vision Fluxer with Dynamic Global Receptive Field",
+          "tldr": "Vision Fluxer introduces a nonlinear, input-dependent global kernel that mixes features efficiently in the frequency domain, offering a strong accuracy–compute trade-off across vision tasks.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Standard autoregressive Transformers face two structural ceilings: an $O(N)$ KV-cache that bottlenecks long-context decoding and length extrapolation, and a fixed depth $L$ that caps multi-step reasoning without verbose Chain-of-Thought (CoT) tokens. Reinterpreting attention as a many-body dynamical system inspired by Particle-Particle / Particle-Mesh (P3M) simulation, we introduce Potato (PFD-Net v2.0), a strictly causal $O(1)$-memory architecture. Potato anchors static token identity in a constant background invariant $Z$ and splits causal forces into two parallel tracks: a long-range live-weight operator potential field $\\Phi_W$ updated online via a chunk-parallel Gated Delta-Rule, and a local sliding window $\\mathcal{F}_{\\mathrm{PP}}$, superposed into a shared damped SwiGLU core iterated for $T$ latent steps. Across thirteen experiments on a single 8 GB RTX 4060 GPU, Potato achieves unified gains: on 35M FineWeb-Edu ($N_{\\mathrm{train}}=512$), it beats 8-layer SWA-TF across 512-4096 and surpasses Llama-TF's $1\\times$ optimum at $2\\times$-$8\\times$ context, scaling to 1.08B tokens at 28.46 PPL ($N=2048$) where zeroing $\\Phi_W$ raises PPL by +101.2%; on Zoology MQAR, it reaches 97.5%-93.7% recall ($K=4$-$16$) vs. 37.0%-12.2% for GLA; on zero-CoT iGSM math (trained on depth $\\le 5$), autonomous Potato scales $T$ at test time to reach 57.0% (depth 7) and 41.7% (depth 9) where 6-layer baselines collapse; at $B=32, N=8192$, it decodes $2.9\\times$ faster with $30.5\\times$ less VRAM than KV-cache Transformers; and it generalizes to $A_5/S_5$ algebra, global reversals, and 2D mazes (89.5% at $17\\times 17$ vs. 2D-ViT 0.0%). Code and checkpoints: https://github.com/NACHN/Potato",
+          "arxiv_id": "2612.34778",
+          "arxiv_url": "https://arxiv.org/abs/2612.34778",
+          "authors": [
+            "Yuntao Dai"
+          ],
+          "bullets": [
+            "Targets two Transformer limits: linear KV-cache memory and fixed-depth reasoning.",
+            "Uses a static invariant, an online long-range potential field updated by a Gated Delta-Rule, and a local sliding window in an iterated SwiGLU core.",
+            "Reports stronger length extrapolation, recall, zero-CoT reasoning, and broad algorithmic generalization across the presented experiments.",
+            "At batch 32 and length 8192, decoding is reported as 2.9× faster with 30.5× less VRAM than KV-cache Transformers.",
+            "Scope: results are based on thirteen experiments run on a single 8 GB RTX 4060 GPU."
+          ],
+          "categories": [
+            "eess.SY",
+            "cs.AI",
+            "cs.SY"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 6: Non-Language Validation: 2D Visual Maze Shortest-Path Planning. Trained exclusively on 9 × 9 grids, 2D Potato generalizes to 13 × 13 (98.2%) and 17 × 17 (89.5% peak at T = 48), while an equal-parameter 8-layer 2D-ViT collapses to 0.0% exact solve rate on 17 × 17.",
+              "figure_id": "figure-6-4",
+              "figure_number": "6",
+              "height": 424,
+              "image_path": "figures/2612.34778/figure-001.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 961
+            },
+            {
+              "caption": "Figure 4: Zero-CoT iGSM Depth Extrapolation and Latent Wavefront. Left: all three fixed 6-layer families hit a hard depth wall at op = 7, whereas Potato leads at every depth. Right: holding weights fixed, stepping T = 6 → 8 unlocks op = 7 (26.3% → 56.2%), and stepping T = 8 → 12 unlocks op = 9 (28.1% → 41.7%).",
+              "figure_id": "figure-4-6",
+              "figure_number": "4",
+              "height": 368,
+              "image_path": "figures/2612.34778/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 958
+            },
+            {
+              "caption": "Figure 1: Same-Data 35M FineWeb-Edu Comparison (163.84M tokens). Left: validation perplexity trajectories at N = 512. Right: zero-shot length extrapolation from 512 (1×) to 4096 (8×). Potato-35M outperforms 8-layer SWA-TF across all lengths and beats Llama-TF’s best 1× score across 2×–8× at half the decode bandwidth.",
+              "figure_id": "figure-1-8",
+              "figure_number": "1",
+              "height": 344,
+              "image_path": "figures/2612.34778/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 921
+            },
+            {
+              "caption": "Figure 2: Potato-35M Scaling Law from 0.016B to 1.08B Tokens. Left: FineWeb-Edu validation PPL (N = 512) across three curriculum stages. Right: 1× → 8× extrapolation across scale. Notably, ablating ΦW hurts @2048 PPL by +40.5% at 0.16B, +70.1% at 0.57B, and +101.2% at 1.08B, confirming that Potato increasingly relies on its live-weight operator field as training scales.",
+              "figure_id": "figure-2-2",
+              "figure_number": "2",
+              "height": 335,
+              "image_path": "figures/2612.34778/figure-004.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 921
+            },
+            {
+              "caption": "Figure 7: Stage 1B Global Reversal (6 Late Retroactive Rules). Potato sustains 95.4% (2×) and 82.9% (3×) trajectory accuracy while full bidirectional Transformers collapse below 7%; zeroing Φ drops Potato by −79.9 percentage points.",
+              "figure_id": "figure-7-3",
+              "figure_number": "7",
+              "height": 327,
+              "image_path": "figures/2612.34778/figure-005.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 883
+            },
+            {
+              "caption": "Table 6: Algorithmic & Cross-Domain Generality (∼ 1.32M equal non-emb params). Potato’s particlefield dynamics transfer directly to non-solvable algebra, global retroactive logic, and 2D spatial path planning.",
+              "figure_id": "table-6-5",
+              "figure_number": "6",
+              "height": 618,
+              "image_path": "figures/2612.34778/table-006.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 958
+            },
+            {
+              "caption": "Table 1: 35M Real-World FineWeb-Edu Comparison (Ntrain = 512) and 1.08B Scaling Law. All models are strictly causal (leak = 0.0) and evaluated on identical held-out FineWeb-Edu validation batches from 1× (512) to 8× (4096) length. ΦW = 0 disables only Track 1 at test time.",
+              "figure_id": "table-1-7",
+              "figure_number": "1",
+              "height": 170,
+              "image_path": "figures/2612.34778/table-007.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 958
+            },
+            {
+              "caption": "Table 2: TinyStories 15.7M Four-Family Benchmark (13.11M tokens, Ntrain = 256). Potato v2.0 achieves the lowest perplexity across all lengths with only T = 4 steps and minimal @4k decode bandwidth.",
+              "figure_id": "table-2-1",
+              "figure_number": "2",
+              "height": 138,
+              "image_path": "figures/2612.34778/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 958
+            }
+          ],
+          "first_seen_at": "2026-12-21T21:00:00-05:00",
+          "hero_figure": "figures/2612.34778/hero.webp",
+          "novelty": 9,
+          "pdf_url": "https://arxiv.org/pdf/2612.34778",
+          "relevance": 8,
+          "selection_reason": "O(1)-memory causal Transformer architecture with long-context scaling and efficient attention/KV design.",
+          "summary_status": "generated",
+          "title": "On the Interaction of Tokens in a Dynamic Field",
+          "tldr": "Potato is a strictly causal, constant-memory Transformer alternative that combines online long-range dynamics, local attention, and iterative latent computation to improve long-context decoding and reasoning without CoT tokens.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models",
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Bidirectional diffusion language models repeatedly recompute key-value (KV) states for long prompts during generation, incurring substantial inference cost. Sparse attention and cache reuse reduce this cost; adapting models to these approximate states helps preserve generation quality. We propose REPRISE, which distills a frozen dense teacher into a student using sparse attention and reused caches. Selective replay exploits generation refreshes that overwrite historical generation KV, rebuilding only the cache computations required by selected predictions so later losses train prompt-cache construction. Inference combines sparse prompt attention with separate prompt and generation refresh schedules. We evaluate UltraLLaDA-8B on RULER and LongBench V1/V2. Under shared parallel decoding, REPRISE achieves 5.05$\\times$ and 1.55$\\times$ complete-generation speedups over Dual Cache on RULER 32K and LongBench V1 subsets, respectively, with an 8.59-point RULER score gain. In matched later-block tests with fixed trajectories and identical selected losses, selective replay matches the gradients of activation-checkpointed full-history reconstruction using only 8.7-17.6% of its update time and 22.4-46.6% of its peak GPU memory. REPRISE is available at https://anonymous.4open.science/r/REPRISE-1454/.",
+          "arxiv_id": "2612.34146",
+          "arxiv_url": "https://arxiv.org/abs/2612.34146",
+          "authors": [
+            "Qian Xu, Feng Zhang, Wenhao Li, Yuhao Shen, Jinyang Wu, Yifei Xia, Haofeng Xu, Kun Chen, Jun Zhang, Mengsi Lyu, Zhou You, Ruidi Zhu, Lingxiao Wang, Tiezhu Gao, Yonghua Lin, Zhuo Chen, Xiaoyong Du"
+          ],
+          "bullets": [
+            "Targets the high cost of repeatedly recomputing KV states for long prompts in bidirectional diffusion models.",
+            "Distills a frozen dense teacher into a student using sparse prompt attention and reused prompt/generation caches.",
+            "Uses selective replay to rebuild only cache computations needed for chosen predictions, enabling training on prompt-cache construction.",
+            "On UltraLLaDA-8B, reports 5.05× and 1.55× complete-generation speedups over Dual Cache on specified RULER 32K and LongBench V1 subsets, plus an 8.59-point RULER gain.",
+            "Selective replay matches full-history reconstruction gradients while using 8.7–17.6% of the update time and 22.4–46.6% of peak GPU memory in matched later-block tests."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Adapting DLLMs to sparse cached execution. (a) Fresh dense versus sparse attention. (b) KV reuse as answers change; values are schematic. (c1) Prefill latency and TPOT on one RULER 64K input over 128 decoding steps (log-scale TPOT). (c2) RULER 64K scores. NoCache† uses native threshold decoding; cached methods share the fixed-step protocol.",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 330,
+              "image_path": "figures/2612.34146/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 803
+            },
+            {
+              "caption": "Figure 3: REPRISE design. (a) Sparse cached execution (one token per forward). Filled/open markers denote full/generation-wide refreshes; W ′ denotes merged weights. (b) Saved student token states and logits. (c) Differentiable replay at initialization x0, generation boundary xb, and the first subsequent active-block state xa. Blue, dashed gray, and orange arrows denote cached states, saved tokens, and gradients. P : prompt rows; Gi: generation block i; M: mask.",
+              "figure_id": "figure-3-1",
+              "figure_number": "3",
+              "height": 366,
+              "image_path": "figures/2612.34146/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 814
+            },
+            {
+              "caption": "Figure 2: Diagnostics for sparse cached execution. (a) Adjacent-step K/V changes in prompt and generation regions during dense decoding on 4K inputs. (b) Sparse-over-dense speedups on RULER 32K at prompt refresh interval H = 64. (c) Before-adaptation KL to a fresh dense teacher: eight fixed trajectories, 4,096-token prompts, G = H = 128, B = 32; shading: pointwise 95% bootstrap intervals across inputs. (d) Full-history reconstruction and backward with layerwise checkpointing on one fixed input. Solid markers: measurements; dashed lines: final-slope extrapolations to the memory cap; open markers: extrapolated intersections. Time covers memory-feasible runs. Protocols: Appendix J.1.",
+              "figure_id": "figure-2-27",
+              "figure_number": "2",
+              "height": 266,
+              "image_path": "figures/2612.34146/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 809
+            },
+            {
+              "caption": "Figure 4: Training controls under a shared inference policy. (a) RULER 64K, 416 inputs. (b) Eight-task LongBench V1, 256 inputs. Colored lines pair three training seeds across objectives; black diamonds/error bars show their mean/sample SD; gray dashed lines mark the untrained model.",
+              "figure_id": "figure-4-35",
+              "figure_number": "4",
+              "height": 215,
+              "image_path": "figures/2612.34146/figure-004.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 806
+            },
+            {
+              "caption": "Figure 5: Task-level effects of REPRISE on the RULER 64K ablation set. Circles and diamonds show three-seed mean score differences from the two training controls. Each segment connects zero to the point estimate. Task names follow Table 13.",
+              "figure_id": "figure-5-8",
+              "figure_number": "5",
+              "height": 467,
+              "image_path": "figures/2612.34146/figure-005.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 752
+            },
+            {
+              "caption": "Table 1: Main benchmark results on 104-input subsets. RULER and V1 use equally weighted task scores; V2 reports accuracy (%). REPRISE reports the mean ± SD across three seeds. V2 uses shared direct-option decoding (Section 6.1). RULER NoCache uses a native decoder (†) and a separate 208-input set at 128K (‡). Bold marks the best score among comparable methods, excluding these references. LongBench lengths are input caps.",
+              "figure_id": "table-1-24",
+              "figure_number": "1",
+              "height": 282,
+              "image_path": "figures/2612.34146/table-006.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 844
+            },
+            {
+              "caption": "Table 2: Quality and complete-generation latency. Scores average tasks equally for RULER and LongBench V1; V2 reports accuracy (%). Latency averages requests. Focus-dLLM uses its official fused attention implementation.",
+              "figure_id": "table-2-25",
+              "figure_number": "2",
+              "height": 406,
+              "image_path": "figures/2612.34146/table-007.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 844
+            },
+            {
+              "caption": "Table 34: Decoding workload and complete-generation latency. Scores average tasks equally. Forward evaluations (NFE), output tokens excluding EOS, and latency average requests. The 26-input RULER and 24-input V1 rows average the final two of three timed repetitions. The 13-input NoCache comparison retains one timing measurement per method and input.",
+              "figure_id": "table-34-29",
+              "figure_number": "34",
+              "height": 294,
+              "image_path": "figures/2612.34146/table-008.webp",
+              "kind": "table",
+              "page": 36,
+              "width": 844
+            },
+            {
+              "caption": "Table 6: Notation and execution settings. Refresh intervals are measured in generation positions.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 255,
+              "image_path": "figures/2612.34146/table-009.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 827
+            },
+            {
+              "caption": "Table 15: Seed results, grouped by benchmark and metric. RULER 32K uses 416 inputs per model; the eight-task LongBench subset uses 256. Fresh sparse distillation scores use the same LongBench inputs (Appendix O).",
+              "figure_id": "table-15-21",
+              "figure_number": "15",
+              "height": 303,
+              "image_path": "figures/2612.34146/table-010.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 827
+            },
+            {
+              "caption": "Table 10: Selective replay versus checkpointed full-history reconstruction. Prompt, generation, and probe positions are in tokens; probe positions are zero-based block starts. Full denotes full-history reconstruction. OOM denotes GPU memory exhaustion.",
+              "figure_id": "table-10-30",
+              "figure_number": "10",
+              "height": 599,
+              "image_path": "figures/2612.34146/table-011.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 828
+            },
+            {
+              "caption": "Table 13: Per-task RULER 64K training ablations. Scores average 32 inputs per task and three training seeds. Differences are REPRISE minus each control, computed before rounding; best mean scores are bold.",
+              "figure_id": "table-13-3",
+              "figure_number": "13",
+              "height": 450,
+              "image_path": "figures/2612.34146/table-012.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 840
+            },
+            {
+              "caption": "Table 18: Task-level quality on the LongBench subset. All eight tasks, 32 sources each, with official task metrics; best mean scores in bold. Baseline adaptations follow Table 22. Untrained uses our sparse/cache policy without adaptation; detached and REPRISE average all three seeds.",
+              "figure_id": "table-18-34",
+              "figure_number": "18",
+              "height": 311,
+              "image_path": "figures/2612.34146/table-013.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 840
+            },
+            {
+              "caption": "Table 39: Repeated attention-backend comparisons. Common-SDPA and official-fused comparisons have separately paired REPRISE references. Each entry averages three repetitions on all inputs.",
+              "figure_id": "table-39-26",
+              "figure_number": "39",
+              "height": 495,
+              "image_path": "figures/2612.34146/table-014.webp",
+              "kind": "table",
+              "page": 40,
+              "width": 828
+            },
+            {
+              "caption": "Table 22: Additional baseline comparisons in BF16. Scores (↑) and mean seconds (↓) on 416 inputs per RULER setting and the separate 256-input LongBench subset. REPRISE reports mean ± sample standard deviation across three training seeds; its times are seed means. External baselines are adaptations. Bold marks the best mean score in each setting.",
+              "figure_id": "table-22-5",
+              "figure_number": "22",
+              "height": 451,
+              "image_path": "figures/2612.34146/table-015.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 844
+            },
+            {
+              "caption": "Table 27: Per-task RULER scores on eight shared inputs per task and length. REPRISE averages all three checkpoints.",
+              "figure_id": "table-27-14",
+              "figure_number": "27",
+              "height": 349,
+              "image_path": "figures/2612.34146/table-016.webp",
+              "kind": "table",
+              "page": 33,
+              "width": 828
+            },
+            {
+              "caption": "Table 36: Complete RULER task scores under parallel decoding. The 26-input group has two sources per task; the matched 13-input subset has one per task.",
+              "figure_id": "table-36-38",
+              "figure_number": "36",
+              "height": 348,
+              "image_path": "figures/2612.34146/table-017.webp",
+              "kind": "table",
+              "page": 37,
+              "width": 656
+            },
+            {
+              "caption": "Table 3: Same-budget dense-student control. RULER 32K uses 26 inputs; V1 uses 256.",
+              "figure_id": "table-3-36",
+              "figure_number": "3",
+              "height": 192,
+              "image_path": "figures/2612.34146/table-018.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 828
+            },
+            {
+              "caption": "Table 5: Intra-block cache adaptation on LLaDA2.0-mini. r counts denoising calls between complete current-block refreshes. All rows use the same decoder and dense prefill; times include the entire request.",
+              "figure_id": "table-5-12",
+              "figure_number": "5",
+              "height": 171,
+              "image_path": "figures/2612.34146/table-019.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 828
+            },
+            {
+              "caption": "Table 4: Repeated RULER 32K timing with KV caching. Refreshes include initialization.",
+              "figure_id": "table-4-11",
+              "figure_number": "4",
+              "height": 167,
+              "image_path": "figures/2612.34146/table-020.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 828
+            },
+            {
+              "caption": "Table 20: Eight-task LongBench subset, 32 examples per task. Bins list counts for raw lengths < 4,000, [4,000, 8,000), and ≥ 8,000. P lists minimum / median / maximum model prompt tokens. G = NFE is the fixed official task budget, F = ⌈G/128⌉ counts full prompt refreshes including initialization, and D counts prompts using the dense fallback because P < 4096.",
+              "figure_id": "table-20-23",
+              "figure_number": "20",
+              "height": 213,
+              "image_path": "figures/2612.34146/table-021.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 618
+            },
+            {
+              "caption": "Table 9: Training-loop time for the three training variants and all three seeds. Each run uses 64 updates.",
+              "figure_id": "table-9-19",
+              "figure_number": "9",
+              "height": 162,
+              "image_path": "figures/2612.34146/table-022.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 564
+            },
+            {
+              "caption": "Table 14: Training-seed results on the RULER 64K ablation set, with 416 inputs per model. Entries are score / mean request seconds. Differences are computed before rounding.",
+              "figure_id": "table-14-9",
+              "figure_number": "14",
+              "height": 142,
+              "image_path": "figures/2612.34146/table-023.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 644
+            },
+            {
+              "caption": "Table 28: Prefill and decode latency. Eight representative inputs, one measurement per method and input. Cells show prefill seconds / TPOT seconds per committed token over 128 fixed decode steps. Bold marks the lowest time. Each probe fills 129 positions of a 256-position generation canvas.",
+              "figure_id": "table-28-10",
+              "figure_number": "28",
+              "height": 94,
+              "image_path": "figures/2612.34146/table-024.webp",
+              "kind": "table",
+              "page": 34,
+              "width": 840
+            },
+            {
+              "caption": "Table 38: LongBench V2 accuracy and complete-generation latency at 64K and 128K. Both methods use the same hardware and layer placement within each input-cap setting. Speedups use unrounded mean times.",
+              "figure_id": "table-38-2",
+              "figure_number": "38",
+              "height": 142,
+              "image_path": "figures/2612.34146/table-025.webp",
+              "kind": "table",
+              "page": 38,
+              "width": 498
+            },
+            {
+              "caption": "Table 29: Paired NoCache request timings. Times average request seconds within each method. Speedups average the latency ratios computed separately for each matched request pair.",
+              "figure_id": "table-29-17",
+              "figure_number": "29",
+              "height": 109,
+              "image_path": "figures/2612.34146/table-026.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 514
+            },
+            {
+              "caption": "Table 16: RULER 32K task scores for the gradient comparison, averaged over 32 inputs per task and three training seeds. Differences are REPRISE minus detached cache, computed before rounding.",
+              "figure_id": "table-16-20",
+              "figure_number": "16",
+              "height": 350,
+              "image_path": "figures/2612.34146/table-027.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 560
+            },
+            {
+              "caption": "Table 17: Latency comparison on the eight-task LongBench subset. Scores average tasks equally across 256 shared inputs; trained variants average three seeds. Time / ours is the ratio of mean request latencies. The fresh sparse LongBench control appears in Appendix O.",
+              "figure_id": "table-17-22",
+              "figure_number": "17",
+              "height": 204,
+              "image_path": "figures/2612.34146/table-028.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 522
+            },
+            {
+              "caption": "Table 8: Quality and latency across prompt-refresh intervals. RULER 32K uses 26 inputs and LongBench V1 uses 24 inputs. Time is mean complete-generation latency in seconds. All trained rows use the same checkpoint.",
+              "figure_id": "table-8-44",
+              "figure_number": "8",
+              "height": 221,
+              "image_path": "figures/2612.34146/table-029.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 828
+            },
+            {
+              "caption": "Table 7: Repeated RULER 32K timing. Mean request latency on 26 inputs, averaged over the second and third repetitions. Dense configurations use KV caching.",
+              "figure_id": "table-7-43",
+              "figure_number": "7",
+              "height": 147,
+              "image_path": "figures/2612.34146/table-030.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 834
+            },
+            {
+              "caption": "Table 33: All eight tasks, with 32 inputs each. Entries average the three training seeds.",
+              "figure_id": "table-33-28",
+              "figure_number": "33",
+              "height": 213,
+              "image_path": "figures/2612.34146/table-031.webp",
+              "kind": "table",
+              "page": 36,
+              "width": 648
+            },
+            {
+              "caption": "Table 25: LongBench V1 source-paired score differences. Pointwise percentile intervals use 10,000 bootstrap resamples within each task and an equal-task mean, conditional on the selected subset and three fitted REPRISE checkpoints.",
+              "figure_id": "table-25-32",
+              "figure_number": "25",
+              "height": 234,
+              "image_path": "figures/2612.34146/table-032.webp",
+              "kind": "table",
+              "page": 32,
+              "width": 498
+            },
+            {
+              "caption": "Table 37: Complete LongBench V1 task scores on 24 inputs.",
+              "figure_id": "table-37-37",
+              "figure_number": "37",
+              "height": 213,
+              "image_path": "figures/2612.34146/table-033.webp",
+              "kind": "table",
+              "page": 37,
+              "width": 436
+            },
+            {
+              "caption": "Table 24: REPRISE scores for all three checkpoint seeds on the same 104 inputs per setting. SD is computed as the sample standard deviation of the three seed scores.",
+              "figure_id": "table-24-41",
+              "figure_number": "24",
+              "height": 171,
+              "image_path": "figures/2612.34146/table-034.webp",
+              "kind": "table",
+              "page": 31,
+              "width": 527
+            },
+            {
+              "caption": "Table 23: Prompt lengths for the fixed LongBench sources, with 104 inputs per row. Truncated counts source prompts shortened before answer-format replacement.",
+              "figure_id": "table-23-40",
+              "figure_number": "23",
+              "height": 172,
+              "image_path": "figures/2612.34146/table-035.webp",
+              "kind": "table",
+              "page": 31,
+              "width": 514
+            },
+            {
+              "caption": "Table 21: Mean adjacent-state KV change (%) in the fresh dense diagnostic. Unchanged generation excludes the one token directly filled in each transition.",
+              "figure_id": "table-21-7",
+              "figure_number": "21",
+              "height": 172,
+              "image_path": "figures/2612.34146/table-036.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 506
+            },
+            {
+              "caption": "Table 31: Matched LongBench training objectives. Each seed is evaluated on all 256 inputs.",
+              "figure_id": "table-31-16",
+              "figure_number": "31",
+              "height": 142,
+              "image_path": "figures/2612.34146/table-037.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 472
+            },
+            {
+              "caption": "Table 11: Baseline implementations and configurations.",
+              "figure_id": "table-11-42",
+              "figure_number": "11",
+              "height": 172,
+              "image_path": "figures/2612.34146/table-038.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 827
+            },
+            {
+              "caption": "Table 12: Training ablations on RULER. Equal-task scores on 416 inputs per length under the same deployed sparse/cache policy. Trained entries report the mean ± sample SD across three seeds.",
+              "figure_id": "table-12-4",
+              "figure_number": "12",
+              "height": 143,
+              "image_path": "figures/2612.34146/table-039.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 860
+            },
+            {
+              "caption": "Table 30: Full-request retrieval latency. Mean request seconds and mean paired speedups over three retrieval inputs per length, with 256 forwards and 4,096-row FFN chunks. REPRISE uses Seed 1. Each pair shares its input and physical GPU.",
+              "figure_id": "table-30-18",
+              "figure_number": "30",
+              "height": 119,
+              "image_path": "figures/2612.34146/table-040.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 848
+            },
+            {
+              "caption": "Table 26: Matched RULER scores, retaining all three checkpoints. SD is the sample standard deviation of the three trained-seed scores on the fixed input set.",
+              "figure_id": "table-26-31",
+              "figure_number": "26",
+              "height": 110,
+              "image_path": "figures/2612.34146/table-041.webp",
+              "kind": "table",
+              "page": 32,
+              "width": 828
+            },
+            {
+              "caption": "Table 19: Scores and mean request latencies used to calculate the average gains over dense cached attention. Calculations use unrounded values.",
+              "figure_id": "table-19-33",
+              "figure_number": "19",
+              "height": 142,
+              "image_path": "figures/2612.34146/table-042.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 622
+            },
+            {
+              "caption": "Table 35: Paired uncertainty for complete-generation comparisons. Speedup is the ratio of mean request times.",
+              "figure_id": "table-35-39",
+              "figure_number": "35",
+              "height": 129,
+              "image_path": "figures/2612.34146/table-043.webp",
+              "kind": "table",
+              "page": 37,
+              "width": 610
+            },
+            {
+              "caption": "Table 32: Paired training contrasts on the same natural-task subset, including all three training seeds.",
+              "figure_id": "table-32-15",
+              "figure_number": "32",
+              "height": 110,
+              "image_path": "figures/2612.34146/table-044.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 556
+            }
+          ],
+          "first_seen_at": "2026-12-21T21:00:00-05:00",
+          "hero_figure": "figures/2612.34146/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.34146",
+          "relevance": 8,
+          "selection_reason": "Efficient long-context diffusion inference via KV cache reuse and sparse attention; fits efficient AI and long-context LLM topics.",
+          "summary_status": "generated",
+          "title": "REPRISE: Efficient Long-Context Diffusion Inference via Distillation through Reused KV Caches",
+          "tldr": "REPRISE makes long-context diffusion language-model inference faster by distilling sparse attention and reused KV-cache states while preserving generation quality.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Speculative decoding speeds up a large language model (LLM) by letting a drafter propose several tokens that the model then verifies in one pass. Uno trains low-rank adapters (LoRA) so that the model drafts its own future tokens without a separate drafter, and it was demonstrated on a dense 8B model with full attention layers. Hybrid models with a mixture of attention and recurrent layers are now widely used. However, their recurrent state breaks the training of Uno, which relies on attention masks. We take Uno-style self-drafting to Qwen3.8-27B, a hybrid model with 48 Gated DeltaNet (GDN) and 16 attention layers. Our hybrid-aware trainer handles the recurrent state of the GDN layers and trains 24 times as fast as a per-block loop. Our serving path in vLLM verifies the GDN layers without storing a state for every drafted token. By training only its adapters, with one pass over 2 billion tokens, our full-depth drafter reaches a higher acceptance length than DFlash2. At the same block size, it commits 13% more tokens per round, because it gets the first draft token right in 98.9% of rounds against 83.1%. To make it cheap to serve, we cut it to half depth with a learned linear map, merge its adapters into the weights and run it in low precision. We call this drafter Uno-Half. On one H200 with one request, greedy decoding and thinking on, Uno-Half is 9.6% faster than DFlash2 as released and 3.6 times as fast as autoregressive (AR) decoding. With more concurrent requests, Uno-Half's lead over DFlash2 as released disappears. Our profile of the draft pass shows why. The 32 layers of Uno-Half read four times as many weights as the 5 layers of DFlash2, and every layer adds a cost beyond reading its weights.",
+          "arxiv_id": "2612.33910",
+          "arxiv_url": "https://arxiv.org/abs/2612.33910",
+          "authors": [
+            "Li Wan, Wentao Lu, Jesse Clark"
+          ],
+          "bullets": [
+            "Hybrid Gated DeltaNet recurrent states break standard Uno training, so the authors develop a hybrid-aware trainer and vLLM serving path.",
+            "The full-depth drafter achieves higher acceptance length than DFlash2 and commits 13% more tokens per round at the same block size.",
+            "Its first draft token is correct in 98.9% of rounds, compared with 83.1% for DFlash2.",
+            "A half-depth, low-precision variant called Uno-Half is 9.6% faster than released DFlash2 and 3.6× faster than autoregressive decoding on one H200 with one request.",
+            "Uno-Half's advantage disappears with more concurrent requests because its 32-layer draft pass reads substantially more weights than DFlash2's 5-layer pass."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. Overview of the system. Panel (a) shows how the full-depth drafter is trained. One teacher pass saves the attention KV cache and the GDN inputs, and the GDN states rebuilt at each block start let one student pass train many noisy blocks at once. Panel (b) shows one serving round of the deployed system, whose drafter is a stand-alone int4 or 8-bit network built from 32 verifier layers that reads the verifier’s committed KV cache and GDN state. The bf16 verifier is unchanged, and the drafter never writes committed state. Only the commit step updates it with the accepted tokens.",
+              "figure_id": "figure-1-15",
+              "figure_number": "1",
+              "height": 264,
+              "image_path": "figures/2612.33910/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 950
+            },
+            {
+              "caption": "Figure 2. Acceptance by draft position on the 1,055 prompts (H200, at most 256 generated tokens with EOS honored, thinking on), for UNO-Full and DFLASH2, both in bf16 and verifying a chain. (a) Share of rounds that accept the j-th draft token. (b) Conditional acceptance, with a0 = 1, so that j = 1 shows d1. At the same block size of 7, after the first position, UNO-Full and DFLASH2 accept each further token at nearly the same rate.",
+              "figure_id": "figure-2-30",
+              "figure_number": "2",
+              "height": 296,
+              "image_path": "figures/2612.33910/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 816
+            },
+            {
+              "caption": "Figure 3. Throughput on one H200 with thinking on, on 192 prompts with at most 256 generated tokens and EOS honored. Each point is one concurrency cap C from 1 to 32. We define the throughput per request as the system throughput divided by C, so the gray rays mark constant C. DFLASH2-SF and MTP-SF use their best number of drafted tokens at each C. The UNO-Half line shows chains, and open circles show UNO-Half as served, with sibling leaves.",
+              "figure_id": "figure-3-19",
+              "figure_number": "3",
+              "height": 487,
+              "image_path": "figures/2612.33910/figure-003.webp",
+              "kind": "figure",
+              "page": 28,
+              "width": 692
+            },
+            {
+              "caption": "Table 3. Round cost in ms of each system as served (Table 2) with C concurrent requests on one H200. Each value is the median over the steps in which all C requests decode, from CUDA-event probes on 48 of the 192 prompts. “Other” is the commit, sampling and host work, and ms/tok divides the median round by τ .",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 449,
+              "image_path": "figures/2612.33910/table-004.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 768
+            },
+            {
+              "caption": "Table 2. Throughput in tokens/s of each system as served, on one H200, on the 192 prompts with at most 256 generated tokens and EOS honored. Our drafters use our state-free verification and, with one or two requests, sibling leaves. DFLASH2 and the MTP head are served as released, with the stock verification of vLLM, and AR is the verifier alone. In parentheses is the number of drafted tokens K at each load. Our drafters follow the speculation table of Section 4.4, and DFLASH2 uses its best K at each load. Bold marks the highest throughput at each load.",
+              "figure_id": "table-2-14",
+              "figure_number": "2",
+              "height": 306,
+              "image_path": "figures/2612.33910/table-005.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 594
+            },
+            {
+              "caption": "Table 25. The draft pass by class of operation on one H200, in exclusive ms per pass, on the 48 development prompts (thinking on, 128 generated tokens with EOS ignored, closed batches), with Nsight Systems. Each kernel is charged only the time after every earlier kernel has finished, so the classes add up to the busy time. Label U: only the drafter of UNO-Half has the operation; G: generic; Q: a quantized matrix product or head, which DFLASH2 could use only by quantizing its drafter. Upper part: UNO-Half as served, with the int4 copy at one request and the W8A8 copy above 32 draft rows. Attention includes its gate, qk-norm, RoPE and cache write. Lower part: DFLASH2-SF, in bf16, with 7 drafted tokens at 1 and 8 requests and 4 at 32.",
+              "figure_id": "table-25-11",
+              "figure_number": "25",
+              "height": 461,
+              "image_path": "figures/2612.33910/table-006.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 860
+            },
+            {
+              "caption": "Table 5. Where the time of the draft pass goes, in ms per pass on one H200, profiled with Nsight Systems on the 48 development prompts. Other operations include the idle gaps between kernels.",
+              "figure_id": "table-5-20",
+              "figure_number": "5",
+              "height": 140,
+              "image_path": "figures/2612.33910/table-007.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 602
+            },
+            {
+              "caption": "Table 1. Acceptance length τ on the 1,055 prompts, with thinking on and off. K is the number of drafted tokens, d1 is the acceptance of the first draft token with thinking on, and GB is the GPU memory that each drafter adds to AR decoding, including its buffers. UNO-Full shares the weights of the verifier and adds only its adapters. UNO-Half has its own merged copy of its 32 layers, and the served drafter keeps this copy twice, in int4 and in 8-bit. A check mark shows the drafters served in Tables 2 and 3.",
+              "figure_id": "table-1-13",
+              "figure_number": "1",
+              "height": 213,
+              "image_path": "figures/2612.33910/table-008.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 506
+            },
+            {
+              "caption": "Table 17. The 22 prompt sets of the evaluation suite and the acceptance length τ of UNO-Full and DFLASH2 on each, pooled over the prompts of the set. These values are from an earlier measurement with one H200, one request, bf16 drafts, exactly 256 generated tokens with EOS ignored, UNO-Full with a 16-token chain and DFLASH2 with 7 drafted tokens. The two drafters were measured in separate runs on the same prompts. Two sets render HumanEval in different formats, and two are AIME 2024 and AIME 2026. The 192-prompt timing subset S192 takes code 46, math 38, chat 27, tool use 27, retrieval 27, multilingual 18 and science 9 prompts.",
+              "figure_id": "table-17-28",
+              "figure_number": "17",
+              "height": 565,
+              "image_path": "figures/2612.33910/table-009.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 968
+            },
+            {
+              "caption": "Table 4. Size of the draft pass on the dense Qwen3-8B, where the original UNO was tested, and on Qwen3.8-27B. Sizes are the weight elements read per draft pass, including the output head of the verifier, which the DFlash drafters share. For Qwen3-8B, we compute them from its model card (6.95B non-embedding parameters and a 0.62B output head), the 0.35B adapters of UNO (Sahoo et al., 2026) and the 1.05B DFlash drafter (Sahoo et al., 2026; Chen et al., 2026). The ratio divides the size of the self-drafter by that of the DFlash drafter.",
+              "figure_id": "table-4-24",
+              "figure_number": "4",
+              "height": 140,
+              "image_path": "figures/2612.33910/table-010.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 764
+            },
+            {
+              "caption": "Table 13. Untrained skip screen. Each row removes the listed parts from the draft pass of UNO-Full, without retraining and without a bridge, and serves it with int4 draft weights on one H200 with one request, on 265 development prompts. With int4 draft weights, the first row is no longer exactly the verifier, so d1 is 0.962 here, against 0.987 in bf16 (Table 1). The τ ratio is against UNO-Full on the same prompts, and the last column is the draft time saved per round. Layers 3, 7, 11, . . . , 63 are the attention layers. A mixer is the attention or GDN part of a layer without its MLP.",
+              "figure_id": "table-13-6",
+              "figure_number": "13",
+              "height": 394,
+              "image_path": "figures/2612.33910/table-011.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 979
+            },
+            {
+              "caption": "Table 20. Output lengths on the 192 timing prompts with a 256-token cap and EOS honored, as the range over C = 1 to 32 in the runs of Table 23. Cap hits is the share of outputs that reach 256 tokens. All systems verify greedily against the same bf16 verifier.",
+              "figure_id": "table-20-3",
+              "figure_number": "20",
+              "height": 181,
+              "image_path": "figures/2612.33910/table-012.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 586
+            },
+            {
+              "caption": "Table 26. What each system receives in the H200 experiments of Section 5. Every system runs the same build, the same bf16 verifier and the same attention kernel. The MTP head is the verifier’s own one-layer multi-token prediction head, applied k times per round. DFLASH2-SF and MTP-SF are DFLASH2 and the MTP head with our state-free verification, which our served systems also use. Every other verifier-side optimization is given to every system or to none.",
+              "figure_id": "table-26-10",
+              "figure_number": "26",
+              "height": 254,
+              "image_path": "figures/2612.33910/table-013.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 978
+            },
+            {
+              "caption": "Table 15. Draft precision on one H200. The verifier is bf16 in every row. Upper part: throughput of UNO-Half in tokens/s with the int4 copy at every concurrency, against the served rule, which uses the int4 copy up to 32 draft rows per pass and the W8A8 copy above. These are tuning runs on the 48 development prompts (thinking on, 256 tokens, EOS ignored, two runs each), with an earlier candidate speculation table. Lower part: bf16 drafts against the low-bit copies. Acceptance is from the runs of Table 1 (1,055 prompts, EOS honored, 16-token chain), where the int4 copies draft in int4 at every row count. Throughput is measured on 96 of the timing prompts (thinking on, EOS honored, 256-token cap, mean of four runs) with the served rule. We did not measure the bf16 copy of UNO-Half.",
+              "figure_id": "table-15-12",
+              "figure_number": "15",
+              "height": 274,
+              "image_path": "figures/2612.33910/table-014.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 840
+            },
+            {
+              "caption": "Table 28. Names and artifacts. The internal names appear in our code and logs. Hashes are the first eight hex digits of the SHA-256 of each file.",
+              "figure_id": "table-28-8",
+              "figure_number": "28",
+              "height": 379,
+              "image_path": "figures/2612.33910/table-015.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 977
+            },
+            {
+              "caption": "Table 22. Tuning the number of drafted tokens K of DFLASH2 (stock verification) and DFLASH2-SF (our state-free verification) on the 48 development prompts (one H200, thinking on, 256 tokens, EOS ignored, two runs each). Each cell gives tokens/s over the whole run and τ . Bold marks the best K at each concurrency, which the evaluation uses. A dash marks a K that we did not screen at that concurrency.",
+              "figure_id": "table-22-5",
+              "figure_number": "22",
+              "height": 306,
+              "image_path": "figures/2612.33910/table-016.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 760
+            },
+            {
+              "caption": "Table 12. Answer quality on the 150 GSM8K, MATH-500 and HumanEval prompts of the suite, as correct answers out of 50 per benchmark, with 32 concurrent requests on one H200. Decoding is greedy with EOS honored, with at most 7,168 generated tokens with thinking on and 4,096 with thinking off. We grade the answer text that the model returns. With thinking on, an output without the end-of-thinking marker counts as wrong. Cap hits, out of 150, are reported separately. DFLASH2-SF drafts 4 tokens, as does UNO-Half with 32 requests. AR decoding ran twice to show its own spread. UNO-Full was not scored.",
+              "figure_id": "table-12-29",
+              "figure_number": "12",
+              "height": 161,
+              "image_path": "figures/2612.33910/table-017.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 910
+            },
+            {
+              "caption": "Table 16. Draft precision on one B200, for the gated half-depth drafter before the merge. The control is the served int4/fp8 draft. W4A4 is NVFP4 for weights and activations. W4A16 is NVFP4 weights with bf16 activations, which falls back to fp8 at 32 requests. All three use the same frozen speculation table and the same 48 prompts, with thinking on, 256 tokens and EOS ignored. Throughput is decode-only. The bracket is three times the larger spread of the repeats.",
+              "figure_id": "table-16-18",
+              "figure_number": "16",
+              "height": 234,
+              "image_path": "figures/2612.33910/table-018.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 978
+            },
+            {
+              "caption": "Table 18. Acceptance length τ by category on the 1,055 prompts, with EOS honored and at most 256 generated tokens (one H200, measured with 16 requests). Each drafter drafts a forced chain without sibling leaves: DFLASH2 7 tokens, and the UNO drafters 16 tokens or, in the last column of each mode, 7. These are the runs of Table 1.",
+              "figure_id": "table-18-27",
+              "figure_number": "18",
+              "height": 275,
+              "image_path": "figures/2612.33910/table-019.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 964
+            },
+            {
+              "caption": "Table 6. Equivalence check of the trainer. Each value is the mean probability-ℓ1 distance between the student’s draft distributions and the fp32 brute-force truth, pooled over the rows of one run. The reference paths are the per-block reference implementation (run twice), its one-shot prefill variant, a token-by-token variant and brute force in bf16. The candidates are our trainer with 1, 4 and all blocks per student pass, from rebuilt and from stored GDN states. A candidate passes if it stays below the bound, which is the worst reference error plus the spread between the references. The leaky variant lets each block see future tokens.",
+              "figure_id": "table-6-31",
+              "figure_number": "6",
+              "height": 130,
+              "image_path": "figures/2612.33910/table-020.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 926
+            },
+            {
+              "caption": "Table 24. Throughput of UNO-Half relative to DFLASH2-SF, in percent, on the runs of Table 23. Whole run is the paired gain with its 95% interval over the four runs. Groups gives the range of the gain over the four groups of 48 prompts. Active window counts only the time while C requests are active. At C = 1 and 2, the rows marked “served” use the sibling leaves of UNO-Half, and the rows marked “chain” compare chains.",
+              "figure_id": "table-24-26",
+              "figure_number": "24",
+              "height": 242,
+              "image_path": "figures/2612.33910/table-021.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 860
+            },
+            {
+              "caption": "Table 23. Complete throughput in tokens/s on one H200, on the 192 timing prompts with at most 256 generated tokens and EOS honored, over the whole run including prefill. Each value is the mean of four runs. DF2 is DFLASH2 with the stock verification of vLLM and DF2-SF with ours, each with its best K at each C (Table 22). MTP-SF drafts 5, 5, 4, 4, 4 and 3 tokens at C = 1 to 32. As served, UNO-Half verifies 16 drafted tokens with 8 sibling leaves at C = 1 and 2. The two rows marked “chain” come from a separate session with its own DF2-SF run, and give UNO-Half as a chain of 12 drafted tokens, its best chain on the development prompts. Table 24 compares them with the DF2-SF run of the same session. From 4 requests up, UNO-Half runs chains, with int4 weights up to 32 draft rows and W8A8 above.",
+              "figure_id": "table-23-25",
+              "figure_number": "23",
+              "height": 253,
+              "image_path": "figures/2612.33910/table-022.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 748
+            },
+            {
+              "caption": "Table 8. Prompt sources of the training data. Every response is written by the verifier itself with thinking on, sampled with temperature 0.6, top-p 0.95 and top-k 20 for UNO-Full and greedily for UNO-Half. UNO-Full’s data are six slices with fixed shares. When a source ran out, the slice was topped up from the sources listed after it. UNO-Half’s data are new prompts, half of them a mix of the request types served in practice and half from the same task types as UNO-Full’s.",
+              "figure_id": "table-8-16",
+              "figure_number": "8",
+              "height": 171,
+              "image_path": "figures/2612.33910/table-023.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 978
+            },
+            {
+              "caption": "Table 9. How the training recipe of UNO-Full developed. Each drafter is a full-depth adapter on the same verifier. Tokens are the training tokens seen. The first four rows are measured with our trainer’s own greedy speculative decoder on 48 prompts from six benchmarks, with thinking on, 256 generated tokens and the block size K given. The last row is measured in vLLM on the 1,055 prompts of Appendix E with EOS ignored, as in Table 17, with thinking on and off. Arms 1 and 2 differ in six ways at once, so their gap is not due to the response source alone. Arms 2.1 and 2.2 are matched and differ only in the training block size.",
+              "figure_id": "table-9-17",
+              "figure_number": "9",
+              "height": 171,
+              "image_path": "figures/2612.33910/table-024.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 978
+            },
+            {
+              "caption": "Table 27. GPU memory on one H200 at engine start, with up to 32 requests, a memory utilization of 0.85 and a maximum model length of 8,192. The second column is the memory allocated after loading, which includes the buffers of the speculative round, and the KV cache is the number of tokens that vLLM reports it can hold. Per cached token, the KV cache takes about 272 kB for DFLASH2, 111 kB for every UNO drafter and 88 kB for AR decoding, so DFLASH2 holds only 230k tokens although it allocates little memory. For the served UNO-Half, most of the 23.2 GB over AR is two copies of its 32 layers, in int4 (6.3 GB) for up to 32 draft rows and in W8A8 (12.7 GB) above, plus an fp8 copy of the output head (1.3 GB). The rest is the buffers of the speculative round (about 2.1 GB with 32 requests), 0.81 GB of adapter weights that our build still loads for an unused fallback path, and the bridge (0.05 GB). With an engine for one request, it loads 76.68 GB and holds 434k tokens. The bf16 UNO-Full computes with the verifier’s own weights plus its adapters, while the bf16 UNO-Half keeps its own copy of its 32 merged layers. MTP-SF adds its one MTP layer and the records of the state-free verification, and it shares the embeddings and the output head with the verifier.",
+              "figure_id": "table-27-9",
+              "figure_number": "27",
+              "height": 173,
+              "image_path": "figures/2612.33910/table-025.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 764
+            },
+            {
+              "caption": "Table 11. First divergence from AR decoding on the 48 development prompts (one H200, thinking on, 256 generated tokens with EOS ignored, greedy). The reference is one AR run with one request. A row is identical when all 256 tokens match the reference. The margin is the reference’s log-probability gap between its top two tokens at the first divergent position, and the last column counts the divergences where the other run picked the reference’s second choice.",
+              "figure_id": "table-11-21",
+              "figure_number": "11",
+              "height": 150,
+              "image_path": "figures/2612.33910/table-026.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 918
+            },
+            {
+              "caption": "Table 14. Reduced-depth drafters before the merge. Each keeps layers 0 to 3 (0 to 4 for the 5–39 drafter) and the layers after the skipped span, and replaces the span with the bridge of Eq. (6). κ is the share of UNO-Full’s draft weights read per pass. Retention is τ relative to UNO-Full on the same int4 draft copy, served on one H200 with thinking on, 256 tokens and EOS ignored, with one request (C = 1, 16 drafted tokens and 8 sibling leaves) and 32 requests (C = 32, 4 drafted tokens). The rows are 505 development prompts, except the 4–27 drafter, which was measured on 265 of them. On 1,024 of the 1,055 suite prompts with thinking on, which the structure search did not use, the joint 4–35 drafter keeps 0.882 and 0.915, and the 4–34 bridge-only drafter 0.849 and 0.905.",
+              "figure_id": "table-14-7",
+              "figure_number": "14",
+              "height": 192,
+              "image_path": "figures/2612.33910/table-027.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 978
+            },
+            {
+              "caption": "Table 19. Acceptance by draft position at a matched chain of 7 drafted tokens, on the runs of Table 18. Each value is aj , the share of rounds that accept the j-th draft token (Eq. (2)), and τ = 1 + ∑︁ j aj .",
+              "figure_id": "table-19-2",
+              "figure_number": "19",
+              "height": 171,
+              "image_path": "figures/2612.33910/table-028.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 772
+            },
+            {
+              "caption": "Table 21. Tuning the speculation table of UNO-Half on the 48 development prompts (one H200, thinking on, 256 tokens, EOS ignored, two runs each). Each candidate table gives the drafted tokens and sibling leaves for 1–2, 3–8, 9–16 and 17 or more active requests. T5 is the earlier table. Each cell gives tokens/s over the whole run and τ . For each range, the shape with the highest throughput at the matching concurrency wins, and ties within 0.5% go to the shorter block. Bold marks the winning shape. With one or two requests, every candidate except T2 drafts 16 tokens with 8 leaves, which we keep. With 32 requests, T3 and T5 both draft 4 tokens.",
+              "figure_id": "table-21-4",
+              "figure_number": "21",
+              "height": 192,
+              "image_path": "figures/2612.33910/table-029.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 686
+            },
+            {
+              "caption": "Table 7. Training settings of the two drafters. Both are trained with the loss of Eq. (5), random block phase and AdamW, on H200 GPUs. Tokens include the prompts, and supervised tokens are the response positions that enter the loss.",
+              "figure_id": "table-7-23",
+              "figure_number": "7",
+              "height": 36,
+              "image_path": "figures/2612.33910/table-030.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 977
+            },
+            {
+              "caption": "Table 10. State-free verification against the stock verification of vLLM, on one H200, on the 48 development prompts with 128 generated tokens in eager mode. The stock verification serves, and the state-free kernel runs on the same inputs into scratch memory. Exact, ≤ 1 and ≤ 16 ulp are shares of all committed-state elements compared. The relative ℓ2 difference is the largest over committed state pages. The last column counts the GDN output elements that differ, with their share in brackets.",
+              "figure_id": "table-10-22",
+              "figure_number": "10",
+              "height": 35,
+              "image_path": "figures/2612.33910/table-031.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 956
+            }
+          ],
+          "first_seen_at": "2026-12-21T21:00:00-05:00",
+          "hero_figure": "figures/2612.33910/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.33910",
+          "relevance": 8,
+          "selection_reason": "Extends speculative decoding (self-drafting) to hybrid models (GDN + Attention) for LLMs, improving speed and efficiency in generation.",
+          "summary_status": "generated",
+          "title": "Making Self-Drafting Fast on a Hybrid Model: A Study of Uno on Qwen3.8-27B",
+          "tldr": "Uno-Half adapts self-drafting to hybrid Qwen3.8-27B models, achieving faster single-request decoding than DFlash2 and much faster decoding than autoregression, but losing its lead under higher concurrency.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Video diffusion transformers spend a large share of their inference compute on self-attention. Training-free block-sparse attention cuts this cost by computing only a few key blocks for each block of queries (a row). We show that the methods that reach high sparsity share a knee, that is, an abrupt failure mode. The fidelity of generated videos degrades slowly up to about 94% sparsity and then deteriorates sharply. We trace the knee to two causes: rows that are left with almost no exactly computed key blocks, and blocks that are skipped and dropped instead of being approximated. We find that while calibrated and adaptive budgets do not fix this knee, a uniform per-row budget with approximated skipped blocks removes the knee. With this motivation, we introduce SPADE, which approximates each skipped block with a query-anchored summary. The summaries also improve other block selections that give every row a minimum budget. As the sparsity at which a video breaks varies from prompt to prompt, SPADE also optionally certifies each attention call from exact attention on a few sampled queries and raises the budget of calls that fail the check. On VBench prompts and at 12 sparsity levels from 80% to 99%, SPADE lowers LPIPS by up to 71% relative to the baselines and by up to 19% relative to the uniform budget. At 97% sparsity, SPADE breaks no video, while 69-79% of the baseline videos are broken (LPIPS above 0.5). Further, we provide a CUDA kernel that computes a SPADE attention call up to 27x faster than dense attention and up to 2.1x faster than a baseline's reference kernel at equal sparsity.",
+          "arxiv_id": "2612.33740",
+          "arxiv_url": "https://arxiv.org/abs/2612.33740",
+          "authors": [
+            "Debopam Sanyal, Pranav Maneriker, Divya Kothandaraman, Hongjie Chen, Fan Du, Joshua Kimball, Alexey Tumanov"
+          ],
+          "bullets": [
+            "Video diffusion self-attention dominates inference cost, motivating block-sparse computation.",
+            "The sparsity knee arises from rows with too few exact key blocks and from dropping skipped blocks entirely.",
+            "SPADE uses query-anchored summaries to approximate skipped blocks, with an optional exact-sample certification step that raises budgets when needed.",
+            "Across VBench prompts and 80–99% sparsity, it reduces LPIPS by up to 71% versus baselines and avoids broken videos at 97% sparsity.",
+            "A CUDA kernel achieves up to 27× the speed of dense attention and 2.1× that of a baseline reference kernel at equal sparsity."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 8. SPADE against existing methods at 95% sparsity on Wan2.1-T2V-14B. Rows: frames 40 and 120 (of 161) of four randomly drawn prompts (a)–(d), listed in Sec. F.2. Badges: LPIPS of the video against the dense video (lower is better). SPADE is outlined.",
+              "figure_id": "figure-8-36",
+              "figure_number": "8",
+              "height": 947,
+              "image_path": "figures/2612.33740/figure-001.webp",
+              "kind": "figure",
+              "page": 27,
+              "width": 977
+            },
+            {
+              "caption": "Figure 9. SPADE against existing methods at 97% sparsity; same prompts, frames, and badges as Fig. 8. SVG2 uses the relaxed setting of Sec. B.5.",
+              "figure_id": "figure-9-28",
+              "figure_number": "9",
+              "height": 947,
+              "image_path": "figures/2612.33740/figure-002.webp",
+              "kind": "figure",
+              "page": 28,
+              "width": 977
+            },
+            {
+              "caption": "Figure 10. SPADE against existing methods at 99% sparsity; same prompts, frames, and badges as Fig. 8. SVG2 uses the relaxed setting of Sec. B.5.",
+              "figure_id": "figure-10-12",
+              "figure_number": "10",
+              "height": 947,
+              "image_path": "figures/2612.33740/figure-003.webp",
+              "kind": "figure",
+              "page": 29,
+              "width": 977
+            },
+            {
+              "caption": "Figure 2. The two causes of the knee and what SPADE changes. Top: each cell is a pair of a query row and a key block. Sol-Attn leaves some rows with almost no exact blocks, and SpargeAttn drops the blocks it skips. SPADE gives every row the same number of exact blocks and approximates every skipped block. Bottom: a pooled summary weights the keys of a skipped block equally; the anchored summary of SPADE weights them as the mean query does, which is closer to the attention of an individual query.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 292,
+              "image_path": "figures/2612.33740/figure-004.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 474
+            },
+            {
+              "caption": "Figure 5. Speed against fidelity on Wan2.1-T2V-14B. End-to-end speedup (5 prompts) vs. mean LPIPS (100 Motion100 prompts), both relative to dense generation. Sparsity increases rightward; hollow markers: > 5% broken videos; labels: lowest and highest timed sparsity. No baseline setting is both faster and yields lower LPIPS than SPADE.",
+              "figure_id": "figure-5-29",
+              "figure_number": "5",
+              "height": 205,
+              "image_path": "figures/2612.33740/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 465
+            },
+            {
+              "caption": "Figure 3. Broken videos against sparsity (LPIPS > 0.5; Wan2.1T2V-14B, 100 Motion100 prompts). At 98% and 99%, SPADE breaks 1 and 2 videos; uniform, 1 and 5.",
+              "figure_id": "figure-3-2",
+              "figure_number": "3",
+              "height": 196,
+              "image_path": "figures/2612.33740/figure-006.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 463
+            },
+            {
+              "caption": "Figure 4. Paired LPIPS change of SPADE relative to each baseline on the same prompts. Negative favors SPADE; the 95% confidence intervals, obtained by paired bootstrap resampling [13] of prompts, all lie below zero except against SVG2 at 80%, where the two tie. SVG2 above 88.7% uses relaxed settings (20 prompts).",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 166,
+              "image_path": "figures/2612.33740/figure-007.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 477
+            },
+            {
+              "caption": "Figure 6. Skipped-block summaries are tangents of a convex function. The log-mass logmB(q) of a key block is convex in the query. The pooled key of Sol-Attn [23] is its tangent at q=0; SPADE uses the tangent at the mean query r. Both lie below the curve, so neither overestimates the mass, but the anchored tangent is exact at r and stays close where the queries of the head lie (shaded curve: their distribution along this direction, centered at r), where the pooled tangent underestimates the mass (arrow). Onedimensional illustration with synthetic keys.",
+              "figure_id": "figure-6-35",
+              "figure_number": "6",
+              "height": 339,
+              "image_path": "figures/2612.33740/figure-008.webp",
+              "kind": "figure",
+              "page": 12,
+              "width": 462
+            },
+            {
+              "caption": "Figure 7. More examples at 97% sparsity, frames 20, 80, and 150. Top: “A person is climbing a rope.” Bottom: “A person is squat.” Both prompts sit near the median of the SPADE-versus-uniform gain.",
+              "figure_id": "figure-7-5",
+              "figure_number": "7",
+              "height": 961,
+              "image_path": "figures/2612.33740/figure-009.webp",
+              "kind": "figure",
+              "page": 26,
+              "width": 998
+            },
+            {
+              "caption": "Table 5. One self-attention call of Wan2.1-T2V-14B (40 heads, 63,960 tokens) on idle NVIDIA A40 GPUs; median over 3 GPUs. Dense attention takes 789 ms. Every method computes the same share of the attention. Sol-Attn and the uniform budget run the Triton [39] reference kernel of Sol-Attn; Ours: SPADE.",
+              "figure_id": "table-5-31",
+              "figure_number": "5",
+              "height": 196,
+              "image_path": "figures/2612.33740/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 452
+            },
+            {
+              "caption": "Table 10. All methods at all 12 sparsities. Around and past the knee (92–99%), the regime this paper targets, SPADE has the best LPIPS, PSNR, and SSIM in every block. Means over scored prompts; compare rows with different n through Tab. 11 or Tab. 2. Tabs. 5 and 30 give timings. ‡SVG2 at its official maximum, 88.7%. ∗ Italic: SVG2 with a lowered minimum share of key clusters (Sec. B.5) and SPADE, on the 20 prompts of the italic cells of Tab. 2; –: not scored. Bold: best LPIPS, PSNR, SSIM, and broken share per sparsity, ranking the 100- and 20-prompt rows separately.",
+              "figure_id": "table-10-34",
+              "figure_number": "10",
+              "height": 1169,
+              "image_path": "figures/2612.33740/table-011.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 836
+            },
+            {
+              "caption": "Table 9. VBench dimensions on the main sweep (Wan2.1-T2V-14B, 100 Motion100 prompts). Br.: broken videos (%). SC: subject consistency; BC: background consistency; TF: temporal flickering; MS: motion smoothness; AQ: aesthetic quality; IQ: imaging quality; DD: dynamic degree (share of videos flagged as moving); OC: overall consistency. Avg.: unweighted mean of the 8 dimensions, not the official weighted total.",
+              "figure_id": "table-9-41",
+              "figure_number": "9",
+              "height": 377,
+              "image_path": "figures/2612.33740/table-012.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 744
+            },
+            {
+              "caption": "Table 18. Other fidelity metrics on the main sweep (Wan2.1-T2V14B, 100 Motion100 prompts); lower is closer to dense generation for all. DISTS [12] and LPIPS with VGG features (LPV): per frame against the dense video. FVD [40]: between the videos of a method and the dense videos. Warp: absolute difference between the flowwarping error [22] of a video and that of its dense counterpart (×103), a measure of temporal consistency.",
+              "figure_id": "table-18-40",
+              "figure_number": "18",
+              "height": 173,
+              "image_path": "figures/2612.33740/table-013.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 485
+            },
+            {
+              "caption": "Table 19. HunyuanVideo (13B; 129 frames at 960×544, 67,320 video tokens, 15 steps), 50 Motion100 prompts. LP.: mean LPIPS vs. dense; Br.: broken videos (%). Sparsity counts pairs of video tokens; pairs with a text token stay exact for every method. †SolAttn reaches 90.0, 95.0, 96.9, and 99.2% sparsity, with its threshold chosen for each target on the first 20 of these prompts.",
+              "figure_id": "table-19-7",
+              "figure_number": "19",
+              "height": 173,
+              "image_path": "figures/2612.33740/table-014.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 435
+            },
+            {
+              "caption": "Table 2. Fidelity to dense generation on Motion100 with Wan2.1-T2V-14B, by sparse-stage attention sparsity. Br.: percentage of broken videos (LPIPS > 0.5); 100 prompts per cell. †Sol-Attn’s threshold reaches 85.3, 90.4, 94.4, 96.8, and 99.0% sparsity at these targets. ‡SVG2 reaches 85.5% at the 85% target and at most 88.7% (shown in the 90% column); its official recipe cannot run at higher sparsity, and the cells in italics lower its minimum share of key clusters (Sec. 4.1). Sup. Sec. C.1 reports all 12 sparsities with SSIM, DOVER, and CLIP.",
+              "figure_id": "table-2-11",
+              "figure_number": "2",
+              "height": 196,
+              "image_path": "figures/2612.33740/table-015.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1026
+            },
+            {
+              "caption": "Table 4. Certified calls (Alg. 1) at 97% sparsity, paired over all 100 Motion100 prompts. Br.: broken videos (%); Escal.: sparse calls escalated at least once (%); Dense: calls that fall back to dense attention (%); Work: exact attention computed over all attempts, as a percentage of dense attention; Time: change in generation time (%). τ=0.4, α=0.2, p=64, δ=0.01, E=3.",
+              "figure_id": "table-4-30",
+              "figure_number": "4",
+              "height": 185,
+              "image_path": "figures/2612.33740/table-016.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 460
+            },
+            {
+              "caption": "Table 1. The knee disappears once no row is starved and no tail is dropped, and anchored summaries improve every such router. Mean LPIPS vs. dense on 20 Motion100 prompts (broken videos out of 20 in parentheses). Uniform: the same number of exact blocks in every row. Floor: the threshold of Sol-Attn plus a per-row minimum, at the same total budget.",
+              "figure_id": "table-1-32",
+              "figure_number": "1",
+              "height": 162,
+              "image_path": "figures/2612.33740/table-017.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 496
+            },
+            {
+              "caption": "Table 29. One self-attention call of Wan2.1-T2V-14B (40 heads, 63,960 tokens, layer 20, step 10) on idle NVIDIA A40 GPUs; median over 3 GPUs of the median of 30 warm runs (SVG2: one GPU). Dense attention takes 789 ms. Baseline knobs are set so that every method computes the same share of attention on this call. Sol: Sol-Attn; Sparge: SpargeAttn; Unif.: uniform budget; Ours: SPADE. Sol-Attn and the uniform budget run the Sol-Attn Triton reference kernel; SpargeAttn runs its 8-bit CUDA kernel and evaluates no summaries, and at equal LPIPS it generates videos more slowly than SPADE (Speed at equal fidelity, below).",
+              "figure_id": "table-29-38",
+              "figure_number": "29",
+              "height": 354,
+              "image_path": "figures/2612.33740/table-018.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 446
+            },
+            {
+              "caption": "Table 7. SVG2 above its official sparsity limit, 20 Motion100 prompts on Wan2.1-T2V-14B. ∗Official recipe; the other columns lower the minimum share of key clusters that SVG2 keeps and recalibrate top-p, with nothing else changed. Broken: videos with LPIPS > 0.5, out of 20. Dropped attention mass: mean share of the exact attention of a query on the clusters that SVG2 drops, on the calibration prompts.",
+              "figure_id": "table-7-17",
+              "figure_number": "7",
+              "height": 196,
+              "image_path": "figures/2612.33740/table-019.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 477
+            },
+            {
+              "caption": "Table 3. The knee and the gain of SPADE in five further settings, each of which changes one factor of the main protocol (number of prompts in parentheses). LP.: mean LPIPS vs. the dense video of the same prompt and seed; Br.: broken videos (%). Random prompts: drawn from all VBench dimensions. 20-second videos: 321 frames. 720p: 81 frames at 720×1280. The last four settings use Wan2.1-T2V-14B.",
+              "figure_id": "table-3-10",
+              "figure_number": "3",
+              "height": 195,
+              "image_path": "figures/2612.33740/table-020.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 932
+            },
+            {
+              "caption": "Table 16. Audit of the call-level check (τ=0.4, α=0.2, p=64, δ=0.01, E=3). f : true fraction of rows with error above τ , estimated from 4,096 audit rows. Calls that are not accepted fall back to dense attention. Upper block: 3 calibration prompts (3,744 sparse calls per row). ∗: 10 held-out Motion100 prompts that are neither calibration nor development prompts (12,480 calls per row); on these prompts the check adds 1.7% and 4.5% to the generation time.",
+              "figure_id": "table-16-20",
+              "figure_number": "16",
+              "height": 277,
+              "image_path": "figures/2612.33740/table-021.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 496
+            },
+            {
+              "caption": "Table 11. Paired LPIPS, SPADE vs. uniform budget, same prompts, all sparsities. CI: bootstrap over prompts. Exact sign-flip p < 10−5 at every sparsity.",
+              "figure_id": "table-11-19",
+              "figure_number": "11",
+              "height": 242,
+              "image_path": "figures/2612.33740/table-022.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 454
+            },
+            {
+              "caption": "Table 12. Starved rows under Sol-Attn’s threshold router (pooled tail). Starved rows are query rows that keep at most 3 exact key blocks, i.e., only the forced diagonal band, measured on the dense trajectory of 4 Motion100 prompts (3 denoising steps, 4 layers, conditional branch). Errors are relative ℓ2 errors of the attention output. The last two rows compare the error of the whole call under the threshold router and under the uniform router.",
+              "figure_id": "table-12-24",
+              "figure_number": "12",
+              "height": 195,
+              "image_path": "figures/2612.33740/table-023.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 442
+            },
+            {
+              "caption": "Table 13. Removing the per-row floor of the threshold router causes the collapse. Change (%) in guided-noise error relative to a floor of ϱ=0.5 times the uniform count; same block budget per call.",
+              "figure_id": "table-13-21",
+              "figure_number": "13",
+              "height": 140,
+              "image_path": "figures/2612.33740/table-024.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 344
+            },
+            {
+              "caption": "Table 15. Calibration of the call-level check for SPADE at 97% sparsity: escalated calls (%) / calls that fall back to dense attention (%), on the 3 calibration prompts. Bold: the setting used in Tab. 4.",
+              "figure_id": "table-15-22",
+              "figure_number": "15",
+              "height": 140,
+              "image_path": "figures/2612.33740/table-025.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 310
+            },
+            {
+              "caption": "Table 17. Share of broken videos (%) under other definitions, main sweep (Wan2.1-T2V-14B, 100 Motion100 prompts). LPIPS and PSNR are against the dense video; DOVER-t is the DOVER technical score.",
+              "figure_id": "table-17-33",
+              "figure_number": "17",
+              "height": 648,
+              "image_path": "figures/2612.33740/table-026.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 433
+            },
+            {
+              "caption": "Table 20. A second noise seed on Wan2.1-T2V-14B, 30 Motion100 prompts. Mean LPIPS vs. the dense video of the same seed; Br.: broken videos (%). Baseline knobs are those of the main sweep.",
+              "figure_id": "table-20-8",
+              "figure_number": "20",
+              "height": 196,
+              "image_path": "figures/2612.33740/table-027.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 429
+            },
+            {
+              "caption": "Table 21. 20-second videos on Wan2.1-T2V-14B (321 frames at 480×832, 126,360 tokens), 10 Motion100 prompts. LP.: mean LPIPS vs. dense; Br.: broken videos (%); Sp.: median end-toend speedup over dense generation (7,299 s) on idle NVIDIA A40 GPUs.",
+              "figure_id": "table-21-6",
+              "figure_number": "21",
+              "height": 173,
+              "image_path": "figures/2612.33740/table-028.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 442
+            },
+            {
+              "caption": "Table 6. SPADE against the uniform budget without the development prompts. Paired relative change in LPIPS and number of prompts on which SPADE has the lower LPIPS. The exact sign-flip test gives p < 10−5 in every row.",
+              "figure_id": "table-6-18",
+              "figure_number": "6",
+              "height": 355,
+              "image_path": "figures/2612.33740/table-029.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 394
+            },
+            {
+              "caption": "Table 25. Ablations of SPADE at a fixed number of exact blocks, 10 Motion100 prompts on Wan2.1-T2V-14B. Each row changes one design choice; λ is the anchor strength. No variant breaks a video.",
+              "figure_id": "table-25-14",
+              "figure_number": "25",
+              "height": 252,
+              "image_path": "figures/2612.33740/table-030.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 471
+            },
+            {
+              "caption": "Table 22. Higher resolution on Wan2.1-T2V-14B (81 frames at 720×1280, 75,600 tokens), 10 Motion100 prompts. LP.: mean LPIPS vs. dense; Br.: broken videos (%); Sp.: median end-toend speedup over dense generation (3,084 s) on idle NVIDIA A40 GPUs.",
+              "figure_id": "table-22-15",
+              "figure_number": "22",
+              "height": 172,
+              "image_path": "figures/2612.33740/table-031.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 454
+            },
+            {
+              "caption": "Table 23. Local attention error by tail rule, at the same exact blocks (uniform budget, Sol-Attn ranking). Median relative ℓ2 error of the attention output over 256 random query rows in each of 720 head snapshots (Wan2.1-T2V-1.3B, 3 prompts, 5 layers, 4 denoising steps, 12 heads). First row: median share of attention mass in skipped blocks.",
+              "figure_id": "table-23-13",
+              "figure_number": "23",
+              "height": 150,
+              "image_path": "figures/2612.33740/table-032.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 483
+            },
+            {
+              "caption": "Table 24. Attention error on Wan2.1-T2V-14B at fixed routing. Relative ℓ2 error of the attention output of a call, on the dense trajectory of 4 Motion100 prompts (3 denoising steps, 4 layers, conditional branch). Within each router, both tail rules use the same exact blocks.",
+              "figure_id": "table-24-16",
+              "figure_number": "24",
+              "height": 152,
+              "image_path": "figures/2612.33740/table-033.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 369
+            },
+            {
+              "caption": "Table 26. Anchored summaries on other routers. Mean LPIPS vs. dense on 20 Motion100 prompts; number of broken videos out of 20 in parentheses when non-zero. SPADE is the uniform router with the anchored tail. Each router keeps its own block selection; only the treatment of skipped blocks changes, and all arms except stock SpargeAttn (top row) run in the Sol-Attn kernel. The anchored bare threshold runs with the threshold frozen for Sol-Attn and therefore reaches a higher sparsity than its target (95.5, 97.7, and 99.4% at the last three targets). With the threshold recalibrated (95.1, 96.5, and 99.0% sparsity), its LPIPS is .289 (2), .669 (18), and .621 (17).",
+              "figure_id": "table-26-27",
+              "figure_number": "26",
+              "height": 255,
+              "image_path": "figures/2612.33740/table-034.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 471
+            },
+            {
+              "caption": "Table 28. The check where SPADE breaks videos. Broken: number of broken videos without and with the check. 99%: the 2 Motion100 prompts that SPADE breaks at 99% sparsity and the 10 with the next-highest LPIPS. ∗: no dense warmup steps, prompts 1000–1019. Other columns as in Tab. 4.",
+              "figure_id": "table-28-25",
+              "figure_number": "28",
+              "height": 149,
+              "image_path": "figures/2612.33740/table-035.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 462
+            },
+            {
+              "caption": "Table 27. Operating points of the check for SPADE, 30 Motion100 prompts, α=0.2. LPIPS without and with the check; other columns as in Tab. 4. No video breaks in any row.",
+              "figure_id": "table-27-26",
+              "figure_number": "27",
+              "height": 140,
+              "image_path": "figures/2612.33740/table-036.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 392
+            },
+            {
+              "caption": "Table 30. End-to-end generation on NVIDIA A40 GPUs; median over 5 Motion100 prompts. Total and Attn.: seconds for the whole generation (dense warmup, all other layers, VAE decoding) and for the sparse-stage self-attention calls. PSNR in dB against dense. Speedup: dense time over sparse time. Every run, dense included, is timed with one generation per GPU and all 8 GPUs of the node generating.",
+              "figure_id": "table-30-39",
+              "figure_number": "30",
+              "height": 195,
+              "image_path": "figures/2612.33740/table-037.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 416
+            },
+            {
+              "caption": "Table 31. Dense warmup at 95% sparsity, 20 Motion100 prompts on Wan2.1-T2V-14B. LP.: mean LPIPS vs. dense. Br.: broken videos (%). Sp.: end-to-end speedup over dense generation, timed on 5 prompts in one queue (dense: 2,278 s). The first layer stays dense in all settings.",
+              "figure_id": "table-31-37",
+              "figure_number": "31",
+              "height": 173,
+              "image_path": "figures/2612.33740/table-038.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 456
+            },
+            {
+              "caption": "Table 33. XAttention against SPADE on Wan2.1-T2V-14B, Motion100 prompts 1000–1019 (20 prompts). XAttention breaks every video from 95% upward; SPADE breaks none. Br.: broken videos of 20. Bold: best at each sparsity.",
+              "figure_id": "table-33-4",
+              "figure_number": "33",
+              "height": 207,
+              "image_path": "figures/2612.33740/table-039.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 477
+            },
+            {
+              "caption": "Table 14. Calibrated budgets help only at moderate sparsity. Mean LPIPS, 10 pilot prompts, same router, kernel, pooled tail, and block total.",
+              "figure_id": "table-14-23",
+              "figure_number": "14",
+              "height": 119,
+              "image_path": "figures/2612.33740/table-040.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 425
+            },
+            {
+              "caption": "Table 32. SPADE at 95% sparsity with step caching on Wan2.1T2V-14B, 10 Motion100 prompts; dense generation takes 2,294 s. TeaCache runs at its default threshold and computes 14 of the 40 transformer calls. No video breaks.",
+              "figure_id": "table-32-3",
+              "figure_number": "32",
+              "height": 117,
+              "image_path": "figures/2612.33740/table-041.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 471
+            }
+          ],
+          "first_seen_at": "2026-12-21T21:00:00-05:00",
+          "hero_figure": "figures/2612.33740/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.33740",
+          "relevance": 8,
+          "selection_reason": "Training-free block-sparse attention for video diffusion transformers, directly improving inference efficiency of video diffusion.",
+          "summary_status": "generated",
+          "title": "SPADE: Sparse Attention for Video Diffusion Transformers Without the Knee",
+          "tldr": "SPADE prevents the abrupt quality collapse (“knee”) in highly sparse video diffusion attention by approximating skipped blocks and enforcing per-row attention budgets.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Medical image segmentation remains challenging when target structures exhibit large variability in shape, size, and texture. Pure convolutional architectures struggle to model long-range spatial dependencies, while Transformer-based methods incur substantial computational overhead and often discard fine local detail. Existing hybrid designs such as TransUNet confine self-attention to a single bottleneck stage, limiting global context integration throughout the network. We propose eTransUNet, a hybrid CNN-Transformer encoder-decoder architecture that progressively integrates Transformer layers at deeper encoder stages where spatial resolution is reduced, while preserving efficient convolutional processing at early high-resolution stages. In the encoder, we introduce the enhanced inverted residual (e-iRes) block, which employs multi-kernel depthwise convolution with a novel Content-Adaptive Kernel Selection (CAKS) mechanism that dynamically weights different receptive-field branches based on input content. In the decoder, we propose the Content-Adaptive Residual Attention (CARA) block, combining efficient linear attention with channel-spatial recalibration on learned e-iRes features, complemented by Residual Attention Gates for selective skip-connection gating. Experiments on six public datasets show that eTransUNet consistently outperforms the selected baselines under a unified evaluation setting.",
+          "arxiv_id": "2612.32910",
+          "arxiv_url": "https://arxiv.org/abs/2612.32910",
+          "authors": [
+            "Azka Rehman, Muhammad Umar Farooq, Abd Ur Rehman, Muhammad Usman, Junaid Qadir, Dong-Kyu Chae"
+          ],
+          "bullets": [
+            "Targets segmentation challenges caused by large variations in structure shape, size, and texture.",
+            "Introduces Transformers progressively at lower-resolution encoder stages to capture global context with reduced computational cost.",
+            "Uses enhanced inverted residual blocks with Content-Adaptive Kernel Selection for dynamic multi-scale feature extraction.",
+            "Adds Content-Adaptive Residual Attention and gated skip connections in the decoder to refine channel-spatial features.",
+            "Outperforms selected baselines consistently across six public datasets under a unified evaluation setting."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Overall architecture and principal modules of the proposed eTransUNet. (a) For an input of spatial size H×W , five e-iRes encoder stages produce features at resolutions H/2 through H/32 with channels (C1, . . . , C5) = (64, 128, 256, 256, 384). Stages 3 and 4 append one 4-head Transformer layer, whereas the stage-5 bottleneck uses two 8-head layers. Four encoder features {t1, . . . , t4} are filtered by Res-AG, concatenated with the corresponding upsampled decoder features, and processed by CARA; a fifth CARA stage restores full resolution without an encoder skip before the 1×1 prediction head. (b) The e-iRes block expands channels, applies parallel 1×1, 3×3, and 5×5 depthwise convolutions, fuses them using per-input CAKS weights, performs channel shuffle and pointwise projection, and adds a residual connection. (c) CARA combines e-iRes fusion with group-normalized efficient linear attention in a residual path, followed by channel and spatial attention. (d) Each Pre-LN Transformer layer contains residual multi-head self-attention and MLP sublayers with factorized 2D positional embeddings. (e) Res-AG fuses the upsampled decoder gating signal with an encoder skip, computes shared groupwise channel and spatial gates, and residually reweights the skip before concatenation.",
+              "figure_id": "figure-2-5",
+              "figure_number": "2",
+              "height": 531,
+              "image_path": "figures/2612.32910/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1036
+            },
+            {
+              "caption": "Figure 1. Comparison of eTransUNet against different SOTA methods on CVC-ClinicDB. As shown, our eTransUNet attains the highest DICE score with 22.2M parameters and 23.9G FLOPs. Although UNeXt and MKUNet-Large have lower #Params and #FLOPs, they yield lower DICE scores. Compared with TransUNet, eTransUNet uses 4.7× fewer parameters while improving DICE by 2.3%.",
+              "figure_id": "figure-1-7",
+              "figure_number": "1",
+              "height": 372,
+              "image_path": "figures/2612.32910/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1009
+            },
+            {
+              "caption": "Figure 3. Effect of incrementally adding lightweight Transformer blocks to encoder stages across six datasets.",
+              "figure_id": "figure-3-3",
+              "figure_number": "3",
+              "height": 375,
+              "image_path": "figures/2612.32910/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 932
+            },
+            {
+              "caption": "Figure 4. Result visualization on (a) BUSI, (b) CVC-ClinicDB, and (c) TNBC. Columns from left to right: ground truth, UNet++, DeepLabV3+, TransUNet, and eTransUNet (ours). Green, blue, and red denote true-positive, false-negative, and false-positive pixels, respectively.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 315,
+              "image_path": "figures/2612.32910/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 706
+            },
+            {
+              "caption": "Table 1. Comparison of key architectural features among representative medical image segmentation frameworks and the proposed eTransUNet.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 283,
+              "image_path": "figures/2612.32910/table-005.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 836
+            },
+            {
+              "caption": "Table 2. Comparison of eTransUNet with existing segmentation networks in parameters, FLOPs, and Dice (%, mean±std) on six datasets; best results in bold.",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 358,
+              "image_path": "figures/2612.32910/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1036
+            },
+            {
+              "caption": "Table 3. Incremental ablation on BUSI.",
+              "figure_id": "table-3-2",
+              "figure_number": "3",
+              "height": 132,
+              "image_path": "figures/2612.32910/table-007.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 356
+            }
+          ],
+          "first_seen_at": "2026-12-21T21:00:00-05:00",
+          "hero_figure": "figures/2612.32910/hero.webp",
+          "novelty": 5,
+          "pdf_url": "https://arxiv.org/pdf/2612.32910",
+          "relevance": 4,
+          "selection_reason": "Proposes efficient linear attention and content-adaptive attention mechanisms, transferable to efficient AI research.",
+          "summary_status": "generated",
+          "title": "eTransUNet: Enhancing Encoder-Decoder Segmentation with Progressive Transformers and Adaptive Attention Mechanism",
+          "tldr": "eTransUNet combines progressive deep-stage Transformers with content-adaptive convolutional and attention modules to improve medical image segmentation while preserving efficiency and local detail.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared sink key and a non-zero sink value. Carrying either short-convolution or recurrent state across an eviction seam erases this trigger and strips the boundary sink across layers. Because downstream recurrent layers also depend on that non-zero sink value, zero-value virtual sinks that work on pure Transformers still induce state drift in hybrid models. This diagnosis leads directly to \\textsc{ReSink}, a training-free rule that evaluates only the boundary token from a zero linear state while passing prefix states to all subsequent tokens. \\textsc{ReSink} uses no extra KV slots or special tokens, avoids RoPE drift on pinned sinks, and adds under $0.7\\%$ latency overhead. Across seven KV eviction policies, three sparse routers, long-video QA, and mid-CoT reasoning, \\textsc{ReSink} consistently outperforms prior sink remedies without extra KV slots. It maintains stable perplexity and loop-free generation up to $1\\text{M}$ tokens, and integrates directly into unmodified vLLM and SGLang to substantially improve valid goodput.",
+          "arxiv_id": "2612.32186",
+          "arxiv_url": "https://arxiv.org/abs/2612.32186",
+          "authors": [
+            "Mingfei Lu, Xixuan Hao, Zinuo Li, Xichong Zhang, Zhuo Cai"
+          ],
+          "bullets": [
+            "Retaining recurrent or convolutional state across KV-eviction boundaries removes the boundary sink and can cause severe repetition loops in hybrid models.",
+            "The failure arises because hybrid recurrent layers depend on the sink’s non-zero value; zero-value virtual sinks that work for Transformers cause state drift here.",
+            "ReSink evaluates only the boundary token from a zero linear state, then resumes normal prefix-state propagation for later tokens.",
+            "It is training-free, avoids RoPE drift, adds under 0.7% latency, and requires no extra KV slots or special tokens.",
+            "Across seven eviction policies and three sparse routers, it maintains stable perplexity and loop-free generation up to 1M tokens, including long-video QA and mid-CoT reasoning settings."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Boundary-sink formation, carried-state erasure, and RESINK recovery in an N :1 hybrid architecture. (a) Forward pass from lower linear and FFN blocks through full attention to upper linear layers across stages 1–4 and channels 1a–1b. (b) At segment start x0, a zero state triggers FFN boundary neurons to form a shared non-zero sink (k∗, v∗), whereas carried prefix states mask this trigger and cause upper-state drift. RESINK (Rules 1–3) isolates only x0 to restore the sink while passing prefix memory to t ≥ 1.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 540,
+              "image_path": "figures/2612.32186/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1008
+            },
+            {
+              "caption": "Figure 5. Layer-Wise Pure-Word Boundary Geometry for the Six Remaining Cross-Vendor Models. Complementing the seven architectures in Figure 3(a), each panel tracks first-token hidden-state Rank-1 consistency (H0 Rank-1, %) across network layers under Clean zero state, Polluted carried prefix state, and RESINK (exact 0.0 numerical error at t=0). Second-generation hybrids (Qwen3.5 GDN and Granite-1B Mamba-2) recover +45% to +63% Rank-1 consistency, whereas Mamba-1 (Jamba-3B) and pure short-convolution (LFM2-1.2B) controls stay below 28% Rank-1 while still recovering boundary sink attention probability (annotated in each panel).",
+              "figure_id": "figure-5-1",
+              "figure_number": "5",
+              "height": 418,
+              "image_path": "figures/2612.32186/figure-002.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 983
+            },
+            {
+              "caption": "Figure 4. Scaling Across Prefix Length, Dialogue Turns, and Routing Horizon. (a) KL recovery vs. cold start across evicted prefix lengths on Qwen3.6-35B. (b) Multi-turn repetition loop rate over 24 dialogue turns on Qwen3.6-35B. (c) Block-0 miss rate vs. context length under training-free MoBA (B=16).",
+              "figure_id": "figure-4-8",
+              "figure_number": "4",
+              "height": 627,
+              "image_path": "figures/2612.32186/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1017
+            },
+            {
+              "caption": "Figure 1. Boundary-Sink Collapse Under Hybrid KV Eviction and Recovery with RESINK. (a–c) Mean active-window causal attention maps on Kimi-Linear-48B: evicting prefix KV while retaining recurrent states erases the first-token sink column, and RESINK restores it. (d) Layer-wise boundary-sink share across Qwen3.8-27B collapses under window KV eviction and recovers at every layer with RESINK. (e) Continuous 4K → 1M PG-19 streaming perplexity under a rolling 4K KV window, where prior sink baselines diverge past 64K while zero-slot RESINK stays stable to 1M. (f) LongBench QA F1 versus valid goodput speedup under SnapKV@10% in vLLM and SGLang: StreamingLLM drops below unpatched SnapKV, whereas RESINK matches or exceeds Full-KV accuracy at 4×–5× goodput.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 481,
+              "image_path": "figures/2612.32186/figure-004.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 976
+            },
+            {
+              "caption": "Figure 6. System-Level Concurrency Scaling and Production Engine Serving. (a) F1-weighted goodput across batch concurrencies (8 → 96) in a 4GB paged pool on Qwen3.5-9B. (b) Share of decoded tokens wasted on repetition loops at 96 concurrency. (c) Valid versus loop-wasted decode token share in unmodified vLLM 0.29 and SGLang 0.5.",
+              "figure_id": "figure-6-13",
+              "figure_number": "6",
+              "height": 276,
+              "image_path": "figures/2612.32186/figure-005.webp",
+              "kind": "figure",
+              "page": 19,
+              "width": 978
+            },
+            {
+              "caption": "Figure 3. Mechanistic verification of boundary anchoring, distortion cascade, and virtual-sink drift. (a) Across 80 ordinary words without special tokens, zero states align H0 onto a rank-1 anchor across seven hybrids; carried states collapse this alignment, and RESINK restores it exactly. (b) On Qwen3.5-9B, content-attention KL compounds from L3 to L15–L19 under carried states, and RESINK cuts it by 2.2×. (c) A zero-value virtual sink drives persistent drift in downstream states St, whereas RESINK keeps drift at zero.",
+              "figure_id": "figure-3-17",
+              "figure_number": "3",
+              "height": 250,
+              "image_path": "figures/2612.32186/figure-006.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 985
+            },
+            {
+              "caption": "Table 1. Official LongBench QA and Code KV Eviction (1,650 Samples / Model). Cells report QA F1 / Code EditSim (%) across four eviction backbones and eight training-free sink methods: QA averages all six English QA tasks (NarrativeQA, Qasper, MultiFieldQA-en, HotpotQA, 2WikiMQA, MuSiQue; n=1,150), and Code evaluates RepoBench-P (n=500).",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 523,
+              "image_path": "figures/2612.32186/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1017
+            },
+            {
+              "caption": "Table 8. Extended Official LongBench Four-Model Sweep on Attention-Score Evictors (1,650 Samples/Model).",
+              "figure_id": "table-8-14",
+              "figure_number": "8",
+              "height": 533,
+              "image_path": "figures/2612.32186/table-008.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 1017
+            },
+            {
+              "caption": "Table 5. Multimodal Long-Video and Mid-CoT KV Eviction. (a) Video-MME (n=2,700) and MLVU (n=2,173) accuracy (%) across four visual KV budgets (10% retention for Win, VisCache, and InfiniPot-V). (b) Mid-CoT sliding-window eviction inside native <think> traces on Qwen3.8-27B, reporting score (%) / loop rate (%, ↓).",
+              "figure_id": "table-5-16",
+              "figure_number": "5",
+              "height": 446,
+              "image_path": "figures/2612.32186/table-009.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 1017
+            },
+            {
+              "caption": "Table 10. Complete 4K → 1M PG-19 Streaming Perplexity and Full 6-Tier Official 13-Task RULER Breakdown on Qwen3.8-27B.",
+              "figure_id": "table-10-6",
+              "figure_number": "10",
+              "height": 570,
+              "image_path": "figures/2612.32186/table-010.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 1017
+            },
+            {
+              "caption": "Table 13. Continuous-Batching Throughput and Production vLLM / SGLang Serving.",
+              "figure_id": "table-13-12",
+              "figure_number": "13",
+              "height": 627,
+              "image_path": "figures/2612.32186/table-011.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 1017
+            },
+            {
+              "caption": "Table 11. Extended Video-MME Duration Breakdown and Full-Scale Mid-CoT Eviction Metrics.",
+              "figure_id": "table-11-5",
+              "figure_number": "11",
+              "height": 356,
+              "image_path": "figures/2612.32186/table-012.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 1017
+            },
+            {
+              "caption": "Table 3. Dynamic Sparse-Attention Routing on LongBench-QA (n=400, F1%). Boundary repair across MoBA, NSA, and Top-K DSA on four hybrid models with zero extra KV slots.",
+              "figure_id": "table-3-9",
+              "figure_number": "3",
+              "height": 97,
+              "image_path": "figures/2612.32186/table-013.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1017
+            },
+            {
+              "caption": "Table 7. Layer-Wise Zero-Value Virtual Sink (v0 = 0) Coupling Probe (HotpotQA, n=8, 0-KV, T=64). Zeroing only v0 shifts attention outputs and residuals in both model families relative to the identical forward pass with non-zero v0. In hybrids, these residual shifts enter the next linear layer and accumulate into persistent drift in St through t = 63.",
+              "figure_id": "table-7-2",
+              "figure_number": "7",
+              "height": 48,
+              "image_path": "figures/2612.32186/table-014.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 1017
+            },
+            {
+              "caption": "Table 9. Direct Comparison Against Hybrid Tail-Replay and In-Cache RoPE-Reindexed Baselines (Window@5%, KL Recovery % / QA F1 %). Evaluated across five flagship hybrid models on LoCoMo+DocQA+Needle.",
+              "figure_id": "table-9-15",
+              "figure_number": "9",
+              "height": 127,
+              "image_path": "figures/2612.32186/table-015.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 1017
+            },
+            {
+              "caption": "Table 12. Structural Generation Stability and Deep Reasoning Under KV Truncation. Valid SWE command rate, raw 4-key JSON validity, and <think> loop rate across pure-attention controls and five hybrid models.",
+              "figure_id": "table-12-7",
+              "figure_number": "12",
+              "height": 169,
+              "image_path": "figures/2612.32186/table-016.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 1017
+            },
+            {
+              "caption": "Table 4. Ultra-Long Context Scaling (4K → 1M Tokens) on Qwen3.8-27B. (a) Continuous PG-19 cumulative perplexity under a rolling 4K window (↓); green arrows show reduction vs. the best baseline. (b) RULER 0-KV gold NLL / loop rate (↓), alongside O(1) state compression and wakeup speedup vs. Full-KV.",
+              "figure_id": "table-4-10",
+              "figure_number": "4",
+              "height": 81,
+              "image_path": "figures/2612.32186/table-017.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1017
+            }
+          ],
+          "first_seen_at": "2026-12-21T21:00:00-05:00",
+          "hero_figure": "figures/2612.32186/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.32186",
+          "relevance": 8,
+          "selection_reason": "Training-free rule to fix attention sinks in hybrid LLMs during KV eviction; directly relevant to KV cache efficiency and long-context serving.",
+          "summary_status": "generated",
+          "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+          "tldr": "ReSink prevents repetition loops in hybrid long-context LLMs by restoring the boundary-token sink without adding KV-cache slots or special tokens.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models",
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "In language models with dense attention, the cost per token grows with prompt length because each query reads the entire key-value cache. Sparse attention retrieves values for the highest-scoring keys, up to a budget of k keys per query. When the cache spans multiple GPUs, any GPU could hold all k keys. Consequently, vLLM collects k candidates from every GPU, making communication grow linearly with the GPU count. We argue that a few scores from each GPU may yield a tight lower bound on the k-th highest score globally; if so, each GPU could omit candidates below this bound. We present Certified Key Indexing (CertK), which applies the above idea to local screening and distributed selection. We demonstrate that distributed selection preserves the exact top k among the screened candidates. We have implemented CertK in vLLM with fused Triton kernels and evaluate CertK on two large language models (744B GLM-5.1 and 671B DeepSeek-V3.2) and two HPC platforms (Chameleon TACC and NCSA DeltaAI). On one H100 GPU of Chameleon, CertK outperforms GLM-5.1's original indexer by 1.90x while processing a 1M-token prompt. For DeepSeek-V3.2, CertK matches DeepSeek Sparse Attention in quality comparisons with eight baselines on three datasets (50 PG-19 books, 503 LongBench v2 questions, and 1,300 RULER prompts). On four DeltaAI nodes (16 GH200 GPUs), CertK speeds up live 671B 1M-token vLLM prefill steps by 1.30x and TTFT by 1.26x. Large-scale experiments on 128 GH200 GPUs show that CertK cuts per-GPU traffic by 39.3x and selects keys 4.29x faster than vLLM.",
+          "arxiv_id": "2612.31652",
+          "arxiv_url": "https://arxiv.org/abs/2612.31652",
+          "authors": [
+            "Dongfang Zhao"
+          ],
+          "bullets": [
+            "Addresses linear communication growth when sharded KV caches require every GPU to return k candidates.",
+            "Uses local score screening and distributed selection based on a lower bound for the global k-th score.",
+            "Preserves the exact top-k selection among screened candidates and is implemented in vLLM with fused Triton kernels.",
+            "Reports up to 1.90× faster indexing, 1.30× faster prefill, and 1.26× lower time to first token on evaluated systems.",
+            "At 128 GH200 GPUs, reduces per-GPU traffic by 39.3× and selects keys 4.29× faster than vLLM."
+          ],
+          "categories": [
+            "cs.DC",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3: Local screening and distributed selection in CertK.",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 443,
+              "image_path": "figures/2612.31652/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1027
+            },
+            {
+              "caption": "Figure 5: Key selection on a single GPU.",
+              "figure_id": "figure-5-10",
+              "figure_number": "5",
+              "height": 571,
+              "image_path": "figures/2612.31652/figure-002.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 500
+            },
+            {
+              "caption": "Figure 7: Serving DeepSeek-V3.2 in vLLM.",
+              "figure_id": "figure-7-5",
+              "figure_number": "7",
+              "height": 499,
+              "image_path": "figures/2612.31652/figure-003.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 500
+            },
+            {
+              "caption": "Figure 6: Key selection on one and two 4-GH200 nodes.",
+              "figure_id": "figure-6-4",
+              "figure_number": "6",
+              "height": 471,
+              "image_path": "figures/2612.31652/figure-004.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 500
+            },
+            {
+              "caption": "Figure 2: Keys kept by PCA bounds and by global thresholds.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 269,
+              "image_path": "figures/2612.31652/figure-005.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 501
+            },
+            {
+              "caption": "Figure 1: Key selection for a 1M-token prompt.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 260,
+              "image_path": "figures/2612.31652/figure-006.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 501
+            },
+            {
+              "caption": "Figure 8: Distributed selection on 16 to 128 GH200 GPUs.",
+              "figure_id": "figure-8-2",
+              "figure_number": "8",
+              "height": 466,
+              "image_path": "figures/2612.31652/figure-007.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 499
+            },
+            {
+              "caption": "Figure 9: Quorum sizes and round-robin block sizes.",
+              "figure_id": "figure-9-3",
+              "figure_number": "9",
+              "height": 280,
+              "image_path": "figures/2612.31652/figure-008.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 500
+            },
+            {
+              "caption": "Table 2: Notation used in CertK.",
+              "figure_id": "table-2-11",
+              "figure_number": "2",
+              "height": 352,
+              "image_path": "figures/2612.31652/table-009.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1056
+            },
+            {
+              "caption": "Table 3: Baselines for quality and for key selection.",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 284,
+              "image_path": "figures/2612.31652/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 506
+            },
+            {
+              "caption": "Table 1: Properties of existing approaches and of CertK.",
+              "figure_id": "table-1-6",
+              "figure_number": "1",
+              "height": 159,
+              "image_path": "figures/2612.31652/table-011.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 456
+            }
+          ],
+          "first_seen_at": "2026-12-21T21:00:00-05:00",
+          "hero_figure": "figures/2612.31652/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.31652",
+          "relevance": 9,
+          "selection_reason": "Distributed certified indexing for sparse attention in long-context LLMs, directly advancing efficient attention, KV-cache communication, and long-context inference.",
+          "summary_status": "generated",
+          "title": "CertK: Distributed Certified Indexing for Sharded Sparse Attention in Long-Context Language Models",
+          "tldr": "CertK reduces communication and indexing overhead for exact top-k sparse attention across GPUs, enabling faster long-context inference.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "paper_count": 8,
       "papers": [
@@ -50889,5 +52917,5 @@
   "schema_version": 1,
   "subtopic_id": "efficient-attention",
   "topic_id": "efficient-ai",
-  "total_paper_count": 485
+  "total_paper_count": 493
 }
