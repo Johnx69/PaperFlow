@@ -1,6 +1,2017 @@
 {
   "days": [
     {
+      "date": "2026-12-22",
+      "paper_count": 9,
+      "papers": [
+        {
+          "abstract": "DeepSeek Sparse Attention (DSA) attends to only a few keys per query, but its indexer still scans the entire prefix for every query. This scan can dominate long-context prefill. Reusing selections across layers or activating fewer indexer heads offers speedups bounded by the number of layers or heads, respectively. Filtering key blocks trades summary resolution for recall. Sharing a scan across neighboring queries has no such fixed architectural limit: the group size can vary with query similarity and context length. Yet existing methods average queries within each group and lose accuracy as groups grow. We show that this limitation stems from representation rather than capacity. A shared scan must retain every key selected by any group member. This calls for capturing the maximum relevance of each key across queries, whereas averaging queries dilutes the signal from individual members. We introduce GroupIndex, which trains a Surrogate Indexer to recover the union of the native indexer's per-query selections. The surrogate jointly learns head-wise query aggregation and scoring projections. Training runs offline on activations and selection labels cached once, without loading the backbone. A hardware-aware procedure selects the group width and candidate budget separately for each layer. At inference, the surrogate scans the prefix once per group to propose a shared candidate set. The native indexer then makes each query's final selection from this set. On DeepSeek-V4-Flash, GroupIndex matches the full-scan indexer's accuracy on LongBench-v2, LongMemEval, and RULER across context lengths from 64K to 1M tokens. At 1M tokens, GroupIndex speeds up the indexer by up to $15.7\\times$ and end-to-end prefill by up to $1.92\\times$.",
+          "arxiv_id": "2612.37542",
+          "arxiv_url": "https://arxiv.org/abs/2612.37542",
+          "authors": [
+            "Hong Liu, Junhan Shi, Lin Niu, Yi Su, Yuan Cheng, Guanghua Yu, Jianchen Zhu"
+          ],
+          "bullets": [
+            "DSA’s per-query full-prefix scan becomes a major bottleneck during long-context prefill.",
+            "GroupIndex trains a surrogate indexer to retain the union of keys selected by all queries in a group, avoiding the accuracy loss of query averaging.",
+            "The surrogate learns head-wise query aggregation and scoring projections from cached activations and selection labels, without loading the backbone during training.",
+            "A hardware-aware procedure chooses group width and candidate budget independently for each layer.",
+            "On DeepSeek-V4-Flash, it matches full-scan accuracy across several long-context benchmarks and reaches up to 15.7× indexer and 1.92× end-to-end prefill speedups at 1M tokens."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Nearby queries overlap heavily, yet mean pooling, not the budget, limits sharing. (a) Union inflation of query and layer groups. (b) Surrogate gap. (c) Per-layer coverage.",
+              "figure_id": "figure-2-15",
+              "figure_number": "2",
+              "height": 271,
+              "image_path": "figures/2612.37542/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 812
+            },
+            {
+              "caption": "Figure 4: The Surrogate Indexer learns union membership and only proposes candidates. (a) The union of the frozen native indexer’s top-k sets labels keys for a pointwise BCE. (b) One scan per group keeps a shared top-c that the native indexer re-ranks per position.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 269,
+              "image_path": "figures/2612.37542/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 784
+            },
+            {
+              "caption": "Figure 3: GroupIndex learns a shared query per group and picks each layer’s (g, c) by latency. (a) A Surrogate Indexer proposes a shared top-c that the frozen native indexer re-ranks. (b) Each layer takes the fastest setting (H20, 512K) whose top-p coverage clears 96%.",
+              "figure_id": "figure-3-26",
+              "figure_number": "3",
+              "height": 258,
+              "image_path": "figures/2612.37542/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 805
+            },
+            {
+              "caption": "Figure 1: GroupIndex closes most of the surrogate gap limiting cross-query sharing. (a) GroupIndex stays near the capacity ceiling as groups widen, unlike mean-pooled PIVOT-Refine, and (b) it keeps dense-level RULER accuracy up to about 11× indexer speedup, whereas PIVOTRefine degrades with wider groups, as does IndexCache.",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 299,
+              "image_path": "figures/2612.37542/figure-004.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 671
+            },
+            {
+              "caption": "Figure 6: Figure 2 repeated with top-k coverage. Panels (b) and (c) use top-k coverage in place of top-p coverage, and panel (a) is unchanged because the union inflation ratio does not depend on the coverage measure.",
+              "figure_id": "figure-6-13",
+              "figure_number": "6",
+              "height": 269,
+              "image_path": "figures/2612.37542/figure-005.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 812
+            },
+            {
+              "caption": "Figure 5: Scoring-stage savings grow with context and speed up long-context prefill. Dotted lines mark the best prior method, and the ideal has no scoring stage.",
+              "figure_id": "figure-5-23",
+              "figure_number": "5",
+              "height": 221,
+              "image_path": "figures/2612.37542/figure-006.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 817
+            },
+            {
+              "caption": "Figure 8: Per-layer plans stay faster than uniform ones at every floor. Each row in (a) is one indexer layer and each brick one surrogate query per 64 positions. Speedups are for the scoring stage on an H20 at 512K.",
+              "figure_id": "figure-8-21",
+              "figure_number": "8",
+              "height": 387,
+              "image_path": "figures/2612.37542/figure-007.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 800
+            },
+            {
+              "caption": "Figure 7: End-to-end prefill gains concentrate in long contexts. Measured speedup of the whole prefill over the DSA indexer for GroupIndex at g=16 and c=2048.",
+              "figure_id": "figure-7-4",
+              "figure_number": "7",
+              "height": 236,
+              "image_path": "figures/2612.37542/figure-008.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 817
+            },
+            {
+              "caption": "Table 1: GroupIndex keeps near-dense accuracy at four times the group width of PIVOTRefine. Bold and underline mark the best and second-best non-baseline method.",
+              "figure_id": "table-1-14",
+              "figure_number": "1",
+              "height": 344,
+              "image_path": "figures/2612.37542/table-009.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 830
+            },
+            {
+              "caption": "Table 2: The learned surrogate widens its lead as the group grows, and doubling c pays off mainly at the widest group. Bold marks where GroupIndex beats PIVOT-Refine at the same budget and where doubling c helps. Coverage is compared only within a budget.",
+              "figure_id": "table-2-24",
+              "figure_number": "2",
+              "height": 286,
+              "image_path": "figures/2612.37542/table-010.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 830
+            },
+            {
+              "caption": "Table 3: Aggregation and projections are complementary. Top-p gain over step 0 at g=16, c=4K. Inter. = Both − Agg. only − Proj. only.",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 231,
+              "image_path": "figures/2612.37542/table-011.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 374
+            },
+            {
+              "caption": "Table 4: Per-layer plans run up to 43% faster at a matched floor. Each row matches a uniform plan’s worst-layer coverage.",
+              "figure_id": "table-4-7",
+              "figure_number": "4",
+              "height": 168,
+              "image_path": "figures/2612.37542/table-012.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 361
+            },
+            {
+              "caption": "Table 11: Candidates chosen without reading content trail GroupIndex by more than 35 RULER points. Only the candidate source changes, at c=2048, and the content-free sources were not evaluated offline. The PIVOT-Refine and GroupIndex rows repeat Table 2.",
+              "figure_id": "table-11-25",
+              "figure_number": "11",
+              "height": 345,
+              "image_path": "figures/2612.37542/table-013.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 732
+            },
+            {
+              "caption": "Table 5: The reported runs use only the pointwise BCE; the pairwise term alone collapses. Top-p gain over step 0 at g=16 and c=4096, top-k in parentheses (Appendix D.2). The last row is the change from that BCE baseline when borderline keys count as negatives.",
+              "figure_id": "table-5-27",
+              "figure_number": "5",
+              "height": 206,
+              "image_path": "figures/2612.37542/table-014.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 710
+            },
+            {
+              "caption": "Table 8: Run-to-run noise decides what each benchmark can separate. Settings of the three benchmarks, with the noise measured by repeated runs.",
+              "figure_id": "table-8-10",
+              "figure_number": "8",
+              "height": 239,
+              "image_path": "figures/2612.37542/table-015.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 798
+            },
+            {
+              "caption": "Table 7: At the lower learning rate, distillation falls behind on L10. Top-k coverage (%), with the gain over step 0 in parentheses.",
+              "figure_id": "table-7-9",
+              "figure_number": "7",
+              "height": 178,
+              "image_path": "figures/2612.37542/table-016.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 590
+            },
+            {
+              "caption": "Table 12: Max pooling is worse than the mean. Worst-layer top-p coverage, top-k in parentheses, in the 256K–512K bucket: (a) validation windows at c=4096; (b) independent ProLong test documents and (c) all 462 LongBench-v2 contexts, both at c=2048. Cost counts full-prefix scans per query, so rules that score every member first cost 1 and serve only as references. In (a) and (b) the worst layer is L0 throughout, except under top-k in (b) at g ≥ 8, where it is L10 or L11.",
+              "figure_id": "table-12-11",
+              "figure_number": "12",
+              "height": 861,
+              "image_path": "figures/2612.37542/table-017.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 830
+            },
+            {
+              "caption": "Table 9: One configuration trains every layer, width and budget. Training hyperparameters of the reported configuration, with k=512.",
+              "figure_id": "table-9-16",
+              "figure_number": "9",
+              "height": 286,
+              "image_path": "figures/2612.37542/table-018.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 694
+            },
+            {
+              "caption": "Table 10: Collecting the data costs about six times as much as training all four widths. GPUhours on H20 GPUs, where g=32 and g=64 share one collection, counted once. Training is given as single-GPU hours over all 270K steps and the periodic evaluation.",
+              "figure_id": "table-10-17",
+              "figure_number": "10",
+              "height": 280,
+              "image_path": "figures/2612.37542/table-019.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 406
+            },
+            {
+              "caption": "Table 18: Coverage falls with context length, and training gains most in the longest contexts. Top-p coverage (%) per layer at g=16 in the length buckets from 64K upward, step 0→ checkpoint and the gain, on 100 windows per bucket. Bold marks gains of at least 5 points.",
+              "figure_id": "table-18-12",
+              "figure_number": "18",
+              "height": 1084,
+              "image_path": "figures/2612.37542/table-020.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 718
+            },
+            {
+              "caption": "Table 19: Top-k coverage falls faster with length than top-p, and its training gain grows with length too. Same layout and windows as Table 18, with top-k coverage (%). Bold marks gains of at least 7 points.",
+              "figure_id": "table-19-6",
+              "figure_number": "19",
+              "height": 1084,
+              "image_path": "figures/2612.37542/table-021.webp",
+              "kind": "table",
+              "page": 29,
+              "width": 718
+            },
+            {
+              "caption": "Table 16: Training lifts every layer, and L0, the hardest, gains the most at every width. Top-p coverage (%) per layer, step 0→ checkpoint and the gain, on the 600 validation windows of each width. Bold marks gains of at least 5 points.",
+              "figure_id": "table-16-3",
+              "figure_number": "16",
+              "height": 1084,
+              "image_path": "figures/2612.37542/table-022.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 694
+            },
+            {
+              "caption": "Table 17: Top-k coverage orders the layers almost as top-p does, with L10 and L11 lowest. Same layout and windows as Table 16, with top-k coverage (%). Bold marks gains of at least 7 points.",
+              "figure_id": "table-17-19",
+              "figure_number": "17",
+              "height": 1084,
+              "image_path": "figures/2612.37542/table-023.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 682
+            },
+            {
+              "caption": "Table 13: Beyond 256K the interaction grows in every deep layer. Top-p gain over step 0 at g=16 and c=4096, over all 600 windows as in Table 3 and over the 200 windows beyond 256K. Inter. = Both − Agg. only − Proj. only.",
+              "figure_id": "table-13-20",
+              "figure_number": "13",
+              "height": 345,
+              "image_path": "figures/2612.37542/table-024.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 482
+            },
+            {
+              "caption": "Table 14: With uniform plans at c=2K, the gain of per-layer plans grows with the floor they must meet. Same layout as Table 4, and the g=64 row repeats its last row.",
+              "figure_id": "table-14-22",
+              "figure_number": "14",
+              "height": 148,
+              "image_path": "figures/2612.37542/table-025.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 498
+            },
+            {
+              "caption": "Table 15: Table 2 on independent documents. Top-p coverage, top-k in parentheses, averaged over the 21 indexer layers. LongBench-v2 is split by whether the context falls in a training domain.",
+              "figure_id": "table-15-2",
+              "figure_number": "15",
+              "height": 279,
+              "image_path": "figures/2612.37542/table-026.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 702
+            },
+            {
+              "caption": "Table 6: Under matched conditions, full-field distillation and BCE + pair are within noise. Topk coverage (%), where ∆ is BCE + pair minus distillation and the paired 95% interval is ±1.06.",
+              "figure_id": "table-6-18",
+              "figure_number": "6",
+              "height": 119,
+              "image_path": "figures/2612.37542/table-027.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 532
+            }
+          ],
+          "first_seen_at": "2026-12-22T21:00:00-05:00",
+          "hero_figure": "figures/2612.37542/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.37542",
+          "relevance": 8,
+          "selection_reason": "Accelerates sparse attention prefill via learned cross-query indexing; directly fits efficient attention.",
+          "summary_status": "generated",
+          "title": "GroupIndex: Accelerating Sparse Attention via Learned Cross-Query Indexing",
+          "tldr": "GroupIndex accelerates DeepSeek Sparse Attention by sharing learned prefix scans across similar queries while preserving the native indexer’s selections.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Learning surrogate models for steady-state partial differential equations (PDEs) on large unstructured meshes represents a challenging task because relevant interactions may span the entire domain, while accurate predictions often require additional computation only in localized, task-dependent regions. Dense attention captures long-range dependencies but becomes impractical on large discretizations, whereas sparse and multiscale approaches commonly prescribe where fine-scale processing should occur using geometric or physical priors. To address these limitations, we introduce DRAFT-Solver (Dynamic spaRse Attention via node draFTing), a dual-scale architecture that learns its computational allocation directly from data. DRAFT-Solver combines global information exchange through softly constructed latent tokens with fine-grained self-attention over a learned, fixed-budget subset of nodes. Both token routing and node selection are trained end-to-end without predefined surface regions or manually specified masks. Across benchmarks spanning two- and three-dimensional aerodynamics, semiconductor-device simulation, and biomolecular electrostatics, DRAFT-Solver achieves competitive or improved performance relative to graph-, neural-operator-, and transformer-based baselines.",
+          "arxiv_id": "2612.36698",
+          "arxiv_url": "https://arxiv.org/abs/2612.36698",
+          "authors": [
+            "Francesco Pio Ramunno, Semin Kwak, Greta Chiaravalli, Francesco Di Stefano, Konstantina Kovani, Micha{\\l} Dyrek, Lorenzo Servadei"
+          ],
+          "bullets": [
+            "Addresses the cost of dense attention and the rigidity of manually prescribed sparse or multiscale processing regions.",
+            "Uses a dual-scale design with global softly routed latent tokens and fine-grained attention over a learned, fixed-budget node subset.",
+            "Trains token routing and node selection end-to-end from data, without predefined regions or masks.",
+            "Evaluated on 2D/3D aerodynamics, semiconductor simulation, and biomolecular electrostatics, with competitive or improved performance against several baseline families."
+          ],
+          "categories": [
+            "cs.LG",
+            "physics.comp-ph"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Overview of DRAFT. Each block combines global latent-token attention with fine-grained attention over a learned, fixed-budget node subset. Global PDE parameters are optionally injected through FiLM, and the model is trained end-to-end with optional ranking supervision.",
+              "figure_id": "figure-1-9",
+              "figure_number": "1",
+              "height": 210,
+              "image_path": "figures/2612.36698/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 826
+            },
+            {
+              "caption": "Figure 4: Fine-grained allocation across the four benchmarks. Rows show DRAFT without ranking supervision, with ranking supervision, and post-hoc error maps. Low-opacity and highlighted points denote unselected and selected nodes, respectively. Masks are inferred from the input and reused across blocks; errors are unavailable at inference time.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 558,
+              "image_path": "figures/2612.36698/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 770
+            },
+            {
+              "caption": "Figure 6: Fine-mask allocations for twelve AirFRANS validation samples. Without ranking supervision, selected nodes remain concentrated predominantly around the airfoil and leading-edge region. Ranking supervision systematically redirects part of the fixed budget toward downstream wake structures.",
+              "figure_id": "figure-6-5",
+              "figure_number": "6",
+              "height": 377,
+              "image_path": "figures/2612.36698/figure-003.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 827
+            },
+            {
+              "caption": "Figure 5: Alignment between the fine mask and ranking target. Curves show the fraction of selected nodes recovered when inspecting nodes by decreasing target error. The dashed diagonal denotes random selection, the dotted curve the budget-constrained maximum, and markers the high-error cutoff. Shading shows 95% bootstrap confidence intervals; definitions are provided in Appendix B.",
+              "figure_id": "figure-5-11",
+              "figure_number": "5",
+              "height": 261,
+              "image_path": "figures/2612.36698/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 824
+            },
+            {
+              "caption": "Figure 8: Fine-mask allocations for twelve CMOS validation samples. The no-ranking model distributes fine-grained computation across a broader portion of the device volume and multiple interface-adjacent regions, whereas ranking supervision produces more spatially concentrated selections.",
+              "figure_id": "figure-8-4",
+              "figure_number": "8",
+              "height": 275,
+              "image_path": "figures/2612.36698/figure-005.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 806
+            },
+            {
+              "caption": "Figure 9: Fine-mask allocations for twelve SPACIER-M validation samples. Both variants produce broadly distributed selections across the molecular systems, consistently with the fine-attention budget of approximately 75%. Ranking supervision produces comparatively limited changes in the overall spatial coverage.",
+              "figure_id": "figure-9-10",
+              "figure_number": "9",
+              "height": 835,
+              "image_path": "figures/2612.36698/figure-006.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 827
+            },
+            {
+              "caption": "Figure 2: Coarse global pathway. Nodes are softly aggregated into latent tokens, globally updated in token space, and routed back using the same assignment probabilities.",
+              "figure_id": "figure-2-13",
+              "figure_number": "2",
+              "height": 248,
+              "image_path": "figures/2612.36698/figure-007.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 682
+            },
+            {
+              "caption": "Figure 7: Fine-mask allocations for twelve ShapeNet Car validation samples. Ranking supervision consistently increases the concentration of selected nodes on the vehicle surface, whereas the noranking variant allocates a larger fraction of its budget to surrounding volume nodes. Surfaceselected nodes are emphasized by larger markers with black edges.",
+              "figure_id": "figure-7-6",
+              "figure_number": "7",
+              "height": 274,
+              "image_path": "figures/2612.36698/figure-008.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 804
+            },
+            {
+              "caption": "Figure 3: Fine-grained sparse pathway. A learned scoring network selects a fixed-budget subset of nodes for additional self-attention, using hard routing in the forward pass and a straight-through estimator during optimization.",
+              "figure_id": "figure-3-19",
+              "figure_number": "3",
+              "height": 190,
+              "image_path": "figures/2612.36698/figure-009.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 682
+            },
+            {
+              "caption": "Table 3: CMOS results using mean aggregation. Lower is better. MGRE and MaxRE denote mean global and maximum relative error, respectively.",
+              "figure_id": "table-3-16",
+              "figure_number": "3",
+              "height": 365,
+              "image_path": "figures/2612.36698/table-010.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 887
+            },
+            {
+              "caption": "Table 1: Comparison on AirFRANS. Lower is better for Vol, Surf, and CL; higher is better for ρL.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 208,
+              "image_path": "figures/2612.36698/table-011.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 727
+            },
+            {
+              "caption": "Table 5: Component ablation on AirFRANS (no ranking loss, b = 0.09).",
+              "figure_id": "table-5-7",
+              "figure_number": "5",
+              "height": 202,
+              "image_path": "figures/2612.36698/table-012.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 627
+            },
+            {
+              "caption": "Table 4: Comparison on SPACIER-M. Higher is better for R2; lower is better for MAE and MAPE.",
+              "figure_id": "table-4-15",
+              "figure_number": "4",
+              "height": 168,
+              "image_path": "figures/2612.36698/table-013.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 568
+            },
+            {
+              "caption": "Table 10: Cost as a function of the number of mesh nodes N on AirFRANS. Single NVIDIA H200 (141 GB), batch size 1. OOM: out of memory.",
+              "figure_id": "table-10-1",
+              "figure_number": "10",
+              "height": 315,
+              "image_path": "figures/2612.36698/table-014.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 718
+            },
+            {
+              "caption": "Table 6: Cost on AirFRANS at 32k nodes and on the full 179k-node mesh (one H200, batch size 1). OOM: out of memory.",
+              "figure_id": "table-6-8",
+              "figure_number": "6",
+              "height": 140,
+              "image_path": "figures/2612.36698/table-015.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 686
+            },
+            {
+              "caption": "Table 2: Comparison on ShapeNet Car. Lower is better for Vol, Surf, and CD; higher is better for ρD.",
+              "figure_id": "table-2-12",
+              "figure_number": "2",
+              "height": 140,
+              "image_path": "figures/2612.36698/table-016.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 627
+            },
+            {
+              "caption": "Table 7: Dataset-specific architectural and ranking-allocation settings. K is the number of coarse tokens, b is the fine-attention budget, and the high-error set contains approximately the upper 1− τ fraction of nodes. All ranking variants use P = 2048 pairs, margin µ = 1, λrank = 1, and λreg = 10−6.",
+              "figure_id": "table-7-14",
+              "figure_number": "7",
+              "height": 129,
+              "image_path": "figures/2612.36698/table-017.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 632
+            },
+            {
+              "caption": "Table 8: Fine-budget sensitivity on AirFRANS (no ranking loss). Cost measured at 32k nodes on a single NVIDIA H200, batch size 1.",
+              "figure_id": "table-8-17",
+              "figure_number": "8",
+              "height": 171,
+              "image_path": "figures/2612.36698/table-018.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 794
+            },
+            {
+              "caption": "Table 9: Fine-budget sensitivity on SPACIER-M (ranking loss). The b = 0.75 row corresponds to Table 4.",
+              "figure_id": "table-9-18",
+              "figure_number": "9",
+              "height": 110,
+              "image_path": "figures/2612.36698/table-019.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 306
+            }
+          ],
+          "first_seen_at": "2026-12-22T21:00:00-05:00",
+          "hero_figure": "figures/2612.36698/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.36698",
+          "relevance": 7,
+          "selection_reason": "Learned sparse attention with dynamic node drafting directly targets efficient attention and token selection for large mesh-based PDE surrogates.",
+          "summary_status": "generated",
+          "title": "DRAFT-Solver: Dynamic spaRse Attention via node draFTing",
+          "tldr": "DRAFT-Solver learns where to allocate fine-grained attention while preserving global information exchange for efficient surrogate modeling of steady-state PDEs on large unstructured meshes.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Faster matrix multiplication has exposed softmax exponentiation as a bottleneck in long-context attention. From NVIDIA H100 to B200, peak BF16 matrix throughput doubled per streaming multiprocessor per cycle, while exponential throughput stayed constant. Blackwell Ultra and Rubin address this imbalance by increasing exponential throughput. We ask a complementary question: which scores need an exponential at all? We introduce SFFS, Sparse FlashAttention with FP8 Softmax. SFFS sets an entry of the unnormalized softmax matrix P to zero when its score falls below a cutoff relative to the running row maximum. It evaluates the remaining exponentials with FP8 inputs and outputs. The same test identifies entire blocks that can be skipped in the product of P and the value matrix V (PV). In numerical emulation across three Qwen models and three multiple-choice benchmarks, mean accuracy falls by 0.72 percentage points relative to an FP16 softmax reference. At 32K tokens, Qwen3-4B recovers 98.7% of target words on RULER's Common Words Extraction task, compared with 99.3% for the reference. In a separate prefill analysis at this length, SFFS can skip 92.6% of score exponentials and 40.2% of eligible PV blocks.",
+          "arxiv_id": "2612.36450",
+          "arxiv_url": "https://arxiv.org/abs/2612.36450",
+          "authors": [
+            "Hui Dong, Haowei Wen, Yanzhao Li, Zhiyuan Zhang, Mingen Zheng, Hui Wang"
+          ],
+          "bullets": [
+            "Targets softmax exponentiation as a bottleneck as matrix-multiplication throughput increases.",
+            "Zeros scores below a cutoff relative to the running row maximum and computes remaining exponentials with FP8 inputs and outputs.",
+            "Uses the same sparsity test to skip entire blocks in the attention product PV.",
+            "Across three Qwen models and three multiple-choice benchmarks, mean accuracy drops 0.72 percentage points versus FP16 softmax.",
+            "At 32K tokens, it skips 92.6% of score exponentials and 40.2% of eligible PV blocks in prefill analysis."
+          ],
+          "categories": [
+            "cs.AR",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 3: Target-word recall on RULER CWE. The 8B model uses its native context without extension. On 27B, all curves use the same prompts held out from cutoff selection. The purple line differs from the default only at 8K and 16K. Table 7 reports full-set results, including Direct FP8 on 27B.",
+              "figure_id": "figure-3-3",
+              "figure_number": "3",
+              "height": 303,
+              "image_path": "figures/2612.36450/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 916
+            },
+            {
+              "caption": "Figure 1: SFFS processes one query tile against successive key–value tiles (steps 1–6). The score test selects which entries require exponentiation. The row sum and the block-sparse product use the same P8. Step 7 normalizes once, after the last tile.",
+              "figure_id": "figure-1-13",
+              "figure_number": "1",
+              "height": 408,
+              "image_path": "figures/2612.36450/figure-002.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 950
+            },
+            {
+              "caption": "Figure 5: From individual scores to matrix blocks. (a,b) Fraction of valid scores below the cutoff and their mean share of each row’s reference mass, measured through 32K. (c) Skippable PV blocks at the default cutoff over all evaluated lengths. (d) Each point is a query head on 27B at 32K; the vertical axis is logarithmic above 1%.",
+              "figure_id": "figure-5-10",
+              "figure_number": "5",
+              "height": 305,
+              "image_path": "figures/2612.36450/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 940
+            },
+            {
+              "caption": "Figure 4: Effect of the cutoff on identical 4B prefill scores. (a) The bars count valid scores and retained scores per prompt, with a separate scale for each length. (b) Percentage of eligible blocks that are entirely zero under FP8 rounding alone and with the default cutoff, both at scale 448.",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 296,
+              "image_path": "figures/2612.36450/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 925
+            },
+            {
+              "caption": "Figure 2: Which small entries of P does SFFS remove? (a) A numerical sweep near the default cutoff. Scaling before rounding preserves values that unit-scale FP8 loses. (b) We apply both encodings to identical 4B prefill scores. The two left segments together give the fraction of valid scores that bypass EXP. Only the middle segment changes a nonzero scaled code to zero.",
+              "figure_id": "figure-2-16",
+              "figure_number": "2",
+              "height": 283,
+              "image_path": "figures/2612.36450/figure-005.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 912
+            },
+            {
+              "caption": "Figure 7: Lowering the score cutoff on the 27B calibration set. Left: outlined markers identify the best observed recall at each length. Right: skippable blocks as a percentage of eligible blocks (log scale). The scale for P and the row rescaling rule are fixed.",
+              "figure_id": "figure-7-8",
+              "figure_number": "7",
+              "height": 321,
+              "image_path": "figures/2612.36450/figure-006.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 881
+            },
+            {
+              "caption": "Figure 6: Effect of enabling block skipping at fixed FP8 softmax. Dots are mean paired recall differences on 100 4B CWE prompts per length. Bars show 95% percentile intervals over 2,000 prompt-pair resamples. All observed recalls tie at 4K and 8K.",
+              "figure_id": "figure-6-4",
+              "figure_number": "6",
+              "height": 301,
+              "image_path": "figures/2612.36450/figure-007.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 380
+            },
+            {
+              "caption": "Table 1: Multiple-choice accuracy. C8V16 uses FP8 matrix operands and FP16 softmax. The shaded column identifies SFFS. We average the nine rows equally and compute differences in percentage points (pp) before rounding. The dense PV control gives the same nine accuracies.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 402,
+              "image_path": "figures/2612.36450/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 950
+            },
+            {
+              "caption": "Table 4: 4B CWE recall (%, higher is better), 100 prompts per length. Bold marks the best results including ties. The last column isolates the observed change when enabling block skipping in SFFS.",
+              "figure_id": "table-4-17",
+              "figure_number": "4",
+              "height": 254,
+              "image_path": "figures/2612.36450/table-009.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 867
+            },
+            {
+              "caption": "Table 6: Additional 4B evaluations. Shading identifies SFFS. n counts text windows, questions or prompts. Dense PV disables block skipping. The last four rows report token F1 on a 0–100 scale for LongBench v1 QA subsets. Scores describe the evaluated samples; we do not infer a ranking from the small subsets.",
+              "figure_id": "table-6-15",
+              "figure_number": "6",
+              "height": 518,
+              "image_path": "figures/2612.36450/table-010.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 950
+            },
+            {
+              "caption": "Table 7: Full-set CWE results with the default cutoff. All columns use 100 prompts per length. Figure 3c restricts the 27B recall comparison to prompts held out from calibration. The last column counts only eligible prefill blocks, as in Figure 5c.",
+              "figure_id": "table-7-14",
+              "figure_number": "7",
+              "height": 419,
+              "image_path": "figures/2612.36450/table-011.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 950
+            },
+            {
+              "caption": "Table 9: Algorithm 1 and its software implementation. FP8 denotes the represented values, not a hardware instruction. The initial maximum and masked entries are handled separately.",
+              "figure_id": "table-9-6",
+              "figure_number": "9",
+              "height": 283,
+              "image_path": "figures/2612.36450/table-012.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 950
+            },
+            {
+              "caption": "Table 2: 27B recall (%) after cutoff selection. Gains and paired 95% intervals compare calibrated and default SFFS on the same held-out prompts. The cutoffs are −9.238 and −10.000.",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 239,
+              "image_path": "figures/2612.36450/table-013.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 461
+            },
+            {
+              "caption": "Table 3: 4B CWE recall (%) at scale 448. Each column compares the same 20 prompts (I: IDs 0–19; II: 20– 39). Only the last row skips blocks. Clipping was not repeated on set II.",
+              "figure_id": "table-3-11",
+              "figure_number": "3",
+              "height": 198,
+              "image_path": "figures/2612.36450/table-014.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 458
+            },
+            {
+              "caption": "Table 5: All-zero blocks in the quantized P operand (% of eligible blocks, 4B prefill, 100 prompts per length). The two dense references also produce zeros. Only SFFS uses the block pattern to skip PV computation.",
+              "figure_id": "table-5-18",
+              "figure_number": "5",
+              "height": 255,
+              "image_path": "figures/2612.36450/table-015.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 461
+            },
+            {
+              "caption": "Table 8: 27B recall and skippable blocks, 20 prompts per length. Bold marks the highest recall in each column. Offsets are 0,−1,−2,−3 and −10 + 9 ln 2.",
+              "figure_id": "table-8-12",
+              "figure_number": "8",
+              "height": 238,
+              "image_path": "figures/2612.36450/table-016.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 461
+            },
+            {
+              "caption": "Table 11: H100 timings. EXP uses 1,048,576 input codes. PV uses 512 queries, 128 keys, eight heads of width 128 and 49.80% block sparsity.",
+              "figure_id": "table-11-5",
+              "figure_number": "11",
+              "height": 267,
+              "image_path": "figures/2612.36450/table-017.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 458
+            },
+            {
+              "caption": "Table 10: Dense FP16/BF16 Tensor Core peak per GPU from H100 SXM (NVIDIA, n.d.a) and HGX specifications (NVIDIA, n.d.b). EXP rates are per SM per cycle relative to B200 (Zadouri et al., 2026; Alvarez et al., 2026). H100 and B200 each issue 16 scalar exponentials per SM per cycle. No separate H100 half-precision rate is reported.",
+              "figure_id": "table-10-7",
+              "figure_number": "10",
+              "height": 209,
+              "image_path": "figures/2612.36450/table-018.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 461
+            }
+          ],
+          "first_seen_at": "2026-12-22T21:00:00-05:00",
+          "hero_figure": "figures/2612.36450/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.36450",
+          "relevance": 8,
+          "selection_reason": "Presents sparse flash attention with FP8 softmax and block skipping, directly contributing to efficient attention and token/block eviction for long-context models.",
+          "summary_status": "generated",
+          "title": "SFFS: Sparse FlashAttention with FP8 Softmax",
+          "tldr": "SFFS accelerates long-context attention by skipping negligible softmax exponentials and corresponding value-product blocks, using FP8 softmax computation with small accuracy loss.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Large language model (LLM) compression policies can combine weight quantization, low-rank key-value (KV) representations, and sparse attention. These choices affect both model quality and inference efficiency, with trade-offs that vary across models, workloads, and deployment objectives. We present Agentic Compression Optimizer (ACO) for joint weight and attention compression. ACO uses LLM guidance to decide where to search next based on measured feedback, then deterministically selects a compression policy that satisfies the compatibility constraints. Because the planner chooses directions rather than configuration values, its actions do not grow with the search space. To support different compression methods and workloads, we encode their available settings, compatibility constraints, and evaluation backends in a shared registry. As a case study, we combine weight quantization and low-rank KV compression with BLASST sparse attention. We evaluate ACO against exhaustively measured oracles for Qwen3-8B, Llama-3-8B, and GPT-OSS-20B at 8K and 32K, charging every method only for distinct policy evaluations. In the primary Qwen3-8B study, ACO recovers all four Pareto-optimal policies in every run, using 19% of the GPU time needed to measure the full domain. Across five model and context settings, it finds more feasible and near-optimal policies than multi-objective Bayesian optimization (MOTPE) and LLM optimization by prompting (OPRO). Evaluating four policies per LLM call reduces planner calls and tokens by 75% without reducing recovery. For GPT-OSS-20B at 32K, the selected policy reduces prefill latency by 29.9% while satisfying the held-out accuracy constraint.",
+          "arxiv_id": "2612.36110",
+          "arxiv_url": "https://arxiv.org/abs/2612.36110",
+          "authors": [
+            "Yingbing Huang, Tharun Adithya Srikrishnan, Steven K. Reinhardt, Deming Chen"
+          ],
+          "bullets": [
+            "Jointly optimizes weight quantization, low-rank KV compression, and sparse attention under compatibility constraints.",
+            "Uses an LLM planner to choose search directions while deterministic selection handles valid configuration policies.",
+            "A shared registry supports different compression methods, workloads, settings, constraints, and evaluation backends.",
+            "Recovers all four Pareto-optimal policies in the primary Qwen3-8B study using 19% of exhaustive-search GPU time.",
+            "Across five settings, ACO outperforms MOTPE and OPRO in finding feasible, near-optimal policies; one GPT-OSS-20B policy cuts prefill latency by 29.9% while meeting accuracy constraints."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. ACO search workflow. Setup fixes the objectives, relative accuracy-loss limit, supported policy domain, compatibility rules, and budgets. The LLM chooses a phase-and-intent plan from measured search state. The deterministic resolver selects compatible policies not previously selected in the run, the execution layer measures them, and the results update feasibility, the policy archive, and the Pareto frontier before the next planner call.",
+              "figure_id": "figure-2-26",
+              "figure_number": "2",
+              "height": 477,
+              "image_path": "figures/2612.36110/figure-001.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1017
+            },
+            {
+              "caption": "Figure 1. Measured policies and BLASST sparsity on MI350X. (a) Prefill latency and peak memory of the 333 policies for Qwen3-8B at 32K, relative to dense FP16 (star); lower is better. Color shows weight precision, and gray crosses exceed the 10% accuracy-loss limit. The square marks the lowest-memory policy and the diamond the most accurate policy under 20 GiB. (b) Achieved tile-skip rate versus requested BLASST prefill sparsity. Black bars show medians, and the dashed line marks requested = achieved.",
+              "figure_id": "figure-1-11",
+              "figure_number": "1",
+              "height": 375,
+              "image_path": "figures/2612.36110/figure-002.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 795
+            },
+            {
+              "caption": "Figure 3. Breadth of the measured archive. (a, b) Qwen3-8B at 32K from replay of the MI350X-measured oracle: near-optimal policies (feasible and within 5% of an oracle Pareto policy on every objective; 77 of 333) and feasible policies found as distinct evaluations increase. Lines are means and bands are 95% bootstrap intervals across completed runs; a run that stops proposing new policies keeps its archive. (c) Share of near-optimal policies found by ACO, MOTPE, and OPRO in the other four settings; error bars are 95% bootstrap intervals over ten seeds, and Appendix R gives paired differences.",
+              "figure_id": "figure-3-22",
+              "figure_number": "3",
+              "height": 313,
+              "image_path": "figures/2612.36110/figure-003.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 946
+            },
+            {
+              "caption": "Figure 6. Representative ACO trajectory for Qwen3-8B at 32K using the MI350X-measured oracle. The curves and phase strip show all 120 evaluations. The numbered examples connect three recorded planner actions to the resolved policy and measured result. Oracle-policy labels were added after the search.",
+              "figure_id": "figure-6-15",
+              "figure_number": "6",
+              "height": 426,
+              "image_path": "figures/2612.36110/figure-004.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 937
+            },
+            {
+              "caption": "Figure 7. Search phases and selection intents across 600 evaluations for Qwen3-8B at 32K using the MI350X-measured oracle.",
+              "figure_id": "figure-7-16",
+              "figure_number": "7",
+              "height": 350,
+              "image_path": "figures/2612.36110/figure-005.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 823
+            },
+            {
+              "caption": "Figure 4. Timing repeatability across 135 Qwen3-8B 32K configurations on MI350X. The curve shows configurations sorted by the larger of their prefill and TTFT coefficients of variation (CVs). The maximum is 0.302%; no fallback occurs.",
+              "figure_id": "figure-4-17",
+              "figure_number": "4",
+              "height": 334,
+              "image_path": "figures/2612.36110/figure-006.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 475
+            },
+            {
+              "caption": "Figure 5. Qwen3-8B 32K hypervolume regret using the MI350Xmeasured oracle at 120 proposals after removing TTFT. Bars are means and error bars are 95% bootstrap confidence intervals. MOTPE is run natively.",
+              "figure_id": "figure-5-5",
+              "figure_number": "5",
+              "height": 381,
+              "image_path": "figures/2612.36110/figure-007.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 477
+            },
+            {
+              "caption": "Table 5. Search in four further settings using MI350X-measured oracles: Qwen3-8B and Llama-3-8B at 8K (333 policies, 120 distinct evaluations) and GPT-OSS-20B at 8K and 32K (111 policies, 64 distinct evaluations), ten seeds per method. Near-optimal: share of the feasible policies within 5% of an oracle Pareto policy on every objective that the method measured. Pareto-front coverage: share of the oracle’s distinct Pareto trade-offs recovered. Bold marks the highest value in each column. ACO and Matched Rules use four candidates per update. Appendix R gives paired 95% intervals.",
+              "figure_id": "table-5-9",
+              "figure_number": "5",
+              "height": 264,
+              "image_path": "figures/2612.36110/table-008.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 900
+            },
+            {
+              "caption": "Table 1. Compression policies selected from the measured oracles for three deployment objectives on MI350X. All selections satisfy the validation accuracy-loss limit of 10%. Bold outcomes are relative to dense FP16 for the same model and context: latency and memory ratios are lower-is-better, while percentage changes are relative. LR denotes the fraction of KV rank removed; BLASST percentages denote requested sparsity. “Combined” applies sparsity during both prefill and decode; all, early, middle, and late indicate layer placement. The last column counts distinct policies across the three scenarios. †Selected and measured with an optimized BLASST prefill kernel.",
+              "figure_id": "table-1-12",
+              "figure_number": "1",
+              "height": 310,
+              "image_path": "figures/2612.36110/table-009.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 983
+            },
+            {
+              "caption": "Table 3. Near-optimal policies found for Qwen3-8B at 32K using the MI350X-measured oracle. A policy is near-optimal if it is feasible and within 5% of some oracle Pareto policy on every objective; 77 of the 333 policies qualify. Entries are means with 95% bootstrap intervals across completed runs. The last column is the paired difference from ACO at 120 distinct evaluations; One-shot LLM completed four of five runs and has no paired entry. ACO uses one candidate per update and Matched Rules uses four; Appendix G.1 compares both at four. A run that stops proposing new policies keeps its archive.",
+              "figure_id": "table-3-20",
+              "figure_number": "3",
+              "height": 264,
+              "image_path": "figures/2612.36110/table-010.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 800
+            },
+            {
+              "caption": "Table 6. The policy ACO returns, compared with the dense model. All runs return the same policy. ACO weighs TTFT, prefill latency, and peak memory equally (lower is better). Accuracy uses 403 held-out examples not seen during search and may drop at most 10%; Appendix N gives confidence intervals.",
+              "figure_id": "table-6-10",
+              "figure_number": "6",
+              "height": 192,
+              "image_path": "figures/2612.36110/table-011.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 462
+            },
+            {
+              "caption": "Table 8. Planner action schema.",
+              "figure_id": "table-8-28",
+              "figure_number": "8",
+              "height": 523,
+              "image_path": "figures/2612.36110/table-012.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 999
+            },
+            {
+              "caption": "Table 20. GPT-OSS-20B results at 8K and 32K using MI350X-measured oracles at 64 proposals, ten completed seeds per method and context. Coverage brackets are 95% bootstrap intervals. HV is feasible hypervolume; regret is its deficit from the oracle, scaled by 103. Complete counts runs recovering every objective-front point. Small nonzero regrets are retained even when rounded HV values coincide.",
+              "figure_id": "table-20-2",
+              "figure_number": "20",
+              "height": 396,
+              "image_path": "figures/2612.36110/table-013.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 821
+            },
+            {
+              "caption": "Table 7. Fixed experimental conditions for Qwen3-8B at 32K on MI350X. The run manifest records paths and revisions.",
+              "figure_id": "table-7-27",
+              "figure_number": "7",
+              "height": 379,
+              "image_path": "figures/2612.36110/table-014.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 995
+            },
+            {
+              "caption": "Table 9. Failure and resume rules. Missing required measurements or backend records prevent a policy from entering the feasible archive.",
+              "figure_id": "table-9-13",
+              "figure_number": "9",
+              "height": 337,
+              "image_path": "figures/2612.36110/table-015.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 977
+            },
+            {
+              "caption": "Table 2. Qwen3-8B 32K search results at 120 distinct evaluations over 333 policies. ACO evaluates one policy per planner call. Brackets are 95% bootstrap intervals across completed runs. Oracle recovery counts exact matches to the four Pareto policies. MOTPE stops proposing new policies before the budget; OPRO is shown at 120 proposals.",
+              "figure_id": "table-2-21",
+              "figure_number": "2",
+              "height": 236,
+              "image_path": "figures/2612.36110/table-016.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 823
+            },
+            {
+              "caption": "Table 14. Recovery of Qwen3-8B 32K policies selected from the MI350X-measured oracle for each deployment objective at every predeclared budget. Each entry is exact-policy recovery frequency across seeds with a two-sided 95% Wilson interval.",
+              "figure_id": "table-14-4",
+              "figure_number": "14",
+              "height": 473,
+              "image_path": "figures/2612.36110/table-017.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 913
+            },
+            {
+              "caption": "Table 18. Full-domain transfer for Qwen3-8B and Llama-3-8B at 8K using MI350X-measured oracles at 120 proposals. Each panel uses the same 333-policy domain, 10% relative accuracy-loss limit, and ten attempted seeds. Objective coverage groups frontier policies with identical measurements; exact-policy coverage counts policy IDs separately. HV / oracle is the percentage of oracle hypervolume recovered. Complete and prefill-optimum columns give success rates over completed runs.",
+              "figure_id": "table-18-18",
+              "figure_number": "18",
+              "height": 471,
+              "image_path": "figures/2612.36110/table-018.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 1004
+            },
+            {
+              "caption": "Table 11. Qwen3-8B 32K comparison over 120 distinct evaluations across five seeds. Coverage is the mean fraction of the four oracle Pareto policies recovered; AUC averages coverage over evaluations 1–120, carrying a stopped run’s archive forward. Near-optimal counts feasible policies within 5% of an oracle Pareto policy on every objective (77 of 333) at 120 distinct evaluations. Differences are ACO with four candidates per update minus the listed method, with 95% paired bootstrap intervals from 10,000 resamples.",
+              "figure_id": "table-11-23",
+              "figure_number": "11",
+              "height": 171,
+              "image_path": "figures/2612.36110/table-019.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 852
+            },
+            {
+              "caption": "Table 4. Planning overhead and search outcomes on Qwen3-8B at 32K using the MI350X-measured oracle. Candidates per update specifies how many policies are evaluated before incorporating new feedback. Each run uses a budget of 120 distinct evaluations. LLM calls and logged tokens are totals across five runs; search outcomes are means with 95% bootstrap confidence intervals in brackets. Matched Rules uses no LLM calls; Direct Policy permits up to three LLM attempts per proposal.",
+              "figure_id": "table-4-8",
+              "figure_number": "4",
+              "height": 154,
+              "image_path": "figures/2612.36110/table-020.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 875
+            },
+            {
+              "caption": "Table 10. Interface reliability across five Qwen3-8B 32K runs per setting. Accepted output counts policy evaluations guided by a valid LLM response. Table 4 reports costs and search outcomes.",
+              "figure_id": "table-10-14",
+              "figure_number": "10",
+              "height": 131,
+              "image_path": "figures/2612.36110/table-021.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 433
+            },
+            {
+              "caption": "Table 12. Complete-front recovery over 120 distinct evaluations for Qwen3-8B at 32K using the MI350X-measured oracle. Complete-front entries are exact success counts over attempted seeds. The final column reports the number of completed runs reaching 95% oracle hypervolume and the Kaplan–Meier median evaluation. OPRO is shown over 120 proposals. One-shot LLM completed four of five attempted runs. ACO uses one candidate per update; Matched Rules uses four. The comparison with both controllers using four appears in Table 4.",
+              "figure_id": "table-12-25",
+              "figure_number": "12",
+              "height": 254,
+              "image_path": "figures/2612.36110/table-022.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 679
+            },
+            {
+              "caption": "Table 13. Secondary search diagnostics for Qwen3-8B at 32K using the MI350X-measured oracle at 120 proposals. Entries are means with 95% bootstrap confidence intervals across completed runs. Run counts are recorded in the audit.",
+              "figure_id": "table-13-24",
+              "figure_number": "13",
+              "height": 192,
+              "image_path": "figures/2612.36110/table-023.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 458
+            },
+            {
+              "caption": "Table 15. One-step off-grid BLASST refinement on MI350X. Prefill is normalized to the dense FP16 reference for Qwen3-8B at 32K (dense = 1). Precision, low-rank ratio, inference stage, and layer placement remain fixed. Accuracy is measured on the validation set; the requested target and achieved tile skipping are distinct.",
+              "figure_id": "table-15-3",
+              "figure_number": "15",
+              "height": 144,
+              "image_path": "figures/2612.36110/table-024.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 458
+            },
+            {
+              "caption": "Table 16. Held-out accuracy for Qwen3-8B at 32K on MI350X: dense, the final ACO policy, and two oracle-derived deployment policies selected using validation and hardware results before testing. Passing requires at least 26.13% accuracy (at most 10% relative loss from dense). Brackets show 95% confidence intervals; lower relative loss is better.",
+              "figure_id": "table-16-6",
+              "figure_number": "16",
+              "height": 192,
+              "image_path": "figures/2612.36110/table-025.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 950
+            },
+            {
+              "caption": "Table 17. Paired quality uncertainty for Qwen3-8B at 32K. Accuracy margins and interval bounds are in percentage points. Positive margins satisfy the 10% loss constraint; intervals crossing zero are inconclusive.",
+              "figure_id": "table-17-7",
+              "figure_number": "17",
+              "height": 108,
+              "image_path": "figures/2612.36110/table-026.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 488
+            },
+            {
+              "caption": "Table 21. GPT-OSS-20B held-out accuracy at 8K and 32K on MI350X. Intervals are two-sided 95% Wilson intervals over 403 examples. Relative loss uses the dense reference at the same context. Prefill percentages are requested BLASST sparsity, followed by the layers it applies to.",
+              "figure_id": "table-21-1",
+              "figure_number": "21",
+              "height": 161,
+              "image_path": "figures/2612.36110/table-027.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 775
+            },
+            {
+              "caption": "Table 19. ACO minus each method, mean paired difference over seeds with 95% percentile-bootstrap intervals. Qwen 32K uses five seeds and ACO with four candidates per update; the other settings use ten seeds. MOTPE is charged only for distinct evaluations. Near-front coverage is the fraction of feasible policies within 5% of some oracle Pareto policy on every objective that a method evaluates. One-shot LLM completed four of five Qwen 32K runs and has no paired entry there.",
+              "figure_id": "table-19-19",
+              "figure_number": "19",
+              "height": 38,
+              "image_path": "figures/2612.36110/table-028.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 1017
+            }
+          ],
+          "first_seen_at": "2026-12-22T21:00:00-05:00",
+          "hero_figure": "figures/2612.36110/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.36110",
+          "relevance": 9,
+          "selection_reason": "Agentic LLM compression policy optimization directly targets efficient KV cache and attention compression.",
+          "summary_status": "generated",
+          "title": "Agentic Optimization for Hardware-Aware Large Language Model Compression",
+          "tldr": "ACO uses LLM-guided, feedback-driven search to efficiently find hardware-aware LLM compression policies balancing accuracy and inference efficiency.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Masked diffusion language models (MDLMs) can generate many tokens in parallel yet their decoding throughput is still limited. Vanilla MDLMs denoise the whole sequence at every step precluding the use of exact KV-cache. Block diffusion language models (BDLMs) enable exact caching but with full attention cache memory grows linearly with sequence length, thus limiting throughput. We present DiffuMamba-H-8B, a hybrid BDLM trained from scratch that combines state-space and attention layers to address both limitations without sacrificing quality. Most layers maintain a fixed-size recurrent state, and the training objective supervises all blocks in a single forward pass. Under a common evaluation protocol, DiffuMamba-H-8B outperforms LLaDA-8B-Base on most benchmarks using fewer than half as many training tokens. After supervised fine-tuning, it surpasses LLaDA-8B-Instruct on all instruction-following, math, and code benchmarks. As generation length increases, DiffuMamba-H-8B sustains high throughput, while full-attention diffusion models experience substantial slowdowns or run out of memory. With confidence-based parallel decoding at the same confidence threshold it answers GSM8K $4.8\\times$ faster than LLaDA-8B and $2.5\\times$ faster than LLaDA with the Fast-dLLM cache, while being more accurate than both. These results show that hybrid block diffusion is a practical path to fast, exact-cache diffusion language models.",
+          "arxiv_id": "2612.36106",
+          "arxiv_url": "https://arxiv.org/abs/2612.36106",
+          "authors": [
+            "Vaibhav Singh, Pierre-Andr\\'e No\\\"el, Torsten Scholak, Eugene Belilovsky, Oleksiy Ostapenko"
+          ],
+          "bullets": [
+            "Targets the limited decoding throughput of masked diffusion models and the linear cache-memory growth of attention-based block diffusion.",
+            "Uses a hybrid backbone in which most layers maintain fixed-size recurrent states, while training supervises all blocks in one forward pass.",
+            "Outperforms LLaDA-8B-Base on most benchmarks with fewer than half its training tokens, and surpasses LLaDA-8B-Instruct after supervised fine-tuning.",
+            "Maintains high throughput as generation length grows, unlike full-attention diffusion models that slow substantially or run out of memory.",
+            "With confidence-based parallel decoding, is reported to be faster and more accurate than LLaDA-8B and its Fast-dLLM cache on GSM8K."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Architecture of DiffuMamba-H-8B. (a) 6 grouped-query attention layers (0, 6, 12, 18, 24, 30) among 26 bidirectional Mamba-2 [13] layers. (b) Every layer is a pre-norm residual block whose mixer is either bidirectional Mamba-2 or attention. (c) On noisy block k, the forward Mamba-2 scan continues from the clean prefix’s state h<k and the reverse scan stays inside the block; attention uses the block-causal mask [2], shown here for two clean blocks c1, c2 and two noisy blocks n1, n2. Only 6 of the 32 layers keep a growing key–value cache; the other 26 carry a fixed-size state, which keeps the decoding state small.",
+              "figure_id": "figure-2-14",
+              "figure_number": "2",
+              "height": 355,
+              "image_path": "figures/2612.36106/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 812
+            },
+            {
+              "caption": "Figure 3: All-blocks, three-stream training. (a) Each clean sequence yields two noisy copies with complementary masks and a masking level per block. (b) Block-level visibility: clean blocks see earlier and current clean blocks (in Mamba-2 layers, only the tokens before them); a noisy block sees itself and the clean blocks before it, never the other copy. Because the two masks are complementary, every token is a prediction target in exactly one copy, so one forward pass supervises the whole sequence.",
+              "figure_id": "figure-3-23",
+              "figure_number": "3",
+              "height": 417,
+              "image_path": "figures/2612.36106/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 815
+            },
+            {
+              "caption": "Figure 1: DiffuMamba-H-8B decodes faster, more accurately and with less memory than diffusion baselines (batch 1, one H100, bf16; settings in Table 3). (a) GSM8K accuracy against throughput, one token per step and then confidence thresholds τ = 0.9, 0.7, 0.5: at τ = 0.9, DiffuMamba-H-8B answers at 129.6 tokens/s with 75.4% accuracy, 4.8× faster than LLaDA and 2.5× faster than LLaDA + Fast-dLLM at the same threshold, and more accurate than both (Qwen2.5, trained on 18T tokens, for reference). (b) GPU memory beyond the weights while generating (×: out of memory or over one hour): at 128k tokens DiffuMamba-H-8B needs 3.8 GiB, 2.5× less than Qwen2.5 and 4.9× less than Llama-3, while LLaDA times out beyond 8k and LLaDA + Fast-dLLM runs out of memory at 32k.",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 339,
+              "image_path": "figures/2612.36106/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 791
+            },
+            {
+              "caption": "Figure 10: Benchmarks against training compute (in the style of LLaDA’s Figure 3). Compute is analytic FLOPs per token times tokens: 141.46 GFLOP for DiffuMamba-H-8B (clean stream and two noisy copies, Section C), and 6N+6Lnctxd for single-stream models, with N all parameters and 6Lnctxd the attention-score matmuls at the training context for causal AR models and 12Lnctxd for bidirectional LLaDA (LLaDA 54.6 GFLOP; Llama-3 8k context, Llama-2 and Qwen2.5 4k). DiffuMamba-H-8B checkpoints from step 64,750 to 236,341, with the learning-rate decay shaded. Stars: LLaDA-8B-Base in our harness; open circles: LLaDA’s published intermediate checkpoints (its own harness); squares and triangles: AR models in our harness. GSM8K uses our 5-shot, 500-problem protocol, so AR models are not drawn there. HumanEval after the output clean-up of Section D, for every model. At matched compute DiffuMamba-H-8B is level with LLaDA’s intermediate checkpoints on ARC-C and PIQA, ahead on HumanEval and behind on MMLU.",
+              "figure_id": "figure-10-20",
+              "figure_number": "10",
+              "height": 669,
+              "image_path": "figures/2612.36106/figure-004.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 817
+            },
+            {
+              "caption": "Figure 5: Training stability. (a) Pre-clip gradient norm (kept steps dark blue, steps discarded by rollbacks light orange, skipped updates as ticks). (b) Gradient norm by parameter group on representative spikes. Bursts reach a norm of about 105 against a baseline of 0.05–0.1, and the token embedding or the first attention layer carries the largest gradient in every spike.",
+              "figure_id": "figure-5-5",
+              "figure_number": "5",
+              "height": 348,
+              "image_path": "figures/2612.36106/figure-005.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 815
+            },
+            {
+              "caption": "Figure 7: Learning-rate schedule. Warmup, a stable stage (the learning rate was lowered in small steps for stability, Section A), and a 1-sqrt decay to 2× 10−6 over the last 15% of steps (Equation (5)). Most of training runs at a nearly constant learning rate; the final 15% is the decay, which still lifts most benchmarks (MMLU +6.4, Section E).",
+              "figure_id": "figure-7-16",
+              "figure_number": "7",
+              "height": 251,
+              "image_path": "figures/2612.36106/figure-006.webp",
+              "kind": "figure",
+              "page": 19,
+              "width": 800
+            },
+            {
+              "caption": "Figure 11: Order of unmasking. One answer of DiffuMamba-H-8B (4-shot GSM8K prompt, greedy, blocks of 32; the first block also holds the end of the prompt). Each token is shaded by the forward pass of its block at which it was committed, from first (pale) to last (dark). (a) One token per forward pass, the evaluated protocol. (b) Confidence-threshold decoding: each pass commits every masked position whose confidence is at least 0.9. The answer (18) is correct in both. Tokens are committed mostly left to right within a block, and the threshold sampler writes the same answer in 24 instead of 60 forward passes.",
+              "figure_id": "figure-11-19",
+              "figure_number": "11",
+              "height": 662,
+              "image_path": "figures/2612.36106/figure-007.webp",
+              "kind": "figure",
+              "page": 27,
+              "width": 807
+            },
+            {
+              "caption": "Figure 9: MMLU by category and subject. (a) Categories over training (dashed: LLaDA-8B-Base). (b) Categories at step 170,000, at the final step and for LLaDA. (c) The ten largest leads and gaps among 57 subjects at the final step; the other 37 lie between −6.4 and +1.3 points. The gap to LLaDA is broad rather than concentrated, and most single-subject differences are within about two standard errors.",
+              "figure_id": "figure-9-11",
+              "figure_number": "9",
+              "height": 563,
+              "image_path": "figures/2612.36106/figure-008.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 752
+            },
+            {
+              "caption": "Figure 8: Benchmark trajectories. Every evaluated checkpoint against training tokens, with one-standard-error bands; dashed lines are LLaDA-8B-Base under our protocol, the shaded band is the decay, and the number on each panel is the final difference to LLaDA. GSM8K is scored on a 500-problem subset (5-shot, strict match), so its final difference (+7.8) differs from Table 1 (all 1,319 problems, 4-shot: +5.5). GSM8K improves the most over training, and several tasks move mainly in the decay: MMLU gains 6.4 points there and WinoGrande closes to within 1.7 points of LLaDA.",
+              "figure_id": "figure-8-8",
+              "figure_number": "8",
+              "height": 804,
+              "image_path": "figures/2612.36106/figure-009.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 811
+            },
+            {
+              "caption": "Figure 6: Training compute. Analytic training FLOPs per clean token (141.46 GFLOP) by component, against the 6N estimate for our parameter count (52.8 GFLOP). The two noisy copies dominate, the clean stream costs about a fifth, and attention scores are under 3%.",
+              "figure_id": "figure-6-10",
+              "figure_number": "6",
+              "height": 213,
+              "image_path": "figures/2612.36106/figure-010.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 599
+            },
+            {
+              "caption": "Figure 4: Training-data composition. Share of the 1.032T training tokens by category, with token counts. Web text is split into real and synthetically rephrased documents; “knowledge” is knowledge and question answering. Web text is about half of the tokens, and math, code and STEM together about 43%.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 137,
+              "image_path": "figures/2612.36106/figure-011.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 804
+            },
+            {
+              "caption": "Table 3: Decoding speed (one H100, bf16, batch 1). Left: tokens/s for L tokens generated after a 128-token prompt (k tokens/step, k = 1 for baselines). Fixed k = 2, 4 lowers GSM8K accuracy to 67.7 and 47.1, respectively (Table 14). Right: GSM8K accuracy, answer tokens/s and speedup over default LLaDA (256 tokens, 14.6 tokens/s, 70.1%) across all 1,319 problems (baseline threshold τ = 0.9). Bold: best diffusion score (left: k = 1). t/o: >1 h. OOM: out of memory. At τ = 0.7, DiffuMamba-H-8B achieves 11.8× LLaDA’s throughput and 3.3× that of LLaDA + Fast-dLLM.",
+              "figure_id": "table-3-21",
+              "figure_number": "3",
+              "height": 315,
+              "image_path": "figures/2612.36106/table-012.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 808
+            },
+            {
+              "caption": "Table 9: Base-model evaluation settings (LM Evaluation Harness v0.4.9.1 task definitions), shared by every model in Table 1. Every model sees the same twelve tasks, shots and metrics; only MATH and BBH use fixed subsets, for the cost of full-canvas samplers.",
+              "figure_id": "table-9-15",
+              "figure_number": "9",
+              "height": 274,
+              "image_path": "figures/2612.36106/table-013.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 768
+            },
+            {
+              "caption": "Table 4: Training data (tokens trained and share of all 1,031.8B tokens; source shares in parentheses, rounded). Synthetic rephrasings of web text are the largest single source (25%), and Nemotron corpora supply about 97% of the tokens; the rest is open code data.",
+              "figure_id": "table-4-24",
+              "figure_number": "4",
+              "height": 454,
+              "image_path": "figures/2612.36106/table-014.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 786
+            },
+            {
+              "caption": "Table 7: Model specification of DiffuMamba-H-8B, LLaDA-8B-Base and iLLaDA-8B-Base. Values for LLaDA and iLLaDA are from their reports [54, 55]; “–” means not stated. DiffuMamba-H-8B keeps LLaDA’s width and depth but replaces 26 of the 32 attention layers with Mamba-2, and trains on fewer tokens than either model.",
+              "figure_id": "table-7-17",
+              "figure_number": "7",
+              "height": 236,
+              "image_path": "figures/2612.36106/table-015.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 790
+            },
+            {
+              "caption": "Table 2: Instruction-tuned models (accuracy %; HumanEval and MBPP pass@1, IFEval prompt-level strict; MT-Bench 1–10, judged by Qwen2.5-72B-Instruct, not in the average). See Section D.1 for evaluation details. Bold: best. DiffuMamba-H-8B-Instruct leads LLaDA-8B-Instruct on seven of eight benchmarks and is on par with iLLaDA-8B-Instruct (67.0 against 65.3), pretrained on 11.6× more tokens.",
+              "figure_id": "table-2-13",
+              "figure_number": "2",
+              "height": 157,
+              "image_path": "figures/2612.36106/table-016.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 810
+            },
+            {
+              "caption": "Table 8: Training configuration of DiffuMamba-H-8B. Apart from the objective and the spike guard, the recipe is a standard AdamW and warmup–stable–decay setup.",
+              "figure_id": "table-8-9",
+              "figure_number": "8",
+              "height": 761,
+              "image_path": "figures/2612.36106/table-017.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 776
+            },
+            {
+              "caption": "Table 12: Average decode speed (tokens/s) after generating L tokens from a 128-token prompt, by batch size (one token per step) and, at batch 1, with fixed k tokens per step. t/o: over the time cap; OOM: out of memory. DiffuMamba-H-8B slows only from 77.9 to 72.1 tokens/s over 128k generated tokens at batch 1, LLaDA times out after 8k, and LLaDA + Fast-dLLM v1 runs out of memory from 32k; fixed k multiplies speed almost k-fold.",
+              "figure_id": "table-12-2",
+              "figure_number": "12",
+              "height": 556,
+              "image_path": "figures/2612.36106/table-018.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 672
+            },
+            {
+              "caption": "Table 10: Paired comparison with LLaDA-8B-Base (DiffuMamba-H-8B minus LLaDA, points, Table 1 protocol). SE: standard error of the mean per-question difference; z = difference / SE. Nine of the ten leads exceed two standard errors and TruthfulQA is at the threshold; the MMLU deficit is significant and WinoGrande is within noise.",
+              "figure_id": "table-10-22",
+              "figure_number": "10",
+              "height": 298,
+              "image_path": "figures/2612.36106/table-019.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 464
+            },
+            {
+              "caption": "Table 5: Data schedule. Share of each category (%) in each training stage; tokens in billions. The last stage includes the learning-rate decay.",
+              "figure_id": "table-5-25",
+              "figure_number": "5",
+              "height": 183,
+              "image_path": "figures/2612.36106/table-020.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 718
+            },
+            {
+              "caption": "Table 6: Parameter count of DiffuMamba-H-8B, from the tensor shapes of the final checkpoint. V=126,464 (vocabulary), d=4,096 (width), dkv=1,024 (8 key–value heads of 128), dff=12,288 (MLP), Mamba-2 inner width din=4,096 with H=128 heads of 32, state size N=64, one group and a convolution of width 4. Each BiMamba-2 layer has independent forward and reverse Mamba-2 blocks. The MLPs hold 55% of the parameters and the BiMamba-2 mixers 30%, while the six attention mixers hold under 3%.",
+              "figure_id": "table-6-18",
+              "figure_number": "6",
+              "height": 206,
+              "image_path": "figures/2612.36106/table-021.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 768
+            },
+            {
+              "caption": "Table 14: Parallel decoding of DiffuMamba-H-8B on GSM8K (CUDA graphs, batch 1). τ : confidence threshold (every masked token above τ is committed, and always the most confident one); k: fixed tokens per step. At τ = 1 the sampler is identical to k = 1: same tokens on all 500 problems with graphs and on 50 eager. Speedup over LLaDA-8B (14.6 tokens/s). A threshold of 0.9 doubles tokens per step at unchanged accuracy, whereas fixed k = 2 at the same speed loses 8.1 points against one token per step. All 1,319 problems; every row except k = 1 is one timed run with the in-place decoder.",
+              "figure_id": "table-14-4",
+              "figure_number": "14",
+              "height": 234,
+              "image_path": "figures/2612.36106/table-022.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 698
+            },
+            {
+              "caption": "Table 13: Windowed speed and peak memory along the generation, batch 1: tokens/s over the 1,024 tokens ending at each position, and peak memory after L generated tokens. –: no 1,024-token window before 2k, no per-position speed for LLaDA and LLaDA + Fast-dLLM v1 (they re-encode the whole sequence at every step), or no data past a time-out or out-of-memory. DiffuMamba-H-8B’s peak memory grows by 3.3 GiB over 128k generated tokens, against 9 GiB for Qwen2.5 and 18 GiB for Llama-3.",
+              "figure_id": "table-13-3",
+              "figure_number": "13",
+              "height": 209,
+              "image_path": "figures/2612.36106/table-023.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 686
+            },
+            {
+              "caption": "Table 15: Attention, hybrid and Mamba block-diffusion models at 3B [80]: same data (300B Nemotron-CC tokens), size (28 layers, width 2,560), block size 32 and recipe, differing only in the mixer; the hybrid has 5 attention and 23 Mamba-2 layers. Downstream: zero-shot likelihood accuracy (%) on eight common-sense and reasoning tasks (PQ PIQA, AC ARC-Challenge, HS HellaSwag, OB OpenBookQA, BQ BoolQ, SQ SciQ, CQ CommonsenseQA, IQ Social IQa). Decoding: batch 1, one H100, CUDA graphs, at a 256k-token context. The hybrid matches attention on validation loss and downstream accuracy while using a quarter of its memory and taking under half the time per decoding step at long context; pure Mamba is fastest but loses about one point.",
+              "figure_id": "table-15-12",
+              "figure_number": "15",
+              "height": 140,
+              "image_path": "figures/2612.36106/table-024.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 772
+            },
+            {
+              "caption": "Table 11: MMLU by category (5-shot accuracy, %) through the decay, against LLaDA-8B-Base under the same protocol. Every category improves through the decay; STEM ends 1.6 points behind LLaDA and the humanities, 4.7 behind, remain the largest gap.",
+              "figure_id": "table-11-7",
+              "figure_number": "11",
+              "height": 162,
+              "image_path": "figures/2612.36106/table-025.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 722
+            }
+          ],
+          "first_seen_at": "2026-12-22T21:00:00-05:00",
+          "hero_figure": "figures/2612.36106/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.36106",
+          "relevance": 9,
+          "selection_reason": "Hybrid state-space diffusion LM with exact KV caching directly improves efficient LLM inference and language modeling.",
+          "summary_status": "generated",
+          "title": "DiffuMamba-H-8B: Efficient Diffusion Language Modeling with a Hybrid State-Space Backbone",
+          "tldr": "DiffuMamba-H-8B combines block diffusion with state-space and attention layers to enable fast, memory-efficient, exact-cache language generation without sacrificing quality.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Graph transformers (GTs) have emerged as a promising graph neural network approach to learn from graph data. GTs allow nodes to attend directly to other nodes, and have improved the state of the art in various areas of science from weather forecasting to molecular and materials modeling. However, full-graph GT training on graphs with millions of nodes exceeds the memory capacity and practical runtime limits of a single GPU. Existing distributed GT systems rely on suboptimal parallel strategies and kernels, and they fail to scale to large GPU counts. We present Asterism, a new library for training GTs, which tackles these challenges and scales to graphs with billions of edges and millions of nodes, on over a thousand GPUs. We employ a custom 3D hybrid parallel approach in Asterism to parallelize training. To improve computational efficiency, we develop fused graph attention kernels for graphs that are highly sparse and have highly uneven node degrees. Furthermore, we introduce a performance model to predict the best strategy and configuration at any scale. We evaluate Asterism on Perlmutter, where it runs up to 3.7x faster than the parallel strategies of prior work. Our strong scaling results further demonstrate its parallel efficiency.",
+          "arxiv_id": "2612.35924",
+          "arxiv_url": "https://arxiv.org/abs/2612.35924",
+          "authors": [
+            "Cunyang Wei, Abhinav Bhatele"
+          ],
+          "bullets": [
+            "Addresses the memory and runtime limits of single-GPU full-graph graph-transformer training.",
+            "Uses custom 3D hybrid parallelism to distribute training at large scale.",
+            "Introduces fused attention kernels for sparse graphs with highly uneven node degrees.",
+            "Employs a performance model to select effective strategies and configurations across scales.",
+            "Runs up to 3.7× faster than prior parallel strategies on Perlmutter and demonstrates strong scaling."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.DC"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 4: Overview of the kernel design. The three cases correspond to the three properties of Section 4.1.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 274,
+              "image_path": "figures/2612.35924/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 491
+            },
+            {
+              "caption": "Figure 10: Time per epoch (left) and peak memory per GPU (right) of Asterism and TorchGT on ogbn-products. TorchGT runs out of memory on four A100 40 GB GPUs, so both systems run on A100 80 GB GPUs at that point.",
+              "figure_id": "figure-10-4",
+              "figure_number": "10",
+              "height": 213,
+              "image_path": "figures/2612.35924/figure-002.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 484
+            },
+            {
+              "caption": "Figure 2: 2D graph attention on a 2 × 2 grid of four GPUs. The left side shows the GPU grid and the partition of the adjacency matrix A and the input features X, where the color marks the GPU that stores a cell or a chunk. The right side shows the forward pass of one layer on every GPU. Subscripts denote chunks, and P[𝑟, 𝑐] denotes the exponentiated scores of block A[𝑟, 𝑐].",
+              "figure_id": "figure-2-14",
+              "figure_number": "2",
+              "height": 358,
+              "image_path": "figures/2612.35924/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1050
+            },
+            {
+              "caption": "Figure 9: Time per epoch of Asterism, GP-AG, and GP-A2A on Perlmutter. Asterism runs the configuration that the performance model picks, and GP-A2A needs 𝐺 ≤ 𝐻 = 8.",
+              "figure_id": "figure-9-3",
+              "figure_number": "9",
+              "height": 214,
+              "image_path": "figures/2612.35924/figure-004.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 1021
+            },
+            {
+              "caption": "Figure 1: The computational graph of sparse graph attention: (a) forward pass; (b) backward pass.",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 387,
+              "image_path": "figures/2612.35924/figure-005.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 492
+            },
+            {
+              "caption": "Figure 5: Time per row of the kernels on synthetic blocks. Markers are measurements, and lines are Equation 5.1.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 287,
+              "image_path": "figures/2612.35924/figure-006.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 491
+            },
+            {
+              "caption": "Figure 8: Breakdown of the epoch time on ogbn-papers100M. The baseline computes the attention with PyTorch. +Kernel adds our fused kernel, +Sparse adds the sparsity-aware communication, and +Overlap adds the overlap.",
+              "figure_id": "figure-8-9",
+              "figure_number": "8",
+              "height": 286,
+              "image_path": "figures/2612.35924/figure-007.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 491
+            },
+            {
+              "caption": "Figure 7: Kernel time of graph attention on a single GPU, for 𝐻 heads of dimension 𝑑ℎ . A label such as products 4×4 denotes the block of one GPU on a 4×4 grid. PyG runs out of memory at OOM, and DF-GNN has no kernel variant that returns the correct output at N/A.",
+              "figure_id": "figure-7-11",
+              "figure_number": "7",
+              "height": 276,
+              "image_path": "figures/2612.35924/figure-008.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 492
+            },
+            {
+              "caption": "Figure 6: Predicted vs. measured epoch time (left) and peak memory per GPU (right) on ogbn-products. Colors mark the number of GPUs, and shapes mark the strategy.",
+              "figure_id": "figure-6-16",
+              "figure_number": "6",
+              "height": 218,
+              "image_path": "figures/2612.35924/figure-009.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 483
+            },
+            {
+              "caption": "Figure 3: Head parallelism (a), and ring attention (b).",
+              "figure_id": "figure-3-17",
+              "figure_number": "3",
+              "height": 286,
+              "image_path": "figures/2612.35924/figure-010.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 364
+            },
+            {
+              "caption": "Figure 11: Strong scaling of Asterism on Perlmutter.",
+              "figure_id": "figure-11-2",
+              "figure_number": "11",
+              "height": 273,
+              "image_path": "figures/2612.35924/figure-011.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 484
+            },
+            {
+              "caption": "Table 2: Forward pass of the attention kernel on synthetic blocks with a fixed number of non-zeros per row.",
+              "figure_id": "table-2-8",
+              "figure_number": "2",
+              "height": 160,
+              "image_path": "figures/2612.35924/table-012.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 420
+            },
+            {
+              "caption": "Table 3: Per-GPU cost of one attention layer in every strategy. E, R, C, andH are the non-zeros, rows, columns, and heads of the block of one attention kernel. The ring, 1D, and 2D rows list the X form, and the 1D + head and 2D + head rows list the KV form. With 𝐺ℎ = 1 and without the 4|𝑁 |𝑑 𝑏/𝐺 term, the latter rows give the KV form of 1D and 2D.",
+              "figure_id": "table-3-13",
+              "figure_number": "3",
+              "height": 186,
+              "image_path": "figures/2612.35924/table-013.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1056
+            },
+            {
+              "caption": "Table 5: Graph datasets.",
+              "figure_id": "table-5-15",
+              "figure_number": "5",
+              "height": 127,
+              "image_path": "figures/2612.35924/table-014.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 496
+            },
+            {
+              "caption": "Table 4: Measured bandwidth (GB/s of received bytes) of the three collectives by group layout on Perlmutter.",
+              "figure_id": "table-4-12",
+              "figure_number": "4",
+              "height": 117,
+              "image_path": "figures/2612.35924/table-015.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 498
+            },
+            {
+              "caption": "Table 6: Test accuracy of Asterism. In parentheses, we compare with a PyG implementation with the same hyperparameters.",
+              "figure_id": "table-6-10",
+              "figure_number": "6",
+              "height": 100,
+              "image_path": "figures/2612.35924/table-016.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 498
+            },
+            {
+              "caption": "Table 1: Three popular GT models.",
+              "figure_id": "table-1-6",
+              "figure_number": "1",
+              "height": 79,
+              "image_path": "figures/2612.35924/table-017.webp",
+              "kind": "table",
+              "page": 2,
+              "width": 498
+            }
+          ],
+          "first_seen_at": "2026-12-22T21:00:00-05:00",
+          "hero_figure": "figures/2612.35924/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.35924",
+          "relevance": 6,
+          "selection_reason": "Sparse fused attention kernels and 3D parallel training improve efficiency for large-scale graph transformers.",
+          "summary_status": "generated",
+          "title": "Asterism: 3D Parallel Sparse Attention for Large-Scale Graph Transformers",
+          "tldr": "Asterism enables scalable, efficient training of graph transformers on million-node, billion-edge graphs across more than a thousand GPUs.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Speculative decoding accelerates generation from large language models (LLMs) by using a draft model that iteratively proposes continuations that can be verified in parallel by the target model. State-of-the-art draft models are trained offline for a specific target model. In this work, we introduce just-in-time speculative decoding, a novel approach to accelerate generation where the draft model is learned online during generation. Our method fits a kernel regression model on hidden representations of the target LLM. After each verification step, our draft model can be updated efficiently using the exact closed-form solution of the online training objective. Our approach requires no offline training and can be applied to any target model off-the-shelf. On seven LLMs from $0.6$B to $70$B parameters, our method speeds up generation by $2.0\\times$ to $2.7\\times$, outperforming other training-free methods while being competitive with trained draft models.",
+          "arxiv_id": "2612.35758",
+          "arxiv_url": "https://arxiv.org/abs/2612.35758",
+          "authors": [
+            "Ayoub Hammal, Pierre Zweigenbaum, Caio Corro"
+          ],
+          "bullets": [
+            "Addresses the need for target-specific offline training of speculative-decoding draft models.",
+            "Fits a kernel regression draft model on target-model hidden representations.",
+            "Updates the draft efficiently after each verification step using an exact closed-form solution.",
+            "Works off-the-shelf with any target model and was evaluated on seven LLMs ranging from 0.6B to 70B parameters.",
+            "Achieves 2.0×–2.7× generation speedups, outperforming other training-free methods and matching trained draft models competitively."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Speedup over autoregressive decoding of every method on every target model, mean of the speedups on the ten datasets. JIT with γ = 6. Pattern bars are used for methods that use a pre-trained draft model. Solid bars are used for methods that do not need a pretrained draft model.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 304,
+              "image_path": "figures/2612.35758/figure-001.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 449
+            },
+            {
+              "caption": "Figure 6: Mean accepted length τ of every method along the generation, on Qwen3-8B, over the ten datasets together: τ of the drafting steps whose first new token falls in each bin of output positions. JIT with γ = 6. Solid lines are the methods without a pre-trained draft model.",
+              "figure_id": "figure-6-9",
+              "figure_number": "6",
+              "height": 290,
+              "image_path": "figures/2612.35758/figure-002.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 416
+            },
+            {
+              "caption": "Figure 3: Form of the target model. The decoder fdec. maps the embeddings of the tokens of x<n to the features of its last position, from which the scoring head fhead gives the next-token distribution p(· | x<n). Our regressor fdraft predicts the features of the root of the draft tree from these features and the token xn, which fhead turns into its draft distribution.",
+              "figure_id": "figure-3-11",
+              "figure_number": "3",
+              "height": 284,
+              "image_path": "figures/2612.35758/figure-003.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 571
+            },
+            {
+              "caption": "Figure 5: Training pairs after a verification of m = 5 draft nodes, of which k = 2 (a and d) are accepted. Each edge, from a parent to a token, gives the pair (z(hparent, token),htoken): the edges of the sequence give accepted pairs, and the edges outside the accepted path give rejected pairs.",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 277,
+              "image_path": "figures/2612.35758/figure-004.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 438
+            },
+            {
+              "caption": "Figure 2: Construction of a dynamic draft tree with b = 2, γ = 3 and m = 5, from the root token “The”. Numbers are node values, and addresses such as ⟨1, 1⟩ are paths. Filled nodes are expanded, the m = 5 nodes with a thick border form the draft, and dashed nodes are dropped candidates.",
+              "figure_id": "figure-2-7",
+              "figure_number": "2",
+              "height": 274,
+              "image_path": "figures/2612.35758/figure-005.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 358
+            },
+            {
+              "caption": "Figure 4: Effect of the token bank on the features of two contexts. For a given token, a linear regressor shifts the features of every context by the same vector, whereas the shift of the target model depends on the context.",
+              "figure_id": "figure-4-10",
+              "figure_number": "4",
+              "height": 110,
+              "image_path": "figures/2612.35758/figure-006.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 418
+            },
+            {
+              "caption": "Figure 7: Mean accepted length τ of our drafter and of two of its ablations along the generation, on Qwen3-8B with γ = 6, over MT-Bench, HumanEval, MATH-500 and AIME together: τ of the drafting steps whose first new token falls in each bin of output positions.",
+              "figure_id": "figure-7-4",
+              "figure_number": "7",
+              "height": 268,
+              "image_path": "figures/2612.35758/figure-007.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 423
+            },
+            {
+              "caption": "Figure 8: The update of P (Equation 12) as a correction of rank knew + r. The terms in U add the knew new pairs, for which P̄ is padded with zeros, and the terms in G remove the r forgotten pairs, whose rows and columns then become zero and are deleted.",
+              "figure_id": "figure-8-8",
+              "figure_number": "8",
+              "height": 173,
+              "image_path": "figures/2612.35758/figure-008.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 929
+            },
+            {
+              "caption": "Table 1: Speedup over autoregressive decoding and, in parentheses, mean accepted length τ of every method, on every target model and dataset. JIT refers to our method. The best speedup of each model and dataset is in bold. The framed methods need no pre-trained draft model.",
+              "figure_id": "table-1-6",
+              "figure_number": "1",
+              "height": 1092,
+              "image_path": "figures/2612.35758/table-009.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 948
+            },
+            {
+              "caption": "Table 2: Speedup over autoregressive decoding and, in parentheses, mean accepted length τ of EAGLE-3 and of our drafter served by SGLang. The best speedup of each model and dataset is in bold.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 262,
+              "image_path": "figures/2612.35758/table-010.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 459
+            },
+            {
+              "caption": "Table 3: Speedup over autoregressive decoding and, in parentheses, mean accepted length τ of our drafter and of its ablations, on Qwen3-8B with γ = 6. Linear: linear regressor fitted on every pair using the primal solution. Frozen: each prompt drafted by the regressor as it ended the previous prompt of the dataset, never updated. No rejected pairs: the regressor learns only from the accepted pairs. One queue: one queue of ω pairs for the accepted and the rejected pairs.",
+              "figure_id": "table-3-3",
+              "figure_number": "3",
+              "height": 140,
+              "image_path": "figures/2612.35758/table-011.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 458
+            }
+          ],
+          "first_seen_at": "2026-12-22T21:00:00-05:00",
+          "hero_figure": "figures/2612.35758/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.35758",
+          "relevance": 8,
+          "selection_reason": "Introduces 'just-in-time speculative decoding' to accelerate LLM generation by learning a draft model online, directly addressing efficiency in LLM inference.",
+          "summary_status": "generated",
+          "title": "Just-in-Time Speculative Decoding",
+          "tldr": "Just-in-time speculative decoding learns a draft model online from the target LLM’s hidden representations, delivering up to 2.7× faster generation without offline training.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Multi-turn LLM applications such as coding agents, tool-use workflows, and document assistants accumulate large key-value (KV) caches that routinely overflow GPU HBM. Offloading full KV histories to host DRAM provides ample capacity, but dense attention stalls on much slower PCIe links. Sparse attention can decouple active BF16 KV residency and PCIe traffic from context length, yet existing sparse methods lose accuracy on real multi-turn, coding, and agent tasks. We present DemandKV, a serving system that unites learned sparse attention on frozen weights with demand-paged host-GPU KV caching. DemandKV retains the complete KV history in host DRAM and keeps only a compact 68 B per-KV-head routing index per token in GPU HBM (6.6%-13.3% of BF16 KV). To preserve full accuracy without fine-tuning the model, the router models token meaning apart from relative position, allocates larger budgets to sensitive layers, and restores unselected background tokens using a running value mean. As adjacent decode steps reuse most active tokens, a small HBM hot cache serves most reads locally; GPU kernels fetch the few missed pages directly from host DRAM in parallel with compute, and reuse existing host prefixes in place without bulk HBM reloads. On 4x H200 GPUs across 27B to 109B hybrid, MoE, and dense models, DemandKV matches Full-KV macro-average accuracy across all five benchmarks, lifts SLO-compliant request capacity by up to 1.81x over HBM-only engines, and delivers 1.23x-3.39x higher goodput than SGLang-HiCache (4.4x-36.4x over vLLM-Offload).",
+          "arxiv_id": "2612.35756",
+          "arxiv_url": "https://arxiv.org/abs/2612.35756",
+          "authors": [
+            "Chao Fei, Panos Kalnis"
+          ],
+          "bullets": [
+            "Addresses GPU HBM overflow and PCIe bottlenecks caused by full KV caches in multi-turn LLM applications.",
+            "Keeps complete KV histories in host DRAM while storing a compact routing index and frequently used tokens in GPU HBM.",
+            "Uses meaning-aware routing, layer-specific budgets, and running-value-mean restoration to preserve accuracy without fine-tuning.",
+            "Caches active tokens and fetches missed KV pages from host memory in parallel with computation.",
+            "Across five benchmarks and multiple model types, it matches Full-KV accuracy and improves capacity and goodput over prior serving systems."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. Long-context quality and online serving performance on Qwen3.8-27B. (a) Normalized accuracy (% of Full-KV) at 𝑘 = 1K across five benchmarks: prior sparse methods degrade sharply on real downstream tasks, whereas DemandKV matches Full-KV across all five. (b) Dual-SLO attainment under the Mooncake multi-turn trace on 1 × H200 against HBM-only (vLLM, SGLang) and host-offloading (LMCache, HiCache) systems.",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 439,
+              "image_path": "figures/2612.35756/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 792
+            },
+            {
+              "caption": "Figure 4. System overview of DemandKV. Offline-calibrated router weights and layer budgets load into each worker, while a prefix router and Dual-SLO scheduler dispatch incoming requests. During prefill, the learned router builds a compact INT8 index in GPU HBM and flushes full KV pages to host DRAM. During CUDA-graphed decode, projected queries (𝑞′) score the index to select top-𝑘 pages: cached pages (green) are served from the HBM hot KV cache alongside resident state, while only missed pages (red) are fetched on demand across PCIe.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 277,
+              "image_path": "figures/2612.35756/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 972
+            },
+            {
+              "caption": "Figure 5. Offline router training and budget calibration. (a) Router training improves per-layer attention recall, especially on the worst layers of Llama-3.3-70B (boxes: 25th–75th percentiles; whiskers: 10th–90th). (b) Water-filling allocation consistently reduces layer distortion compared to uniform budgets across all three models.",
+              "figure_id": "figure-5-10",
+              "figure_number": "5",
+              "height": 558,
+              "image_path": "figures/2612.35756/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 714
+            },
+            {
+              "caption": "Figure 8. End-to-end online serving SLO attainment on 4 ×H200 GPUs. Model-scaled Dual-SLO attainment across request rates on Mooncake (a) Conv-Prefix and (b) long-context Agent-Multiturn traces.",
+              "figure_id": "figure-8-3",
+              "figure_number": "8",
+              "height": 587,
+              "image_path": "figures/2612.35756/figure-004.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 714
+            },
+            {
+              "caption": "Figure 3. Opportunities and challenges for demand-paged KV. (a) Active top-1K token positions shift across dialogue turns on Qwen3.8-27B, requiring full-context KV retention. (b) Combining top-1K selection with an HBM hot cache cuts per-step decode PCIe traffic from gigabytes to 2–12MB/step (∼60K context). (c) Far-token recall (𝑘=1K) versus GPU index footprint on Qwen3.8-27B.",
+              "figure_id": "figure-3-14",
+              "figure_number": "3",
+              "height": 607,
+              "image_path": "figures/2612.35756/figure-005.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 734
+            },
+            {
+              "caption": "Figure 2. Multi-turn KV capacity demand and the offloading latency cliff. (a) Live deduplicated KV working set over a 60-minute Mooncake conversation trace versus single-H200 available KV HBM. (b) P95 decode TPOT on 1 × H200 (Qwen3.8-27B) under the same trace across HBM-only (SGLang, vLLM) and Full-KV host-offloading (HiCache, LMCache) engines.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 412,
+              "image_path": "figures/2612.35756/figure-006.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 792
+            },
+            {
+              "caption": "Figure 6. Tiered page mapping and CPU-free CUDA-graphed decode. Scoring the 68 B INT8-2G index selects top-𝑘 pages ({2, 5, 8}): page-table hits (P2, P5) read directly from HBM Clock slots (S0, S3), whereas a miss (P8) claims an unreferenced Clock slot (S2, ref=0) via zero-copy CUDA UVA fetch from host DRAM. Active slots and resident sink/recent tokens then merge with the unselected tail 𝑉 -mean via online softmax (LSE).",
+              "figure_id": "figure-6-2",
+              "figure_number": "6",
+              "height": 505,
+              "image_path": "figures/2612.35756/figure-007.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 698
+            },
+            {
+              "caption": "Figure 7. Long-context scaling and multi-round needle retrieval at 𝑘=1K. (a) RULER accuracy from 4K to 128K context lengths. (b)MRCR-128K score across 2, 4, and 8 interfering needles over multi-turn dialogues.",
+              "figure_id": "figure-7-6",
+              "figure_number": "7",
+              "height": 507,
+              "image_path": "figures/2612.35756/figure-008.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 676
+            },
+            {
+              "caption": "Figure 9. Comparison with host-DRAM KV offloading on 4 ×H200 GPUs (Agent-Multiturn). (a, b) Effective SLO-compliant goodput on Qwen3.8-27B and Llama-3.3-70B. (c) P95 TTFT and TPOT breakdown on Qwen3.8-27B at 2.28 RPS; dashed lines mark the Dual-SLO bounds.",
+              "figure_id": "figure-9-15",
+              "figure_number": "9",
+              "height": 508,
+              "image_path": "figures/2612.35756/figure-009.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 700
+            },
+            {
+              "caption": "Figure 10. Decode step breakdown and concurrency scaling on a single H200 GPU (Qwen3.8-27B). (a) Per-step decode latency breakdown across context lengths (𝐵=24). (b) Aggregate decode throughput as concurrent 64K-token requests scale up to 𝐵=80.",
+              "figure_id": "figure-10-13",
+              "figure_number": "10",
+              "height": 395,
+              "image_path": "figures/2612.35756/figure-010.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 743
+            },
+            {
+              "caption": "Figure 11. Prefill host-flush overhead and multi-turn prefix reuse. (a) Cold-prefill TTFT overhead from 4K to 128K with synchronous versus asynchronous host KV flushing. (b) Turn-2 TTFT and evicted HBM KV under saturated HBM (60K cached prefix plus 4K new tokens).",
+              "figure_id": "figure-11-12",
+              "figure_number": "11",
+              "height": 312,
+              "image_path": "figures/2612.35756/figure-011.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 754
+            },
+            {
+              "caption": "Figure 12. Cumulative quality ablation across algorithmic components (𝑘=1K, 𝑃=4). We evaluate RULER-128K and Dev-100 (100 stratified samples across AA-LCR, SWE-500, BFCL-LC, and MRCR-128K) on (a) Qwen3.8-27B and (b) Llama-3.3-70B. Progressively adding KL router training (+KL), budget allocation (+Budg.), tail 𝑉 -mean (+Tail), and INT8-2G index quantization (+INT8) closes initial gaps and matches Full-KV.",
+              "figure_id": "figure-12-7",
+              "figure_number": "12",
+              "height": 406,
+              "image_path": "figures/2612.35756/figure-012.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 724
+            },
+            {
+              "caption": "Figure 13. Sensitivity to GPU hot-cache capacity and page size (𝐿=64K). (a) Hot-cache hit rate and per-GPU PCIe fetch volume per step as cache capacity scales from 1× to 4× active budget 𝑘 (𝐵=24 on Qwen3.8-27B; 𝐵=8, TP=2 on Llama-3.3-70B). (b) Decode step latency versus MRCR accuracy across page sizes 𝑃∈{1, 4, 16} on Qwen3.8-27B (𝐵=8).",
+              "figure_id": "figure-13-8",
+              "figure_number": "13",
+              "height": 373,
+              "image_path": "figures/2612.35756/figure-013.webp",
+              "kind": "figure",
+              "page": 18,
+              "width": 726
+            },
+            {
+              "caption": "Table 2. Generation quality across three models and five long-context benchmarks. Bold denotes the best sparse method at equal budget 𝑘=1K (–: inapplicable on NoPE layers; RUL: RULER, LCR: AA-LCR, SWE: SWE-500, BFC: BFCL-LC,MRC: MRCR-128K).",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 402,
+              "image_path": "figures/2612.35756/table-014.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 888
+            },
+            {
+              "caption": "Table 1. Evaluated models and long-context benchmarks. Full-Attn denotes global full-attention layers over total layers; KV/Tok is the uncompressed BF16 global KV footprint per token (17B active / 109B total for Llama-4-Scout).",
+              "figure_id": "table-1-9",
+              "figure_number": "1",
+              "height": 318,
+              "image_path": "figures/2612.35756/table-015.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 664
+            }
+          ],
+          "first_seen_at": "2026-12-22T21:00:00-05:00",
+          "hero_figure": "figures/2612.35756/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.35756",
+          "relevance": 9,
+          "selection_reason": "Learned sparse attention with tiered KV caching directly targets KV cache and memory efficiency plus efficient attention for LLM serving.",
+          "summary_status": "generated",
+          "title": "DemandKV: Learned Sparse Attention with Tiered KV Caching for LLM Serving",
+          "tldr": "DemandKV enables accurate, high-throughput long-context LLM serving by combining learned sparse attention with tiered host-GPU KV caching.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Machine learning workloads frequently encounter variable sequence lengths, batch sizes, and image resolutions. While PyTorch's torch.compile supports these dynamic shapes through symbolic dimensions, TorchInductor often generates more kernels than it does for equivalent static shapes, increasing memory traffic and kernel launch overhead. We traced these missed fusions and organized our fixes into a four-category taxonomy: equalities the compiler had already recorded but did not use, equalities that hold only for some inputs, operations that a shape fact proves trivial, and supporting infrastructure. For the first category, every fusion decision now goes through one check that consults the recorded shape facts. For the second, the scheduler guards the most profitable blocked fusion and keeps the unfused graph as a fallback. All 26 shape-proven rewrites reduced the number of Metal launches on an Apple M5, with speedups of up to $9.17\\times$, and 23 of them also shortened compilation. On NVIDIA A40 and RTX PRO 6000 Blackwell GPUs, splitting a normalized tensor into attention heads ran $1.17$--$1.30\\times$ faster for a medium-sized input tensor, and up to $2.32\\times$ faster for a large input tensor size on Blackwell.",
+          "arxiv_id": "2612.35687",
+          "arxiv_url": "https://arxiv.org/abs/2612.35687",
+          "authors": [
+            "Joshveer Grewal, Cyrus Desai, Eric Ni, Sam Desai"
+          ],
+          "bullets": [
+            "Targets excess kernels, memory traffic, and launch overhead caused by dynamic shapes.",
+            "Introduces a four-part taxonomy of missed fusions and corresponding compiler fixes.",
+            "Routes fusion decisions through recorded shape facts and guards profitable input-dependent fusions with fallbacks.",
+            "All 26 shape-proven rewrites reduced Metal launches; reported speedups reached 9.17×, with 23 also reducing compilation time.",
+            "Attention-head tensor splitting improved performance by 1.17–1.30× on NVIDIA GPUs and up to 2.32× on a large Blackwell input."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.PL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Table 4: Dynamic-shape execution times and first-call costs on CUDA. Base and Opt. are median warm times per call in microseconds. Speedup is the ratio of unrounded baseline to optimized time. Δ is optimized minus baseline first-call time in milliseconds.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 710,
+              "image_path": "figures/2612.35687/table-001.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 1056
+            },
+            {
+              "caption": "Table 3: Generated Metal launches, synchronized speedup, and change in compilation time for each rewrite.",
+              "figure_id": "table-3-3",
+              "figure_number": "3",
+              "height": 698,
+              "image_path": "figures/2612.35687/table-002.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 1056
+            },
+            {
+              "caption": "Table 2: Warm FP32 speedup for dynamic shapes on Great Lakes. Medium and large split-head inputs have shapes 2 × 512 × 512 and 2 × 2048 × 2048, respectively. The control uses the medium shape. The row maximum reduces a 1024 × 256 input and scales a second tensor of width𝑊 .",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 272,
+              "image_path": "figures/2612.35687/table-003.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 506
+            },
+            {
+              "caption": "Table 1: Categories of missed fusion under dynamic shapes.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 38,
+              "image_path": "figures/2612.35687/table-004.webp",
+              "kind": "table",
+              "page": 2,
+              "width": 506
+            }
+          ],
+          "first_seen_at": "2026-12-22T21:00:00-05:00",
+          "hero_figure": "figures/2612.35687/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.35687",
+          "relevance": 7,
+          "selection_reason": "Improves kernel fusion for dynamic shapes in PyTorch, reducing launches and speeding up operations including attention; directly relevant to efficient AI and attention efficiency.",
+          "summary_status": "generated",
+          "title": "Extending Kernel Fusion of Dynamic Shapes in PyTorch",
+          "tldr": "The paper extends PyTorch/TorchInductor’s dynamic-shape kernel fusion using shape-aware rewrites and guarded fusion, reducing kernel launches and improving performance.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "paper_count": 8,
       "papers": [
@@ -39564,101 +41575,10 @@
           "categories": [
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 3: Strictly causal associative recall and compact WikiText-103 4K language modeling. (a) Under verified 0.0 future leakage (annealed gate warmup over steps 1–256), Causal THOT sustains 90.10% zero-shot recall at L = 262K (0.00% excess filler share), outperforming Causal Latent Softmax (81.77%) and Causal Hub OT (Softmax Gate) (32.81%). (b) On compact 4-layer Causal Next-Token LM (512 steps) and Deep 4-Layer MLM (640 steps) over WikiText-103 4K documents, THOT achieves the lowest held-out NLL, with modest margins (0.015–0.016 nats) over the strongest nearby structured baselines.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 398,
-              "image_path": "figures/2611.27951/figure-001.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 946
-            },
-            {
-              "caption": "Figure 1: Capacity dilution vs. THOT from L = 128 to L = 262,144. (a) On synthetic associative recall (R = 8 fixed bindings, trained at L = 128), softmax-gated Hub OT (Hub OT (Softmax Gate), dashed crimson) collapses from 98.31% to 3.52% at L = 262K as distractors absorb 93.4% of excess source capacity. Sparsemax gating with our 1+2 annealed row-closed schedule (THOT) holds 98.83% with light gate supervision (α = 0.05) and 97.40% under pure cross-entropy training (α = 0). (b) On zero-shot multi-needle retrieval embedded in WikiText-103 prose (pure cross-entropy, trained at L = 512), the short-trained RoPE FlashAttention baseline drops from 99.22% to 0.78% beyond its training window, while sparsemax THOT reaches 100.00% (128/128 queries, 0.0514 NLL) at L = 65,536.",
-              "figure_id": "figure-1-7",
-              "figure_number": "1",
-              "height": 389,
-              "image_path": "figures/2611.27951/figure-002.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 927
-            },
-            {
-              "caption": "Figure 2: Bidirectional GPU operator latency and static XLA compiler temporary memory on NVIDIA L4. (a) At multi-head transformer geometry (H = 8, D = 64, L = 262,144), our batched split-factor BF16 Tensor-Core kernel completes forward+VJP in 100.1ms (1,132MiB static compiler temp), outperforming Unfused Hub OT by 4.8×, Latent Softmax by 2.2× (4.0× smaller compiler temporaries than Latent Softmax), and dense cuDNN FlashAttention by 92×. (b) On a bidirectional WikiText-4K layer geometry (B = 2, L = 4,096, H = 8, D = 32, r = 32), THOT (BF16 TC) runs forward+VJP 3.3× faster than cuDNN FlashAttention (1.34ms vs. 4.37ms).",
-              "figure_id": "figure-2-6",
-              "figure_number": "2",
-              "height": 341,
-              "image_path": "figures/2611.27951/figure-003.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 892
-            },
-            {
-              "caption": "Table 5: Bidirectional operator and WikiText-4K attention-layer microbenchmarks on NVIDIA L4 (median of 5 synchronized runs; attention operator only, excluding QKV projections and gating/sorting). Memory reports XLA static compiler temporary buffer estimates, not runtime peak VRAM.",
-              "figure_id": "table-5-4",
-              "figure_number": "5",
-              "height": 390,
-              "image_path": "figures/2611.27951/table-004.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 980
-            },
-            {
-              "caption": "Table 3: Zero-shot distractor extrapolation (L = 128→ 262K, R = 8 fixed bindings), key-group collisions (L = 8K), and capacity overload (L = 512) across 3 seeds (768 queries total per condition). Bounded-support gating eliminates softmax capacity collapse (3.52%), while row-closed THOT reaches 98.83% (α = 0.05) and 97.40% (α = 0) at L = 262,144.",
-              "figure_id": "table-3-1",
-              "figure_number": "3",
-              "height": 1054,
-              "image_path": "figures/2611.27951/table-005.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 984
-            },
-            {
-              "caption": "Table 9: Individual per-seed outcomes across primary benchmarks (seeds 1711 / 2917 / 4129 for 3-seed synthetic and causal recall; seeds 1711 / 2917 for 2-seed WikiText-103 evaluations).",
-              "figure_id": "table-9-3",
-              "figure_number": "9",
-              "height": 529,
-              "image_path": "figures/2611.27951/table-006.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 980
-            },
-            {
-              "caption": "Table 6: Strictly causal associative recall (L = 128→ 262K, 3 seeds, 768 queries; gate supervision α annealed 1.0→ 0.0 over steps 1–256) and preliminary causal WikiText-4K LM (4-layer D = 256, V = 2,048, 2 seeds ×512 steps). Every model verifies 0.0 future-token leakage; full-model step times reflect the unfused reference path.",
-              "figure_id": "table-6-5",
-              "figure_number": "6",
-              "height": 191,
-              "image_path": "figures/2611.27951/table-007.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 977
-            },
-            {
-              "caption": "Table 8: Key experimental configurations, optimizer schedules, and evaluation sample counts.",
-              "figure_id": "table-8-8",
-              "figure_number": "8",
-              "height": 963,
-              "image_path": "figures/2611.27951/table-008.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 982
-            },
-            {
-              "caption": "Table 7: Natural-language evaluation on WikiText-103 (2 seeds). Left: Zero-shot multi-needle prose retrieval (R = 8, α = 0, trained at L = 512; 256 queries at 512/8K, 128 queries at 64K). Right: Preliminary 4-layer D = 256 WikiText-4K MLM (256 held-out docs, 640 steps, Unigram NLL 6.4788, unfused step times).",
-              "figure_id": "table-7-9",
-              "figure_number": "7",
-              "height": 188,
-              "image_path": "figures/2611.27951/table-009.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 980
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-22T21:00:00-05:00",
-          "hero_figure": "figures/2611.27951/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.27951",
           "relevance": 9,
@@ -39699,151 +41619,10 @@
             "cs.CV",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 4: Test accuracy during training, mean over 3 seeds (band: min–max; omitted for ResNet-18, whose per-epoch test accuracy fluctuates strongly). Anchor models solid, baselines dashed or dotted.",
-              "figure_id": "figure-4-5",
-              "figure_number": "4",
-              "height": 342,
-              "image_path": "figures/2611.27855/figure-001.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 950
-            },
-            {
-              "caption": "Figure 3: Final-block regions (colours) and anchor positions in each block (dots, darker = later) of focus-16 on four test canvases; the white box is the object.",
-              "figure_id": "figure-3-6",
-              "figure_number": "3",
-              "height": 248,
-              "image_path": "figures/2611.27855/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 976
-            },
-            {
-              "caption": "Figure 2: Collapse metrics per block (seed 42), trained (solid) and at initialisation (dashed), for the pathways of the original comparison. The perceiver and anchorformer pathways converge to the same summary; the fixed partition keeps zero map similarity and the highest spread.",
-              "figure_id": "figure-2-14",
-              "figure_number": "2",
-              "height": 200,
-              "image_path": "figures/2611.27855/figure-003.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 976
-            },
-            {
-              "caption": "Figure 1: One block. Patches communicate locally inside windows and globally only through their own anchor; the N ×N attention of a ViT is replaced by A×A attention among anchors.",
-              "figure_id": "figure-1-9",
-              "figure_number": "1",
-              "height": 83,
-              "image_path": "figures/2611.27855/figure-004.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 736
-            },
-            {
-              "caption": "Table 2: Cluttered CIFAR-10 and Tiny ImageNet canvas: test accuracy (%), mean ± std over 3 seeds. GFLOPs per image include attention. Bottom: paired gaps, mean [95% CI].",
-              "figure_id": "table-2-1",
-              "figure_number": "2",
-              "height": 472,
-              "image_path": "figures/2611.27855/table-005.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 836
-            },
-            {
-              "caption": "Table 3: High-resolution tasks, mean ± std over 3 seeds. Megapixel MNIST: test accuracy (%); focus anchors over seeds 43 and 44 (seed 42: Sec. 8). DFG: mAP with max-pooled heads on the official test split and on our validation split, which holds out blocks of consecutive frames; GFLOPs per DFG image.",
-              "figure_id": "table-3-11",
-              "figure_number": "3",
-              "height": 285,
-              "image_path": "figures/2611.27855/table-006.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 868
-            },
-            {
-              "caption": "Table 1: Anchor collapse on CIFAR-100 at 2242 (16 anchors, 10 epochs). Mean ± std over seeds 42/43/44; similarity and spread averaged over blocks and seeds. Bottom: the 3 × 3 depth-wise convolution bypass of Representative Attention removed from it, or added to the partition.",
-              "figure_id": "table-1-12",
-              "figure_number": "1",
-              "height": 286,
-              "image_path": "figures/2611.27855/table-007.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 732
-            },
-            {
-              "caption": "Table 5: Routing variants of focus-16 on Cluttered CIFAR-10, 10 epochs, gradient clipping 1.0 and 2-epoch warmup, seeds 42/43/44. Paired gaps against the reference, mean [95% CI].",
-              "figure_id": "table-5-13",
-              "figure_number": "5",
-              "height": 225,
-              "image_path": "figures/2611.27855/table-008.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 936
-            },
-            {
-              "caption": "Table 4: Training step at batch 8 in ms (peak training memory in GB), untrained models, one A100, bf16, measured alone. Dense ViT with the fused FlashAttention kernel or with plain attention.",
-              "figure_id": "table-4-10",
-              "figure_number": "4",
-              "height": 175,
-              "image_path": "figures/2611.27855/table-009.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 852
-            },
-            {
-              "caption": "Table 6: Training settings. All runs: AdamW, weight decay 0.05, cosine schedule, from scratch. “Clip”: gradient-norm clipping; “warmup”: linear, in epochs.",
-              "figure_id": "table-6-8",
-              "figure_number": "6",
-              "height": 270,
-              "image_path": "figures/2611.27855/table-010.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 1002
-            },
-            {
-              "caption": "Table 10: Cost at 2562 on one A100 (bf16, untrained, measured alone), training step at batch 128.",
-              "figure_id": "table-10-4",
-              "figure_number": "10",
-              "height": 201,
-              "image_path": "figures/2611.27855/table-011.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 644
-            },
-            {
-              "caption": "Table 8: focus-16 on Cluttered CIFAR-10, 10 epochs, clip and warmup, seed 42; one parameter changed at a time from β = 10, σs = 1.5 patches, σh = 0.35 (reference 53.68).",
-              "figure_id": "table-8-2",
-              "figure_number": "8",
-              "height": 200,
-              "image_path": "figures/2611.27855/table-012.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 394
-            },
-            {
-              "caption": "Table 7: Paired gaps focus − fixed on Cluttered CIFAR-10 at 10 epochs.",
-              "figure_id": "table-7-7",
-              "figure_number": "7",
-              "height": 99,
-              "image_path": "figures/2611.27855/table-013.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 632
-            },
-            {
-              "caption": "Table 9: DFG with average-pooled heads, seed 42, 20 epochs, test mAP (chance 3.1).",
-              "figure_id": "table-9-3",
-              "figure_number": "9",
-              "height": 77,
-              "image_path": "figures/2611.27855/table-014.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 810
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-22T21:00:00-05:00",
-          "hero_figure": "figures/2611.27855/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.27855",
           "relevance": 7,
@@ -39877,91 +41656,10 @@
           "categories": [
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Overview of LRSA. (a) Each completed bucket is independently partitioned into capacity-balanced directional groups, which are packed into member pages. With the default capacities, the expanded page contains eight groups of eight keys, with one center per group. (b) Queries score group centers and select the Top-Kpage pages using the maximum group score within each page. Retrieved members are combined with sink, sliding-window, and visible unindexed candidates, deduplicated, and scored to select the final Top-K positions for attention. The position map supports deduplication and recovery of original logical positions. Reordered page and slot addresses are depicted as one-dimensional indices for simplicity.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 849,
-              "image_path": "figures/2611.27233/figure-001.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 1066
-            },
-            {
-              "caption": "Figure 5: Ablation of directional grouping using temporal grouping as the control. The left and right columns report all-position and historical AMR, respectively. Panels (a, b) compare the two methods at matched reference page budgets, with colors distinguishing the methods. Panels (c, d) show the trade-off between AMR and selection latency as the page budget varies; colors denote context lengths, and each point corresponds to one page-budget setting. In all panels, solid lines with circles indicate directional grouping, and dashed lines with squares indicate temporal grouping.",
-              "figure_id": "figure-5-8",
-              "figure_number": "5",
-              "height": 574,
-              "image_path": "figures/2611.27233/figure-002.webp",
-              "kind": "figure",
-              "page": 16,
-              "width": 944
-            },
-            {
-              "caption": "Figure 3: Efficiency of key selection and attention across context lengths. (a) Key-selection speedup of LRSA over DSA. (b) Speedups of DSA and LRSA over full attention; both sparse methods include key selection and attention computation. Labels above LRSA bars give its speedup over the reference in each panel. Dashed lines mark equal execution time (1×).",
-              "figure_id": "figure-3-4",
-              "figure_number": "3",
-              "height": 308,
-              "image_path": "figures/2611.27233/figure-003.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 923
-            },
-            {
-              "caption": "Figure 6: Overlap between index maintenance and model execution. Colors and marker shapes identify five bucket capacities. (a) Model-only execution window. (b) Isolated index-construction time. (c) Execution-time difference relative to the model-only baseline. In (c), dashed lines with open markers indicate serial maintenance, while solid lines with filled markers indicate overlap. All points show median measurements. The vertical axis is logarithmic in (a) and linear in (b, c).",
-              "figure_id": "figure-6-6",
-              "figure_number": "6",
-              "height": 307,
-              "image_path": "figures/2611.27233/figure-004.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 945
-            },
-            {
-              "caption": "Figure 4: Ablations of index organization across five context lengths. The top row reports all-position AMR and the bottom row historical AMR. Panels (a, d) vary bucket capacity, and panels (b, e) vary group capacity. In these panels, colors denote context lengths and vertical dashed lines mark the default capacities. Panels (c, f) compare the default with two variants: one mean center per page and mean aggregation of group scores. Each variant changes only the corresponding design choice. Page capacity and selection budgets are held fixed within each comparison. Points report mean AMR.",
-              "figure_id": "figure-4-2",
-              "figure_number": "4",
-              "height": 569,
-              "image_path": "figures/2611.27233/figure-005.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 938
-            },
-            {
-              "caption": "Figure 2: Latency of recursive partitioning and fixed-candidate copying. (a) Partitioning latency for three fusion schedules as group size varies, with the total number of members per round held fixed. (b) Candidate-copying latency as chunk size varies, comparing per-query copies with a shared copy. Labels in (b) show the speedup from sharing. Panel (a) uses a logarithmic latency axis; panel (b) uses a linear axis starting at zero.",
-              "figure_id": "figure-2-5",
-              "figure_number": "2",
-              "height": 302,
-              "image_path": "figures/2611.27233/figure-006.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 946
-            },
-            {
-              "caption": "Table 1: Performance of dense attention, DSA, and LRSA across ten downstream tasks. DSA and LRSA use the same final selection budget of 2048 tokens.",
-              "figure_id": "table-1-7",
-              "figure_number": "1",
-              "height": 317,
-              "image_path": "figures/2611.27233/table-007.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 556
-            },
-            {
-              "caption": "Table 2: End-to-end speedup of LRSA over DSA across context lengths and final selection budgets.",
-              "figure_id": "table-2-3",
-              "figure_number": "2",
-              "height": 196,
-              "image_path": "figures/2611.27233/table-008.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 359
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-22T21:00:00-05:00",
-          "hero_figure": "figures/2611.27233/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.27233",
           "relevance": 9,
@@ -40002,51 +41700,10 @@
             "cs.LG",
             "cs.NE"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 3. Counterfactual replay of homogeneous QED dynamics using pretrained features. (a) Terminal gains for three text types. (b) Prefix gains on repeated text. (c) Worst-case and random-direction gains. (d) Distribution of the forgetting deficit on repeated text. (e) Distribution of signed cosines between adjacent key-orthogonal query directions on repeated text.",
-              "figure_id": "figure-3-4",
-              "figure_number": "3",
-              "height": 567,
-              "image_path": "figures/2611.27109/figure-001.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 897
-            },
-            {
-              "caption": "Figure 2. Periodic spectral boundary and zero-target query risk for synthetic sequences. (a) Boundary defined by the spectral radius of the 32-step period product, with 32( ) 1P = . Line segments connect adjacent samples. (b) Risk trajectories under three arrangements of the key-orthogonal query directions. (c) Terminal risk at step 1,536 versus the coherent fraction. Panels (b) and (c) display the base-10 logarithm of the risk.",
-              "figure_id": "figure-2-2",
-              "figure_number": "2",
-              "height": 550,
-              "image_path": "figures/2611.27109/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 881
-            },
-            {
-              "caption": "Figure 1. Query-driven erasure and state propagation. (a) Gated decay, rank-one erasure, writing, and post-update readout. (b) Image of the unit circle under the one-step state transition. (c) Prefix gains for two periodic sequences with identical one-step spectral radii and spectral norms.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 500,
-              "image_path": "figures/2611.27109/figure-003.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 834
-            },
-            {
-              "caption": "Table 1. Terminal gain, forgetting deficit, and adjacent-query alignment for the selected head on 4,096-token sequences",
-              "figure_id": "table-1-3",
-              "figure_number": "1",
-              "height": 185,
-              "image_path": "figures/2611.27109/table-004.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 938
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-22T21:00:00-05:00",
-          "hero_figure": "figures/2611.27109/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2611.27109",
           "relevance": 5,
@@ -40082,271 +41739,10 @@
             "cs.CL",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2 S-NIAH-3 accuracy, LAMBADA perplexity, mean six-task retrieval accuracy, and mean 21-task LongBench score on hybrid models. Open and filled marks denote baseline and +SDG.",
-              "figure_id": "figure-2-22",
-              "figure_number": "2",
-              "height": 601,
-              "image_path": "figures/2611.26637/figure-001.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 986
-            },
-            {
-              "caption": "Figure 3 Effects of one SDG boundary update, with 128 observations per model. (a) The heatmap shows mean KL divergence from skip to normal at each of the first 32 affected positions. (b) Colored points show sequence means of ∆NLL over positions 1–8, defined as normal minus skip. Black diamonds and bars show means and bootstrap intervals adjusted across four models for approximately 95% simultaneous coverage.",
-              "figure_id": "figure-3-7",
-              "figure_number": "3",
-              "height": 327,
-              "image_path": "figures/2611.26637/figure-002.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 943
-            },
-            {
-              "caption": "Figure 4 End-to-end efficiency on a single NVIDIA H200. Left and middle: hybrid-model TTFT and TPOT at batch size one. Right: recurrent-only training throughput, with 16,384 input tokens per optimizer step. FlashAttention uses full attention in both comparisons.",
-              "figure_id": "figure-4-1",
-              "figure_number": "4",
-              "height": 351,
-              "image_path": "figures/2611.26637/figure-003.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 975
-            },
-            {
-              "caption": "Figure 1 State-Dependent Gating (SDG). The base layer processes a chunk of C tokens, taking the incoming state S+ [n] to the updated state S− [n+1] and producing outputs O[n]. SDG uses the difference between states to compute an element-wise gate and passes the new state S+ [n+1] to the next chunk.",
-              "figure_id": "figure-1-5",
-              "figure_number": "1",
-              "height": 393,
-              "image_path": "figures/2611.26637/figure-004.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 986
-            },
-            {
-              "caption": "Figure 6 Effects of one SDG boundary update under identical inputs. (a) Median relative state change. (b) KL divergence from skip to normal. (c) Top-1 agreement. (d) Sequence-level mean ∆NLL over positions 1–8. Black diamonds and bars denote means and four-model-adjusted bootstrap intervals.",
-              "figure_id": "figure-6-19",
-              "figure_number": "6",
-              "height": 354,
-              "image_path": "figures/2611.26637/figure-005.webp",
-              "kind": "figure",
-              "page": 24,
-              "width": 975
-            },
-            {
-              "caption": "Figure 7 Prediction loss after a single SDG boundary update relative to skipping that update. The left panel reports mean ∆NLL over the first eight affected positions with bootstrap intervals over sequences adjusted across four models for approximately 95% simultaneous coverage. The dotted line marks the reference tolerance ϵ = 0.01 nat per token. The right panel shows the empirical distribution of sequence-level mean changes. Positive values indicate increased loss.",
-              "figure_id": "figure-7-3",
-              "figure_number": "7",
-              "height": 377,
-              "image_path": "figures/2611.26637/figure-006.webp",
-              "kind": "figure",
-              "page": 26,
-              "width": 936
-            },
-            {
-              "caption": "Figure 5 Mean fractional reduction 1 − Λ across layers and heads on a shared logarithmic color scale. Mamba-3 statistics use the first 16 heads.",
-              "figure_id": "figure-5-10",
-              "figure_number": "5",
-              "height": 696,
-              "image_path": "figures/2611.26637/figure-007.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 865
-            },
-            {
-              "caption": "Figure 9 State changes at chunk boundaries. Left: relative Frobenius change per layer, averaged over heads and sequences, on a common scale. Right: sequence-level mean state change versus mean ∆NLL over the first eight affected positions.",
-              "figure_id": "figure-9-16",
-              "figure_number": "9",
-              "height": 444,
-              "image_path": "figures/2611.26637/figure-008.webp",
-              "kind": "figure",
-              "page": 27,
-              "width": 954
-            },
-            {
-              "caption": "Figure 8 Prediction changes following a single SDG boundary update relative to skipping it. The panels show mean ∆NLL, KL divergence from the skip distribution to the normal distribution, and the fraction of changed top-1 predictions. Shaded regions are pointwise 95% bootstrap intervals over sequences. Position zero is unaffected because its output precedes the update.",
-              "figure_id": "figure-8-2",
-              "figure_number": "8",
-              "height": 376,
-              "image_path": "figures/2611.26637/figure-009.webp",
-              "kind": "figure",
-              "page": 26,
-              "width": 954
-            },
-            {
-              "caption": "Table 7 Time to first token (TTFT, ms). Values are medians over five trials at batch size one. Base and +SDG denote the original and gated hybrid models, respectively. FlashAttn. is the full-attention reference. The - indicates OOM.",
-              "figure_id": "table-7-8",
-              "figure_number": "7",
-              "height": 310,
-              "image_path": "figures/2611.26637/table-010.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 986
-            },
-            {
-              "caption": "Table 8 Time per output token (TPOT, ms/token). Each trial averages 256 cached decoding steps. Entries are medians over three trials at batch size one. Model configurations follow Table 7.",
-              "figure_id": "table-8-9",
-              "figure_number": "8",
-              "height": 310,
-              "image_path": "figures/2611.26637/table-011.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 986
-            },
-            {
-              "caption": "Table 4 Ablations of SDG on GDN. NIAH@4K averages S-NIAH-2, S-NIAH-3, and MK-NIAH-1 at 4K. Bold marks the highest score in each metric.",
-              "figure_id": "table-4-20",
-              "figure_number": "4",
-              "height": 330,
-              "image_path": "figures/2611.26637/table-012.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 864
-            },
-            {
-              "caption": "Table 2 RULER retrieval accuracy (%) for recurrent models trained at 4K. Columns give input lengths. Bold marks the better result within each baseline–SDG pair.",
-              "figure_id": "table-2-12",
-              "figure_number": "2",
-              "height": 273,
-              "image_path": "figures/2611.26637/table-013.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 986
-            },
-            {
-              "caption": "Table 1 Language modeling and zero-shot accuracy. Avg. is the mean over the nine accuracy columns; accn denotes length-normalized accuracy. Bold marks the better result within each pair.",
-              "figure_id": "table-1-11",
-              "figure_number": "1",
-              "height": 265,
-              "image_path": "figures/2611.26637/table-014.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 986
-            },
-            {
-              "caption": "Table 9 End-to-end training throughput in thousands of input tokens/s (higher is better). Each column specifies sequence length × microbatch size and processes 16,384 input tokens per optimizer step. Parentheses give +SDG throughput as a percentage of its corresponding base model. These are the values used for the training curves in Figure 4, with KDA and Mamba-3 included for completeness.",
-              "figure_id": "table-9-13",
-              "figure_number": "9",
-              "height": 325,
-              "image_path": "figures/2611.26637/table-015.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 986
-            },
-            {
-              "caption": "Table 6 Non-embedding parameter counts for recurrent models, excluding the input embedding and language-model head. SDG is added without reducing the width of the corresponding base model.",
-              "figure_id": "table-6-15",
-              "figure_number": "6",
-              "height": 219,
-              "image_path": "figures/2611.26637/table-016.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 738
-            },
-            {
-              "caption": "Table 3 Real-world retrieval accuracy (%) for recurrent models. Avg. is the mean over the six tasks. SQD, TQA, and NQ denote SQuAD, TriviaQA, and Natural Questions. Best results within each model family are bold (ties included).",
-              "figure_id": "table-3-21",
-              "figure_number": "3",
-              "height": 43,
-              "image_path": "figures/2611.26637/table-017.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 986
-            },
-            {
-              "caption": "Table 5 Symbols used throughout the paper. Shapes are per head unless stated otherwise.",
-              "figure_id": "table-5-26",
-              "figure_number": "5",
-              "height": 783,
-              "image_path": "figures/2611.26637/table-018.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 868
-            },
-            {
-              "caption": "Table 12 RULER retrieval accuracy (%) for hybrid models.",
-              "figure_id": "table-12-25",
-              "figure_number": "12",
-              "height": 220,
-              "image_path": "figures/2611.26637/table-019.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 986
-            },
-            {
-              "caption": "Table 11 Language modeling and zero-shot reasoning for hybrid models. Metrics follow Table 1. Avg. is the mean over the nine accuracy columns.",
-              "figure_id": "table-11-23",
-              "figure_number": "11",
-              "height": 211,
-              "image_path": "figures/2611.26637/table-020.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 986
-            },
-            {
-              "caption": "Table 14 LongBench scores (%) for hybrid models. Columns give category means. Avg. is the unweighted mean over all 21 tasks. Higher is better.",
-              "figure_id": "table-14-4",
-              "figure_number": "14",
-              "height": 207,
-              "image_path": "figures/2611.26637/table-021.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 986
-            },
-            {
-              "caption": "Table 15 Median GDN operator latency (ms) on an RTX 5090. ∆t is the percentage change for Ω relative to ∆S. The upper block fixes LB = 16,384 tokens per batch, and the lower block uses B = 1.",
-              "figure_id": "table-15-6",
-              "figure_number": "15",
-              "height": 298,
-              "image_path": "figures/2611.26637/table-022.webp",
-              "kind": "table",
-              "page": 22,
-              "width": 986
-            },
-            {
-              "caption": "Table 10 LongBench scores. Columns give category means. Avg. is the unweighted mean over all 21 tasks.",
-              "figure_id": "table-10-14",
-              "figure_number": "10",
-              "height": 240,
-              "image_path": "figures/2611.26637/table-023.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 986
-            },
-            {
-              "caption": "Table 13 Real-world retrieval accuracy (%) for hybrid models. Avg. is the mean over the six tasks.",
-              "figure_id": "table-13-24",
-              "figure_number": "13",
-              "height": 188,
-              "image_path": "figures/2611.26637/table-024.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 986
-            },
-            {
-              "caption": "Table 17 Prediction changes over the first eight affected positions. Loss and KL values are in nats. Confidence intervals are adjusted across four models.",
-              "figure_id": "table-17-17",
-              "figure_number": "17",
-              "height": 43,
-              "image_path": "figures/2611.26637/table-025.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 986
-            },
-            {
-              "caption": "Table 16 Measured gate statistics pooled across layers with equal weight per observed cell. All entries are percentages; threshold fractions use the archived FP32 comparisons.",
-              "figure_id": "table-16-18",
-              "figure_number": "16",
-              "height": 157,
-              "image_path": "figures/2611.26637/table-026.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 556
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-22T21:00:00-05:00",
-          "hero_figure": "figures/2611.26637/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.26637",
           "relevance": 9,
@@ -52917,5 +54313,5 @@
   "schema_version": 1,
   "subtopic_id": "efficient-attention",
   "topic_id": "efficient-ai",
-  "total_paper_count": 493
+  "total_paper_count": 502
 }

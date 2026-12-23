@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**132 papers total**
+**133 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-22 | [Sound Follows Contact: Streaming Audio-Visual Generation with Contact-Aware State Grounding](https://arxiv.org/abs/2612.36346) | Video Generation and Understanding: Autoregressive Video Models | Tora-live improves long-horizon streaming audio-visual generation by grounding both modalities in online contact-aware state to keep sound synchronized with physical contact. | 6 | 8 |
 | 2026-12-21 | [CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation](https://arxiv.org/abs/2612.34071) | Embodied AI: Robot Learning and Manipulation; Video Generation and Understanding: Autoregressive Video Models | CoSiT enables robots to learn from simulated trial-and-error and transfer that experience to real manipulation, reducing real-world execution effort. | 9 | 8 |
 | 2026-12-21 | [GLARE-Face: Global-to-Local DINO-Guided Visual Autoregressive Blind Face Restoration](https://arxiv.org/abs/2612.32835) | Video Generation and Understanding: Autoregressive Video Models | GLARE-Face improves blind face restoration by combining global-to-local DINO guidance with a context-aware visual autoregressive refinement process. | 8 | 7 |
 | 2026-12-21 | [WorldZero: Mastering Camera Control from Its Own Dreams](https://arxiv.org/abs/2612.31390) | World Models: Video World Models, Interactive World Models; Video Generation and Understanding: Autoregressive Video Models | WorldZero improves camera control in autoregressive video world models by training on supervision generated from the model’s own rollouts. | 8 | 8 |

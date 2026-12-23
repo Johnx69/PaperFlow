@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**259 papers total**
+**262 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-22 | [Info-Store: Multimodal Information Stores for Long Context Compression](https://arxiv.org/abs/2612.37363) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | Info-store compresses long multimodal documents into reusable soft-prompt memories while separating information retention from query answering, achieving strong performance at up to ~40× compression. | 8 | 8 |
+| 2026-12-22 | [Mi:dm K 3.0 Pro: From Intelligence to Action - Efficient AI for Korean Enterprises](https://arxiv.org/abs/2612.37199) | Language Foundation Models: Large Language Models, Long-Context Models | Mi:dm K 3.0 Pro is a Korean enterprise foundation model designed to combine advanced reasoning with practical, tool-enabled task execution at controlled operating cost. | 7 | 5 |
+| 2026-12-22 | [SelfBlock: Self-Block Diffusion for Sequence Modeling](https://arxiv.org/abs/2612.36030) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | SelfBlock improves long-context block diffusion by separating nearby and distant KV history, retaining more context under tight cache budgets. | 6 | 7 |
 | 2026-12-21 | [On the Interaction of Tokens in a Dynamic Field](https://arxiv.org/abs/2612.34778) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models, Long-Context Models | Potato is a strictly causal, constant-memory Transformer alternative that combines online long-range dynamics, local attention, and iterative latent computation to improve long-context decoding and reasoning without CoT tokens. | 8 | 9 |
 | 2026-12-21 | [Learning Distance for Short and Long Contexts: Shared Token Coordinates and Query-Key Caps](https://arxiv.org/abs/2612.34777) | Language Foundation Models: Large Language Models, Long-Context Models | Learned token distances and query-key-dependent distance caps improve long-context decoder performance over RoPE and NoPE. | 8 | 7 |
 | 2026-12-21 | [Temporal Wave Intelligence: Damped Complex Resonators and Phase-Coherent Attention for Language Models Without Positional Embeddings](https://arxiv.org/abs/2612.34766) | Language Foundation Models: Large Language Models, Long-Context Models | TWI replaces positional embeddings with damped complex resonators and phase-aware attention, improving long-context language-model performance at modest computational cost. | 7 | 8 |

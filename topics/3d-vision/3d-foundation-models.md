@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Foundation Models
 
-**669 papers total**
+**675 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-22 | [VGGT-Confluence: Frame Sinks as Bridges for Consistent Long-Sequence 3D Reconstruction](https://arxiv.org/abs/2612.36944) | 3D Vision: 3D Foundation Models | VGGT-Confluence enables faster, more memory-efficient long-sequence 3D reconstruction by using reference-token attention patterns to connect windows and control scale drift. | 8 | 7 |
+| 2026-12-22 | [Taming TRELLIS.2: Topology-Aware Online Post-Training for 3D Mesh Generation](https://arxiv.org/abs/2612.36843) | 3D Vision: 3D Foundation Models | TopoFT improves TRELLIS.2’s mesh topology through online, topology-aware post-training while preserving geometric quality and arbitrary-topology generation. | 7 | 7 |
+| 2026-12-22 | [DPG-MVS: Decoupled Plane-Graph Propagation for Aerial Multi-View Stereo](https://arxiv.org/abs/2612.36711) | 3D Vision: 3D Foundation Models | DPG-MVS improves aerial MVS by propagating reliable planar geometry while preserving fine details in non-planar regions. | 8 | 7 |
+| 2026-12-22 | [Open-World 4D Visual Grounding in Dynamic Point Cloud Sequences](https://arxiv.org/abs/2612.36647) | 3D Vision: 3D Foundation Models | OVG4D introduces open-world 4D visual grounding to localize language-described objects in dynamic point cloud sequences despite occlusion, motion, and unseen scenes. | 8 | 8 |
+| 2026-12-22 | [DriveReGen: Generating Driving Scenes as Gaussians in Reconstruction Space](https://arxiv.org/abs/2612.36641) | 3D Vision: 3D Foundation Models | DriveReGen generates metrically controlled 3D Gaussian driving scenes from text, calibrated cameras, and layouts without target images or LiDAR. | 8 | 8 |
+| 2026-12-22 | [BlenderArena: A Professional-Pipeline Benchmark for 3D Agents](https://arxiv.org/abs/2612.19785) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | BlenderArena benchmarks 3D agents on production-ready Blender handoffs and finds strong stage specialization with major difficulties in implicit, multi-constraint workflows. | 7 | 7 |
 | 2026-12-21 | [DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction](https://arxiv.org/abs/2612.35478) | 3D Vision: 3D Foundation Models | DMap combines frozen foundation features with dense, grid-based bundle adjustment to achieve accurate and efficient 3D reconstruction. | 8 | 8 |
 | 2026-12-21 | [Martel: A Persistent 3D World Generator](https://arxiv.org/abs/2612.35454) | 3D Vision: 3D Foundation Models | Martel generates persistent, editable 3D worlds from a single image by jointly modeling geometry and appearance at large and fine scales. | 7 | 8 |
 | 2026-12-21 | [PTQ4SAM3D: Post-Training Quantization for 3Dfying Anything Model](https://arxiv.org/abs/2612.35145) | 3D Vision: 3D Foundation Models; Efficient AI | PTQ4SAM3D enables efficient low-precision SAM3D inference by addressing heterogeneous transformer distributions and geometry-sensitive quantization errors. | 6 | 5 |
