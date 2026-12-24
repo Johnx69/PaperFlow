@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Foundation Models
 
-**675 papers total**
+**678 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-23 | [Seeing Behind the Frames: Amortized Scene Completion from Sparse Posed Views with Depth-Distilled, Geometry-Prior Attention](https://arxiv.org/abs/2612.39658) | 3D Vision: 3D Foundation Models | A depth-distilled, geometry-aware attention model completes unseen room surfaces from a few posed RGB views, achieving 0.56 F1 on held-out ARKitScenes rooms. | 8 | 8 |
+| 2026-12-23 | [Memor: Scaling Flexible Memory Decoding for Spatial Intelligence](https://arxiv.org/abs/2612.38632) | Embodied AI: Robot Navigation; Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models; Adaptation and Memory: Embodied Memory | Memor is a scalable shared scene-memory backbone that supports diverse spatial-intelligence tasks through task-specific decoders, achieving strong reconstruction and downstream performance from pose and geometry pretraining alone. | 10 | 9 |
+| 2026-12-23 | [GRACE: Generalizable Camera-Agnostic Ray Encoding for 3D Reconstruction](https://arxiv.org/abs/2612.38240) | 3D Vision: 3D Foundation Models | GRACE adapts pretrained 3D models to diverse camera projections using RGB-only ray encoding, improving reconstruction, depth, and pose estimation without camera metadata. | 8 | 8 |
 | 2026-12-22 | [VGGT-Confluence: Frame Sinks as Bridges for Consistent Long-Sequence 3D Reconstruction](https://arxiv.org/abs/2612.36944) | 3D Vision: 3D Foundation Models | VGGT-Confluence enables faster, more memory-efficient long-sequence 3D reconstruction by using reference-token attention patterns to connect windows and control scale drift. | 8 | 7 |
 | 2026-12-22 | [Taming TRELLIS.2: Topology-Aware Online Post-Training for 3D Mesh Generation](https://arxiv.org/abs/2612.36843) | 3D Vision: 3D Foundation Models | TopoFT improves TRELLIS.2’s mesh topology through online, topology-aware post-training while preserving geometric quality and arbitrary-topology generation. | 7 | 7 |
 | 2026-12-22 | [DPG-MVS: Decoupled Plane-Graph Propagation for Aerial Multi-View Stereo](https://arxiv.org/abs/2612.36711) | 3D Vision: 3D Foundation Models | DPG-MVS improves aerial MVS by propagating reliable planar geometry while preserving fine details in non-planar regions. | 8 | 7 |

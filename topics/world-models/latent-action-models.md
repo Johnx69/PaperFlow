@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**246 papers total**
+**248 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-23 | [ReCycle: Training Visuomotor Diffusion Policies on Unlabeled Data with Cycle-Consistency](https://arxiv.org/abs/2612.38769) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models | ReCycle uses cycle consistency to train visuomotor diffusion policies with unlabeled video, improving simulated and real-robot performance without changing inference. | 9 | 8 |
+| 2026-12-23 | [Emergence of a minimal world model in model-free agents -- shaped by the body it helps regulate](https://arxiv.org/abs/2612.37772) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | Model-free agents can spontaneously develop a minimal, body-dependent world model that links internal needs with memories of locations and resources. | 9 | 9 |
 | 2026-12-22 | [Close encounters: decentralized multi-agent policy learning for contact-rich embodied interaction](https://arxiv.org/abs/2612.37736) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | A shared latent action space plus synthetic demonstrations enables decentralized agents to learn coordinated, contact-rich interaction from partial observations without two-person motion data. | 8 | 8 |
 | 2026-12-22 | [When World Models Stall: Execution-Conditioned Planning in Latent Space](https://arxiv.org/abs/2612.37206) | World Models: Latent Action Models, Interactive World Models | Execution-Conditioned Planning uses execution history to detect and escape latent-space planning stalls, substantially improving visual-control success across tasks and world models. | 9 | 9 |
 | 2026-12-22 | [State-Readout Decoupling for Latent World Models](https://arxiv.org/abs/2612.36436) | World Models: Latent Action Models | State-Readout Decoupling improves latent world-model rollouts by predicting horizon-wide hidden-state trajectories instead of recursively feeding predicted latents back into dynamics. | 9 | 8 |

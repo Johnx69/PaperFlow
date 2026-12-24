@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**690 papers total**
+**695 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-23 | [PhyMem: Retrieved Predictive Memories for Physically Plausible Video Generation](https://arxiv.org/abs/2612.38532) | Video Generation and Understanding: Video Diffusion | PhyMem makes text-to-video generation more physically plausible by retrieving and injecting predictive motion memories from real videos into a frozen diffusion model. | 7 | 7 |
+| 2026-12-23 | [Anchor Frame Bridging for Coherent First-Last Frame Video Generation](https://arxiv.org/abs/2612.38254) | Video Generation and Understanding: Video Diffusion | Anchor Frame Bridging is a training-free plug-and-play method that uses adaptively selected intermediate anchor frames to reduce semantic drift and improve coherence in first-last frame video generation. | 7 | 7 |
+| 2026-12-23 | [Distribution-Free Regularity Bounds for Diffusion Models](https://arxiv.org/abs/2612.37978) | Video Generation and Understanding: Video Diffusion | This work gives sharp, distribution-free regularity and discretization-error bounds for diffusion predictors, showing how dimension and noise scale govern analyticity, trajectory behavior, and sampler errors. | 8 | 7 |
+| 2026-12-23 | [PAVE: Prompt-Aligned Video Exploration via Training-Free Inpainting-to-Video World Model](https://arxiv.org/abs/2612.37847) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion | PAVE enables training-free, text-guided exploration of photorealistic worlds by combining image inpainting, virtual 3D anchors, and a frozen video world model. | 8 | 7 |
+| 2026-12-23 | [Free360Head: Continuous-View Full-Head Generation via 3D-Aware Guidance](https://arxiv.org/abs/2612.19307) | Video Generation and Understanding: Video Diffusion | Free360Head generates identity-preserving, continuous 360° head videos from one portrait by independently controlling identity and viewpoint trajectory with 3D-aware depth guidance. | 6 | 7 |
 | 2026-12-22 | [VOVR: Effective Vision-Only Video Restoration](https://arxiv.org/abs/2612.37737) | Video Generation and Understanding: Video Diffusion | VOVR is a vision-only diffusion model for video restoration that produces detailed, temporally coherent results in a single step while staying grounded in the low-quality input. | 7 | 7 |
 | 2026-12-22 | [Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing](https://arxiv.org/abs/2612.37715) | Video Generation and Understanding: Video Diffusion | Camsistency enables training-free, geometry-free consistency across camera-trajectory video re-renderings by routing attention between generated views. | 7 | 7 |
 | 2026-12-22 | [MIRAGE: Generative Modeling Beyond Pixels with Any Pretrained Vision Transformers](https://arxiv.org/abs/2612.37440) | 3D Vision; Video Generation and Understanding: Video Diffusion | MIRAGE generates compact latent representations of pretrained vision transformers, letting their frozen task heads produce structured outputs such as depth, 3D geometry, RGB, and audio. | 8 | 8 |
