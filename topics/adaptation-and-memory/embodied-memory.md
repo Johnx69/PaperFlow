@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied Memory
 
-**577 papers total**
+**581 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-24 | [When Should Robot-Use Agents Forget?](https://arxiv.org/abs/2612.41181) | Adaptation and Memory: Embodied Memory | Agents should forget stale dialogue after grasp failures, but retain it when grasps remain intact; Anchor Preemption uses visual evidence to trigger timely resets and substantially improves slip recovery. | 7 | 7 |
+| 2026-12-24 | [Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback](https://arxiv.org/abs/2612.40783) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | Obs2Act helps embodied manipulation agents improve across episodes by jointly evolving strategic text memories and self-checking perception tools from structured execution feedback. | 8 | 8 |
+| 2026-12-24 | [R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation](https://arxiv.org/abs/2612.40741) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | R3M-WAM improves history-dependent robotic manipulation by adding auxiliary memory supervision to pretrained vision-language-action and world-action policies. | 9 | 8 |
+| 2026-12-24 | [IMA-XR: A Modular Architecture for Lifelong-Learning Motion Agents in XR](https://arxiv.org/abs/2612.28180) | Embodied AI: Vision-Language-Action; Adaptation and Memory: Continual and Online Learning, Embodied Memory | IMA-XR proposes a modular, continually personalized architecture for real-time XR agents that understand multimodal human motion and language and produce context-aware embodied actions. | 6 | 6 |
 | 2026-12-23 | [Intuit-WAM: An Intuition-First World Action Model That Predicts Only What Its Memory Lacks](https://arxiv.org/abs/2612.39582) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Video World Models, Interactive World Models; Adaptation and Memory: Embodied Memory | Intuit-WAM uses a calibrated intuition memory to avoid or reduce expensive world-model predictions when they are unnecessary, while preserving robust behavior on unfamiliar scenes. | 9 | 8 |
 | 2026-12-23 | [CoMATE: Consolidating Memory Across Trajectories for Long-Horizon Interactive Exploration](https://arxiv.org/abs/2612.38711) | Adaptation and Memory: Continual and Online Learning, Embodied Memory | CoMATE consolidates evidence from multiple agents’ trajectories into queryable memories, substantially improving long-horizon ARC-AGI-3 exploration under a shared parallel-search protocol. | 8 | 7 |
 | 2026-12-23 | [Not Your Average Joe: Role-Guided Robot Acclimation at Deployment](https://arxiv.org/abs/2612.38641) | Embodied AI: Robot Navigation; Adaptation and Memory: Test-Time Learning, Embodied Memory | Role-guided pre-task exploration helps robots acquire deployment-specific knowledge more efficiently than task-agnostic coverage exploration, especially under tight exploration budgets. | 8 | 8 |

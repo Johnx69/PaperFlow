@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**267 papers total**
+**269 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-24 | [Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference](https://arxiv.org/abs/2612.40067) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | PSA predicts important KV-cache keys before each query, enabling overlapped host-memory prefetching for faster long-context LLM inference with near-dense-attention quality. | 9 | 8 |
+| 2026-12-24 | [Local Large Language Models on a Consumer Mac Approach Cloud Accuracy but Lag on Long Contexts](https://arxiv.org/abs/2612.39960) | Language Foundation Models: Large Language Models, Long-Context Models | A consumer Mac can run private local LLMs with near-cloud accuracy and faster first responses, but cloud models remain much faster for generation and long-context tasks. | 6 | 6 |
 | 2026-12-23 | [Session Master Kit: Running a Long-Lived Autonomous Loop](https://arxiv.org/abs/2612.39690) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | Session Master Kit coordinates long-running autonomous coding agents across sessions while preserving decisions and controlling context and token use. | 6 | 6 |
 | 2026-12-23 | [KVQSA: Lightweight Query-Selective Attention Heads for Zero-Backbone-Training Local Long-Context LLM Acceleration](https://arxiv.org/abs/2612.38596) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | KVQSA accelerates long-context decoding on single-GPU quantized-KV deployments by adding lightweight query-selective routing to frozen LLMs without backbone training. | 8 | 8 |
 | 2026-12-23 | [Skipped Tokens Are Not a Random Sample: A One-Token Correction for Sparse Attention](https://arxiv.org/abs/2612.38347) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | A bias-corrected summary token lets sparse attention approximate dense attention more accurately and efficiently at long context lengths. | 8 | 8 |

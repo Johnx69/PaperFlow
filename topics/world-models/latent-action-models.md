@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**248 papers total**
+**254 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-24 | [Spatial World Model: Spatially Structured Latent Dynamics and Planning](https://arxiv.org/abs/2612.41156) | World Models: Latent Action Models | SWM learns spatially organized latent dynamics and uses them to guide long-horizon goal-directed planning. | 8 | 8 |
+| 2026-12-24 | [Gromov-Wasserstein Geometric Flow for Whole Slide Image Prognosis Prediction](https://arxiv.org/abs/2612.40915) | World Models: Latent Action Models | GlowSurv improves WSI prognosis prediction by modeling patient-specific morphology as a continuous geometric flow toward a shared population reference. | 5 | 7 |
+| 2026-12-24 | [ORIGIN-0: Embracing Action-Centric Physical AI Pretraining](https://arxiv.org/abs/2612.40796) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | ORIGIN-0 proposes action-centric RAW learning and a physics-native World Transformer to pretrain a compact, unified foundation model for diverse Physical AI tasks. | 9 | 9 |
+| 2026-12-24 | [LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning](https://arxiv.org/abs/2612.40732) | World Models: Latent Action Models, Interactive World Models | LS-JEPA learns long- and short-horizon latent dynamics with inverse action decoding to enable accurate, fast latent planning and test-time replanning. | 8 | 8 |
+| 2026-12-24 | [Prototype-Grounded World Model for Tooth Alignment with Joint-Embedding Predictive Architecture](https://arxiv.org/abs/2612.40207) | World Models: Latent Action Models | A prototype-grounded world model simulates alternative tooth-alignment outcomes from clinician-specified treatment intentions by combining JEPA-based prediction with historical tooth-action prototypes. | 8 | 8 |
+| 2026-12-24 | [Learning Random Diffeomorphisms and Stochastic Flow of Diffeomorphisms on Compact Manifolds](https://arxiv.org/abs/2612.39319) | World Models: Latent Action Models | The paper gives a constructive framework for learning stochastic flows of diffeomorphisms and, on compact manifolds, any random diffeomorphism in the identity component. | 7 | 8 |
 | 2026-12-23 | [ReCycle: Training Visuomotor Diffusion Policies on Unlabeled Data with Cycle-Consistency](https://arxiv.org/abs/2612.38769) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models | ReCycle uses cycle consistency to train visuomotor diffusion policies with unlabeled video, improving simulated and real-robot performance without changing inference. | 9 | 8 |
 | 2026-12-23 | [Emergence of a minimal world model in model-free agents -- shaped by the body it helps regulate](https://arxiv.org/abs/2612.37772) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | Model-free agents can spontaneously develop a minimal, body-dependent world model that links internal needs with memories of locations and resources. | 9 | 9 |
 | 2026-12-22 | [Close encounters: decentralized multi-agent policy learning for contact-rich embodied interaction](https://arxiv.org/abs/2612.37736) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models | A shared latent action space plus synthetic demonstrations enables decentralized agents to learn coordinated, contact-rich interaction from partial observations without two-person motion data. | 8 | 8 |

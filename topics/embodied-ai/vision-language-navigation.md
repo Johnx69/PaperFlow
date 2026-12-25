@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**319 papers total**
+**321 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-24 | [MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing](https://arxiv.org/abs/2612.40565) | Embodied AI: Vision-Language Navigation | MAC-Nav enables two VLM agents to coordinate in unseen 3D environments by sharing structured reasoning traces, substantially improving navigation success while reducing exploration overlap but increasing path inefficiency. | 8 | 7 |
+| 2026-12-24 | [WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents](https://arxiv.org/abs/2612.30215) | Embodied AI: Vision-Language Navigation, Robot Navigation | WorldWalker turns a general-purpose coding agent into a robust embodied navigator through multimodal fine-tuning and closed-loop reinforcement learning. | 9 | 8 |
 | 2026-12-23 | [Fast-CogNav: Efficient Cognitive Process Modeling for Object Goal Navigation with LLMs](https://arxiv.org/abs/2612.38771) | Embodied AI: Vision-Language Navigation | Fast-CogNav accelerates LLM-guided ObjectNav by reusing visual information and limiting planning updates while maintaining strong navigation performance. | 8 | 6 |
 | 2026-12-23 | [Active Spatial Reasoning Beyond Local Perception](https://arxiv.org/abs/2612.38762) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | BeyondSight tests whether vision-language agents can actively gather and combine spatial evidence across 3D environments when no single view reveals the answer, exposing major failures in execution, memory, and geometric reasoning. | 9 | 8 |
 | 2026-12-23 | [ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation](https://arxiv.org/abs/2612.38133) | Embodied AI: Vision-Language Navigation; Efficient AI: KV Cache and Memory Efficiency | ResetGuard prepares predictable context resets in advance, substantially reducing navigation stalls while preserving the original policy’s outputs. | 8 | 8 |
