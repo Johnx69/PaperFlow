@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Interactive World Models
 
-**1285 papers total**
+**1286 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](https://arxiv.org/abs/2612.39090) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | StreamRender-H3 combines deterministic code-based world simulation with real-time streaming diffusion to render coherent, photorealistic interactive worlds. | 8 | 8 |
 | 2026-12-24 | [WorldShop: Training-Free Scene Editing for Interactive World Models](https://arxiv.org/abs/2612.41455) | World Models: Interactive World Models | WorldShop enables persistent, training-free scene edits during interactive exploration by modifying and synchronizing a world model’s latent context memory. | 8 | 7 |
 | 2026-12-24 | [Strongly Language-Centric Causal World Models](https://arxiv.org/abs/2612.41447) | World Models: Video World Models, Interactive World Models | A strongly language-centric world model uses frequent, dense textual state updates to guide video generation, substantially improving rollout stability and memory. | 9 | 8 |
 | 2026-12-24 | [World2Code: Rethinking the Role of Video Diffusion in Code World Models](https://arxiv.org/abs/2612.41084) | World Models: Video World Models, Interactive World Models; Video Generation and Understanding: Video Diffusion | World2Code combines video diffusion with executable code to turn videos into persistent, controllable, and dynamically generative 3D worlds. | 9 | 9 |

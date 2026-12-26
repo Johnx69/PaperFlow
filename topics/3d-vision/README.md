@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Vision
 
-**1891 papers total**
+**1893 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [ReSegMap: Online Zero-Shot 3D Instance Segmentation with Continual Correction in Evolving Scenes](https://arxiv.org/abs/2612.34265) | 3D Vision; Adaptation and Memory: Embodied Memory | ReSegMap enables online zero-shot 3D instance segmentation by continually correcting object associations and stale geometry in evolving scenes. | 9 | 8 |
+| 2026-12-25 | [COIN: Training-Free Remote-Sensing Mapping From a Few Labeled Regions via TabPFN In-Context Learning](https://arxiv.org/abs/2612.06662) | Multimodal Foundation Models; 3D Vision | COIN enables training-free remote-sensing segmentation from a few labeled regions by using superpixel descriptors and TabPFN in-context prediction. | 7 | 8 |
 | 2026-12-24 | [Group-Splat: Ray-Consistently Quantized Gaussian Features for 3D Scene Segmentation](https://arxiv.org/abs/2612.41358) | 3D Vision | Group-Splat improves 3D Gaussian Splatting scene segmentation by enforcing consistent, discrete instance groups across Gaussians and rendered rays despite noisy 2D pseudo-labels. | 5 | 6 |
 | 2026-12-24 | [PointCRO: Class-Competition Relative Optimization for Point Cloud Segmentation](https://arxiv.org/abs/2612.41213) | 3D Vision | PointCRO improves point-cloud segmentation by directly regulating competition between the correct class, the strongest incorrect class, and all remaining classes. | 5 | 6 |
 | 2026-12-24 | [Acquisition-Physics-Defined Joint-Embedding Multi-View Learning for 3D Computed Tomography](https://arxiv.org/abs/2612.41174) | 3D Vision: 3D Foundation Models | CT-JEM improves token- and scan-level CT representations by aligning physically consistent multi-view scans, helping encoders learn focal findings and remain robust to acquisition changes. | 9 | 8 |

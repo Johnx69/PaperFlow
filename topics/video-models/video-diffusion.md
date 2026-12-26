@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**707 papers total**
+**709 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](https://arxiv.org/abs/2612.39090) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | StreamRender-H3 combines deterministic code-based world simulation with real-time streaming diffusion to render coherent, photorealistic interactive worlds. | 8 | 8 |
+| 2026-12-25 | [GEMS: Geometry-Enhanced Modeling and Sampling for HOI Video Generation](https://arxiv.org/abs/2612.32805) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Video Diffusion | GEMS improves physically plausible hand-object interaction video generation by integrating explicit geometric constraints into latent-video denoising. | 7 | 7 |
 | 2026-12-24 | [PixRenderer: VAE-Free Streaming Generative Reference Rendering](https://arxiv.org/abs/2612.41443) | Video Generation and Understanding: Video Diffusion | PixRenderer is a VAE-free streaming renderer that produces controllable photorealistic video faster and with lower memory use than comparable VAE-based systems. | 7 | 7 |
 | 2026-12-24 | [DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos](https://arxiv.org/abs/2612.41409) | Video Generation and Understanding: Video Diffusion | DaCapo enables real-time, minute-scale video character replacement from short-clip training without masks or pose inputs. | 7 | 7 |
 | 2026-12-24 | [AXEL: Axial Attention with Centered Linear Compensation for Efficient Video Diffusion](https://arxiv.org/abs/2612.41284) | Video Generation and Understanding: Video Diffusion; Efficient AI: Efficient Attention | AXEL combines near-linear axial and centered linear attention with short-rollout distillation to greatly accelerate high-quality video diffusion while preserving global coherence and resolution extrapolation. | 8 | 8 |

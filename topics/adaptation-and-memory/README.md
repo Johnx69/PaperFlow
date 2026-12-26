@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Adaptation and Memory
 
-**2715 papers total**
+**2716 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [ReSegMap: Online Zero-Shot 3D Instance Segmentation with Continual Correction in Evolving Scenes](https://arxiv.org/abs/2612.34265) | 3D Vision; Adaptation and Memory: Embodied Memory | ReSegMap enables online zero-shot 3D instance segmentation by continually correcting object associations and stale geometry in evolving scenes. | 9 | 8 |
 | 2026-12-24 | [Evolving Agent Expertise from Conversational Feedback](https://arxiv.org/abs/2612.41207) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | SkillWeave improves LLM agents from conversational feedback by jointly learning facts, procedures, and when those procedures apply—without parameter updates or a success oracle. | 7 | 7 |
 | 2026-12-24 | [Improving Plasticity in Continual Reinforcement Learning via Orthogonal Equivalence Transformation](https://arxiv.org/abs/2612.41191) | Adaptation and Memory: Continual and Online Learning | COET preserves continual reinforcement learning plasticity by orthogonally transforming hidden weights while retaining their initial singular values and balancing update magnitudes. | 7 | 7 |
 | 2026-12-24 | [When Should Robot-Use Agents Forget?](https://arxiv.org/abs/2612.41181) | Adaptation and Memory: Embodied Memory | Agents should forget stale dialogue after grasp failures, but retain it when grasps remain intact; Anchor Preemption uses visual evidence to trigger timely resets and substantially improves slip recovery. | 7 | 7 |

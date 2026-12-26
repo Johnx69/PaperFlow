@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Learning and Manipulation
 
-**4731 papers total**
+**4732 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [Sense What You Can't See: Learning Whole-Body Representations for Collision-Aware Manipulation](https://arxiv.org/abs/2612.32543) | Embodied AI: Robot Learning and Manipulation | PC-ACT combines camera-based manipulation with whole-body proximity sensing to avoid collisions hidden by visual occlusion. | 8 | 7 |
 | 2026-12-24 | [WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | In a controlled comparison with matched action experts, WAM outperforms VLA on most simulated and real-world robot manipulation tasks, largely due to video supervision. | 8 | 6 |
 | 2026-12-24 | [RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents](https://arxiv.org/abs/2612.41437) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | RUA-R1 scales online RL across diverse simulators, physics engines, and robot embodiments to produce a broadly generalizing robot-use agent. | 9 | 8 |
 | 2026-12-24 | [ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies](https://arxiv.org/abs/2612.41434) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | ProDigi extends agentic, vision-guided robot policies to bimanual dexterous manipulation, achieving strong simulated and zero-shot physical-robot performance. | 9 | 8 |

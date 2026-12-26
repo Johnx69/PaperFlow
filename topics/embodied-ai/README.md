@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied AI
 
-**7290 papers total**
+**7292 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [Sense What You Can't See: Learning Whole-Body Representations for Collision-Aware Manipulation](https://arxiv.org/abs/2612.32543) | Embodied AI: Robot Learning and Manipulation | PC-ACT combines camera-based manipulation with whole-body proximity sensing to avoid collisions hidden by visual occlusion. | 8 | 7 |
+| 2026-12-25 | [BlueprintAgent v2: Relation-Level Agent Control for Constructing Structural Digital Assets from Technical Drawings](https://arxiv.org/abs/2612.26617) | Embodied AI | BlueprintAgent v2 builds verifiable 3D structural assets from technical drawings by controlling inspection and revisions at the relation level. | 8 | 8 |
 | 2026-12-24 | [Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions](https://arxiv.org/abs/2612.41457) | Embodied AI | This survey argues that explicit scene graphs remain useful when world states must be independently checked, queried over time, edited, or reused, despite foundation models’ ability to reason directly from raw inputs. | 6 | 5 |
 | 2026-12-24 | [WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | In a controlled comparison with matched action experts, WAM outperforms VLA on most simulated and real-world robot manipulation tasks, largely due to video supervision. | 8 | 6 |
 | 2026-12-24 | [Motion World Models for Robot Control](https://arxiv.org/abs/2612.41448) | Embodied AI: Vision-Language-Action; World Models: Video World Models | Motion World Models improve language-conditioned robot control by predicting future visuals, pixel motion, and depth together, then converting these features into action chunks. | 9 | 9 |

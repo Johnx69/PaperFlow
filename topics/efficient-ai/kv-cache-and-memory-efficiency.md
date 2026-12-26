@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # KV Cache and Memory Efficiency
 
-**1161 papers total**
+**1162 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](https://arxiv.org/abs/2612.39090) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | StreamRender-H3 combines deterministic code-based world simulation with real-time streaming diffusion to render coherent, photorealistic interactive worlds. | 8 | 8 |
 | 2026-12-24 | [HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models](https://arxiv.org/abs/2612.41283) | Multimodal Foundation Models: Multimodal Large Language Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | HyLin combines modality-aware global compression with exact text retrieval to make ultra-long-context vision-language and video models substantially faster and more memory-efficient while preserving quality. | 8 | 7 |
 | 2026-12-24 | [Reversing the Matthew Split in KV Retention](https://arxiv.org/abs/2612.41245) | Efficient AI: KV Cache and Memory Efficiency | RankKV is a training-free re-ranking step that reduces uneven quality from greedy KV-cache eviction while preserving already-good prompts. | 8 | 6 |
 | 2026-12-24 | [DuetQ: Jointly Optimizing Codebooks and Assignments for Low-Bit Post-Training Quantization](https://arxiv.org/abs/2612.41241) | Efficient AI: KV Cache and Memory Efficiency | DuetQ improves extremely low-bit post-training quantization by jointly optimizing quantization codebooks and assignments with exact subproblem solutions. | 7 | 6 |

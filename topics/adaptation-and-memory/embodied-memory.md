@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied Memory
 
-**581 papers total**
+**582 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [ReSegMap: Online Zero-Shot 3D Instance Segmentation with Continual Correction in Evolving Scenes](https://arxiv.org/abs/2612.34265) | 3D Vision; Adaptation and Memory: Embodied Memory | ReSegMap enables online zero-shot 3D instance segmentation by continually correcting object associations and stale geometry in evolving scenes. | 9 | 8 |
 | 2026-12-24 | [When Should Robot-Use Agents Forget?](https://arxiv.org/abs/2612.41181) | Adaptation and Memory: Embodied Memory | Agents should forget stale dialogue after grasp failures, but retain it when grasps remain intact; Anchor Preemption uses visual evidence to trigger timely resets and substantially improves slip recovery. | 7 | 7 |
 | 2026-12-24 | [Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback](https://arxiv.org/abs/2612.40783) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | Obs2Act helps embodied manipulation agents improve across episodes by jointly evolving strategic text memories and self-checking perception tools from structured execution feedback. | 8 | 8 |
 | 2026-12-24 | [R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation](https://arxiv.org/abs/2612.40741) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | R3M-WAM improves history-dependent robotic manipulation by adding auxiliary memory supervision to pretrained vision-language-action and world-action policies. | 9 | 8 |

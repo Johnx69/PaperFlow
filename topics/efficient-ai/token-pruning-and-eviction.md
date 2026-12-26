@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Token Pruning and Eviction
 
-**754 papers total**
+**755 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [Surface, Pairwise, or Joint: When to Escalate Context Selection under Reducible Uncertainty](https://arxiv.org/abs/2612.41020) | Efficient AI: Token Pruning and Eviction; Language Foundation Models: LLM Memory | Certified Escalation selects context progressively and certifies when a fixed-size memory retains maximum task information, improving accuracy and evidence retention over query-agnostic compression. | 6 | 7 |
 | 2026-12-24 | [CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps](https://arxiv.org/abs/2612.41338) | Efficient AI: Token Pruning and Eviction | CDLM-Solver is a training-free sampler that improves long-text generation while reducing continuous diffusion language model sampling to 16 function evaluations. | 8 | 8 |
 | 2026-12-24 | [A Progressively Compensated Linear Indexer for Sparse Attention](https://arxiv.org/abs/2612.41318) | Efficient AI: Token Pruning and Eviction, Efficient Attention | PCLI progressively compensates linear indexing to use a few attention heads for accurate sparse-attention pruning. | 8 | 7 |
 | 2026-12-24 | [Beyond Ranking: How Score Spacing Shapes Visual Token Pruning](https://arxiv.org/abs/2612.40712) | Efficient AI: Token Pruning and Eviction | Score spacing—not just token ranking—can substantially change visual token pruning choices and even reverse whether DPP or MMR performs better. | 8 | 8 |

@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Language Foundation Models
 
-**4764 papers total**
+**4766 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [Surface, Pairwise, or Joint: When to Escalate Context Selection under Reducible Uncertainty](https://arxiv.org/abs/2612.41020) | Efficient AI: Token Pruning and Eviction; Language Foundation Models: LLM Memory | Certified Escalation selects context progressively and certifies when a fixed-size memory retains maximum task information, improving accuracy and evidence retention over query-agnostic compression. | 6 | 7 |
+| 2026-12-25 | [IMPACT: Importance-Aware Prefix Alignment for Cross-Tokenizer Knowledge Distillation](https://arxiv.org/abs/2612.28156) | Language Foundation Models | IMPACT improves knowledge distillation between language models with different tokenizers by aligning important intermediate representations across shared raw-text spans. | 8 | 8 |
 | 2026-12-24 | [Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss](https://arxiv.org/abs/2612.41406) | Language Foundation Models: LLM Memory | A last-place memory rule lets coding agents use stored records only after ordinary attempts fail, adding solutions while bounding worst-case net loss by a prepaid budget. | 7 | 6 |
 | 2026-12-24 | [Drift Is Easy, Parsing Is Hard: Diagnosing and Fixing Instruction Following Under Code-Switching](https://arxiv.org/abs/2612.41238) | Language Foundation Models: Large Language Models | Code-switching substantially harms instruction following, mainly through language drift or constraint-parsing failures, while verified self-training on English counterparts recovers most of the loss. | 7 | 7 |
 | 2026-12-24 | [Evolving Agent Expertise from Conversational Feedback](https://arxiv.org/abs/2612.41207) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | SkillWeave improves LLM agents from conversational feedback by jointly learning facts, procedures, and when those procedures apply—without parameter updates or a success oracle. | 7 | 7 |

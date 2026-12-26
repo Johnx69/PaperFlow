@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Generation and Understanding
 
-**2181 papers total**
+**2184 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](https://arxiv.org/abs/2612.39090) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | StreamRender-H3 combines deterministic code-based world simulation with real-time streaming diffusion to render coherent, photorealistic interactive worlds. | 8 | 8 |
+| 2026-12-25 | [GEMS: Geometry-Enhanced Modeling and Sampling for HOI Video Generation](https://arxiv.org/abs/2612.32805) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Video Diffusion | GEMS improves physically plausible hand-object interaction video generation by integrating explicit geometric constraints into latent-video denoising. | 7 | 7 |
+| 2026-12-25 | [EOV-Bench: An Evidence-Oriented Benchmark for Long-Horizon Streaming Video Understanding](https://arxiv.org/abs/2611.38004) | Video Generation and Understanding: Video Understanding | EOV-Bench evaluates whether systems can reliably use distant evidence in low-latency streaming video, and AsyncMemFlow improves historical understanding through asynchronous, structured memory construction. | 9 | 7 |
 | 2026-12-24 | [StreamFork: Ultra-Fast Parallel Streaming Video Reasoning](https://arxiv.org/abs/2612.41453) | Video Generation and Understanding: Video Understanding | StreamFork speeds up proactive streaming video assistants by monitoring cheaply, sharing frame encoding, and invoking the responder only when needed. | 7 | 7 |
 | 2026-12-24 | [PixRenderer: VAE-Free Streaming Generative Reference Rendering](https://arxiv.org/abs/2612.41443) | Video Generation and Understanding: Video Diffusion | PixRenderer is a VAE-free streaming renderer that produces controllable photorealistic video faster and with lower memory use than comparable VAE-based systems. | 7 | 7 |
 | 2026-12-24 | [Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?](https://arxiv.org/abs/2612.41441) | Video Generation and Understanding | RetakeBench evaluates whether video models truly follow extreme camera trajectories while preserving moving subjects in dynamic scenes. | 6 | 6 |

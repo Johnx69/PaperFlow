@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # LLM Memory
 
-**1124 papers total**
+**1125 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [Surface, Pairwise, or Joint: When to Escalate Context Selection under Reducible Uncertainty](https://arxiv.org/abs/2612.41020) | Efficient AI: Token Pruning and Eviction; Language Foundation Models: LLM Memory | Certified Escalation selects context progressively and certifies when a fixed-size memory retains maximum task information, improving accuracy and evidence retention over query-agnostic compression. | 6 | 7 |
 | 2026-12-24 | [Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss](https://arxiv.org/abs/2612.41406) | Language Foundation Models: LLM Memory | A last-place memory rule lets coding agents use stored records only after ordinary attempts fail, adding solutions while bounding worst-case net loss by a prepaid budget. | 7 | 6 |
 | 2026-12-24 | [Evolving Agent Expertise from Conversational Feedback](https://arxiv.org/abs/2612.41207) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | SkillWeave improves LLM agents from conversational feedback by jointly learning facts, procedures, and when those procedures apply—without parameter updates or a success oracle. | 7 | 7 |
 | 2026-12-24 | [Decomposing the Residue of Deletion Requests in Agent Memory](https://arxiv.org/abs/2612.41075) | Language Foundation Models: LLM Memory | Remnant shows that deleting an agent-memory fact requires addressing not only copied or derived records but also independent entries that enable inference of the deleted information. | 8 | 7 |

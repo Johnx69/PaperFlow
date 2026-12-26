@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Spatial Intelligence
 
-**1364 papers total**
+**1365 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-25 | [GEMS: Geometry-Enhanced Modeling and Sampling for HOI Video Generation](https://arxiv.org/abs/2612.32805) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Video Diffusion | GEMS improves physically plausible hand-object interaction video generation by integrating explicit geometric constraints into latent-video denoising. | 7 | 7 |
 | 2026-12-24 | [One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction](https://arxiv.org/abs/2612.41456) | Multimodal Foundation Models: Spatial Intelligence | Uspace is a single streaming MLLM that jointly performs spatial reasoning, depth and camera-pose reconstruction, and answer timing without an external 3D module. | 9 | 8 |
 | 2026-12-24 | [Allo3DLM: Video-Free Motion Captioning in the Context of Environment](https://arxiv.org/abs/2612.41351) | Multimodal Foundation Models: Spatial Intelligence | Allo3DLM captions user motion in context using motion data and a static 3D environment, without egocentric video, while reducing hallucinations and matching or surpassing video-based methods. | 6 | 7 |
 | 2026-12-24 | [CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows](https://arxiv.org/abs/2612.41332) | Multimodal Foundation Models: Spatial Intelligence | CADFlow benchmarks multimodal agents on realistic, long-horizon CAD workflows and finds that current models struggle to produce professionally coherent designs. | 8 | 8 |
