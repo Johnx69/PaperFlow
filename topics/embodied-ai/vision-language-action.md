@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language-Action
 
-**1754 papers total**
+**1757 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation](https://arxiv.org/abs/2612.39328) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | End-to-end action learning reshapes JEPA features more effectively than Gaussian-match diagnostics, enabling strong compact robot-manipulation policies. | 9 | 8 |
+| 2026-12-26 | [Think Slow, Act Fast: Distilling Slow Frontier Agents for Dynamic Manipulation](https://arxiv.org/abs/2612.32909) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | TSAF distills slow frontier-agent reasoning into fast visuomotor policies that can perform dynamic manipulation in real time. | 9 | 8 |
+| 2026-12-26 | [AcrossWAM2.0: A Compact Adapter-Based Predictive Interface for Robot Policies](https://arxiv.org/abs/2612.31402) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | AcrossWAM2.0 shows that improving future-feature prediction does not necessarily improve closed-loop robot policy success, while providing a compact adapter interface. | 8 | 6 |
 | 2026-12-24 | [WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | In a controlled comparison with matched action experts, WAM outperforms VLA on most simulated and real-world robot manipulation tasks, largely due to video supervision. | 8 | 6 |
 | 2026-12-24 | [Motion World Models for Robot Control](https://arxiv.org/abs/2612.41448) | Embodied AI: Vision-Language-Action; World Models: Video World Models | Motion World Models improve language-conditioned robot control by predicting future visuals, pixel motion, and depth together, then converting these features into action chunks. | 9 | 9 |
 | 2026-12-24 | [RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents](https://arxiv.org/abs/2612.41437) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation | RUA-R1 scales online RL across diverse simulators, physics engines, and robot embodiments to produce a broadly generalizing robot-use agent. | 9 | 8 |

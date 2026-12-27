@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Foundation Models
 
-**685 papers total**
+**686 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets](https://arxiv.org/abs/2612.39800) | Embodied AI: Robot Learning and Manipulation; 3D Vision: 3D Foundation Models | A bottom-up autoregressive model generates detailed 3D geometry together with compact articulation and physical properties, producing assets suitable for simulation and sim-to-real robot learning. | 8 | 8 |
 | 2026-12-24 | [Acquisition-Physics-Defined Joint-Embedding Multi-View Learning for 3D Computed Tomography](https://arxiv.org/abs/2612.41174) | 3D Vision: 3D Foundation Models | CT-JEM improves token- and scan-level CT representations by aligning physically consistent multi-view scans, helping encoders learn focal findings and remain robust to acquisition changes. | 9 | 8 |
 | 2026-12-24 | [HyViGS-SLAM: Hybrid Gaussian Splatting SLAM with Classical Visual-Inertial Estimation and Geometric Foundation Model](https://arxiv.org/abs/2612.41122) | 3D Vision: 3D Foundation Models | HyViGS-SLAM combines classical visual-inertial tracking with feed-forward geometric priors to build efficient, high-quality Gaussian Splatting maps. | 6 | 7 |
 | 2026-12-24 | [Learning Canonical Representations for Rotation-Invariant and Unified 3D Anomaly Detection](https://arxiv.org/abs/2612.40301) | 3D Vision: 3D Foundation Models | CRU3D-AD learns pose-consistent canonical 3D representations to enable rotation-invariant, unified anomaly detection without external pre-training or memory banks. | 7 | 8 |

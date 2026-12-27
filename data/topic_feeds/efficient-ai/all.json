@@ -1,6 +1,103 @@
 {
   "days": [
     {
+      "date": "2026-12-26",
+      "paper_count": 1,
+      "papers": [
+        {
+          "abstract": "Direct access attention replaces context search with a learned integer lookup. Each token is projected to a $d_k$-dimensional code whose signs select one of $2^{d_k}$ memory cells. Its value is written to that cell; a query with matching signs retrieves it in $O(d_k+d_v)$ operations per head, independent of context length $T$. Softmax attention compares each query with every context key, costing $O(T(d_k+d_v))$ operations per head and separating $2^{O(d_k)}$ pairs. Linear attention superposes pairs in a fixed-width matrix, costing $O(d_k d_v)$ operations, independent of $T$, but separating only $O(d_k)$ pairs per head. Direct access replaces the product of key and value widths with their sum and provides $2^{d_k}$ cells, at the cost of storing $2^{d_k} d_v$ values per head. An efficient differentiable training algorithm factorises address learning into $d_k$ independent bit probabilities. This lets gradients adjust addresses; at inference, each bit becomes a definite binary choice, enabling integer lookup. Training and inference agree when these probabilities approach zero or one. Because cross-entropy alone does not reliably produce such certainty, we add an address-entropy penalty after the model has learned to match queries to the correct keys. On in-context associative recall, one-layer models with matched parameter counts achieve perfect accuracy at every tested task size, from 8 to 512 stored pairs, using either direct access or softmax attention. At 512 pairs, linear attention achieves 0.340 accuracy; a selective state-space model with the same state size performs at chance beyond 32 pairs. Direct access preserves softmax's accuracy while reducing attention-route decoding cost by three orders of magnitude.",
+          "arxiv_id": "2611.38402",
+          "arxiv_url": "https://arxiv.org/abs/2611.38402",
+          "authors": [
+            "Simon Dennis",
+            "Rivaan Patil",
+            "Hao Guo",
+            "Kevin Shabahang"
+          ],
+          "bullets": [
+            "Tokens are assigned to one of 2^d_k memory cells via the signs of learned codes; matching queries retrieve stored values in O(d_k+d_v), independent of context length.",
+            "A differentiable bit-probability factorization enables address learning, while an address-entropy penalty encourages discrete inference-time lookups.",
+            "Unlike linear attention’s limited pair separation, direct access provides exponentially many addressable cells, trading compute for 2^d_k d_v memory per head.",
+            "On associative recall with 8–512 stored pairs, matched-parameter direct-access and softmax models achieved perfect accuracy.",
+            "At 512 pairs, linear attention reached 0.340 accuracy and the comparable selective state-space model was at chance beyond 32 pairs; direct access reduced attention-route decoding cost by three orders of magnitude."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Recall accuracy against the cost of emitting one token, for five mechanisms at matched parameter counts. Each point is one task size, the stored pairs running from 8 to 512 along every series with the context growing with them, T=2N+80. Accuracy is the compiled read for direct access attention and the ordinary read otherwise; cost is the analytic FLOP count for the attention route alone, given in Table 1. The selective SSM is at its conventional state size, 9% short of the other four on parameters; a run at the larger state size that matches them is reported in the text, and Appendix E tabulates both axes.",
+              "figure_id": "figure-2-4",
+              "figure_number": "2",
+              "height": 308,
+              "image_path": "figures/2611.38402/figure-001.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 703
+            },
+            {
+              "caption": "Figure 1: Direct access attention at dk=3, with real numbers. The cue’s code z = (+0.9,−0.4,+0.7) has sign pattern 1 0 1, which selects cell 5 of the eight, and the target’s value is written there and read back from it. The codebook A holds every ±1 pattern as a column, which is why the highest-scoring column is the one matching the signs of z (Section 3.1). Training uses the softmax over cells, shown at the bottom; at inference the cell index is computed from the sign bits alone (Section 3.4).",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 204,
+              "image_path": "figures/2611.38402/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 686
+            },
+            {
+              "caption": "Table 1: Asymptotics and analytic decode cost, per token, for the attention route alone, at H=22, dk=12, dv=32 and window w=8, with the selective SSM at din=528 and dst=16. Parameters are 2Hdmodel(dk+dv) for the four attention-style rows; the SSM row carries 9% fewer, and has no standard closed-form address-capacity bound.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 155,
+              "image_path": "figures/2611.38402/table-003.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 810
+            },
+            {
+              "caption": "Table 3: Recall accuracy against the number of stored pairs. Every mechanism but the SSM has the same parameter count, dmodel(2 ∑ h d h k + 2Hdv), which is 511,104 attention parameters and 1,735,932 in the whole model at N=256; the SSM row carries 464,640 in its mixer. One layer, 22 heads, dk and dv widths of 12 and 32, 30,000 steps. Chance is 1/512, the size of the entity pool the answer is drawn from. The selective SSM row is at dst=16. The direct-access row is the compiled read of (3); the other four mechanisms have no compiled read and are reported as they run.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 194,
+              "image_path": "figures/2611.38402/table-004.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 682
+            },
+            {
+              "caption": "Table 4: Decode FLOPs on the attention route to emit one token, for the same five mechanisms and the same task sizes as Table 3, from flops.py. The context grows with the task, T=2N+80, so softmax grows with it while the other four do not. Counts the attention route only: the MLP and the projections are identical across mechanisms and would swamp the comparison. Parameters are equal in the four attention-style rows; the SSM row carries 9% fewer, as Table 3 notes.",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 193,
+              "image_path": "figures/2611.38402/table-005.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 768
+            }
+          ],
+          "first_seen_at": "2026-12-26T21:00:00-05:00",
+          "hero_figure": "figures/2611.38402/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2611.38402",
+          "relevance": 8,
+          "selection_reason": "Introduces a constant-time attention alternative with large associative memory, directly relevant to efficient attention mechanisms.",
+          "summary_status": "generated",
+          "title": "Direct access attention: associative recall at a fraction of the compute of softmax, linear attention and state-space models",
+          "tldr": "Direct access attention uses learned binary addresses for constant-time memory lookup, matching softmax recall accuracy while greatly reducing retrieval computation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "paper_count": 2,
       "papers": [
@@ -307872,51 +307969,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Table 4: Overview of Sampling Methods.",
-              "figure_id": "table-4-3",
-              "figure_number": "4",
-              "height": 844,
-              "image_path": "figures/2611.34056/table-001.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 1077
-            },
-            {
-              "caption": "Table 3: Overview of Consistency Training.",
-              "figure_id": "table-3-1",
-              "figure_number": "3",
-              "height": 874,
-              "image_path": "figures/2611.34056/table-002.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 1079
-            },
-            {
-              "caption": "Table 2: Distillation Methods, Part A. Consistency and flow distillation.",
-              "figure_id": "table-2-4",
-              "figure_number": "2",
-              "height": 769,
-              "image_path": "figures/2611.34056/table-003.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 1086
-            },
-            {
-              "caption": "Table 5: Quantitative comparison of diffusion acceleration (continued): video caching and generation.",
-              "figure_id": "table-5-2",
-              "figure_number": "5",
-              "height": 843,
-              "image_path": "figures/2611.34056/table-004.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 1078
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-26T21:00:00-05:00",
-          "hero_figure": "figures/2611.34056/hero.webp",
+          "hero_figure": null,
           "novelty": 4,
           "pdf_url": "https://arxiv.org/pdf/2611.34056",
           "relevance": 6,
@@ -307952,61 +308008,10 @@
             "cs.AI",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 1. Overview of the proposed framework, illustrating the distillation of knowledge from a large Mamba teacher model into an ultra-lightweight student architecture.",
-              "figure_id": "figure-1-3",
-              "figure_number": "1",
-              "height": 390,
-              "image_path": "figures/2611.10033/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 748
-            },
-            {
-              "caption": "Fig. 2. Effect of training data size on KD using BraTS 2023 (100% = 876 training cases). Points are means over 3 seeds, and gains are paired by seed. Left: student test Dice (fraction) with and without DIST. Right: DIST gain over the no-KD student.",
-              "figure_id": "figure-2-1",
-              "figure_number": "2",
-              "height": 307,
-              "image_path": "figures/2611.10033/figure-002.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 1054
-            },
-            {
-              "caption": "Fig. 3. Qualitative segmentation results across three 3D medical imaging datasets. The first row shows the ground truth slices while the second row shows the predicted scans.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 240,
-              "image_path": "figures/2611.10033/figure-003.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 512
-            },
-            {
-              "caption": "Table 1. Comparison with SOTA methods on three datasets. Our results use a fixed held-out split, with checkpoints selected on a validation set and the test set scored once;student results are averaged over 3 seeds. Dice scores of published methods are taken from their papers (own protocols); the BraTS baselines (SegResNet, Swin UNETR-V2, SegMamba) are from Table 2 of [8]. Parameters and FLOPs of the published models are computed by us (FLOPs = 2×MACs, one forward pass at each model’s training patch size).",
-              "figure_id": "table-1-5",
-              "figure_number": "1",
-              "height": 401,
-              "image_path": "figures/2611.10033/table-004.webp",
-              "kind": "table",
-              "page": 2,
-              "width": 490
-            },
-            {
-              "caption": "Table 2. KD gains in Dice (%) across three 3D medical imaging datasets, using the full training labels. Gain is Student+DIST minus No KD.",
-              "figure_id": "table-2-4",
-              "figure_number": "2",
-              "height": 100,
-              "image_path": "figures/2611.10033/table-005.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 502
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-26T21:00:00-05:00",
-          "hero_figure": "figures/2611.10033/hero.webp",
+          "hero_figure": null,
           "novelty": 5,
           "pdf_url": "https://arxiv.org/pdf/2611.10033",
           "relevance": 6,
@@ -308043,61 +308048,10 @@
             "cs.AI",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 1. Overview of proposed GMD-Mamba: (a) The overall architecture of GMD-Mamba employing GMD block at the lower stage of residual UNet. (b) The GMD block dividing channels in different groups and scanning each group along a different direction. (c) Voxel to sequence flattening for three forward groups.",
-              "figure_id": "figure-1-5",
-              "figure_number": "1",
-              "height": 564,
-              "image_path": "figures/2611.10032/figure-001.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 912
-            },
-            {
-              "caption": "Fig. 2. Qualitative results on BraTS2023 (top) and MSD Spleen (bottom): input, ground truth, GMD-Mamba (ours), and SegResNet’s predicted.",
-              "figure_id": "figure-2-1",
-              "figure_number": "2",
-              "height": 271,
-              "image_path": "figures/2611.10032/figure-002.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 512
-            },
-            {
-              "caption": "Table 1. BraTS2023 comparison under SegMamba-V2’s partition and protocol (baselines as reported in [5]). Dice (%, ↑) / HD95 (mm, ↓), mean,±,std over 250 cases(ET: Enhancing Tumor, TC: Tumor Core, WT: Whole Tumor); best in bold.",
-              "figure_id": "table-1-3",
-              "figure_number": "1",
-              "height": 340,
-              "image_path": "figures/2611.10032/table-003.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 1054
-            },
-            {
-              "caption": "Table 3. Segmentation Results on MSD Spleen",
-              "figure_id": "table-3-2",
-              "figure_number": "3",
-              "height": 235,
-              "image_path": "figures/2611.10032/table-004.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 495
-            },
-            {
-              "caption": "Table 2. Ablation of the scan design on BraTS2023 (same partition; region-wise average Dice, 400 epoch).",
-              "figure_id": "table-2-4",
-              "figure_number": "2",
-              "height": 150,
-              "image_path": "figures/2611.10032/table-005.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 500
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-26T21:00:00-05:00",
-          "hero_figure": "figures/2611.10032/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2611.10032",
           "relevance": 6,
@@ -308134,241 +308088,10 @@
           "categories": [
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Overview of QRAE for context compression in DeepSearch agents. (a) Retrieved chunks pass through QRAE before the LLM updates its hypothesis and takes the next action. (b) The QRAE signal is derived from the attention distributions of the model’s query-relevant heads. (c) Chunks with the highest running-mean scores in the candidate cache enter the whitelist and the reasoning context; deferred chunks remain in the candidate cache.",
-              "figure_id": "figure-1-8",
-              "figure_number": "1",
-              "height": 448,
-              "image_path": "figures/2611.07976/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 826
-            },
-            {
-              "caption": "Figure 2: Construction of the QRAE signal. (a) Offline localization selects the model heads with the highest attention mass on answer tokens in the input. (b) During online scoring, prefills with and without the query yield signed attention differences. (c) Positive attention differences are first normalized within each chunk. Normalized entropy is then computed and averaged across the selected heads.",
-              "figure_id": "figure-2-13",
-              "figure_number": "2",
-              "height": 494,
-              "image_path": "figures/2611.07976/figure-002.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 826
-            },
-            {
-              "caption": "Figure 4: Cross-model evidence-assessment head localization. Red boxes mark the annotated heads. The horizontal and vertical axes denote head and layer indices, respectively, both starting from zero.",
-              "figure_id": "figure-4-7",
-              "figure_number": "4",
-              "height": 524,
-              "image_path": "figures/2611.07976/figure-003.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 822
-            },
-            {
-              "caption": "Figure 3: Global layer–head localization scores for DeepDiver-7B, computed from attention to answer-bearing spans. Heads are selected on HotpotQA (a) and validated on BrowseComp-Plus (b) and XBench-DeepSearch (c), neither of which is used for head selection.",
-              "figure_id": "figure-3-6",
-              "figure_number": "3",
-              "height": 178,
-              "image_path": "figures/2611.07976/figure-004.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 825
-            },
-            {
-              "caption": "Table 2: Cross-model evaluation of QRAE on BrowseComp-Plus, reporting task success, end-toend time, and total processed tokens. Token counts for OpenPangu include inputs only. Bold and underlined values denote the best and second-best results, respectively.",
-              "figure_id": "table-2-5",
-              "figure_number": "2",
-              "height": 265,
-              "image_path": "figures/2611.07976/table-005.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 827
-            },
-            {
-              "caption": "Table 10: Generation and interaction budgets for the end-to-end agents. Within each model– benchmark setting, all compared methods use the same budgets.",
-              "figure_id": "table-10-16",
-              "figure_number": "10",
-              "height": 127,
-              "image_path": "figures/2611.07976/table-006.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 814
-            },
-            {
-              "caption": "Table 12: Compression configurations under matched agent and retrieval budgets. Retention targets apply to search-derived content.",
-              "figure_id": "table-12-14",
-              "figure_number": "12",
-              "height": 666,
-              "image_path": "figures/2611.07976/table-007.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 814
-            },
-            {
-              "caption": "Table 7: Implementation settings shared with the agent or fixed by QRAE.",
-              "figure_id": "table-7-22",
-              "figure_number": "7",
-              "height": 255,
-              "image_path": "figures/2611.07976/table-008.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 814
-            },
-            {
-              "caption": "Table 13: Hardware and precision for the end-to-end comparisons. Execution settings are matched across methods within each model–benchmark setting.",
-              "figure_id": "table-13-21",
-              "figure_number": "13",
-              "height": 132,
-              "image_path": "figures/2611.07976/table-009.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 814
-            },
-            {
-              "caption": "Table 11: Retrieval settings. All result counts are per query. Token and character limits apply to snippet text before compression.",
-              "figure_id": "table-11-9",
-              "figure_number": "11",
-              "height": 346,
-              "image_path": "figures/2611.07976/table-010.webp",
-              "kind": "table",
-              "page": 18,
-              "width": 814
-            },
-            {
-              "caption": "Table 3: Cross-model QRAE scoring on BrowseComp-Plus with 5- and 20-chunk candidate sets. AUC denotes AUROC; all metrics are percentages and higher is better.",
-              "figure_id": "table-3-12",
-              "figure_number": "3",
-              "height": 215,
-              "image_path": "figures/2611.07976/table-011.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 827
-            },
-            {
-              "caption": "Table 9: Official checkpoint identifiers, linked to their model cards.",
-              "figure_id": "table-9-15",
-              "figure_number": "9",
-              "height": 179,
-              "image_path": "figures/2611.07976/table-012.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 806
-            },
-            {
-              "caption": "Table 5: Agent-level component ablations on BrowseComp-Plus and XBench-DeepSearch. Success is in percent, time in seconds, and tokens in thousands. End-to-end costs include the evaluator calls required by each variant.",
-              "figure_id": "table-5-20",
-              "figure_number": "5",
-              "height": 188,
-              "image_path": "figures/2611.07976/table-013.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 828
-            },
-            {
-              "caption": "Table 4: Scoring ablations on BrowseComp-Plus with DeepDiver-7B. Candidate sets and retainedchunk budgets are shared across variants. AUC denotes AUROC; all metrics are percentages and higher is better.",
-              "figure_id": "table-4-19",
-              "figure_number": "4",
-              "height": 163,
-              "image_path": "figures/2611.07976/table-014.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 827
-            },
-            {
-              "caption": "Table 6: Fixed evidence-assessment heads. Layer and head indices are zero-based.",
-              "figure_id": "table-6-2",
-              "figure_number": "6",
-              "height": 162,
-              "image_path": "figures/2611.07976/table-015.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 694
-            },
-            {
-              "caption": "Table 8: Datasets and evaluation coverage. All questions in the four end-to-end benchmarks are evaluated.",
-              "figure_id": "table-8-23",
-              "figure_number": "8",
-              "height": 227,
-              "image_path": "figures/2611.07976/table-016.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 814
-            },
-            {
-              "caption": "Table 18: Success (%) under attention intervention. “Prefill” applies the patch only during prefill; “all” retains it through decoding.",
-              "figure_id": "table-18-17",
-              "figure_number": "18",
-              "height": 140,
-              "image_path": "figures/2611.07976/table-017.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 464
-            },
-            {
-              "caption": "Table 14: Delayed admission and recovery of annotated evidence in the original compression runs. Evidence counts are a subset of all delayed admissions.",
-              "figure_id": "table-14-4",
-              "figure_number": "14",
-              "height": 181,
-              "image_path": "figures/2611.07976/table-018.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 827
-            },
-            {
-              "caption": "Table 15: Two XBench-DeepSearch examples of evidence deferred and later admitted. Rank pairs give the respective ranks assigned by the two selected heads; smaller ranks are better.",
-              "figure_id": "table-15-3",
-              "figure_number": "15",
-              "height": 150,
-              "image_path": "figures/2611.07976/table-019.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 818
-            },
-            {
-              "caption": "Table 17: Comparison of DeepSearch and QRAE over five paired seeds (41–45) per benchmark, with every run covering all evaluation trajectories. Entries show mean ± sample STD; success is in percent, time in seconds, and tokens in thousands.",
-              "figure_id": "table-17-11",
-              "figure_number": "17",
-              "height": 114,
-              "image_path": "figures/2611.07976/table-020.webp",
-              "kind": "table",
-              "page": 23,
-              "width": 827
-            },
-            {
-              "caption": "Table 16: Input-order sensitivity of QRAE scoring with DeepDiver-7B on BrowseComp-Plus. Entries show the reference score from Table 3± STD across input permutations. All scores use the percentage scale; STDs are in percentage points.",
-              "figure_id": "table-16-10",
-              "figure_number": "16",
-              "height": 76,
-              "image_path": "figures/2611.07976/table-021.webp",
-              "kind": "table",
-              "page": 23,
-              "width": 827
-            },
-            {
-              "caption": "Table 19: Per-trajectory time and token breakdown for DeepSearch and QRAE. Time is measured in seconds and token counts in thousands (k). Input and output refer to the reasoning agent; compression costs are listed separately. Dashes indicate no compression component.",
-              "figure_id": "table-19-18",
-              "figure_number": "19",
-              "height": 138,
-              "image_path": "figures/2611.07976/table-022.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 828
-            },
-            {
-              "caption": "Table 20: Head-selection comparison on BrowseComp-Plus with DeepDiver-7B. All head sets use the same QRAE scoring rule. AUC denotes AUROC; all metrics are percentages and higher is better.",
-              "figure_id": "table-20-1",
-              "figure_number": "20",
-              "height": 162,
-              "image_path": "figures/2611.07976/table-023.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 827
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-26T21:00:00-05:00",
-          "hero_figure": "figures/2611.07976/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2611.07976",
           "relevance": 8,
@@ -417289,5 +417012,5 @@
   "schema_version": 1,
   "subtopic_id": null,
   "topic_id": "efficient-ai",
-  "total_paper_count": 4275
+  "total_paper_count": 4276
 }

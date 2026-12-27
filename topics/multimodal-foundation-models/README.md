@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Foundation Models
 
-**3890 papers total**
+**3895 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space](https://arxiv.org/abs/2612.39846) | Multimodal Foundation Models: Spatial Intelligence | A benchmark shows that VLMs can reconstruct metric-scale 3D scenes from a single RGB image, enabling more accurate geometry and successful embodied task transfer. | 9 | 8 |
+| 2026-12-26 | [Agentic-DocVQA: From Tool Use to Reliable and Evidence-Grounded DocVQA](https://arxiv.org/abs/2612.21446) | Multimodal Foundation Models: Multimodal Large Language Models | Agentic-DocVQA is a training-free single-agent framework that improves complex document question answering by organizing exploration, tool use, evidence grounding, and execution control. | 6 | 6 |
+| 2026-12-26 | [Minimum-Sufficient Decoding for Hallucination Mitigation in Audio-Visual LLMs](https://arxiv.org/abs/2612.02269) | Multimodal Foundation Models: Multimodal Large Language Models | Minimum-Sufficient Decoding reduces hallucinations in frozen audio-visual LLMs by adaptively using the least modality information needed to answer each question. | 7 | 7 |
+| 2026-12-26 | [SERA: Towards Reliable Medical Image Segmentation through Agentic Error Review](https://arxiv.org/abs/2611.38016) | Multimodal Foundation Models: Spatial Intelligence | SERA is an agentic framework that detects, localizes, and explains errors in 3D medical organ segmentations through structured, expert-inspired image review. | 6 | 6 |
+| 2026-12-26 | [Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards](https://arxiv.org/abs/2611.38015) | Multimodal Foundation Models: Multimodal Large Language Models | LEAP reduces the imitation gap in privileged vision distillation by teaching MLLMs when and where to acquire visual evidence before answering. | 7 | 7 |
 | 2026-12-25 | [GEMS: Geometry-Enhanced Modeling and Sampling for HOI Video Generation](https://arxiv.org/abs/2612.32805) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Video Diffusion | GEMS improves physically plausible hand-object interaction video generation by integrating explicit geometric constraints into latent-video denoising. | 7 | 7 |
 | 2026-12-25 | [COIN: Training-Free Remote-Sensing Mapping From a Few Labeled Regions via TabPFN In-Context Learning](https://arxiv.org/abs/2612.06662) | Multimodal Foundation Models; 3D Vision | COIN enables training-free remote-sensing segmentation from a few labeled regions by using superpixel descriptors and TabPFN in-context prediction. | 7 | 8 |
 | 2026-12-24 | [One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction](https://arxiv.org/abs/2612.41456) | Multimodal Foundation Models: Spatial Intelligence | Uspace is a single streaming MLLM that jointly performs spatial reasoning, depth and camera-pose reconstruction, and answer timing without an external 3D module. | 9 | 8 |

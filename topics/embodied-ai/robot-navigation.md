@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Navigation
 
-**1418 papers total**
+**1420 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [Scene2Flow: Evaluating End-to-End Autonomous Driving Beyond the Ego Vehicle](https://arxiv.org/abs/2612.24753) | Embodied AI: Robot Navigation | Scene2Flow evaluates autonomous-driving policies by measuring how they affect surrounding traffic, not just the ego vehicle. | 7 | 7 |
+| 2026-12-26 | [CiPAL: Scaling Probabilistic Learning Under Algebraic Constraints](https://arxiv.org/abs/2611.37861) | Embodied AI: Robot Navigation | CiPAL enables scalable probabilistic prediction that guarantees algebraic constraint satisfaction while preserving predictive uncertainty. | 6 | 6 |
 | 2026-12-24 | [GeoPlan: Geometric Foundation Model as a Planner](https://arxiv.org/abs/2612.41410) | Embodied AI: Robot Navigation | GeoPlan turns a geometric foundation model into an end-to-end trajectory planner by predicting future camera poses from learnable future-frame prompts. | 8 | 7 |
 | 2026-12-24 | [Adapting Strong Receding-Horizon Quadruped Stair Policies: Action Selection, Dynamics Identification, Tracking Compensation, and Capability Retention](https://arxiv.org/abs/2612.40820) | Embodied AI: Robot Navigation, Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning, Continual and Online Learning | A systematic study finds that targeted action selection, online dynamics identification, tracking compensation, and nominal anchoring affect quadruped stair-policy adaptation differently, with tracking compensation providing the strongest recovery under actuation degradation while retention improvements trade off against target performance. | 9 | 7 |
 | 2026-12-24 | [IntelX: Autonomous Indoor Exploration via Local Coverage Gain Prediction and Structure-Aware Planning](https://arxiv.org/abs/2612.40651) | Embodied AI: Robot Navigation | IntelX predicts local coverage gain and uses structure-aware planning to achieve near-complete indoor exploration with shorter paths. | 8 | 7 |

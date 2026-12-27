@@ -1,6 +1,103 @@
 {
   "days": [
     {
+      "date": "2026-12-26",
+      "paper_count": 1,
+      "papers": [
+        {
+          "abstract": "Direct access attention replaces context search with a learned integer lookup. Each token is projected to a $d_k$-dimensional code whose signs select one of $2^{d_k}$ memory cells. Its value is written to that cell; a query with matching signs retrieves it in $O(d_k+d_v)$ operations per head, independent of context length $T$. Softmax attention compares each query with every context key, costing $O(T(d_k+d_v))$ operations per head and separating $2^{O(d_k)}$ pairs. Linear attention superposes pairs in a fixed-width matrix, costing $O(d_k d_v)$ operations, independent of $T$, but separating only $O(d_k)$ pairs per head. Direct access replaces the product of key and value widths with their sum and provides $2^{d_k}$ cells, at the cost of storing $2^{d_k} d_v$ values per head. An efficient differentiable training algorithm factorises address learning into $d_k$ independent bit probabilities. This lets gradients adjust addresses; at inference, each bit becomes a definite binary choice, enabling integer lookup. Training and inference agree when these probabilities approach zero or one. Because cross-entropy alone does not reliably produce such certainty, we add an address-entropy penalty after the model has learned to match queries to the correct keys. On in-context associative recall, one-layer models with matched parameter counts achieve perfect accuracy at every tested task size, from 8 to 512 stored pairs, using either direct access or softmax attention. At 512 pairs, linear attention achieves 0.340 accuracy; a selective state-space model with the same state size performs at chance beyond 32 pairs. Direct access preserves softmax's accuracy while reducing attention-route decoding cost by three orders of magnitude.",
+          "arxiv_id": "2611.38402",
+          "arxiv_url": "https://arxiv.org/abs/2611.38402",
+          "authors": [
+            "Simon Dennis",
+            "Rivaan Patil",
+            "Hao Guo",
+            "Kevin Shabahang"
+          ],
+          "bullets": [
+            "Tokens are assigned to one of 2^d_k memory cells via the signs of learned codes; matching queries retrieve stored values in O(d_k+d_v), independent of context length.",
+            "A differentiable bit-probability factorization enables address learning, while an address-entropy penalty encourages discrete inference-time lookups.",
+            "Unlike linear attention’s limited pair separation, direct access provides exponentially many addressable cells, trading compute for 2^d_k d_v memory per head.",
+            "On associative recall with 8–512 stored pairs, matched-parameter direct-access and softmax models achieved perfect accuracy.",
+            "At 512 pairs, linear attention reached 0.340 accuracy and the comparable selective state-space model was at chance beyond 32 pairs; direct access reduced attention-route decoding cost by three orders of magnitude."
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Recall accuracy against the cost of emitting one token, for five mechanisms at matched parameter counts. Each point is one task size, the stored pairs running from 8 to 512 along every series with the context growing with them, T=2N+80. Accuracy is the compiled read for direct access attention and the ordinary read otherwise; cost is the analytic FLOP count for the attention route alone, given in Table 1. The selective SSM is at its conventional state size, 9% short of the other four on parameters; a run at the larger state size that matches them is reported in the text, and Appendix E tabulates both axes.",
+              "figure_id": "figure-2-4",
+              "figure_number": "2",
+              "height": 308,
+              "image_path": "figures/2611.38402/figure-001.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 703
+            },
+            {
+              "caption": "Figure 1: Direct access attention at dk=3, with real numbers. The cue’s code z = (+0.9,−0.4,+0.7) has sign pattern 1 0 1, which selects cell 5 of the eight, and the target’s value is written there and read back from it. The codebook A holds every ±1 pattern as a column, which is why the highest-scoring column is the one matching the signs of z (Section 3.1). Training uses the softmax over cells, shown at the bottom; at inference the cell index is computed from the sign bits alone (Section 3.4).",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 204,
+              "image_path": "figures/2611.38402/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 686
+            },
+            {
+              "caption": "Table 1: Asymptotics and analytic decode cost, per token, for the attention route alone, at H=22, dk=12, dv=32 and window w=8, with the selective SSM at din=528 and dst=16. Parameters are 2Hdmodel(dk+dv) for the four attention-style rows; the SSM row carries 9% fewer, and has no standard closed-form address-capacity bound.",
+              "figure_id": "table-1-3",
+              "figure_number": "1",
+              "height": 155,
+              "image_path": "figures/2611.38402/table-003.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 810
+            },
+            {
+              "caption": "Table 3: Recall accuracy against the number of stored pairs. Every mechanism but the SSM has the same parameter count, dmodel(2 ∑ h d h k + 2Hdv), which is 511,104 attention parameters and 1,735,932 in the whole model at N=256; the SSM row carries 464,640 in its mixer. One layer, 22 heads, dk and dv widths of 12 and 32, 30,000 steps. Chance is 1/512, the size of the entity pool the answer is drawn from. The selective SSM row is at dst=16. The direct-access row is the compiled read of (3); the other four mechanisms have no compiled read and are reported as they run.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 194,
+              "image_path": "figures/2611.38402/table-004.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 682
+            },
+            {
+              "caption": "Table 4: Decode FLOPs on the attention route to emit one token, for the same five mechanisms and the same task sizes as Table 3, from flops.py. The context grows with the task, T=2N+80, so softmax grows with it while the other four do not. Counts the attention route only: the MLP and the projections are identical across mechanisms and would swamp the comparison. Parameters are equal in the four attention-style rows; the SSM row carries 9% fewer, as Table 3 notes.",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 193,
+              "image_path": "figures/2611.38402/table-005.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 768
+            }
+          ],
+          "first_seen_at": "2026-12-26T21:00:00-05:00",
+          "hero_figure": "figures/2611.38402/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2611.38402",
+          "relevance": 8,
+          "selection_reason": "Introduces a constant-time attention alternative with large associative memory, directly relevant to efficient attention mechanisms.",
+          "summary_status": "generated",
+          "title": "Direct access attention: associative recall at a fraction of the compute of softmax, linear attention and state-space models",
+          "tldr": "Direct access attention uses learned binary addresses for constant-time memory lookup, matching softmax recall accuracy while greatly reducing retrieval computation.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "paper_count": 9,
       "papers": [
@@ -52492,5 +52589,5 @@
   "schema_version": 1,
   "subtopic_id": "efficient-attention",
   "topic_id": "efficient-ai",
-  "total_paper_count": 522
+  "total_paper_count": 523
 }

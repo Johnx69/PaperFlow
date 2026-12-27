@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Large Language Models
 
-**2275 papers total**
+**2278 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [Agentic-DocVQA: From Tool Use to Reliable and Evidence-Grounded DocVQA](https://arxiv.org/abs/2612.21446) | Multimodal Foundation Models: Multimodal Large Language Models | Agentic-DocVQA is a training-free single-agent framework that improves complex document question answering by organizing exploration, tool use, evidence grounding, and execution control. | 6 | 6 |
+| 2026-12-26 | [Minimum-Sufficient Decoding for Hallucination Mitigation in Audio-Visual LLMs](https://arxiv.org/abs/2612.02269) | Multimodal Foundation Models: Multimodal Large Language Models | Minimum-Sufficient Decoding reduces hallucinations in frozen audio-visual LLMs by adaptively using the least modality information needed to answer each question. | 7 | 7 |
+| 2026-12-26 | [Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards](https://arxiv.org/abs/2611.38015) | Multimodal Foundation Models: Multimodal Large Language Models | LEAP reduces the imitation gap in privileged vision distillation by teaching MLLMs when and where to acquire visual evidence before answering. | 7 | 7 |
 | 2026-12-24 | [HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models](https://arxiv.org/abs/2612.41283) | Multimodal Foundation Models: Multimodal Large Language Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | HyLin combines modality-aware global compression with exact text retrieval to make ultra-long-context vision-language and video models substantially faster and more memory-efficient while preserving quality. | 8 | 7 |
 | 2026-12-24 | [I, ERICA: Intelligent Embodied Real-time Interactive Codec Agents](https://arxiv.org/abs/2612.41148) | Multimodal Foundation Models: Multimodal Large Language Models | I, ERICA is a real-time VR Codec Agent that combines synchronized speech, facial and body motion, and photorealistic rendering for embodied conversation in shared 3D space. | 7 | 7 |
 | 2026-12-24 | [Plan Where You Can Predict: Continuous Visual Semantics for Video Generation](https://arxiv.org/abs/2612.41068) | Multimodal Foundation Models: Multimodal Large Language Models; Video Generation and Understanding: Video Diffusion | Prax improves text-to-video generation by having an MLLM predict compact, continuous visual semantics that directly condition a video diffusion transformer. | 8 | 7 |

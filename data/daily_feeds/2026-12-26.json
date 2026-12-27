@@ -1,0 +1,2770 @@
+{
+  "date": "2026-12-26",
+  "paper_count": 19,
+  "papers": [
+    {
+      "abstract": "Retargeting a demonstrated manipulation skill to a new scene requires millimeter-level precision even though the object's appearance, scale and pose have all changed - the situation of one-shot robot programming on short-batch lines, where a fixture is rebuilt every few days and no data budget exists to retrain a policy. We present a retargeting method that consumes one demonstration and trains nothing. It separates what is visually ambiguous from what is computable: a vision-language model answers a few multiple-choice questions - chiefly, which two of the points marked on the image are the object's axial endpoints - and once those answers are fixed, the object's six-degree-of-freedom pose follows in closed form from four keypoints built from the segmentation mask and depth image. A bounded registration refines the pose and admittance control absorbs the residual contact error. On a five-task simulation benchmark the pipeline succeeds in 81% of 300 trials given correct discrete answers, and in 68% with the open model Qwen3-VL-32B answering them, against 45% for a mark-based and 23% for a constraint-writing baseline on the same scenes; on a second model family the lead over the mark-based baseline disappears, so it is a property of the model as much as of the interface. On a physical UR3 arm the pipeline completes 34 of 50 rollouts across five contact-rich tasks. Because success rests on a handful of countable answers, a deployment can be checked in advance: about 60 offline queries per task separated the two models tested before any rollout.",
+      "arxiv_id": "2612.41192",
+      "arxiv_url": "https://arxiv.org/abs/2612.41192",
+      "authors": [
+        "Xinjian Deng",
+        "Jianhua Liu",
+        "Haozhe Wang",
+        "Huishi Huang",
+        "Hao Gong",
+        "Marcelo H. Ang"
+      ],
+      "bullets": [
+        "Targets precise skill transfer when object appearance, scale, pose, and fixtures change without retraining.",
+        "Uses multiple-choice visual answers to identify axial endpoints, then computes 6-DoF pose from segmentation and depth keypoints.",
+        "Refines pose through bounded registration and handles residual contact error with admittance control.",
+        "Achieved 81% success with correct answers, 68% with Qwen3-VL-32B, and 34/50 physical UR3 rollouts.",
+        "Performance depended on the vision-language model; the advantage over a mark-based baseline disappeared for another model family."
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 2: Pipeline overview. SAM masks of both scenes yield indexed candidates (𝑘-means, 𝑘 = 8) and masked clouds. Left column: all the VLM touches, queried for indices only—axial endpoints 𝜙1, 𝜙2 (the lateral swap bit 𝜙3 is pinned by prompt, Section 3.5) and grasp regions 𝜙4, 𝜙5. Right band: all that comes from the masked point cloud—the ALK quadruple 𝐜1..4, closed-form Procrustes (Eq. 7), conditioning-adaptive bounded registration, admittance-controlled execution; the disc glyph is the registration bound about the ALK axis, with the ±90◦ sector the gate opens when the ALK is slender. Photographs are from a bolt-loosening run; the hardware markup numbers markers from 0, so marker 𝑗 is index 𝑗+1 in the notation of Section 3.5.",
+          "figure_id": "figure-2-17",
+          "figure_number": "2",
+          "height": 524,
+          "image_path": "figures/2612.41192/figure-001.webp",
+          "kind": "figure",
+          "page": 4,
+          "width": 970
+        },
+        {
+          "caption": "Figure 4: Table 2 in graphical form (Campaign A): success rate with Wilson 95% intervals, per task and pooled. An asterisk marks a method separated from Ours (full) by a Holm-corrected exact McNemar test; the “oracle corr.” and “perfect marks” rows are upper bounds (Section 5.1); “rank-1” labels a degenerate keypoint configuration.",
+          "figure_id": "figure-4-22",
+          "figure_number": "4",
+          "height": 394,
+          "image_path": "figures/2612.41192/figure-002.webp",
+          "kind": "figure",
+          "page": 12,
+          "width": 970
+        },
+        {
+          "caption": "Figure 8: VLM error injection (Campaign C). (a) Success versus the injection rate 𝜌: pooled OLS fit against the mixturemodel prediction (10) (dashed). (b) Rotation-error histograms of clean versus injected rollouts on the three trivial-stabilizer tasks; dashed = the best separating threshold. The two lines in (a) coincide; the regimes in (b) barely overlap.",
+          "figure_id": "figure-8-20",
+          "figure_number": "8",
+          "height": 283,
+          "image_path": "figures/2612.41192/figure-003.webp",
+          "kind": "figure",
+          "page": 17,
+          "width": 958
+        },
+        {
+          "caption": "Figure 3: The five simulation benchmark tasks (robosuite 1.4.1/MuJoCo). Top row, (a)–(e): close-up of the keyframe where the scripted expert is engaged, with the required motion drawn as a straight arrow (translation) or an arc about a dashed axis (rotation); in (d) the arc is drawn past the executed 20◦ swing for legibility, and in (e) the pour vessel is an elongated box, not a liquid-carrying container. Bottom row, (f)–(j): what perception consumes for the same task (target seed 1000)—the 256×256 RGB-D render of the perception camera, cropped and zoomed as for the VLM query (inset: full frame with the crop window), with the ground-truth instance mask outlined in blue, the 𝑘 = 8 candidate centers numbered as in the markup image, and the mask pixel counts (Section 5.5).",
+          "figure_id": "figure-3-9",
+          "figure_number": "3",
+          "height": 446,
+          "image_path": "figures/2612.41192/figure-004.webp",
+          "kind": "figure",
+          "page": 10,
+          "width": 966
+        },
+        {
+          "caption": "Figure 9: The two interfaces, as the real VLM saw them (Qwen3-VL-32B). (a) Candidate markup, nut-loosen: the model returns the oracle’s endpoint pair in the opposite order, a sign convention the symmetry-corrected metric forgives. (b) The discrete failure mode, box-open: under arm occlusion the model picks door candidates one corner off. (c) The pixelregression failure: the returned (𝑢, 𝑣) lands 208 px from the true grasp pixel under the original pixel-coordinate prompt; the arm reported above uses the model’s native grid and still misses by a 31 px median.",
+          "figure_id": "figure-9-19",
+          "figure_number": "9",
+          "height": 265,
+          "image_path": "figures/2612.41192/figure-005.webp",
+          "kind": "figure",
+          "page": 19,
+          "width": 904
+        },
+        {
+          "caption": "Figure 7: Sensor-noise sensitivity (Campaign B). (a) Success versus depth noise, faceted by mask erosion, with Wilson 95% intervals. (b) The registration contribution as a paired quantity: mean per-unit difference (Ours full − Ours w/o registration) with 95% cluster-bootstrap intervals. Depth noise is inert; the whole effect is erosion.",
+          "figure_id": "figure-7-4",
+          "figure_number": "7",
+          "height": 288,
+          "image_path": "figures/2612.41192/figure-006.webp",
+          "kind": "figure",
+          "page": 15,
+          "width": 958
+        },
+        {
+          "caption": "Figure 1: Problem setting. One RGB-D demonstration (left) must be transferred to a novel target scene (right) by estimating a single rigid map 𝐓map ∈ 𝑆𝐸(3); the object instance changes in appearance, scale, position and pose, no demonstration is collected in the target scene, and no policy is trained. Close-ups: the demonstrated and target objects of the bolt-loosening task, with the four ALK keypoints of Section 3.4—axial endpoints 𝐜1, 𝐜2 (orange) and lateral centroids 𝐜3, 𝐜4 (green)—whose ordered correspondence, fixed by the discrete answers 𝜙, is what the map is solved from.",
+          "figure_id": "figure-1-6",
+          "figure_number": "1",
+          "height": 236,
+          "image_path": "figures/2612.41192/figure-007.webp",
+          "kind": "figure",
+          "page": 2,
+          "width": 396
+        },
+        {
+          "caption": "Figure 6: The Procrustes conditioning scaling at work: mean rotation error versus 𝜎23 = 𝜎2+𝜎3 of the centered demonstration configuration for the five constructions of Table 4, on the three trivial-stabilizer tasks (raw rotation error is stabilizer-free there). Log-log; the shaded band holds the two rank-deficient constructions (𝜎23 = 0).",
+          "figure_id": "figure-6-12",
+          "figure_number": "6",
+          "height": 270,
+          "image_path": "figures/2612.41192/figure-008.webp",
+          "kind": "figure",
+          "page": 14,
+          "width": 491
+        },
+        {
+          "caption": "Figure 5: Conditioning-adaptive bounded registration. (a) The runtime trigger quantity per task: pour alone falls below the calibrated threshold 𝜏𝜎 = 0.40, so the adaptive path fires on pour only. (b) Initialization versus final rotation error on the 60 paired pour seeds; grey = fixed bounds, blue = adaptive, orange = the seeds the widened axis search turns from failure into success. Initializations beyond ±15◦ (dashed) cannot be repaired under fixed bounds by construction.",
+          "figure_id": "figure-5-10",
+          "figure_number": "5",
+          "height": 268,
+          "image_path": "figures/2612.41192/figure-009.webp",
+          "kind": "figure",
+          "page": 14,
+          "width": 483
+        },
+        {
+          "caption": "Figure 10: Symmetry correction, measured (Campaign E, 720 re-scored Campaign-A rollouts). (a) Median rotation error before (grey) and after quotienting by each object’s a priori symmetry group 𝐺, for ICP (centroid) and ours; orange = a correction that moves the error, blue = an exact no-op. (b) Runtime identifiability margins (𝛿ax, 𝛿lat) per target scene (median with p10–p90 bars); shading marks the scope check 𝛿lat ≳ 1.5 cm. The three objects with non-trivial 𝐺 carry the three smallest lateral margins.",
+          "figure_id": "figure-10-15",
+          "figure_number": "10",
+          "height": 294,
+          "image_path": "figures/2612.41192/figure-010.webp",
+          "kind": "figure",
+          "page": 23,
+          "width": 964
+        },
+        {
+          "caption": "Figure 11: Real-robot setup and task suite. (a) The UR3 platform: RG2 gripper, RealSense L515 RGB-D camera, wrist force/torque sensor, fixed hand–eye calibration. (b) The five contact-rich tasks with the demonstrated motion overlaid, in order of increasing precision demand; ten rollouts per task, success rates in Table 13.",
+          "figure_id": "figure-11-23",
+          "figure_number": "11",
+          "height": 416,
+          "image_path": "figures/2612.41192/figure-011.webp",
+          "kind": "figure",
+          "page": 24,
+          "width": 494
+        },
+        {
+          "caption": "Figure 12: The five contact-rich tasks executing on the UR3, one rollout each: (a) approach, (b) contact and engagement, (c) completed action.",
+          "figure_id": "figure-12-1",
+          "figure_number": "12",
+          "height": 1091,
+          "image_path": "figures/2612.41192/figure-012.webp",
+          "kind": "figure",
+          "page": 25,
+          "width": 970
+        },
+        {
+          "caption": "Table 2 Main comparison (Campaign A), pooled over the 5 tasks (𝑁 = 300 per method), exact McNemar vs. ours_full, Holm-corrected within each family. gt_corr_procrustes, kp_fps4 and kp_random4 receive oracle correspondences and moka_oracle perfect pixel marks: upper bounds, not deployable systems. Fig. 4 shows the per-task breakdown; the full per-task listing is in the evaluation record (see Data availability).",
+          "figure_id": "table-2-21",
+          "figure_number": "2",
+          "height": 261,
+          "image_path": "figures/2612.41192/table-013.webp",
+          "kind": "table",
+          "page": 12,
+          "width": 977
+        },
+        {
+          "caption": "Table 11 The model-generality study: the three deployable arms re-run on a second VLM family with every prompt, scene, seed, executor and success checker frozen. Gemma-3-27B-IT and Qwen3-VL-32B-Instruct are two model families with distinct architectures, tokenizers, chat templates, vision towers and training recipes, approximately matched in scale (27B vs. 32B). Cross-model tests are exact McNemar on the 300 paired scenes; per-task Holm correction is over the 15 arm×task tests. Only ours_vlm moves: nut-loosen, cap-twist and box-open all lose Holm-significantly, and the head-to-head against moka_real on Gemma-3 is 44∕39, 𝑝 = 0.66.",
+          "figure_id": "table-11-5",
+          "figure_number": "11",
+          "height": 206,
+          "image_path": "figures/2612.41192/table-014.webp",
+          "kind": "table",
+          "page": 21,
+          "width": 840
+        },
+        {
+          "caption": "Table 1 Success criteria of the five simulation tasks. All displacements are relative to the object’s settled initial pose and are evaluated after the full rollout, except pour’s orientation condition, which is evaluated over the whole trajectory. Lengths in cm, angles in degrees.",
+          "figure_id": "table-1-8",
+          "figure_number": "1",
+          "height": 365,
+          "image_path": "figures/2612.41192/table-015.webp",
+          "kind": "table",
+          "page": 10,
+          "width": 860
+        },
+        {
+          "caption": "Table 6 Success rate vs sensor noise (depth 𝜎𝑑 mm crossed with mask erosion 𝑒 px), pooled over 5 tasks × 30 paired seeds (𝑛 = 150 per cell). The trailing column and the trailing row of each method block are the marginals, each pooled over the other axis.",
+          "figure_id": "table-6-25",
+          "figure_number": "6",
+          "height": 423,
+          "image_path": "figures/2612.41192/table-016.webp",
+          "kind": "table",
+          "page": 16,
+          "width": 377
+        },
+        {
+          "caption": "Table 3 Conditioning-adaptive registration on the worst-conditioned in-scope task (pour, 60 paired seeds), with no-regression checks on the four well-conditioned tasks; exact McNemar vs. the fixed-bound baseline. The recommended configuration is selective widening alone; the depth prior is shown separately because it costs six seeds.",
+          "figure_id": "table-3-16",
+          "figure_number": "3",
+          "height": 269,
+          "image_path": "figures/2612.41192/table-017.webp",
+          "kind": "table",
+          "page": 13,
+          "width": 977
+        },
+        {
+          "caption": "Table 12 What each of the three questions is worth, on both VLM families (5 tasks × 60 scenes per model; accuracies pooled, ranges per task).",
+          "figure_id": "table-12-7",
+          "figure_number": "12",
+          "height": 205,
+          "image_path": "figures/2612.41192/table-018.webp",
+          "kind": "table",
+          "page": 22,
+          "width": 977
+        },
+        {
+          "caption": "Table 8 End-to-end success with the real VLM (ours_vlm) against the matched oracle reference, and the coordinate-interface ablation coord_vlm (the same model asked for pixel coordinates instead of an index; Section 5.7) against the position-only moka_oracle; anchor err is coord_vlm’s median 3-D anchor error.",
+          "figure_id": "table-8-14",
+          "figure_number": "8",
+          "height": 156,
+          "image_path": "figures/2612.41192/table-019.webp",
+          "kind": "table",
+          "page": 18,
+          "width": 898
+        },
+        {
+          "caption": "Table 13 Real-robot success rate (10 rollouts per task; Wilson 95% CI for the full system). The two ablations and the geometry-only Mask+ICP baseline are the only comparison arms run on hardware (Section 6.1).",
+          "figure_id": "table-13-2",
+          "figure_number": "13",
+          "height": 173,
+          "image_path": "figures/2612.41192/table-020.webp",
+          "kind": "table",
+          "page": 26,
+          "width": 977
+        },
+        {
+          "caption": "Table 4 Keypoint-form ablation (pooled over 5 tasks, 𝑁 = 300; identical solver stack). 𝜎23 = 𝜎2 +𝜎3 of the centered demonstration configuration. FPS-4 and Random-4 receive oracle ground-truth-NN correspondences; ALK correspondences come from the discrete channel.",
+          "figure_id": "table-4-11",
+          "figure_number": "4",
+          "height": 125,
+          "image_path": "figures/2612.41192/table-021.webp",
+          "kind": "table",
+          "page": 14,
+          "width": 977
+        },
+        {
+          "caption": "Table 5 End-to-end success of the closed-form alignment point subsets (medium tier, 60 paired seeds per task, oracle discrete answers, bounded registration and grasp correction on). 𝑝: exact McNemar vs the four-point default, paired by seed.",
+          "figure_id": "table-5-3",
+          "figure_number": "5",
+          "height": 153,
+          "image_path": "figures/2612.41192/table-022.webp",
+          "kind": "table",
+          "page": 15,
+          "width": 977
+        },
+        {
+          "caption": "Table 7 Real-VLM discrete classification accuracy (Qwen3-VL-32B, 𝑁 = 30 scenes/task). Raw agreement is misleading because the oracle’s endpoint order convention is arbitrary; the symmetry-corrected column scores the induced transform.",
+          "figure_id": "table-7-13",
+          "figure_number": "7",
+          "height": 154,
+          "image_path": "figures/2612.41192/table-023.webp",
+          "kind": "table",
+          "page": 18,
+          "width": 566
+        },
+        {
+          "caption": "Table 9 Head-to-head with the mark-based MOKA baseline driven by the same VLM (Qwen3-VL-32B, 60 paired seeds per task); the second VLM family is Table 11.",
+          "figure_id": "table-9-18",
+          "figure_number": "9",
+          "height": 152,
+          "image_path": "figures/2612.41192/table-024.webp",
+          "kind": "table",
+          "page": 19,
+          "width": 940
+        },
+        {
+          "caption": "Table 10 The relational-constraint (ReKep) baseline driven by the same VLM (Qwen3-VL-32B, 60 paired seeds per task). All ReKep arms are single-shot—one solve, one open-loop replay—as the paired design requires.",
+          "figure_id": "table-10-24",
+          "figure_number": "10",
+          "height": 168,
+          "image_path": "figures/2612.41192/table-025.webp",
+          "kind": "table",
+          "page": 20,
+          "width": 885
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.41192/hero.webp",
+      "novelty": 7,
+      "pdf_url": "https://arxiv.org/pdf/2612.41192",
+      "relevance": 9,
+      "selection_reason": "One-shot contact-rich manipulation via keypoint-anchored retargeting with VLM-based perception and physical robot rollouts.",
+      "summary_status": "generated",
+      "title": "One-shot contact-rich manipulation via keypoint-anchored retargeting",
+      "tldr": "A one-shot, training-free method retargets contact-rich manipulation by combining a few vision-language-model keypoint answers with closed-form pose estimation and compliant control.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "robot-learning-and-manipulation"
+          ],
+          "topic_id": "embodied-ai"
+        }
+      ]
+    },
+    {
+      "abstract": "We introduce Spatial Coding First Exam, a benchmark for evaluating the native spatial coding capabilities of vision-language models (VLMs) in metric space. The benchmark assesses the ability of VLMs to reconstruct real-world scenes as executable 3D programs across driving, indoor, and tabletop environments, jointly evaluating geometric, semantic, and visual fidelity. Our results show that GPT-6.3 Astra, given a single uncalibrated RGB image, outperforms all five evaluated dedicated depth models in both macro-average AbsRel and $δ_1$ across six datasets. To establish the practical relevance of spatial coding, we further conduct Sim2Sim2Sim and Real2Sim2Real experiments. Across all three simulated domains, depth-assisted reconstruction reduces mean geometric errors and improves aggregate downstream task success rates compared with RGB-only reconstruction. Real2Sim2Real further demonstrates that trajectories planned in reconstructed scenes can be successfully transferred to physical robotic manipulation tasks. These findings highlight the importance of metric-scale spatial coding for spatial understanding and embodied intelligence.",
+      "arxiv_id": "2612.39846",
+      "arxiv_url": "https://arxiv.org/abs/2612.39846",
+      "authors": [
+        "Wanshui Gan",
+        "Jinghao Yan",
+        "Kaixu Chen",
+        "Xinyu Lian",
+        "Qiao Yu",
+        "Junjie Liu",
+        "Jinlong Jiang",
+        "Yingxiang Xu",
+        "Xueyuan Wei",
+        "Yixuan Yang",
+        "Xudong Xu",
+        "Peizhou Cao",
+        "Tao Lu",
+        "Linna Yin",
+        "Zhaoyang Lyu",
+        "Tianfan Xue",
+        "Bin Zhao",
+        "Chunhua Shen",
+        "Weinan Zhang"
+      ],
+      "bullets": [
+        "Evaluates native spatial coding in driving, indoor, and tabletop scenes.",
+        "Reconstructs scenes as executable 3D programs, jointly measuring geometric, semantic, and visual fidelity.",
+        "GPT-6.3 Astra outperforms five evaluated depth models on AbsRel and δ₁ across six datasets.",
+        "Depth-assisted reconstruction improves geometric accuracy and downstream task success over RGB-only reconstruction in simulation.",
+        "Real2Sim2Real experiments show reconstructed scenes can support trajectories transferred to physical manipulation tasks."
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 2. Overview of Spatial Coding First Exam. (a) Given an RGB image and task instructions specifying metric units, coordinate conventions, and semantic classes, a VLM reconstructs the scene as executable Blender code and estimates camera intrinsics. The model iteratively revises its code using execution feedback and rendered RGB previews. (b) The final scene is rendered at the target viewpoint to assess metric geometry, semantics, and appearance by comparing depth, semantic maps, and RGB images with their corresponding references. Ground-truth annotations and evaluation scores are reserved for offline use.",
+          "figure_id": "figure-2-11",
+          "figure_number": "2",
+          "height": 449,
+          "image_path": "figures/2612.39846/figure-001.webp",
+          "kind": "figure",
+          "page": 5,
+          "width": 1014
+        },
+        {
+          "caption": "Figure 6. Depth comparison across scene domains. Domain scores average their constituent datasets; the macro average weights all six datasets equally. Within each column, blue indicates a higher rank and orange a lower rank across all methods; bold marks the best value. ‡ marks calibrated input: the model also receives true camera intrinsics. All methods use the same depth references and valid pixels, without rescaling predictions to match reference depth.",
+          "figure_id": "figure-6-8",
+          "figure_number": "6",
+          "height": 420,
+          "image_path": "figures/2612.39846/figure-002.webp",
+          "kind": "figure",
+          "page": 8,
+          "width": 937
+        },
+        {
+          "caption": "Figure 7. Reconstruction accuracy and downstream task success. Selected examples compare four conditions for accident avoidance, desk-lamp navigation, and phone placement. Labels show AbsRel and end-to-end successes out of three trials. The desk-lamp AbsRel excludes a band around the window. Domain averages use all valid pixels. Blue solid and orange dashed lines indicate successful and failed trials. Phone-placement overlays include endpoint summaries and unexecuted direct-planning proposals. Bars aggregate all 15 trials per condition in each domain.",
+          "figure_id": "figure-7-6",
+          "figure_number": "7",
+          "height": 562,
+          "image_path": "figures/2612.39846/figure-003.webp",
+          "kind": "figure",
+          "page": 10,
+          "width": 1016
+        },
+        {
+          "caption": "Figure 5. Appearance comparison across scene domains. Input RGB images and target-view renderings from Kimi K3.1 Pro, GPT-6.3 Astra [Max], and Claude Opus 5.5 on KITTI 2015, ScanNet++, and YCB-Video scenes. LPIPS is reported below each rendering; lower values indicate greater perceptual similarity to the input.",
+          "figure_id": "figure-5-5",
+          "figure_number": "5",
+          "height": 525,
+          "image_path": "figures/2612.39846/figure-004.webp",
+          "kind": "figure",
+          "page": 7,
+          "width": 992
+        },
+        {
+          "caption": "Figure 8. Real2Sim2Real workflow. Two calibrated RGB views support metric scene reconstruction. The reconstructed scene is used for trajectory exploration in simulation, followed by replay on the physical robot. The orange task illustrates the three stages.",
+          "figure_id": "figure-8-3",
+          "figure_number": "8",
+          "height": 558,
+          "image_path": "figures/2612.39846/figure-005.webp",
+          "kind": "figure",
+          "page": 11,
+          "width": 864
+        },
+        {
+          "caption": "Figure 9. Grasp selection for liquid pouring. The fixed plan grasps the body of the cylinder (left). Both online RGB trials use a grasp near the rim (right).",
+          "figure_id": "figure-9-9",
+          "figure_number": "9",
+          "height": 320,
+          "image_path": "figures/2612.39846/figure-006.webp",
+          "kind": "figure",
+          "page": 12,
+          "width": 764
+        },
+        {
+          "caption": "Figure 3. Single-view reconstruction from one uncalibrated RGB image across twelve VLM configurations. Overall weights the six datasets equally and determines row order. Brackets indicate reasoning effort. 3D Point Error (3D PE) averages distances between corresponding visible points and does not enter Overall. Table A3 reports Chamfer distance and PSNR. Colors rank unrounded scores within each quality column from blue (best) to orange (worst). Bold marks the best score. The last two columns show estimated API cost and generation time per scene. DeepSeek’s range spans off-peak and peak rates.",
+          "figure_id": "figure-3-2",
+          "figure_number": "3",
+          "height": 271,
+          "image_path": "figures/2612.39846/figure-007.webp",
+          "kind": "figure",
+          "page": 6,
+          "width": 975
+        },
+        {
+          "caption": "Figure 4. Input observation ablation. We use GPT-6 Astra [High] for this study and evaluate every condition on the same 120 targets. Blue highlights and bold mark the best value among the three calibrated conditions, which share the same generation setup. The gray row is the uncalibrated reference. Resource columns give means per scene (K: thousand tokens). † Some requests did not return token counts, so actual token use may be higher than shown.",
+          "figure_id": "figure-4-1",
+          "figure_number": "4",
+          "height": 207,
+          "image_path": "figures/2612.39846/figure-008.webp",
+          "kind": "figure",
+          "page": 6,
+          "width": 1004
+        },
+        {
+          "caption": "Table 1. Comparison of 3D Scene Coding Benchmarks. Spatial Coding First Exam is designed to evaluate the practical 3D scene coding capabilities of VLMs, providing a comprehensive assessment across three scene categories under realistic settings.",
+          "figure_id": "table-1-7",
+          "figure_number": "1",
+          "height": 446,
+          "image_path": "figures/2612.39846/table-009.webp",
+          "kind": "table",
+          "page": 3,
+          "width": 1014
+        },
+        {
+          "caption": "Table 3. Real2Sim2Real task outcomes and model usage. Calls are grouped by whether they occurred before or during physical execution. Token totals include the full recorded cost of preparing each fixed plan.",
+          "figure_id": "table-3-4",
+          "figure_number": "3",
+          "height": 286,
+          "image_path": "figures/2612.39846/table-010.webp",
+          "kind": "table",
+          "page": 11,
+          "width": 1014
+        },
+        {
+          "caption": "Table 2. Sources of metric scale across scene domains. Each row illustrates one GPT-6.3 Astra [Max] program. Scale error is |medianp(ˆ︁Dp/Dp)−1| over jointly valid pixels. We report the median across all 20 scenes per dataset.",
+          "figure_id": "table-2-10",
+          "figure_number": "2",
+          "height": 173,
+          "image_path": "figures/2612.39846/table-011.webp",
+          "kind": "table",
+          "page": 9,
+          "width": 1014
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.39846/hero.webp",
+      "novelty": 8,
+      "pdf_url": "https://arxiv.org/pdf/2612.39846",
+      "relevance": 9,
+      "selection_reason": "Benchmark for native spatial coding of VLMs in metric space, directly evaluating spatial reasoning and 3D-aware multimodal understanding.",
+      "summary_status": "generated",
+      "title": "Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space",
+      "tldr": "A benchmark shows that VLMs can reconstruct metric-scale 3D scenes from a single RGB image, enabling more accurate geometry and successful embodied task transfer.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "spatial-intelligence"
+          ],
+          "topic_id": "multimodal-foundation-models"
+        }
+      ]
+    },
+    {
+      "abstract": "Recent advances in 3D generation have enabled high-quality object synthesis, yet most generated assets remain static, limiting their use in physical simulation and embodied learning. A simulation-ready articulated asset must specify not only its geometry and appearance, but also how its components are organized, how they move, and which physical properties govern their interactions. Existing approaches often recover articulation after geometry generation or represent geometric parts and kinematic links at the same granularity, making it difficult to preserve fine details while maintaining a compact physical structure. We present a bottom-up autoregressive framework that models fine-grained geometric components and rigid kinematic links as distinct but connected levels, enabling the unified generation of geometry, articulation, and simulation-relevant physical attributes, including joint dynamics. To address the scarcity of fully annotated articulated data, we develop a scalable data pipeline and co-train the model using large-scale part-aware geometry and simulation-ready assets. Experiments demonstrate state-of-the-art performance in geometric fidelity, articulation accuracy, and simulation executability. Furthermore, manipulation policies trained on trajectories collected from our generated assets transfer successfully to real-world objects, demonstrating their value for sim-to-real robot learning.",
+      "arxiv_id": "2612.39800",
+      "arxiv_url": "https://arxiv.org/abs/2612.39800",
+      "authors": [
+        "Xinyu Lian",
+        "Jian Mao",
+        "Wanshui Gan",
+        "Jinghao Yan",
+        "Kaixu Chen",
+        "Manwen Liao",
+        "Weipeng Zhong",
+        "Qiao Yu",
+        "Yunsong Zhou",
+        "Jiafei Cao",
+        "Chunhua Shen",
+        "Guang Chen",
+        "Bo Dai",
+        "Zhaoyang Lyu"
+      ],
+      "bullets": [
+        "Addresses the limitation that most 3D-generated objects are static and lack simulation-relevant structure.",
+        "Separately models fine-grained geometric parts and rigid kinematic links while connecting them in one generation framework.",
+        "Introduces a scalable data pipeline and co-training strategy to overcome the scarcity of fully annotated articulated assets.",
+        "Reports strong performance in geometry fidelity, articulation accuracy, and simulation executability.",
+        "Policies trained on generated-asset trajectories transfer successfully to real-world objects."
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.GR",
+        "cs.RO"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 3: Overview of our bottom-up simulation-ready asset generation framework. Left: We co-train on 430K part-aware assets and 30K simulation-ready assets, with each source supervising its available structural levels. Middle: A structured autoregressive transformer generates the asset layout, fine-grained component meshes, rigid-link groupings and attributes, and joint records in a unified sequence. Right: Components are ordered by connection-aware spatial DFS within each link, while links follow the kinematic-tree traversal, producing an explicit hierarchy that separates geometric detail from rigid-body structure.",
+          "figure_id": "figure-3-1",
+          "figure_number": "3",
+          "height": 371,
+          "image_path": "figures/2612.39800/figure-001.webp",
+          "kind": "figure",
+          "page": 6,
+          "width": 826
+        },
+        {
+          "caption": "Figure 2: Overview of our Mobility-PhyX data pipeline. Mobility-PhyX consists of two major components: dual-level data augmentation strategy and a VLM-Assisted Coarse-to-Fine Physical Attribute Grounding pipeline. With these two carefully design, Mobility-PhyX is able to produce diverse and scalable simulation-ready assets.",
+          "figure_id": "figure-2-20",
+          "figure_number": "2",
+          "height": 512,
+          "image_path": "figures/2612.39800/figure-002.webp",
+          "kind": "figure",
+          "page": 5,
+          "width": 829
+        },
+        {
+          "caption": "Figure 4: Qualitative results for simulation-ready asset generation. (a) Image-conditioned comparison with baselines. (b) Representative complex assets generated by our method. (c) Textconditioned comparison with Articraft. Our results exhibit higher geometric fidelity and more detailed functional articulation.",
+          "figure_id": "figure-4-9",
+          "figure_number": "4",
+          "height": 830,
+          "image_path": "figures/2612.39800/figure-003.webp",
+          "kind": "figure",
+          "page": 8,
+          "width": 826
+        },
+        {
+          "caption": "Figure 5: Policy evaluation on unseen simulated assets and real objects. (a) Representative policy rollouts for three manipulation tasks. (b) Success rates over 20 trials per task and domain after finetuning on simulation trajectories from our generated assets.",
+          "figure_id": "figure-5-18",
+          "figure_number": "5",
+          "height": 474,
+          "image_path": "figures/2612.39800/figure-004.webp",
+          "kind": "figure",
+          "page": 9,
+          "width": 827
+        },
+        {
+          "caption": "Figure 11: Representative failure cases. Left: A very confusing situation when revolute joint and prismatic joint are both correct. Right: When cases which are far from our training dataset domain are given, our model fails to generate both correct geometry and correct kinematic structure.",
+          "figure_id": "figure-11-15",
+          "figure_number": "11",
+          "height": 398,
+          "image_path": "figures/2612.39800/figure-005.webp",
+          "kind": "figure",
+          "page": 44,
+          "width": 829
+        },
+        {
+          "caption": "Figure 9: Category coverage of our training dataset.",
+          "figure_id": "figure-9-7",
+          "figure_number": "9",
+          "height": 531,
+          "image_path": "figures/2612.39800/figure-006.webp",
+          "kind": "figure",
+          "page": 33,
+          "width": 829
+        },
+        {
+          "caption": "Figure 7: Joint number (create joint number) distribution of our balanced training dataset.",
+          "figure_id": "figure-7-19",
+          "figure_number": "7",
+          "height": 465,
+          "image_path": "figures/2612.39800/figure-007.webp",
+          "kind": "figure",
+          "page": 31,
+          "width": 829
+        },
+        {
+          "caption": "Figure 10: One sample of our training data.",
+          "figure_id": "figure-10-10",
+          "figure_number": "10",
+          "height": 448,
+          "image_path": "figures/2612.39800/figure-008.webp",
+          "kind": "figure",
+          "page": 40,
+          "width": 798
+        },
+        {
+          "caption": "Figure 12: Experimental environments: (a) the real-world workspace and (b) its simulation counterpart.",
+          "figure_id": "figure-12-22",
+          "figure_number": "12",
+          "height": 266,
+          "image_path": "figures/2612.39800/figure-009.webp",
+          "kind": "figure",
+          "page": 48,
+          "width": 829
+        },
+        {
+          "caption": "Figure 6: Effectiveness of our Dual-Level Data Augmentation.",
+          "figure_id": "figure-6-16",
+          "figure_number": "6",
+          "height": 242,
+          "image_path": "figures/2612.39800/figure-010.webp",
+          "kind": "figure",
+          "page": 27,
+          "width": 827
+        },
+        {
+          "caption": "Figure 13: Generation results conditioned on daily object images.",
+          "figure_id": "figure-13-11",
+          "figure_number": "13",
+          "height": 1241,
+          "image_path": "figures/2612.39800/figure-011.webp",
+          "kind": "figure",
+          "page": 49,
+          "width": 829
+        },
+        {
+          "caption": "Figure 14: Generation results of object with more complex geometry.",
+          "figure_id": "figure-14-8",
+          "figure_number": "14",
+          "height": 1241,
+          "image_path": "figures/2612.39800/figure-012.webp",
+          "kind": "figure",
+          "page": 50,
+          "width": 829
+        },
+        {
+          "caption": "Figure 15: Generation results of rare instruments categories.",
+          "figure_id": "figure-15-12",
+          "figure_number": "15",
+          "height": 1104,
+          "image_path": "figures/2612.39800/figure-013.webp",
+          "kind": "figure",
+          "page": 51,
+          "width": 829
+        },
+        {
+          "caption": "Figure 8: Part-number (number of create mesh calls) distributions of our balanced training dataset: all samples (top), samples with joints (bottom left), and samples without joints (bottom right).",
+          "figure_id": "figure-8-14",
+          "figure_number": "8",
+          "height": 729,
+          "image_path": "figures/2612.39800/figure-014.webp",
+          "kind": "figure",
+          "page": 32,
+          "width": 829
+        },
+        {
+          "caption": "Table 1: Evaluation of simulation-ready asset generation on the PartNet-Mobility test set. Panels report conditional generation quality and simulator-facing structural and physical accuracy. The best result is shown in bold and “–” denotes an unsupported output.",
+          "figure_id": "table-1-17",
+          "figure_number": "1",
+          "height": 323,
+          "image_path": "figures/2612.39800/table-015.webp",
+          "kind": "table",
+          "page": 9,
+          "width": 827
+        },
+        {
+          "caption": "Table 8: Conceptual positioning relative to recent and concurrent work on simulation-ready asset generation. The comparison concerns modeling objectives and representations rather than empirical performance.",
+          "figure_id": "table-8-21",
+          "figure_number": "8",
+          "height": 479,
+          "image_path": "figures/2612.39800/table-016.webp",
+          "kind": "table",
+          "page": 48,
+          "width": 827
+        },
+        {
+          "caption": "Table 7: Isaac Sim asset specification. Generated quantities are emitted by the autoregressive model, whereas derived quantities are deterministically resolved before USD serialization.",
+          "figure_id": "table-7-2",
+          "figure_number": "7",
+          "height": 228,
+          "image_path": "figures/2612.39800/table-017.webp",
+          "kind": "table",
+          "page": 43,
+          "width": 822
+        },
+        {
+          "caption": "Table 2: Staged training schedule. TP and CP denote tensor parallelism and context parallelism, respectively.",
+          "figure_id": "table-2-3",
+          "figure_number": "2",
+          "height": 197,
+          "image_path": "figures/2612.39800/table-018.webp",
+          "kind": "table",
+          "page": 26,
+          "width": 660
+        },
+        {
+          "caption": "Table 4: Ablation of the bottom-up representation, connection-aware DFS ordering, and part-aware co-training. The best and second-best results are shown in bold and underlined, respectively.",
+          "figure_id": "table-4-13",
+          "figure_number": "4",
+          "height": 216,
+          "image_path": "figures/2612.39800/table-019.webp",
+          "kind": "table",
+          "page": 32,
+          "width": 818
+        },
+        {
+          "caption": "Table 6: Direct evaluation of the generated component-link-joint hierarchy on the PartNet-Mobility test set. The best and second-best results are shown in bold and underlined, respectively.",
+          "figure_id": "table-6-5",
+          "figure_number": "6",
+          "height": 185,
+          "image_path": "figures/2612.39800/table-020.webp",
+          "kind": "table",
+          "page": 39,
+          "width": 786
+        },
+        {
+          "caption": "Table 3: Human-expert evaluation of the VLM-assisted physical annotations on PartNet-Mobility.",
+          "figure_id": "table-3-4",
+          "figure_number": "3",
+          "height": 151,
+          "image_path": "figures/2612.39800/table-021.webp",
+          "kind": "table",
+          "page": 30,
+          "width": 610
+        },
+        {
+          "caption": "Table 5: Ablation of layout-first generation.",
+          "figure_id": "table-5-6",
+          "figure_number": "5",
+          "height": 88,
+          "image_path": "figures/2612.39800/table-022.webp",
+          "kind": "table",
+          "page": 34,
+          "width": 448
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.39800/hero.webp",
+      "novelty": 8,
+      "pdf_url": "https://arxiv.org/pdf/2612.39800",
+      "relevance": 8,
+      "selection_reason": "Generates simulation-ready articulated 3D assets and demonstrates sim-to-real transfer for robot manipulation; relevant to 3D generation and embodied learning.",
+      "summary_status": "generated",
+      "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
+      "tldr": "A bottom-up autoregressive model generates detailed 3D geometry together with compact articulation and physical properties, producing assets suitable for simulation and sim-to-real robot learning.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "robot-learning-and-manipulation"
+          ],
+          "topic_id": "embodied-ai"
+        },
+        {
+          "subtopic_ids": [
+            "3d-foundation-models"
+          ],
+          "topic_id": "3d-vision"
+        }
+      ]
+    },
+    {
+      "abstract": "Densification decides where the primitives of a radiance field are spent, yet 3D Gaussian Splatting (3DGS) still places them by heuristics on existing primitives. Error maps show where a reconstruction is wrong, but not at what depth along the pixel rays. Computed tomography (CT) resolves the same ambiguity for X-ray projections by reconstructing a volume from many views. We introduce EViL, a densification method that follows this idea by maintaining a tomographically reconstructed 3D error volume in the loop. The error volume is fitted to the per-pixel training loss of every iteration. Gaussians are then densified according to the error the volume projects onto them and their positional gradients. At equal primitive budgets, EViL improves over 3DGS-MCMC and per-pixel error-aware densification. This in-the-loop reconstruction is enabled by Lagrangian-CT, a new cone-beam CT framework with exact ray integration of ellipsoidal primitives, a sorting-free tile-based differentiable renderer, and a physically-plausible detector model for real scanners. Lagrangian-CT improves on the state of the art on synthetic sparse-view scans in about two minutes per volume. On real scans, it outperforms NeAT by more than 1 dB with sparse views at a quarter of its training time and matches it with limited angles.",
+      "arxiv_id": "2612.39566",
+      "arxiv_url": "https://arxiv.org/abs/2612.39566",
+      "authors": [
+        "Florian Hahlbohm",
+        "Linus Franke",
+        "Lukas Radl",
+        "Darius Rückert",
+        "Tim Weyrich",
+        "Martin Eisemann",
+        "Marcus Magnor"
+      ],
+      "bullets": [
+        "Addresses the depth ambiguity of per-pixel error maps, which do not reveal where along a ray reconstruction errors occur.",
+        "Maintains a tomographic 3D error volume fitted to per-pixel training losses throughout optimization.",
+        "Densifies Gaussians using the projected error volume together with positional gradients.",
+        "At equal primitive budgets, outperforms 3DGS-MCMC and per-pixel error-aware densification.",
+        "Introduces Lagrangian-CT, enabling differentiable, physically modeled cone-beam CT reconstruction and improving sparse-view reconstruction efficiency and quality."
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.GR"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 8. Error volumes in the loop. For a training view of garden after 1k, 5k, and 15k iterations (top to bottom), we show the rendering, the error map that serves as the projection of the error volume (Eq. (7)), the absorption 1 − exp(−𝜏𝑒) of the error volume rendered from the same view on the same color scale, and the Gaussians that the following densification step relocates or adds as their share among the Gaussians at each pixel, scaled per panel. The error volume aggregates the loss of all training views in 3D and follows the error map as the 3DGS model improves. It concentrates in the distant foliage, on the thin structures of the table and plants, and at the rim of the disc under the vase. Once the error volume has its full weight in the source selection (5k), the share of new Gaussians is highest where the error volume is high, most visibly in the distant foliage.",
+          "figure_id": "figure-8-14",
+          "figure_number": "8",
+          "height": 524,
+          "image_path": "figures/2612.39566/figure-001.webp",
+          "kind": "figure",
+          "page": 16,
+          "width": 1036
+        },
+        {
+          "caption": "Figure 6. Qualitative comparison on the real scans ceramic coral, pepper, teapot, and textile flower of NeAT [51] (top to bottom). For each scan, the upper row is reconstructed from 25 projections (sparse view) and the lower row from an 80◦ arc (limited angle). The first column shows one input projection with the source positions of the scan in its corner, and the other columns show a vertical slice of the reconstructed volume, with densities color coded from zero (purple) to the 99.5th percentile of the volume (yellow). As in Tab. 2, FaCT-GS reconstructs from the raw data, R2-Gaussian and Exact-GS use our pose correction, and NeAT and our method calibrate automatically.",
+          "figure_id": "figure-6-2",
+          "figure_number": "6",
+          "height": 1083,
+          "image_path": "figures/2612.39566/figure-002.webp",
+          "kind": "figure",
+          "page": 15,
+          "width": 1036
+        },
+        {
+          "caption": "Figure 9. Qualitative comparison on test views of garden (Mip-NeRF 360, top) and of alameda and london (Zip-NeRF). 3DGS-MCMC loses the roof behind the wall, the garden and the chair behind the glass doors, and the bins across the street. ConeGS loses the garden and blurs the chair and the bins. The confidence-aware densification of Hofer et al. and EViL reconstruct all of them, EViL with less haze behind the glass.",
+          "figure_id": "figure-9-12",
+          "figure_number": "9",
+          "height": 643,
+          "image_path": "figures/2612.39566/figure-003.webp",
+          "kind": "figure",
+          "page": 17,
+          "width": 1036
+        },
+        {
+          "caption": "Figure 5. Qualitative comparison on the synthetic scenes head, pancreas, pepper, and engine of R2-Gaussian [67] (top to bottom). For each scene, the upper row is reconstructed from 25 and the lower row from 50 views, whose source positions are drawn in the corner of the first column. The first column shows the full ground-truth slice, and the other columns show the marked crop of the reconstructions. Densities are color coded from zero (purple) to the largest density of the ground-truth crop (yellow).",
+          "figure_id": "figure-5-4",
+          "figure_number": "5",
+          "height": 1070,
+          "image_path": "figures/2612.39566/figure-004.webp",
+          "kind": "figure",
+          "page": 14,
+          "width": 1036
+        },
+        {
+          "caption": "Figure 4. Qualitative comparison. Left: crops of test views of alameda and berlin (Zip-NeRF). ConeGS and 3DGS-MCMC lose the street behind the window and smear the rug, both of which EViL preserves. Right: a slice of the synthetic chest volume reconstructed from 25 views (top) and a held-out projection of the real pepper scan from 25 projections (bottom), the latter split into the result (left) and its absolute error (right). On the real scan, R2-Gaussian and Exact-GS use our pose correction.",
+          "figure_id": "figure-4-3",
+          "figure_number": "4",
+          "height": 263,
+          "image_path": "figures/2612.39566/figure-005.webp",
+          "kind": "figure",
+          "page": 7,
+          "width": 1036
+        },
+        {
+          "caption": "Figure 2. Lagrangian-CT primitives of equal covariance and total mass. Top: density falloffs 𝑓 (Eq. (4), left) and their exact line integrals 𝐿 over the closest distance 𝑟 between ray and center (Eq. (5), right). The Gaussian concentrates the most optical depth at the center, the constant falloff the least. Bottom: definitions with support cutoff 𝑐 and ℎ = √ 𝑐 − 𝑟2.",
+          "figure_id": "figure-2-9",
+          "figure_number": "2",
+          "height": 262,
+          "image_path": "figures/2612.39566/figure-006.webp",
+          "kind": "figure",
+          "page": 4,
+          "width": 496
+        },
+        {
+          "caption": "Figure 3. Detector model (Eq. (6)) learned on the pepper scan of NeAT [51]. Left: the beam hardening response 𝑔 from rendered to measured optical depth. Its unit slope at 𝜏 = 0 keeps the density scale calibrated, and it falls below the identity for strongly attenuating rays. Right: the flat-field offset 𝑞.",
+          "figure_id": "figure-3-13",
+          "figure_number": "3",
+          "height": 122,
+          "image_path": "figures/2612.39566/figure-007.webp",
+          "kind": "figure",
+          "page": 5,
+          "width": 483
+        },
+        {
+          "caption": "Figure 7. Error volume of EViL on nyc (Zip-NeRF) after training. For a test view, we show the rendering and the depth of the 3DGS model, the error volume rendered from the same view with the surface weighting of Eq. (9), which shows where the visible surfaces are wrong, and the error volume without it, where the projection also accumulates the error mass in front of and behind them.",
+          "figure_id": "figure-7-15",
+          "figure_number": "7",
+          "height": 168,
+          "image_path": "figures/2612.39566/figure-008.webp",
+          "kind": "figure",
+          "page": 16,
+          "width": 1036
+        },
+        {
+          "caption": "Figure 10. Foreground and background masks. Following Hofer et al. [26], we compute the region metrics of Tab. 3 inside the foreground masks (top) and the background masks (bottom), shown for test views of garden, bicycle, treehill, bonsai, kitchen, and room with other content darkened. The band around the depth cut belongs to neither mask.",
+          "figure_id": "figure-10-6",
+          "figure_number": "10",
+          "height": 231,
+          "image_path": "figures/2612.39566/figure-009.webp",
+          "kind": "figure",
+          "page": 18,
+          "width": 1036
+        },
+        {
+          "caption": "Table 1. Sparse-view CT on the 15 synthetic scenes of R2Gaussian [67]: 3D PSNR, mean slice SSIM, and time (min). Exact-GS uses its exact rasterizer in the pipeline of R2-Gaussian. The rows below the line replace our default Gaussian falloff and are",
+          "figure_id": "table-1-1",
+          "figure_number": "1",
+          "height": 250,
+          "image_path": "figures/2612.39566/table-010.webp",
+          "kind": "table",
+          "page": 6,
+          "width": 489
+        },
+        {
+          "caption": "Table 11. Per-scene PSNR of the held-out projections on the real scans of NeAT [51] (full resolution, NeAT’s detector masks) for the methods and calibration groups of Tab. 2. On ceramic coral with 25 projections, Exact-GS diverged at the default densification threshold, so",
+          "figure_id": "table-11-10",
+          "figure_number": "11",
+          "height": 765,
+          "image_path": "figures/2612.39566/table-011.webp",
+          "kind": "table",
+          "page": 19,
+          "width": 1036
+        },
+        {
+          "caption": "Table 9. Per-scene PSNR, SSIM, LPIPS, and training time (min) of the runs of Tab. 3 on Mip-NeRF 360 and Zip-NeRF.",
+          "figure_id": "table-9-5",
+          "figure_number": "9",
+          "height": 480,
+          "image_path": "figures/2612.39566/table-012.webp",
+          "kind": "table",
+          "page": 18,
+          "width": 1036
+        },
+        {
+          "caption": "Table 4. Lagrangian-CT ablation on the 15 synthetic scenes of R2-Gaussian [67]: 3D PSNR and mean slice SSIM. TV denotes the weight of the 3D total variation regularizer, which is 0.02 in Ours. Ours is the row Ours (Gaussian) of Tab. 1.",
+          "figure_id": "table-4-7",
+          "figure_number": "4",
+          "height": 176,
+          "image_path": "figures/2612.39566/table-013.webp",
+          "kind": "table",
+          "page": 13,
+          "width": 496
+        },
+        {
+          "caption": "Table 7. Size of the error volume on Mip-NeRF 360: EViL with 30k to 300k error primitives at budgets of 100k and 500k Gaussians, averaged over two runs per scene. Ours uses 1M error primitives and is the row Ours of Tab. 6.",
+          "figure_id": "table-7-11",
+          "figure_number": "7",
+          "height": 148,
+          "image_path": "figures/2612.39566/table-014.webp",
+          "kind": "table",
+          "page": 17,
+          "width": 496
+        },
+        {
+          "caption": "Table 5. Ablation of our automatic calibration on the six real scans of NeAT [51] with 25 projections (mean masked PSNR and SSIM of the held-out projections as in Tab. 2). Each row adds one component to the previous one. The first, second, and last row are the Ours rows of Tab. 2.",
+          "figure_id": "table-5-8",
+          "figure_number": "5",
+          "height": 126,
+          "image_path": "figures/2612.39566/table-015.webp",
+          "kind": "table",
+          "page": 13,
+          "width": 496
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.39566/hero.webp",
+      "novelty": 8,
+      "pdf_url": "https://arxiv.org/pdf/2612.39566",
+      "relevance": 7,
+      "selection_reason": "Introduces tomographic error-volume-in-the-loop densification for 3DGS, a novel 3D reconstruction method within 3D vision.",
+      "summary_status": "generated",
+      "title": "EViL: Tomographic Error-Volume-in-the-Loop Densification for 3DGS",
+      "tldr": "EViL improves 3D Gaussian Splatting densification by reconstructing a 3D error volume from multi-view losses and using it to place new primitives.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [],
+          "topic_id": "3d-vision"
+        }
+      ]
+    },
+    {
+      "abstract": "Representation collapse is a central challenge in training joint-embedding predictive architectures (JEPAs). LeWorldModel (LeWM) uses sketched isotropic Gaussian regularization (SIGReg) to prevent collapse. Whether a closer Gaussian match yields more useful visual features for manipulation remains unclear. We study a compact LeWM variant pretrained on robot demonstrations. Across four adaptation settings, neither a closer Gaussian match nor higher effective rank consistently predicts better control. Retaining SIGReg during fine-tuning improves the match but lowers success in all three training runs. Paired trials on three tasks indicate that projector adaptation mainly affects contact, whereas full adaptation mainly improves completion after contact. To adapt the visual encoder end-to-end, we design a compact action head that combines consecutive observations with a separate task token and decodes action chunks through a conditional mixer. Training the 17M-parameter base policy end-to-end raises mean success on 40 LIBERO tasks from 54.77% with frozen features to 86.82%, compared with 83.08% for OFT-style regression (58M) and 81.13% for flow matching (83M). With history and gripper readers, the full policy achieves 91.54% under the main protocol and 95.25% in a separate full-data experiment. On three Piper tasks, it succeeds in 101 of 120 trials versus 83 for a PSG-JEPA baseline.",
+      "arxiv_id": "2612.39328",
+      "arxiv_url": "https://arxiv.org/abs/2612.39328",
+      "authors": [
+        "Kunyi Tang",
+        "Shupei Gong",
+        "Haojie Zhang",
+        "Jing Wang",
+        "Shuailong Mou",
+        "Jun Wu",
+        "Qiuguo Zhu"
+      ],
+      "bullets": [
+        "Closer Gaussian matching and higher effective rank do not consistently predict better control.",
+        "Keeping SIGReg during fine-tuning improves Gaussian matching but reduces success across all three runs.",
+        "Projector adaptation mainly improves contact, while full adaptation mainly improves post-contact completion.",
+        "A compact conditional-mixer action head enables end-to-end adaptation of a 17M-parameter LeWM policy.",
+        "The policy reaches 86.82% mean success on 40 LIBERO tasks, 91.54% under the main protocol, and 101/120 successes on three Piper tasks."
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.LG"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Fig. 2. LIBERO policy architecture. (a) The frozen and fine-tuned policies start from the same pretrained JEPA encoder. The action head combines two visual observations, proprioception, and a task ID to predict eight commands. (b) With the base policy fixed, the history reader (H) adjusts the decoder condition ct and the gripper reader (G) corrects only the gripper channel (orange). The start bias applies only to the first chunk.",
+          "figure_id": "figure-2-5",
+          "figure_number": "2",
+          "height": 458,
+          "image_path": "figures/2612.39328/figure-001.webp",
+          "kind": "figure",
+          "page": 3,
+          "width": 1032
+        },
+        {
+          "caption": "Fig. 4. (a) Piper platform photograph with background removed and cameras labeled. (b) Three cropped overhead frames per task in time order. The tube clears the rack and then slips after the last frame shown. Bars include all 40 starts per system and task; Ours denotes the full policy (Base + H + G).",
+          "figure_id": "figure-4-4",
+          "figure_number": "4",
+          "height": 266,
+          "image_path": "figures/2612.39328/figure-002.webp",
+          "kind": "figure",
+          "page": 7,
+          "width": 1044
+        },
+        {
+          "caption": "Fig. 3. Spatial 0, 7 and 9, with 50 starts per task and three training runs at the primary evaluation seed. (a) Bars partition 450 trials per policy by the last milestone reached. Counts are cumulative. (b) Net change in completions over 450 matched pairs per comparison, grouped by whether one or both policies touched the target.",
+          "figure_id": "figure-3-8",
+          "figure_number": "3",
+          "height": 381,
+          "image_path": "figures/2612.39328/figure-003.webp",
+          "kind": "figure",
+          "page": 5,
+          "width": 996
+        },
+        {
+          "caption": "Fig. 1. Picking up the black bowl on the stove (Spatial 7). Top: paired trajectories rendered from logged states for the first official start, with identical viewpoint and crop. Bottom: median and interquartile range of end-effector to bowl distance before each command over 50 matched starts for one training–evaluation seed pair. All trials reach step 80.",
+          "figure_id": "figure-1-1",
+          "figure_number": "1",
+          "height": 505,
+          "image_path": "figures/2612.39328/figure-004.webp",
+          "kind": "figure",
+          "page": 1,
+          "width": 503
+        },
+        {
+          "caption": "TABLE I VISUAL ADAPTATION ON 40 LIBERO TASKS (SUCCESS IN %) AND FEATURE GEOMETRY ON DEMONSTRATIONS",
+          "figure_id": "table-I-6",
+          "figure_number": "I",
+          "height": 206,
+          "image_path": "figures/2612.39328/table-005.webp",
+          "kind": "table",
+          "page": 4,
+          "width": 1052
+        },
+        {
+          "caption": "TABLE III ACTION HEADS AND READERS ON LIBERO. THE PSG-JEPA BASELINE USES DIFFERENT IMAGE PROCESSING.",
+          "figure_id": "table-III-2",
+          "figure_number": "III",
+          "height": 204,
+          "image_path": "figures/2612.39328/table-006.webp",
+          "kind": "table",
+          "page": 6,
+          "width": 1044
+        },
+        {
+          "caption": "TABLE II EFFECT OF RETAINING SIGREG DURING POLICY ADAPTATION",
+          "figure_id": "table-II-7",
+          "figure_number": "II",
+          "height": 186,
+          "image_path": "figures/2612.39328/table-007.webp",
+          "kind": "table",
+          "page": 4,
+          "width": 512
+        },
+        {
+          "caption": "TABLE IV EFFECTS OF INITIAL GRIPPER OPENING AND HISTORY ON LIBERO",
+          "figure_id": "table-IV-3",
+          "figure_number": "IV",
+          "height": 162,
+          "image_path": "figures/2612.39328/table-008.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 1044
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.39328/hero.webp",
+      "novelty": 8,
+      "pdf_url": "https://arxiv.org/pdf/2612.39328",
+      "relevance": 9,
+      "selection_reason": "Shows action learning reshapes JEPA features for robot manipulation with strong LIBERO results; relevant to robot policy learning and VLA.",
+      "summary_status": "generated",
+      "title": "Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation",
+      "tldr": "End-to-end action learning reshapes JEPA features more effectively than Gaussian-match diagnostics, enabling strong compact robot-manipulation policies.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "vision-language-action",
+            "robot-learning-and-manipulation"
+          ],
+          "topic_id": "embodied-ai"
+        }
+      ]
+    },
+    {
+      "abstract": "Frontier agents can solve manipulation tasks without task-specific training, but their inference latency prevents them from handling moving objects. We introduce Think Slow, Act Fast (TSAF): a real-to-sim-to-real framework that distills frontier agents into real-time visuomotor policies for dynamic manipulation. Our key insight is that pausing the simulation while the agent reasons lets it demonstrate dynamic tasks regardless of its latency. From a short real-world recording without expert demonstrations, TSAF reconstructs the task in simulation, where the agent demonstrates it while deciding how long the simulation advances between decisions. We augment demonstrations with perturbed object motion and distill them into a latency-aware policy deployed with simulated background patching. With 20 agent demonstrations per task, TSAF achieves 75%, 65%, and 45% real-world success when catching a rolling ball, tossing a cube into a moving basket, and catching a bouncing ball. Thus, frontier agents can teach robots dynamic skills by reasoning at their own pace. Project page: https://think-slow-act-fast.github.io/.",
+      "arxiv_id": "2612.32909",
+      "arxiv_url": "https://arxiv.org/abs/2612.32909",
+      "authors": [
+        "Yu Chan",
+        "Shao-Xiang Yuan",
+        "Wen-Ai Ho",
+        "Chen-Yu Lin",
+        "Shao-Hua Sun"
+      ],
+      "bullets": [
+        "Addresses the latency of task-general frontier agents when manipulating moving objects.",
+        "Uses a real-to-sim-to-real pipeline: reconstruct tasks from short real recordings, pause simulation during agent reasoning, and collect demonstrations.",
+        "Augments demonstrations with perturbed object motion and distills them into latency-aware policies with simulated background patching.",
+        "With 20 agent demonstrations per task, achieves 75% success catching a rolling ball, 65% tossing a cube into a moving basket, and 45% catching a bouncing ball.",
+        "Demonstrates that frontier agents can teach robots dynamic skills despite slow decision-making."
+      ],
+      "categories": [
+        "cs.RO"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Fig. 1. Framework overview. Think Slow: (1) A coding agent reconstructs the workspace, camera views, and object motion in simulation from a short real-world recording that contains no expert robot demonstration. (2) At each decision, a frontier agent specifies an EEF target, gripper opening, and execution interval. Simulation time advances during execution and pauses while the agent reasons. Act Fast: (3) Successful demonstrations are retargeted to perturbed object trajectories while preserving the demonstrated object-to-EEF pose relationship in the control targets. (4) A flow-matching visuomotor policy learns from the original and augmented demonstrations. (5) The policy runs on the physical robot with background patching.",
+          "figure_id": "figure-1-4",
+          "figure_number": "1",
+          "height": 354,
+          "image_path": "figures/2612.32909/figure-001.webp",
+          "kind": "figure",
+          "page": 2,
+          "width": 1072
+        },
+        {
+          "caption": "Fig. 3. Dynamic manipulation tasks in simulation and on the real robot. (a) The agent collects demonstrations by commanding the simulated arm’s EEF in each reconstructed scene. (b) The distilled policy executes the same tasks on the real robot. From left to right, Rolling Ball: the robot intercepts and grasps a rolling ball at about 60 cm/s; Moving Basket: tosses a cube into a basket moving along a circular path; Bouncing Ball: catches a vertically bouncing ball with a basket before the ball strikes the table twice.",
+          "figure_id": "figure-3-2",
+          "figure_number": "3",
+          "height": 394,
+          "image_path": "figures/2612.32909/figure-002.webp",
+          "kind": "figure",
+          "page": 4,
+          "width": 529
+        },
+        {
+          "caption": "Fig. 2. Iterative refinement improves simulation fidelity. The top panels compare simulated Rolling Ball trajectories at selected iterations with real overhead and wrist camera views (rightmost column). The curve reports the mean structural similarity index (SSIM) between simulated and real trajectories averaged across three camera views. Mean SSIM rises from 0.685 to 0.849 over 63 iterations, with the largest gain after color and exposure calibration at iteration 48.",
+          "figure_id": "figure-2-3",
+          "figure_number": "2",
+          "height": 277,
+          "image_path": "figures/2612.32909/figure-003.webp",
+          "kind": "figure",
+          "page": 3,
+          "width": 1059
+        },
+        {
+          "caption": "Fig. 4. Demonstration success and token use under fixed and adaptive execution intervals. Each setting is evaluated over 20 attempts on Rolling Ball. The horizontal axis gives the simulated execution time advanced per decision for the seven fixed settings. The left panel shows demonstration success rate and the right panel shows total tokens consumed across all 20 attempts. Dashed lines mark adaptive execution duration, which achieves a near-best success rate while consuming fewer tokens than most fixed execution intervals, offering a favorable trade-off without manual tuning of the execution interval.",
+          "figure_id": "figure-4-5",
+          "figure_number": "4",
+          "height": 139,
+          "image_path": "figures/2612.32909/figure-004.webp",
+          "kind": "figure",
+          "page": 5,
+          "width": 492
+        },
+        {
+          "caption": "TABLE I REAL-WORLD SUCCESS RATES OVER 20 TRIALS PER METHOD AND TASK. OUR FRAMEWORK OUTPERFORMS ALL BASELINES ACROSS TASKS. SEE SECTION V-A FOR FURTHER ANALYSIS OF AGENTIC RL PERFORMANCE.",
+          "figure_id": "table-I-1",
+          "figure_number": "I",
+          "height": 146,
+          "image_path": "figures/2612.32909/table-005.webp",
+          "kind": "table",
+          "page": 4,
+          "width": 522
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.32909/hero.webp",
+      "novelty": 8,
+      "pdf_url": "https://arxiv.org/pdf/2612.32909",
+      "relevance": 9,
+      "selection_reason": "Distills slow frontier agents into real-time visuomotor policies for dynamic manipulation, directly relevant to robot learning and VLA.",
+      "summary_status": "generated",
+      "title": "Think Slow, Act Fast: Distilling Slow Frontier Agents for Dynamic Manipulation",
+      "tldr": "TSAF distills slow frontier-agent reasoning into fast visuomotor policies that can perform dynamic manipulation in real time.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "vision-language-action",
+            "robot-learning-and-manipulation"
+          ],
+          "topic_id": "embodied-ai"
+        }
+      ]
+    },
+    {
+      "abstract": "We often want to measure the amount of useful structural information a model can capture or extract from data. Current methods like Shannon information or Kolmogorov complexity assume that the observer or model looking at the data has infinite time and compute. Classical theory also suggests that information cannot be increased by deterministic algorithms, order does not matter, and a model cannot learn more structure or complexity than the source of the data itself. We study the recent paper \"From Entropy to Epiplexity: Rethinking Information for Computationally Bounded Intelligence\", which introduces a new metric: epiplexity. Epiplexity measures the amount of useful structural information a limited observer or model can capture and use. In contrast, time-bounded entropy is the random noise in the data that cannot be captured. For example, if we have a pseudorandom number generator, there is no epiplexity and high entropy. Epiplexity can be measured as the area under the loss curve, where the final loss point is the data's entropy, i.e., its true irreducible noise. We are particularly interested in how this perspective relates to the fundamental hardness of learning, and in how computational constraints affect what can actually be learned from a dataset. We are also interested in how these ideas relate to learning from real-world robot data, which is noisy, expensive to collect, and highly structured. We therefore go through the paper's main theoretical ideas alongside related work on learning complexity and information theory, and then discuss their relevance to robot learning. Finally, we test one of these predictions on robot data: how finely to tokenize continuous robot actions. We find that epiplexity is low for both very coarse and very fine action bins and peaks in between, and that the peak moves to finer bins as the model gets bigger or trains for longer.",
+      "arxiv_id": "2612.31631",
+      "arxiv_url": "https://arxiv.org/abs/2612.31631",
+      "authors": [
+        "Noel Elias"
+      ],
+      "bullets": [
+        "Motivates epiplexity as a computationally bounded alternative to classical information measures.",
+        "Distinguishes learnable structure from irreducible, time-bounded noise in data.",
+        "Relates computational constraints and learning hardness to noisy, costly, structured robot-learning data.",
+        "Tests continuous-action tokenization: epiplexity is low with very coarse or very fine bins and peaks at an intermediate granularity.",
+        "The optimal binning becomes finer as model size or training duration increases."
+      ],
+      "categories": [
+        "cs.RO"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 1: (a) Epiplexity as a function of the number of bins per action dimension, for different model sizes. Shading shows ±1 s.d. over 3 seeds, and stars mark the peaks. (b) The bin count at the peak, K∗, increases with model size. (c) It also increases with training time when the model size is fixed.",
+          "figure_id": "figure-1-2",
+          "figure_number": "1",
+          "height": 254,
+          "image_path": "figures/2612.31631/figure-001.webp",
+          "kind": "figure",
+          "page": 14,
+          "width": 816
+        },
+        {
+          "caption": "Figure 2: Prequential and requential epiplexity from the same experiments, both after subtracting the shuffled control, for three model sizes. Shading shows ±1 s.d. over 2 seeds, and stars mark the peaks.",
+          "figure_id": "figure-2-3",
+          "figure_number": "2",
+          "height": 231,
+          "image_path": "figures/2612.31631/figure-002.webp",
+          "kind": "figure",
+          "page": 15,
+          "width": 805
+        },
+        {
+          "caption": "Table 1: The number of bins at which epiplexity peaks for each model size. The 61K, 345K, and 944K models were added in later experiments with new random seeds and follow the same trend.",
+          "figure_id": "table-1-1",
+          "figure_number": "1",
+          "height": 67,
+          "image_path": "figures/2612.31631/table-003.webp",
+          "kind": "table",
+          "page": 14,
+          "width": 668
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.31631/hero.webp",
+      "novelty": 7,
+      "pdf_url": "https://arxiv.org/pdf/2612.31631",
+      "relevance": 6,
+      "selection_reason": "Applies epiplexity to measure learnable structure in robot learning data and action tokenization, relevant to robot learning and manipulation.",
+      "summary_status": "generated",
+      "title": "Understanding Learnable Structure in Robot Learning with Epiplexity",
+      "tldr": "Epiplexity measures the useful structure that computationally limited models can extract, and on robot data it suggests an intermediate action-tokenization granularity is most learnable.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "robot-learning-and-manipulation"
+          ],
+          "topic_id": "embodied-ai"
+        }
+      ]
+    },
+    {
+      "abstract": "Lower future-feature prediction error does not by itself establish better closed-loop robot decisions. We study this distinction with WAM, which maps VLM-native representations to a fixed $64\\times512$ policy context and optionally predicts frozen spatial features at 0.2 and 0.4 seconds. On LIBERO-10, three training seeds and 100 paired episodes per method and seed compare no-world, direct prediction, residual prediction, and a parameter-matched action-head control. Their mean success rates are 83.7%, 87.7%, 85.7%, and 83.7%, respectively. A retained seed-0 validation summary reports lower feature error than persistence for both predictors; the direct arm's descriptive lead over no-world has a paired hierarchical-bootstrap interval of $[-7.0, +16.7]$ percentage points. Residual prediction is not consistently better than direct prediction or the capacity control. Thus, in this backbone and benchmark, better feature prediction does not establish better closed-loop decisions. The 0.88--0.90B-parameter implementation provides a compact adapter contract. Cross-family policy benefit and a matched runtime advantage over the local WAM1 slim reference remain unverified.",
+      "arxiv_id": "2612.31402",
+      "arxiv_url": "https://arxiv.org/abs/2612.31402",
+      "authors": [
+        "Yafei Zhang",
+        "Nan Wu"
+      ],
+      "bullets": [
+        "WAM maps VLM representations into a fixed 64×512 policy context and can predict frozen spatial features 0.2 and 0.4 seconds ahead.",
+        "On LIBERO-10, mean success was 83.7% for no-world, 87.7% for direct prediction, 85.7% for residual prediction, and 83.7% for the matched action-head control.",
+        "Both predictors achieved lower feature error than persistence in the retained seed-0 validation summary.",
+        "Residual prediction was not consistently better than direct prediction or the capacity-matched control.",
+        "Cross-family benefits and a matched runtime advantage over the local WAM1 slim reference remain unverified."
+      ],
+      "categories": [
+        "cs.RO"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 1. AcrossWAM2 training and deployed policy pipeline. The upper lane shows frozen OpenCLIP supervision at 0.2 and 0.4 s: current/future spatial targets supervise the student and anchor, while the policy also receives an action loss. The lower lane shows the Qwen3.5-backed LIBERO policy: image/instruction tokens enter the family adapter and fixed 64 × 512 context; direct or residual future-feature predictions condition gated cross-attention before the 50-step action expert. E1/E2W use an exact gate-zero bypass. Dashed links carry training losses; the target encoder and future observations are absent at inference. VAM2 is a separate experimental branch, not a component of these mature LIBERO comparisons.",
+          "figure_id": "figure-1-7",
+          "figure_number": "1",
+          "height": 579,
+          "image_path": "figures/2612.31402/figure-001.webp",
+          "kind": "figure",
+          "page": 2,
+          "width": 994
+        },
+        {
+          "caption": "Figure 2. LIBERO-10 absolute success and paired contrasts. (a) Each colored line connects one training seed across the four arms on a 0–100% success scale; diamonds and error bars are the equal-weighted mean and sample SD across three training seeds. Each arm uses 100 episodes per seed with exact keys paired within seed. (b) Colored points are same-seed success differences in percentage points; diamonds are their equal-weighted means and gray bars are descriptive 95% hierarchical-bootstrap intervals from shared seed–task–episode resampling (10,000 draws). The dashed line marks zero. These intervals are not confirmatory tests with only three training seeds.",
+          "figure_id": "figure-2-1",
+          "figure_number": "2",
+          "height": 444,
+          "image_path": "figures/2612.31402/figure-002.webp",
+          "kind": "figure",
+          "page": 6,
+          "width": 1004
+        },
+        {
+          "caption": "Table 1. LIBERO-10 paired closed-loop success rate by training seed. Each cell is the percentage of 100 episodes; all methods share exact episode keys within each training seed. The final column is the equal-weighted mean and sample standard deviation across three training seeds. Simulator seed is 0; policy checkpoint is validation-selected.",
+          "figure_id": "table-1-2",
+          "figure_number": "1",
+          "height": 150,
+          "image_path": "figures/2612.31402/table-003.webp",
+          "kind": "table",
+          "page": 5,
+          "width": 764
+        },
+        {
+          "caption": "Table 5. Unique stored parameters and deployment-package size. Relative to the local WAM1 slim reference, E1 has 40.23% fewer parameters; the other three arms have 38.90% fewer. No matched success or latency comparison is implied.",
+          "figure_id": "table-5-5",
+          "figure_number": "5",
+          "height": 185,
+          "image_path": "figures/2612.31402/table-004.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 466
+        },
+        {
+          "caption": "Table 2. Paired change in success rate relative to E1, in percentage points. Hierarchical bootstrap resamples training seeds, tasks, and episodes with shared paired draws (10,000 draws). The descriptive percentile interval is not a hypothesis-test p-value; three training seeds provide limited population-level information.",
+          "figure_id": "table-2-3",
+          "figure_number": "2",
+          "height": 126,
+          "image_path": "figures/2612.31402/table-005.webp",
+          "kind": "table",
+          "page": 5,
+          "width": 826
+        },
+        {
+          "caption": "Table 3. Held-out OpenCLIP feature prediction versus current-feature persistence. Relative gain is the MSE reduction relative to persistence. Values are rounded descriptive summaries from the seed-0 postflight report, not image-generation scores.",
+          "figure_id": "table-3-6",
+          "figure_number": "3",
+          "height": 140,
+          "image_path": "figures/2612.31402/table-006.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 614
+        },
+        {
+          "caption": "Table 4. Seed-0 paired text intervention (successes/100). Exact paired McNemar tests compare each intervention with the same checkpoint’s correct-text arm.",
+          "figure_id": "table-4-4",
+          "figure_number": "4",
+          "height": 95,
+          "image_path": "figures/2612.31402/table-007.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 532
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.31402/hero.webp",
+      "novelty": 6,
+      "pdf_url": "https://arxiv.org/pdf/2612.31402",
+      "relevance": 8,
+      "selection_reason": "Examines whether future-feature prediction improves closed-loop robot decisions, directly relevant to robot policy learning and vision-language-action models.",
+      "summary_status": "generated",
+      "title": "AcrossWAM2.0: A Compact Adapter-Based Predictive Interface for Robot Policies",
+      "tldr": "AcrossWAM2.0 shows that improving future-feature prediction does not necessarily improve closed-loop robot policy success, while providing a compact adapter interface.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "vision-language-action",
+            "robot-learning-and-manipulation"
+          ],
+          "topic_id": "embodied-ai"
+        }
+      ]
+    },
+    {
+      "abstract": "In closed-loop driving, end-to-end systems shape not only their future observations but also the behavior of surrounding traffic. Yet existing benchmarks focus primarily on ego-centric measures of task completion, safety, and comfort, leaving their effects on traffic efficiency, kinematic fluctuations, and disturbance evolution insufficiently characterized. We present Scene2Flow, a traffic-aware closed-loop evaluation framework that connects visual policy execution with multiscale traffic-impact analysis. Built on a high-fidelity 3D Gaussian Splatting simulator, it combines operationally validated reactive background traffic, unified execution of heterogeneous end-to-end systems, and a matched, phase-aware analysis protocol. This protocol aligns background-vehicle identities and observation windows to quantify local following responses, fleet dynamics, exposure-normalized speed oscillations, and post-collision traffic burden. We evaluate five end-to-end systems across ten scenes spanning five road classes, three traffic-pressure levels, and two longitudinal response models, with additional controlled experiments involving background lane changes. In the main longitudinal-reactor experiments, the tested policies exhibit higher joint ego-change/follower-response rates, larger background acceleration and jerk fluctuations, and higher exposure-normalized speed-oscillation candidate rates than matched rule-based references. Post-collision analysis further reveals excess low-speed and stop time accumulated by surrounding vehicles. Scene2Flow extends closed-loop evaluation beyond ego-centric outcomes, enabling systematic diagnosis of the traffic effects induced by end-to-end autonomous driving systems.",
+      "arxiv_id": "2612.24753",
+      "arxiv_url": "https://arxiv.org/abs/2612.24753",
+      "authors": [
+        "Yuanbiao Cao",
+        "Siying Li",
+        "Yujia Zhao",
+        "Tong Nie",
+        "Xiaocong Zhao",
+        "Jie Sun",
+        "Peng Hang",
+        "Jian Sun",
+        "Haotian Shi"
+      ],
+      "bullets": [
+        "Addresses the gap in ego-centric benchmarks that overlook traffic efficiency, motion fluctuations, and disturbance propagation.",
+        "Uses a high-fidelity 3D Gaussian Splatting simulator with reactive background traffic and a unified evaluation protocol.",
+        "Measures follower responses, fleet dynamics, exposure-normalized speed oscillations, and post-collision traffic burden.",
+        "Across five systems and ten scenes, tested policies produced stronger follower responses, greater acceleration/jerk fluctuations, and more speed-oscillation candidates than rule-based references.",
+        "Post-collision effects included additional low-speed and stopped time for surrounding vehicles."
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 2. Scene2Flow overview. Traffic configuration supplies scene, routes, pressure, and reactive actors. Visual closed-loop execution generates trajectory/control/event records. Matched observations support following, fleet, oscillation, and post-collision analyses.",
+          "figure_id": "figure-2-9",
+          "figure_number": "2",
+          "height": 596,
+          "image_path": "figures/2612.24753/figure-001.webp",
+          "kind": "figure",
+          "page": 3,
+          "width": 982
+        },
+        {
+          "caption": "Figure 1. Comparison of existing evaluation paradigms and Scene2Flow. Fixed-log benchmarks lack action-conditioned feedback, closed-loop benchmarks primarily evaluate ego outcomes, and traffic-flow analyses omit the visual perception–planning loop. Scene2Flow connects photorealistic closed-loop execution with matched, multiscale traffic-response analysis.",
+          "figure_id": "figure-1-4",
+          "figure_number": "1",
+          "height": 482,
+          "image_path": "figures/2612.24753/figure-002.webp",
+          "kind": "figure",
+          "page": 2,
+          "width": 1007
+        },
+        {
+          "caption": "Figure 7. Time-phase check of the fleet response. Paired background jerk-RMS differences over common observation windows. Dots denote matched runs, half violins density, boxes median/interquartile range, and diamonds means. Seed intervals appear in Table 4.",
+          "figure_id": "figure-7-3",
+          "figure_number": "7",
+          "height": 343,
+          "image_path": "figures/2612.24753/figure-003.webp",
+          "kind": "figure",
+          "page": 6,
+          "width": 976
+        },
+        {
+          "caption": "Figure 4. High-pressure traffic configurations. Scenes (a)–(e) are scene-0064, PandaSet 034, scene-0528, scene-0051, and PandaSet 090, with 12/9/10/9/11 background vehicles.",
+          "figure_id": "figure-4-14",
+          "figure_number": "4",
+          "height": 613,
+          "image_path": "figures/2612.24753/figure-004.webp",
+          "kind": "figure",
+          "page": 5,
+          "width": 487
+        },
+        {
+          "caption": "Figure 6. Following responses in matched control updates. Each policy pairs rule (left) and tested-policy (right) columns. Shades partition common valid updates by input and response status. Lines connect the Rule and E2E rates for J and E−J ; point heights show each rate. ∆E and ∆J are differences in percentage points.",
+          "figure_id": "figure-6-1",
+          "figure_number": "6",
+          "height": 268,
+          "image_path": "figures/2612.24753/figure-005.webp",
+          "kind": "figure",
+          "page": 6,
+          "width": 979
+        },
+        {
+          "caption": "Figure 3. Synchronized camera views and BEV. (a) Front and (b) rear cameras share the same frame as (c) BEV: scene 0064, WA-JEPA, IDM, high pressure, t = 2 s.",
+          "figure_id": "figure-3-13",
+          "figure_number": "3",
+          "height": 279,
+          "image_path": "figures/2612.24753/figure-006.webp",
+          "kind": "figure",
+          "page": 4,
+          "width": 492
+        },
+        {
+          "caption": "Figure 5. Controller response probes. Identical leader inputs over 32 s test braking and recovery for both reactors.",
+          "figure_id": "figure-5-15",
+          "figure_number": "5",
+          "height": 208,
+          "image_path": "figures/2612.24753/figure-007.webp",
+          "kind": "figure",
+          "page": 5,
+          "width": 491
+        },
+        {
+          "caption": "Figure 9. Background speed oscillations. Exposure-normalized oscillation-candidate rates and mean band power across policies, pooled over separately transformed non-collision, pre-collision, and post-collision phases. Dashed lines indicate rule-reference values.",
+          "figure_id": "figure-9-8",
+          "figure_number": "9",
+          "height": 207,
+          "image_path": "figures/2612.24753/figure-008.webp",
+          "kind": "figure",
+          "page": 7,
+          "width": 475
+        },
+        {
+          "caption": "Figure 8. Road-class and pressure responses. Heights show 100xm/sm (%): xm is a paired difference for the first five metrics and collision frequency for the sixth. Nested bars denote low/medium/high pressures. Reference scales sm, in axis order, are 0.10 m/s2, 0.15 m/s3, 0.10 m/s, 5 pp, 4 pp, and 100%.",
+          "figure_id": "figure-8-6",
+          "figure_number": "8",
+          "height": 205,
+          "image_path": "figures/2612.24753/figure-009.webp",
+          "kind": "figure",
+          "page": 7,
+          "width": 476
+        },
+        {
+          "caption": "Table 1. Startup parameter comparison. Mean speed covers the first 10 s. Strong braking is acceleration below −3.5m/s2 at the first update; early near-stop is speed below 0.2 m/s in the first 4 s. Denominators are selected followers and all background vehicles, respectively.",
+          "figure_id": "table-1-11",
+          "figure_number": "1",
+          "height": 221,
+          "image_path": "figures/2612.24753/table-010.webp",
+          "kind": "table",
+          "page": 4,
+          "width": 1036
+        },
+        {
+          "caption": "Table 4. Overall background-fleet results: Policy rows are paired differences over 300 conditions, reported as mean ± 95% interval half-width across five seed means (60 conditions each). Low-speed/stop entries are % for rule and percentage points for differences.",
+          "figure_id": "table-4-2",
+          "figure_number": "4",
+          "height": 196,
+          "image_path": "figures/2612.24753/table-011.webp",
+          "kind": "table",
+          "page": 6,
+          "width": 1036
+        },
+        {
+          "caption": "Table 7. Mechanism and analysis ablations. Controller entries count aligned updates (E2E/rule); Split/Whole exclude/include post-collision time. CWT contrasts use raw counts or candidates per 100 effective vehicle-minutes.",
+          "figure_id": "table-7-10",
+          "figure_number": "7",
+          "height": 307,
+          "image_path": "figures/2612.24753/table-012.webp",
+          "kind": "table",
+          "page": 8,
+          "width": 496
+        },
+        {
+          "caption": "Table 2. Policy adapters. Inputs and outputs used in the shared loop.",
+          "figure_id": "table-2-12",
+          "figure_number": "2",
+          "height": 261,
+          "image_path": "figures/2612.24753/table-013.webp",
+          "kind": "table",
+          "page": 4,
+          "width": 483
+        },
+        {
+          "caption": "Table 5. Post-collision excess burden. n is the number of accident runs with common post-collision support; exposure sums common background-vehicle time. Values describe accident trajectories minus their rule counterparts.",
+          "figure_id": "table-5-5",
+          "figure_number": "5",
+          "height": 157,
+          "image_path": "figures/2612.24753/table-014.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 496
+        },
+        {
+          "caption": "Table 6. Paired lane-change differences. Policy–rule contrasts for the two fleet metrics that separate policies; values are LimSim / IDM+MOBIL.",
+          "figure_id": "table-6-7",
+          "figure_number": "6",
+          "height": 148,
+          "image_path": "figures/2612.24753/table-015.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 496
+        },
+        {
+          "caption": "Table 3. Rollout outcomes. E2E pools the five end-to-end policies. Other non-collision runs include 1,088 near-route-end and four terminations triggered by the map-boundary protection rule while the ego was still moving.",
+          "figure_id": "table-3-16",
+          "figure_number": "3",
+          "height": 125,
+          "image_path": "figures/2612.24753/table-016.webp",
+          "kind": "table",
+          "page": 5,
+          "width": 496
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.24753/hero.webp",
+      "novelty": 7,
+      "pdf_url": "https://arxiv.org/pdf/2612.24753",
+      "relevance": 7,
+      "selection_reason": "Traffic-aware closed-loop evaluation of end-to-end autonomous driving policies, directly relevant to learned embodied navigation.",
+      "summary_status": "generated",
+      "title": "Scene2Flow: Evaluating End-to-End Autonomous Driving Beyond the Ego Vehicle",
+      "tldr": "Scene2Flow evaluates autonomous-driving policies by measuring how they affect surrounding traffic, not just the ego vehicle.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "robot-navigation"
+          ],
+          "topic_id": "embodied-ai"
+        }
+      ]
+    },
+    {
+      "abstract": "Document Visual Question Answering (DocVQA) requires multimodal large language models (MLLMs) to locate and reason over information distributed across document pages and heterogeneous visual elements, including text, tables, charts, and figures. Despite recent advances, complex DocVQA requires more than direct image interpretation: agents must identify relevant pages and regions, select tools to extract and process evidence, preserve the provenance of intermediate observations, and control execution before answering. We introduce \\textbf{Agentic-DocVQA}, a training-free, single-agent framework that organizes tool-augmented document understanding through four complementary mechanisms: \\textbf{Explore}, which enables hierarchical document exploration and model-driven page selection; \\textbf{Orchestrate}, which coordinates heterogeneous tools according to question requirements; \\textbf{Ground}, which maintains a source-linked evidence ledger and supports evidence-answer consistency checking; and \\textbf{Control}, which regulates execution through tool-call validation, duplicate suppression, budget management, and answer finalization. Together, these mechanisms establish a structured execution process without requiring additional specialized agents or model training. Experiments across three MLLMs and five DocVQA benchmarks show that Agentic-DocVQA consistently outperforms direct-answer baselines, achieving an average improvement of 5.0\\% across all 15 model-benchmark combinations. These results demonstrate the effectiveness of systematically organizing agent execution for DocVQA.",
+      "arxiv_id": "2612.21446",
+      "arxiv_url": "https://arxiv.org/abs/2612.21446",
+      "authors": [
+        "Hiuyi Cheng",
+        "Xudong Xie",
+        "Teng Yihua",
+        "Nuo Xu",
+        "Jihao Wu",
+        "Dandan Tu",
+        "Lianwen Jin",
+        "Minghui Liao"
+      ],
+      "bullets": [
+        "Targets DocVQA challenges involving multi-page documents and heterogeneous elements such as text, tables, charts, and figures.",
+        "Uses four mechanisms: Explore for page selection, Orchestrate for tool coordination, Ground for source-linked evidence tracking, and Control for validated, budgeted execution.",
+        "Maintains provenance and checks consistency between extracted evidence and final answers.",
+        "Evaluated with three MLLMs across five DocVQA benchmarks, improving over direct-answer baselines by an average of 5.0% across 15 model-benchmark combinations."
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 2. Overview of Agentic-OCR, a single-agent framework for document visual question answering. A single multimodal LLM interacts with the framework through a ReAct-style loop, dynamically selecting tools based on the question and accumulated observations. Agentic-OCR organizes the execution process into four complementary components: (1) Explore, which supports hierarchical document exploration, model-driven page selection, and on-demand visual inspection; (2) Orchestrate, which enables question-aware coordination of heterogeneous tools; (3) Ground, which maintains source-linked evidence and performs evidence-answer consistency checking; and (4) Control, which enforces execution constraints, handles potential failures, and ensures reliable answer finalization.",
+          "figure_id": "figure-2-10",
+          "figure_number": "2",
+          "height": 525,
+          "image_path": "figures/2612.21446/figure-001.webp",
+          "kind": "figure",
+          "page": 4,
+          "width": 1012
+        },
+        {
+          "caption": "Figure 1. Comparison of existing document-agent paradigms and Agentic-DocVQA: (a) multi-agent coordination with specialized agents; (b) retrieval- and information-seeking agents driven by iterative evidence discovery; and (c) Agentic-DocVQA, a training-free single-agent architecture integrating four complementary mechanisms—Explore, Orchestrate, Ground, and Control—for document exploration, tool coordination, evidence management, and execution control.",
+          "figure_id": "figure-1-1",
+          "figure_number": "1",
+          "height": 575,
+          "image_path": "figures/2612.21446/figure-002.webp",
+          "kind": "figure",
+          "page": 2,
+          "width": 1017
+        },
+        {
+          "caption": "Figure 3. Successful evidence-grounded execution of Agentic-DocVQA on a chart-based question. The agent identifies the relevant page, invokes Zoom Page to extract chart values, and verifies the calculated answer against the collected evidence.",
+          "figure_id": "figure-3-8",
+          "figure_number": "3",
+          "height": 286,
+          "image_path": "figures/2612.21446/figure-003.webp",
+          "kind": "figure",
+          "page": 8,
+          "width": 1010
+        },
+        {
+          "caption": "Figure 4. Verification-guided evidence recovery on a ChartQA example. The verification mechanism detects incomplete evidence in the answer, triggering evidence recovery and recalculation. The revised answer incorporates the missing age group and passes verification.",
+          "figure_id": "figure-4-7",
+          "figure_number": "4",
+          "height": 274,
+          "image_path": "figures/2612.21446/figure-004.webp",
+          "kind": "figure",
+          "page": 8,
+          "width": 1006
+        },
+        {
+          "caption": "Table 1. Tool capabilities provided by Agentic-DocVQA.",
+          "figure_id": "table-1-9",
+          "figure_number": "1",
+          "height": 260,
+          "image_path": "figures/2612.21446/table-005.webp",
+          "kind": "table",
+          "page": 4,
+          "width": 425
+        },
+        {
+          "caption": "Table 6. Wall-clock execution time under sequential and parallel tool execution.",
+          "figure_id": "table-6-4",
+          "figure_number": "6",
+          "height": 196,
+          "image_path": "figures/2612.21446/table-006.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 495
+        },
+        {
+          "caption": "Table 3. Comparison between Non-thinking and Thinking inference using Qwen3.5-9B.",
+          "figure_id": "table-3-5",
+          "figure_number": "3",
+          "height": 152,
+          "image_path": "figures/2612.21446/table-007.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 489
+        },
+        {
+          "caption": "Table 4. Component-wise ablation of Agentic-DocVQA.",
+          "figure_id": "table-4-2",
+          "figure_number": "4",
+          "height": 149,
+          "image_path": "figures/2612.21446/table-008.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 487
+        },
+        {
+          "caption": "Table 5. Ablation study of the five prompt categories in Agentic-DocVQA.",
+          "figure_id": "table-5-3",
+          "figure_number": "5",
+          "height": 162,
+          "image_path": "figures/2612.21446/table-009.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 388
+        },
+        {
+          "caption": "Table 7. Tool-level ablation of Agentic-DocVQA. We evaluate the contributions of individual document processing tools by removing one tool at a time while keeping the remaining configuration unchanged.",
+          "figure_id": "table-7-11",
+          "figure_number": "7",
+          "height": 177,
+          "image_path": "figures/2612.21446/table-010.webp",
+          "kind": "table",
+          "page": 12,
+          "width": 387
+        },
+        {
+          "caption": "Table 2. Performance comparison under Thinking Mode across three MLLMs on five DocVQA benchmarks.",
+          "figure_id": "table-2-6",
+          "figure_number": "2",
+          "height": 181,
+          "image_path": "figures/2612.21446/table-011.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 718
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.21446/hero.webp",
+      "novelty": 6,
+      "pdf_url": "https://arxiv.org/pdf/2612.21446",
+      "relevance": 6,
+      "selection_reason": "Agentic tool-augmented framework for evidence-grounded DocVQA with multimodal LLMs, relevant to multimodal foundation-model application.",
+      "summary_status": "generated",
+      "title": "Agentic-DocVQA: From Tool Use to Reliable and Evidence-Grounded DocVQA",
+      "tldr": "Agentic-DocVQA is a training-free single-agent framework that improves complex document question answering by organizing exploration, tool use, evidence grounding, and execution control.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "multimodal-large-language-models"
+          ],
+          "topic_id": "multimodal-foundation-models"
+        }
+      ]
+    },
+    {
+      "abstract": "Audio-visual large language models answer every question under the joint audio-visual condition, even when the question is answerable from audio alone or from video alone. We characterize the resulting failure as a modality-condition mismatch: a condition broader than necessary admits surplus-modality interference, whereas a condition reduced too aggressively causes joint-relation loss. Because the two failures call for opposite interventions, a fixed conditioning policy cannot avoid both. We propose Minimum-Sufficient Decoding (MSD), a training-free framework that chooses the modality condition supplied to the final answer generation pass of a single frozen model. MSD first estimates a model-induced belief over the question's modality requirement, then applies an asymmetric risk rule that keeps the joint condition whenever reduction is judged unsafe. When reduction is admissible, MSD selects an approximately minimum-sufficient condition from audio-only, video-only, and joint candidates, and rejects audio-only choices that the backbone cannot support reliably. MSD adds no trainable parameters, never combines or edits answer token logits, and costs two constrained single-token passes on top of one ordinary generation pass. Across three frozen audio-visual backbones and two hallucination benchmarks, MSD raises overall accuracy over Full-AV decoding by up to 12.2 points on CMM and 9.2 points on AVHBench and outperforms the strongest inference-time baseline on every backbone-benchmark pair.",
+      "arxiv_id": "2612.02269",
+      "arxiv_url": "https://arxiv.org/abs/2612.02269",
+      "authors": [
+        "Fuyao Zhang",
+        "Wei Yang Bryan Lim"
+      ],
+      "bullets": [
+        "Addresses modality-condition mismatch: surplus modalities can cause interference, while removing necessary joint information can lose cross-modal relations.",
+        "Estimates which modality condition the question requires and applies an asymmetric risk rule that preserves joint audio-visual conditioning when reduction is unsafe.",
+        "Selects among audio-only, video-only, and joint decoding, while rejecting unsupported audio-only choices.",
+        "Training-free: adds no parameters, edits no answer logits, and uses two constrained single-token passes beyond ordinary generation.",
+        "Across three frozen backbones and two benchmarks, improves accuracy over Full-AV decoding by up to 12.2 points on CMM and 9.2 points on AVHBench; it beats the strongest inference-time baseline in every comparison."
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 2: Overview of MSD. The frozen audio-visual LLM first estimates a question-level requirement belief from constrained first-token scores. Asymmetric risk arbitration keeps the joint audio-visual condition when reduction is judged unsafe. Otherwise the model selects an approximately minimum-sufficient condition from the supported candidates, rejects unreliable audio-only choices, and performs ordinary autoregressive generation under the selected condition.",
+          "figure_id": "figure-2-3",
+          "figure_number": "2",
+          "height": 527,
+          "image_path": "figures/2612.02269/figure-001.webp",
+          "kind": "figure",
+          "page": 4,
+          "width": 1039
+        },
+        {
+          "caption": "Figure 1: An additional modality is not monotonically beneficial. Moving the decoding condition from video-only to joint audio-visual can either correct an initially wrong prediction or corrupt an already correct one, and the two directions do not cancel out. This bidirectional effect motivates question-dependent selection of the modality condition.",
+          "figure_id": "figure-1-6",
+          "figure_number": "1",
+          "height": 414,
+          "image_path": "figures/2612.02269/figure-002.webp",
+          "kind": "figure",
+          "page": 1,
+          "width": 492
+        },
+        {
+          "caption": "Figure 3: Selection and correction behavior of MSD. (a) The arbitration threshold τ trades joint-condition preservation against surplus-modality removal. (b) Paired comparisons show that CMM gains come mainly from correcting Full-AV errors, whereas AVHBench gains come mainly from correcting harmful under-conditioning.",
+          "figure_id": "figure-3-2",
+          "figure_number": "3",
+          "height": 258,
+          "image_path": "figures/2612.02269/figure-003.webp",
+          "kind": "figure",
+          "page": 7,
+          "width": 989
+        },
+        {
+          "caption": "Table 1: Overall accuracy on CMM and AVHBench. Full-AV is the standard decoding policy that conditions on both modalities for every question; superscript deltas are absolute changes with respect to Full-AV under the same backbone (↑ gain, ↓ drop). VCD* denotes Visual Contrastive Decoding applied to the visual stream, since the original method is defined for vision-language models. On AVHBench, VDAH and ADVH denote video-driven audio hallucination and audio-driven video hallucination, respectively. All values are percentages; best per block in bold.",
+          "figure_id": "table-1-4",
+          "figure_number": "1",
+          "height": 496,
+          "image_path": "figures/2612.02269/table-004.webp",
+          "kind": "table",
+          "page": 6,
+          "width": 1016
+        },
+        {
+          "caption": "Table 2: Component analysis on VideoLLaMA2.1-7B-AV. Starting from direct condition selection, each row adds one component: the joint safeguard of Eq. (12), uncertaintyaware risk (λ > 0 in Eq. (9)), and condition rejection of Eq. (14); the last row is the complete MSD. JCR is the jointcondition rate, the percentage of samples decoded under av. All values are percentages.",
+          "figure_id": "table-2-5",
+          "figure_number": "2",
+          "height": 211,
+          "image_path": "figures/2612.02269/table-005.webp",
+          "kind": "table",
+          "page": 6,
+          "width": 470
+        },
+        {
+          "caption": "Table 3: Mechanism analysis on the 1,200 CMM samples with VideoLLaMA2.1-7B-AV. Each denominator is the corresponding reference subset: Full-AV errors, direct-selection correct predictions, or direct-selection errors",
+          "figure_id": "table-3-1",
+          "figure_number": "3",
+          "height": 98,
+          "image_path": "figures/2612.02269/table-006.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 500
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2612.02269/hero.webp",
+      "novelty": 7,
+      "pdf_url": "https://arxiv.org/pdf/2612.02269",
+      "relevance": 7,
+      "selection_reason": "Training-free decoding for modality-condition selection in audio-visual LLMs, directly relevant to multimodal LLM inference.",
+      "summary_status": "generated",
+      "title": "Minimum-Sufficient Decoding for Hallucination Mitigation in Audio-Visual LLMs",
+      "tldr": "Minimum-Sufficient Decoding reduces hallucinations in frozen audio-visual LLMs by adaptively using the least modality information needed to answer each question.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "multimodal-large-language-models"
+          ],
+          "topic_id": "multimodal-foundation-models"
+        }
+      ]
+    },
+    {
+      "abstract": "Direct access attention replaces context search with a learned integer lookup. Each token is projected to a $d_k$-dimensional code whose signs select one of $2^{d_k}$ memory cells. Its value is written to that cell; a query with matching signs retrieves it in $O(d_k+d_v)$ operations per head, independent of context length $T$. Softmax attention compares each query with every context key, costing $O(T(d_k+d_v))$ operations per head and separating $2^{O(d_k)}$ pairs. Linear attention superposes pairs in a fixed-width matrix, costing $O(d_k d_v)$ operations, independent of $T$, but separating only $O(d_k)$ pairs per head. Direct access replaces the product of key and value widths with their sum and provides $2^{d_k}$ cells, at the cost of storing $2^{d_k} d_v$ values per head. An efficient differentiable training algorithm factorises address learning into $d_k$ independent bit probabilities. This lets gradients adjust addresses; at inference, each bit becomes a definite binary choice, enabling integer lookup. Training and inference agree when these probabilities approach zero or one. Because cross-entropy alone does not reliably produce such certainty, we add an address-entropy penalty after the model has learned to match queries to the correct keys. On in-context associative recall, one-layer models with matched parameter counts achieve perfect accuracy at every tested task size, from 8 to 512 stored pairs, using either direct access or softmax attention. At 512 pairs, linear attention achieves 0.340 accuracy; a selective state-space model with the same state size performs at chance beyond 32 pairs. Direct access preserves softmax's accuracy while reducing attention-route decoding cost by three orders of magnitude.",
+      "arxiv_id": "2611.38402",
+      "arxiv_url": "https://arxiv.org/abs/2611.38402",
+      "authors": [
+        "Simon Dennis",
+        "Rivaan Patil",
+        "Hao Guo",
+        "Kevin Shabahang"
+      ],
+      "bullets": [
+        "Tokens are assigned to one of 2^d_k memory cells via the signs of learned codes; matching queries retrieve stored values in O(d_k+d_v), independent of context length.",
+        "A differentiable bit-probability factorization enables address learning, while an address-entropy penalty encourages discrete inference-time lookups.",
+        "Unlike linear attention’s limited pair separation, direct access provides exponentially many addressable cells, trading compute for 2^d_k d_v memory per head.",
+        "On associative recall with 8–512 stored pairs, matched-parameter direct-access and softmax models achieved perfect accuracy.",
+        "At 512 pairs, linear attention reached 0.340 accuracy and the comparable selective state-space model was at chance beyond 32 pairs; direct access reduced attention-route decoding cost by three orders of magnitude."
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 2: Recall accuracy against the cost of emitting one token, for five mechanisms at matched parameter counts. Each point is one task size, the stored pairs running from 8 to 512 along every series with the context growing with them, T=2N+80. Accuracy is the compiled read for direct access attention and the ordinary read otherwise; cost is the analytic FLOP count for the attention route alone, given in Table 1. The selective SSM is at its conventional state size, 9% short of the other four on parameters; a run at the larger state size that matches them is reported in the text, and Appendix E tabulates both axes.",
+          "figure_id": "figure-2-4",
+          "figure_number": "2",
+          "height": 308,
+          "image_path": "figures/2611.38402/figure-001.webp",
+          "kind": "figure",
+          "page": 9,
+          "width": 703
+        },
+        {
+          "caption": "Figure 1: Direct access attention at dk=3, with real numbers. The cue’s code z = (+0.9,−0.4,+0.7) has sign pattern 1 0 1, which selects cell 5 of the eight, and the target’s value is written there and read back from it. The codebook A holds every ±1 pattern as a column, which is why the highest-scoring column is the one matching the signs of z (Section 3.1). Training uses the softmax over cells, shown at the bottom; at inference the cell index is computed from the sign bits alone (Section 3.4).",
+          "figure_id": "figure-1-2",
+          "figure_number": "1",
+          "height": 204,
+          "image_path": "figures/2611.38402/figure-002.webp",
+          "kind": "figure",
+          "page": 2,
+          "width": 686
+        },
+        {
+          "caption": "Table 1: Asymptotics and analytic decode cost, per token, for the attention route alone, at H=22, dk=12, dv=32 and window w=8, with the selective SSM at din=528 and dst=16. Parameters are 2Hdmodel(dk+dv) for the four attention-style rows; the SSM row carries 9% fewer, and has no standard closed-form address-capacity bound.",
+          "figure_id": "table-1-3",
+          "figure_number": "1",
+          "height": 155,
+          "image_path": "figures/2611.38402/table-003.webp",
+          "kind": "table",
+          "page": 8,
+          "width": 810
+        },
+        {
+          "caption": "Table 3: Recall accuracy against the number of stored pairs. Every mechanism but the SSM has the same parameter count, dmodel(2 ∑ h d h k + 2Hdv), which is 511,104 attention parameters and 1,735,932 in the whole model at N=256; the SSM row carries 464,640 in its mixer. One layer, 22 heads, dk and dv widths of 12 and 32, 30,000 steps. Chance is 1/512, the size of the entity pool the answer is drawn from. The selective SSM row is at dst=16. The direct-access row is the compiled read of (3); the other four mechanisms have no compiled read and are reported as they run.",
+          "figure_id": "table-3-5",
+          "figure_number": "3",
+          "height": 194,
+          "image_path": "figures/2611.38402/table-004.webp",
+          "kind": "table",
+          "page": 20,
+          "width": 682
+        },
+        {
+          "caption": "Table 4: Decode FLOPs on the attention route to emit one token, for the same five mechanisms and the same task sizes as Table 3, from flops.py. The context grows with the task, T=2N+80, so softmax grows with it while the other four do not. Counts the attention route only: the MLP and the projections are identical across mechanisms and would swamp the comparison. Parameters are equal in the four attention-style rows; the SSM row carries 9% fewer, as Table 3 notes.",
+          "figure_id": "table-4-1",
+          "figure_number": "4",
+          "height": 193,
+          "image_path": "figures/2611.38402/table-005.webp",
+          "kind": "table",
+          "page": 21,
+          "width": 768
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2611.38402/hero.webp",
+      "novelty": 8,
+      "pdf_url": "https://arxiv.org/pdf/2611.38402",
+      "relevance": 8,
+      "selection_reason": "Introduces a constant-time attention alternative with large associative memory, directly relevant to efficient attention mechanisms.",
+      "summary_status": "generated",
+      "title": "Direct access attention: associative recall at a fraction of the compute of softmax, linear attention and state-space models",
+      "tldr": "Direct access attention uses learned binary addresses for constant-time memory lookup, matching softmax recall accuracy while greatly reducing retrieval computation.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "efficient-attention"
+          ],
+          "topic_id": "efficient-ai"
+        }
+      ]
+    },
+    {
+      "abstract": "Reduced-order models (ROMs) can lose accuracy over long forecast horizons, particularly outside their training regime. We show that accurate long-horizon prediction remains possible when the ROM retains sufficient short-horizon fidelity and is intermittently corrected using sparse observations. We achieve this by coupling Operator Inference (OpInf) with correction-windowed 4D-Variational data assimilation and strategically selected measurements. Assimilation is triggered only when the model--observation discrepancy exceeds a prescribed threshold, while the polynomial structure of OpInf provides an explicit reduced-order Jacobian and adjoint for efficient gradient evaluation entirely in reduced coordinates. Sensor locations are selected using column-pivoted QR decomposition of the reduced basis. We derive a sufficient condition that determines when the reduced-order OpInf gradient remains a valid descent direction for the full-order objective within the reduced subspace. The analysis shows that shorter correction horizons limit the amplification of forward-model and adjoint errors entering this condition, explaining why reduced-order assimilation can remain effective despite poor long-horizon ROM predictions. The framework is demonstrated on the Duffing oscillator, the one-dimensional viscous Burgers equation, and high-dimensional sea-surface-temperature prediction. Across these problems, intermittent assimilation extends the useful predictive horizon of the ROM, while sparse strategically placed measurements recover performance close to full-state assimilation. These results show that long-horizon ROM accuracy is not required for effective prediction when sufficient short-horizon fidelity is retained for repeated state correction.",
+      "arxiv_id": "2611.38085",
+      "arxiv_url": "https://arxiv.org/abs/2611.38085",
+      "authors": [
+        "Madduri Sai Hemanth Yagna Kasyap",
+        "Manikandan Mathur",
+        "Aniketh Kalur"
+      ],
+      "bullets": [
+        "Combines Operator Inference with correction-windowed 4D-Var data assimilation in reduced coordinates.",
+        "Triggers assimilation only when model–observation error exceeds a prescribed threshold.",
+        "Uses OpInf’s polynomial structure for reduced-order Jacobians and adjoints, and selects sensors via pivoted QR.",
+        "Derives a condition for reduced-order gradients to remain valid descent directions for the full-order objective.",
+        "Demonstrations on the Duffing oscillator, viscous Burgers equation, and sea-surface-temperature prediction show extended predictive horizons and near-full-state-assimilation performance with sparse measurements."
+      ],
+      "categories": [
+        "cs.LG",
+        "math-ph",
+        "physics.geo-ph"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Fig. 1 Illustration of error-triggered correction-windowed 4D-Var strategy during testing period. The figure is a schematic, not based on a real system. Unassimilated OpInf ROM forecast (blue dashed line), which gradually diverges from the observations. Sparse circles (in black) mark noisy observations available intermittently. When forecast error exceeds the error threshold 𝜏, a backwards-looking assimilation correction window of length 𝑁window steps is activated (pink-shaded band). The 4D-Var optimisation propagates information backwards to the start of this correction window and corrects the state prediction (orange solid line ) to better fit the observations.",
+          "figure_id": "figure-1-9",
+          "figure_number": "1",
+          "height": 421,
+          "image_path": "figures/2611.38085/figure-001.webp",
+          "kind": "figure",
+          "page": 13,
+          "width": 966
+        },
+        {
+          "caption": "Fig. 2 Error-triggered correction-windowed 4D-Var assimilation for the Duffing oscillator. (a) Displacement and (b) velocity trajectories comparing the reference solution, the open-loop OpInf forecast, and the corrected OpInf-DA trajectory. Circles denote the noisy observations available intermittently in time, and the shaded regions indicate activated correction windows. The state corrections repeatedly re-align the learned-model trajectory with the reference solution after the open-loop forecast departs from it.",
+          "figure_id": "figure-2-2",
+          "figure_number": "2",
+          "height": 605,
+          "image_path": "figures/2611.38085/figure-002.webp",
+          "kind": "figure",
+          "page": 29,
+          "width": 949
+        },
+        {
+          "caption": "Fig. 4 Relative 𝐿2 prediction error for the Burgers’ equation across training (𝑡 ≤ 0.24) and testing (𝑡 > 0.24). (a) Comparison of the autonomous OpInf forecast, correction-windowed assimilation using full-state observations, and assimilation using 𝑚 = 4 CPQR-selected sensors. (b) Enlarged view of a representative testing interval showing observation times and an activated correction window. The state correction reduces the accumulated forecast error before the ROM resumes forward propagation.",
+          "figure_id": "figure-4-5",
+          "figure_number": "4",
+          "height": 555,
+          "image_path": "figures/2611.38085/figure-003.webp",
+          "kind": "figure",
+          "page": 33,
+          "width": 938
+        },
+        {
+          "caption": "Fig. 6 Spatial and temporal characteristics of the SST dataset used in the assimilation experiment. (a) Representative SST field at reference time 𝑇1 with probe locations P1, P2, and P3 along the 90◦E meridian. (b) SST evolution at the three probe locations over the full study interval. The shaded regions indicate the training, validation, and testing periods.",
+          "figure_id": "figure-6-12",
+          "figure_number": "6",
+          "height": 469,
+          "image_path": "figures/2611.38085/figure-004.webp",
+          "kind": "figure",
+          "page": 37,
+          "width": 995
+        },
+        {
+          "caption": "Fig. 8 Temporal evolution of SST at the three probe locations along the 90◦E meridian: P1 (18◦N), P2 (15◦N), and P3 (12◦N). The reference trajectories are compared with the open-loop OpInf forecast, full-state assimilation, and assimilation using𝑚 = 12 CPQR-selected measurements. The shaded regions indicate the training, validation, and testing intervals, while 𝑇2 and 𝑇3 correspond to the spatial fields shown in Figure 7. During testing, the corrected trajectories remain closer to the reference evolution than the open-loop forecast over much of the prediction interval.",
+          "figure_id": "figure-8-11",
+          "figure_number": "8",
+          "height": 463,
+          "image_path": "figures/2611.38085/figure-005.webp",
+          "kind": "figure",
+          "page": 41,
+          "width": 928
+        },
+        {
+          "caption": "Fig. 5 Sensitivity of the Burgers’ assimilation results to the online correction parameters. (a) Cumulative observation-space discrepancy as a function of correction-window length 𝑁window; the lowest value among the tested configurations occurs at 𝑁window = 7. (b) Dependence of the cumulative discrepancy on observation period and trigger threshold 𝜏. The Neon Green marker denotes the configuration 𝑓obs = 1/5 and 𝜏 = 0.1 used in the Burgers’ experiments. The selected parameters represent the best-performing settings within the tested sweep and are not intended as universal optima.",
+          "figure_id": "figure-5-7",
+          "figure_number": "5",
+          "height": 364,
+          "image_path": "figures/2611.38085/figure-006.webp",
+          "kind": "figure",
+          "page": 35,
+          "width": 1039
+        },
+        {
+          "caption": "Fig. 10 Initial-condition recovery via OpInf-DA in the smooth regime. (a) From a clipped initial guess, adjoint-based OpInf-DA with three sparse sensors restores the missing sine amplitude. (b) Ground-truth spatiotemporal evolution from the true initial condition. (c) Unassimilated evolution from the clipped guess, showing persistent amplitude deficit. (d) Assimilated evolution from the corrected initial condition, recovering dynamics consistent with ground truth. This demonstrates successful information recovery when ROM fidelity is sustained throughout the assimilation window.",
+          "figure_id": "figure-10-8",
+          "figure_number": "10",
+          "height": 349,
+          "image_path": "figures/2611.38085/figure-007.webp",
+          "kind": "figure",
+          "page": 46,
+          "width": 1060
+        },
+        {
+          "caption": "Fig. 11 Single-window OpInf-DA for the mixed-regime Burgers’ forecast. (a) Time-resolved relative 𝐿2 error for the open-loop ROM and the single-window corrected forecast. (b)–(d) Ground-truth evolution, open-loop OpInf forecast, and single-window OpInf-DA forecast, respectively. Although the optimized initial condition improves agreement over the earlier portion of the window, the correction provides little improvement once the trajectory evolves beyond the regime accurately represented by the fixed ROM.",
+          "figure_id": "figure-11-1",
+          "figure_number": "11",
+          "height": 380,
+          "image_path": "figures/2611.38085/figure-008.webp",
+          "kind": "figure",
+          "page": 47,
+          "width": 956
+        },
+        {
+          "caption": "Fig. 3 Burgers’ equation correction-windowed assimilation results. (a) Ground-truth evolution over the full simulation interval. (b) Autonomous OpInf forecast, showing increasing error in the post-training regime. (c) Corrected trajectory using full-state observations and (d) the corresponding absolute error. (e) Corrected trajectory using the𝑚 = 4 CPQR-selected observations and (f) the corresponding absolute error. Both observation configurations substantially reduce the post-training error relative to the autonomous ROM, with the sparse configuration recovering behavior close to the full-state reference.",
+          "figure_id": "figure-3-6",
+          "figure_number": "3",
+          "height": 377,
+          "image_path": "figures/2611.38085/figure-009.webp",
+          "kind": "figure",
+          "page": 33,
+          "width": 960
+        },
+        {
+          "caption": "Fig. 7 Spatial SST fields at two representative times, 𝑇2 and 𝑇3, during the February testing period. The rows show the reference SST field, the open-loop OpInf forecast, correction using full-state observations, and correction using𝑚 = 12 CPQR-selected measurement locations, respectively. The selected measurement locations are indicated by white circles in the sparse-assimilation panels. Both assimilation configurations recover the large-scale spatial temperature structure more accurately than the open-loop ROM forecast.",
+          "figure_id": "figure-7-10",
+          "figure_number": "7",
+          "height": 1014,
+          "image_path": "figures/2611.38085/figure-010.webp",
+          "kind": "figure",
+          "page": 40,
+          "width": 849
+        },
+        {
+          "caption": "Fig. 9 Relative 𝐿2 error across the training, validation, and testing intervals for the open-loop OpInf forecast, assimilation using 𝑚 = 12 CPQR-selected measurements, and assimilation using full-state observations. (a) Error evolution over the complete study period; 𝑇2 and 𝑇3 denote the representative testing times shown in Figure 7. (b) Enlarged view of the transition into the testing interval, showing the observation times and a representative activated correction window.",
+          "figure_id": "figure-9-4",
+          "figure_number": "9",
+          "height": 812,
+          "image_path": "figures/2611.38085/figure-011.webp",
+          "kind": "figure",
+          "page": 42,
+          "width": 927
+        },
+        {
+          "caption": "Fig. 12 Effect of sensor placement on Burgers’ assimilation performance. The open-loop ROM forecast is compared with correction using 𝑚 = 4 equidistant sensors, 𝑚 = 4 CPQR-selected sensors, and full-state observations. For the same sensor count, the CPQR-selected configuration substantially reduces the relative 𝐿2 error and closely approaches the full-state reference, demonstrating the importance of measurement placement with respect to the retained POD subspace.",
+          "figure_id": "figure-12-13",
+          "figure_number": "12",
+          "height": 256,
+          "image_path": "figures/2611.38085/figure-012.webp",
+          "kind": "figure",
+          "page": 48,
+          "width": 916
+        },
+        {
+          "caption": "Table 1 SST forecast-error metrics over the 28-day testing period for the unassimilated ROM, sparse-sensor assimilation with 𝑚 = 12 CPQR-selected measurements, and full-state assimilation. Efficiency measures the fraction of the error reduction obtained with full-state observations that is recovered using sparse measurements.",
+          "figure_id": "table-1-3",
+          "figure_number": "1",
+          "height": 187,
+          "image_path": "figures/2611.38085/table-013.webp",
+          "kind": "table",
+          "page": 39,
+          "width": 956
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2611.38085/hero.webp",
+      "novelty": 6,
+      "pdf_url": "https://arxiv.org/pdf/2611.38085",
+      "relevance": 5,
+      "selection_reason": "Learned reduced-order dynamics with intermittent observation-based correction for long-horizon prediction, relevant to environment-dynamics prediction though not video or action-centric.",
+      "summary_status": "generated",
+      "title": "Extrapolative Operator Inference with State Correction: An Error-Triggered Windowed 4D-Var Framework",
+      "tldr": "An error-triggered, intermittently corrected ROM can maintain accurate long-horizon predictions using short-horizon fidelity and sparse, strategically placed observations.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [],
+          "topic_id": "world-models"
+        }
+      ]
+    },
+    {
+      "abstract": "Robots and other physical-AI systems increasingly rely on vision-language models (VLMs) to perceive a scene and predict how it will evolve. Yet many questions in video benchmarks can be answered from a single frame, so a high score does not show that a model followed the scene over time. We introduce GRIP-V, the video version of GRIP: 40 procedurally generated sub-benchmarks in seven reasoning families, from mechanics and fluids to occlusion, agents, and rule tracking, with 2,500 clips per sub-benchmark and ten questions per clip (1 million questions). Every answer is computed from the simulated scene state and checked by a validator. Questions climb a five-rung ladder from observation through relations, measurement, and multi-step integration to counterfactual reasoning, and 81.1% are flagged as requiring motion because they ask about the trajectory, such as event counts or order, rather than the end state. We evaluated eleven open-weight VLMs on a 100,000-question subset. The best model answers 55.6% of the questions, against a constant-answer baseline of 28.1%. Shown only the final frame, three of five tested models lose 14-15 points of baseline-adjusted accuracy, so they do use motion. Accuracy, however, falls by up to 37 points from the first rung to the last, eight of eleven models are within 6 points of the baseline on counterfactuals, and no model reliably detects injected rule violations. Current VLMs can follow how a scene unfolds, but not yet predict how it would change under an intervention or notice when it breaks the rules, the two abilities a robot needs to plan and to monitor its own actions.",
+      "arxiv_id": "2611.38033",
+      "arxiv_url": "https://arxiv.org/abs/2611.38033",
+      "authors": [
+        "Hamza Hanif",
+        "Muhammad Bilal Khan",
+        "Inam ur Rehman",
+        "Amgad Muneer",
+        "Bilal Jawaid",
+        "Muhammad Maaz Uddin",
+        "Anas Zafar",
+        "Shahzaib Abbas",
+        "Ahmad Abdullah Qamar",
+        "Aizan Zafar",
+        "Aman Chadha",
+        "Hong Yan",
+        "Rizwan Qureshi"
+      ],
+      "bullets": [
+        "Introduces 40 procedurally generated video sub-benchmarks spanning seven reasoning families, with validated answers from simulated scene states.",
+        "Uses a five-level reasoning ladder from observation to counterfactual reasoning; 81.1% of questions require tracking motion or trajectories.",
+        "Evaluates eleven open-weight VLMs on 100,000 questions; the best achieves 55.6% accuracy versus a 28.1% constant-answer baseline.",
+        "Models often use temporal information, but accuracy drops by up to 37 points from basic observation to counterfactual reasoning.",
+        "Eight of eleven models perform close to baseline on counterfactuals, and none reliably detect injected rule violations."
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 3. Generation and validation pipeline. (1) Each clip starts from a seeded parameter record. (2) Analytical expressions or deterministic simulations produce the scene state s(t), which drives both (3a) the renderer and (3b) the ten-question ladder (bars: expected questions per level). (4) The validator reconstructs the scene from stored parameters, re-derives the answers, and checks sampled decoded frames against the expected state. (5) Each released clip includes its annotations and a held final frame for static-image control.",
+          "figure_id": "figure-3-7",
+          "figure_number": "3",
+          "height": 282,
+          "image_path": "figures/2611.38033/figure-001.webp",
+          "kind": "figure",
+          "page": 4,
+          "width": 1029
+        },
+        {
+          "caption": "Figure 2. One GRIP-V clip per reasoning family (three frames of the first clip, left to right in time) with one of its ten questions (GT: ground truth; each question has two to four options). Every answer depends on what happens during the clip: the order of events, a direction of motion, or where a hidden object went.",
+          "figure_id": "figure-2-6",
+          "figure_number": "2",
+          "height": 409,
+          "image_path": "figures/2611.38033/figure-002.webp",
+          "kind": "figure",
+          "page": 4,
+          "width": 1036
+        },
+        {
+          "caption": "Figure 6. Qualitative results: the best model on three clips (three frames each, left to right in time). For each clip, one question that Qwen3.6-27B answers correctly (✓) and one that it gets wrong (✗), with how many of the eleven models answer it correctly. The model counts how often the cup moves but places it wrongly after its first move (a), measures the leak but cannot undo it in the counterfactual (b), and finds the first crossing but not which strand passes over most (c).",
+          "figure_id": "figure-6-5",
+          "figure_number": "6",
+          "height": 232,
+          "image_path": "figures/2611.38033/figure-003.webp",
+          "kind": "figure",
+          "page": 8,
+          "width": 1036
+        },
+        {
+          "caption": "Figure 4. Raw accuracy across the five-rung ladder (%, strict), one panel per model family. Dashed line and grey band: the constant-answer baseline of each rung. The largest raw L5 advantage over the baseline is 11.6 points.",
+          "figure_id": "figure-4-2",
+          "figure_number": "4",
+          "height": 475,
+          "image_path": "figures/2611.38033/figure-004.webp",
+          "kind": "figure",
+          "page": 6,
+          "width": 487
+        },
+        {
+          "caption": "Figure 1. The GRIP-V taxonomy. 40 video sub-benchmarks (outer ring) grouped into seven reasoning families (inner ring), each with 2,500 procedurally generated clips and ten questions per clip. A red dot marks the 3 sub-benchmarks with injected singleviolation clips.",
+          "figure_id": "figure-1-1",
+          "figure_number": "1",
+          "height": 493,
+          "image_path": "figures/2611.38033/figure-005.webp",
+          "kind": "figure",
+          "page": 1,
+          "width": 494
+        },
+        {
+          "caption": "Table 1. Comparison with video reasoning benchmarks. Derived: ground truth computed from the generating program. Proc.: procedurally generated. Ladder: shared compositional difficulty levels. 1-frame: explicit single-frame control. Viol.: localized rule-violation detection. (✓): partial; some clips recorded rather than generated, fixed reasoning types or tasks rather than a graded ladder, a single-frame baseline for only one task or model, or cliplevel detection without localization.",
+          "figure_id": "table-1-4",
+          "figure_number": "1",
+          "height": 271,
+          "image_path": "figures/2611.38033/table-006.webp",
+          "kind": "table",
+          "page": 3,
+          "width": 481
+        },
+        {
+          "caption": "Table 4. Final-frame control (baseline-adjusted accuracy, points; strict; 25 clips per sub-benchmark, 10,000 questions per model). Gain: video minus final frame, with a 95% clip-bootstrap interval; Flag./Unfl.: gain with and without the motion flag. InternVideo2.5 sees the image without its video token compression.",
+          "figure_id": "table-4-3",
+          "figure_number": "4",
+          "height": 125,
+          "image_path": "figures/2611.38033/table-007.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 437
+        },
+        {
+          "caption": "Table 2. GRIP-V composition and relevance to robotics and physical AI. Sub.: sub-benchmarks (2,500 clips and 25,000 questions each). Var.: scenario variants. V: sub-benchmarks with injected violations.",
+          "figure_id": "table-2-8",
+          "figure_number": "2",
+          "height": 303,
+          "image_path": "figures/2611.38033/table-008.webp",
+          "kind": "table",
+          "page": 5,
+          "width": 498
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2611.38033/hero.webp",
+      "novelty": 8,
+      "pdf_url": "https://arxiv.org/pdf/2611.38033",
+      "relevance": 8,
+      "selection_reason": "A video benchmark specifically designed to test temporal geometric and physical reasoning in VLMs, directly relevant to video understanding.",
+      "summary_status": "generated",
+      "title": "Watch, Don't Glance: A Procedurally Generated Video Benchmark for Temporal Geometric and Physical Reasoning",
+      "tldr": "GRIP-V shows that current vision-language models can track video dynamics but struggle with multi-step counterfactual reasoning and detecting rule violations.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "video-understanding"
+          ],
+          "topic_id": "video-models"
+        }
+      ]
+    },
+    {
+      "abstract": "Deep learning has been widely adopted for organ segmentation in medical images, yet its predictions can still contain errors, such as missing target tissue or incorrectly including surrounding structures. Experts typically identify these errors by examining tissue contrast, anatomical continuity, and organ-specific characteristics across multiple views. However, manual review is time-consuming, and existing automated methods often require experts to interpret the detected errors. We propose SERA, an agentic framework for detecting and localizing errors in 3D organ segmentations. SERA follows a structured review process that combines rapid screening, organ-specific analysis, and evidence-based verification. First, a lightweight logistic regression model scores slices using features inspired by expert review, including boundary contrast, mask area changes, and inter-slice overlap; the agent sets a threshold to select slices for inspection. For each selected slice, SERA generates initial bounding boxes based on organ-specific intensity and geometric features. The agent then examines windowed images, multiplanar views, and tissue measurements, using organ profiles to distinguish segmentation errors from normal anatomical structures. It further refines the bounding boxes through additional observations and geometric tools to improve localization accuracy. Finally, a verification step resolves ambiguous cases and reduces incorrect predictions. SERA outputs the location, type, confidence, and supporting evidence for each detected error. We evaluate SERA across multiple organs and CT and MRI datasets, demonstrating its effectiveness in detecting and localizing segmentation errors.",
+      "arxiv_id": "2611.38016",
+      "arxiv_url": "https://arxiv.org/abs/2611.38016",
+      "authors": [
+        "Delin An",
+        "Mingqi Xu",
+        "Pengfei Gu",
+        "Jian-Xun Wang"
+      ],
+      "bullets": [
+        "Targets missed tissue and incorrectly included surrounding structures in organ segmentations.",
+        "Uses lightweight slice screening based on boundary contrast, mask-area changes, and inter-slice overlap.",
+        "Analyzes selected slices with organ-specific intensity, geometric features, multiplanar views, and tissue measurements.",
+        "Refines error bounding boxes and verifies ambiguous cases to reduce incorrect predictions.",
+        "Evaluated across multiple organs and CT/MRI datasets, showing effective error detection and localization."
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 2. Qualitative comparison of CT and MRI slices, with the same image and crop within each column. The top three rows show reference masks (green), input segmentations (blue), and missing (red) or excess (yellow) tissue.",
+          "figure_id": "figure-2-4",
+          "figure_number": "2",
+          "height": 645,
+          "image_path": "figures/2611.38016/figure-001.webp",
+          "kind": "figure",
+          "page": 8,
+          "width": 775
+        },
+        {
+          "caption": "Table 1. Error-slice detection and box localization on nine CT and MRI dataset. Scores are mean ± SD (%); P , R, and F1 concern error-slice detection, mIoU concerns error boxes, and Type denotes error-type accuracy. Bold marks the highest mean among the four methods for each metric and dataset.",
+          "figure_id": "table-1-2",
+          "figure_number": "1",
+          "height": 581,
+          "image_path": "figures/2611.38016/table-002.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 1036
+        },
+        {
+          "caption": "Table 2. LLM agent comparison within SERA. Quality scores are macro mean ± SD across the nine datasets (%), with the highest mean in each metric in bold. Tokens and API costs are averaged per complete agent-reviewed slice. Input denotes uncached input, Cached denotes cache-read tokens, and Total sums input, cached, and output tokens. Relative cost is normalized to GPT-6 Astra.",
+          "figure_id": "table-2-3",
+          "figure_number": "2",
+          "height": 233,
+          "image_path": "figures/2611.38016/table-003.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 1036
+        },
+        {
+          "caption": "Table 3. Component ablation with GPT-6 Astra across nine datasets. ∆F1 and ∆ mIoU are gains over Agent only in percentage points, computed from the reported means. Bold marks the highest mean per metric.",
+          "figure_id": "table-3-1",
+          "figure_number": "3",
+          "height": 162,
+          "image_path": "figures/2611.38016/table-004.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 1036
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2611.38016/hero.webp",
+      "novelty": 6,
+      "pdf_url": "https://arxiv.org/pdf/2611.38016",
+      "relevance": 6,
+      "selection_reason": "Agentic framework that combines visual observations, geometric tools, and organ-specific reasoning to localize 3D segmentation errors, relevant to multimodal spatial reasoning.",
+      "summary_status": "generated",
+      "title": "SERA: Towards Reliable Medical Image Segmentation through Agentic Error Review",
+      "tldr": "SERA is an agentic framework that detects, localizes, and explains errors in 3D medical organ segmentations through structured, expert-inspired image review.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "spatial-intelligence"
+          ],
+          "topic_id": "multimodal-foundation-models"
+        }
+      ]
+    },
+    {
+      "abstract": "Multimodal Large Language Models (MLLMs) struggle with fine-grained visual understanding, where decisive evidence is easily overlooked. Recent privileged vision on-policy distillation (OPD) trains a full-image student to imitate a teacher given privileged visual evidence (e.g., an enlarged ground-truth crop view). However, token-level imitation transfers the teacher's confident answering behavior instead of perceptual access. This induces a two-level imitation gap: an end-to-end yes-bias, in which the student affirms false visual claims more often than its base model, and behavior-level suppression of native tool use. To let the student acquire the teacher's view from its own image instead of imitating across the gap, we propose LEAP (Learning to Equalize Access to the Privileged View), shifting privileged distillation from passive answer imitation to active evidence acquisition. LEAP factorizes one policy into trigger, tool-call, and answer tokens, each with its own supervision: the student's direct-answer failures calibrate when to look, overlap with the evidence region rewards where it looks, and contrastive privileged distillation teaches what to answer. Across six fine-grained benchmarks, LEAP improves over Vision-OPD by 5.49 points at 4B and 3.49 at 9B and on average outperforms prior privileged distillation, agentic ``Thinking with Images'' methods, closed-source models, and larger open-source models. It mitigates the imitation gap by cutting false affirmations below the released methods, preserving 87% native zoom calls, matching ground-truth evidence views on ZoomBench with self-acquired views, and transferring zero-shot to remote sensing. Code and models will be released at https://github.com/Da1daidaidai/LeapOPD.",
+      "arxiv_id": "2611.38015",
+      "arxiv_url": "https://arxiv.org/abs/2611.38015",
+      "authors": [
+        "Pengyu Dai",
+        "Hongruixuan Chen",
+        "Junjue Wang",
+        "Jian Song",
+        "Yafei Ou",
+        "Yuzeng Chen",
+        "Junshi Xia",
+        "Naoto Yokoya"
+      ],
+      "bullets": [
+        "Privileged on-policy distillation can make students imitate confident answers rather than gain the teacher’s visual access, causing false affirmations and suppressing tool use.",
+        "LEAP factorizes the policy into trigger, tool-call, and answer tokens with separate supervision.",
+        "It learns when to inspect from direct-answer failures, where to inspect from evidence-region overlap, and what to answer through contrastive privileged distillation.",
+        "Across six fine-grained benchmarks, LEAP improves over Vision-OPD by 5.49 points at 4B and 3.49 at 9B.",
+        "It lowers false affirmations, preserves 87% of native zoom calls, matches ground-truth evidence views, and transfers zero-shot to remote sensing."
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Fig. 1 | LEAP shifts privileged distillation from passive imitation to active evidence acquisition. (a) Instead of imitating a crop teacher across unequal views and erring without zooming (Vision-OPD), LEAP equalizes views via overlap-guided zooming (one call, IoU 0.97), (b) gaining up to +9.83 points across all six benchmarks and (c) lifting the 4B mean to 82.24% (Table 1).",
+          "figure_id": "figure-1-3",
+          "figure_number": "1",
+          "height": 721,
+          "image_path": "figures/2611.38015/figure-001.webp",
+          "kind": "figure",
+          "page": 2,
+          "width": 950
+        },
+        {
+          "caption": "Fig. 2 | Imitating across unequal views induces a two-level imitation gap. (a) Here, evidence fills 0.9% of full-view tokens vs. 68% of the crop. Matching the teacher transfers confident behavior without access: four released 4B students (b) affirm more false claims and abstain less on masked evidence, and (c) zoom less and lose accuracy even under forced calls (Tables S1, S2, S9).",
+          "figure_id": "figure-2-5",
+          "figure_number": "2",
+          "height": 661,
+          "image_path": "figures/2611.38015/figure-002.webp",
+          "kind": "figure",
+          "page": 3,
+          "width": 950
+        },
+        {
+          "caption": "Fig. 4 | LEAP’s lead concentrates on small evidence, and its own views match ground-truth views. (a) On ZoomBench, LEAP’s lead over the best released method concentrates on the two smallest evidence quartiles (up to +11.4 pp). (b) Without BAT and PEA, VPD suppresses zoom calls and drives inspection AUROC below chance during training, whereas LEAP lifts it to 0.62. (c) With our procedure, LEAP’s own views recover 101% of its single-pass-to-GT-crop gap, versus 14% for Vision-OPD-4B. Error bars: 95% intervals.",
+          "figure_id": "figure-4-8",
+          "figure_number": "4",
+          "height": 226,
+          "image_path": "figures/2611.38015/figure-003.webp",
+          "kind": "figure",
+          "page": 13,
+          "width": 939
+        },
+        {
+          "caption": "Fig. 3 | LEAP equalizes perceptual access by supervising three token stages in one factorized policy. (a) In training, one policy Πθ(a, y | x) learns what to answer by distilling a crop teacher’s contrastive target Tβt (VPD), where to look by rewarding box b’s overlap with b (PEA), and when to look by calibrating trigger gθ from direct-answer failures e (BAT). (b) At test time, it zooms when needed and answers from both views. Examples are illustrative.",
+          "figure_id": "figure-3-10",
+          "figure_number": "3",
+          "height": 469,
+          "image_path": "figures/2611.38015/figure-004.webp",
+          "kind": "figure",
+          "page": 5,
+          "width": 950
+        },
+        {
+          "caption": "Table 6 | Remote-sensing transfer. Shared-protocol accuracy (%).",
+          "figure_id": "table-6-2",
+          "figure_number": "6",
+          "height": 802,
+          "image_path": "figures/2611.38015/table-005.webp",
+          "kind": "table",
+          "page": 15,
+          "width": 955
+        },
+        {
+          "caption": "Table 1 | Comparison on six visual benchmarks. Accuracy (%); bold/underline: best/second best per Qwen3.5 scale.",
+          "figure_id": "table-1-1",
+          "figure_number": "1",
+          "height": 1102,
+          "image_path": "figures/2611.38015/table-006.webp",
+          "kind": "table",
+          "page": 11,
+          "width": 950
+        },
+        {
+          "caption": "Table 2 | Mitigating the imitation gap. Yes-bias: change from base (pp; base row: %). Acc. change: tool vs. no tool (pp).",
+          "figure_id": "table-2-9",
+          "figure_number": "2",
+          "height": 250,
+          "image_path": "figures/2611.38015/table-007.webp",
+          "kind": "table",
+          "page": 12,
+          "width": 950
+        },
+        {
+          "caption": "Table 3 | Answer imitation and evidence acquisition. Qwen3.5-4B; every row, Base included, uses test-time acquisition.",
+          "figure_id": "table-3-7",
+          "figure_number": "3",
+          "height": 236,
+          "image_path": "figures/2611.38015/table-008.webp",
+          "kind": "table",
+          "page": 13,
+          "width": 950
+        },
+        {
+          "caption": "Table 4 | Restoring inspection priority. AUROC: how well the first-token score gθ ranks the student’s own direct-answer errors. Error recall at a fixed 72.6% inspection rate (random: 72.6).",
+          "figure_id": "table-4-6",
+          "figure_number": "4",
+          "height": 209,
+          "image_path": "figures/2611.38015/table-009.webp",
+          "kind": "table",
+          "page": 13,
+          "width": 950
+        },
+        {
+          "caption": "Table 5 | Acquiring the relevant evidence. Region reward on ZoomBench; all rows except VPD + PEA also train BAT. Hit: evidence center inside a view of at most 25% of the image; U′: share of correct answers with views but no localization hit.",
+          "figure_id": "table-5-4",
+          "figure_number": "5",
+          "height": 154,
+          "image_path": "figures/2611.38015/table-010.webp",
+          "kind": "table",
+          "page": 14,
+          "width": 950
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2611.38015/hero.webp",
+      "novelty": 7,
+      "pdf_url": "https://arxiv.org/pdf/2611.38015",
+      "relevance": 7,
+      "selection_reason": "Improves MLLM fine-grained visual understanding through privileged distillation and tool-use supervision, directly fitting multimodal LLM research.",
+      "summary_status": "generated",
+      "title": "Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards",
+      "tldr": "LEAP reduces the imitation gap in privileged vision distillation by teaching MLLMs when and where to acquire visual evidence before answering.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "multimodal-large-language-models"
+          ],
+          "topic_id": "multimodal-foundation-models"
+        }
+      ]
+    },
+    {
+      "abstract": "Depth completion predicts a dense depth map from an image and a few depth measurements, and current zero-shot methods train dedicated networks for it on hundreds of thousands of images. We ask whether this training is necessary, and cast depth completion as in-context tabular regression. A tabular foundation model, trained only on synthetic tables, then predicts the depth of every pixel with no parameter updates. Our method, TabDepth, needs no completion-specific training. Using only pixel position, colour, and self-supervised image features, so that no component has seen depth, it reaches an RMSE of 0.117 m on NYUv2 from 500 measurements, close to the zero-shot completion network OMNI-DC (0.111 m) and well ahead of classical regressors given the same inputs (0.168 m). When we also give it the output of an off-the-shelf monocular depth network, TabDepth outperforms OMNI-DC on NYUv2, VOID, and all 20 synthetic-pattern settings on four unseen datasets, and it handles depth super-resolution and missing regions without any change. An analysis of when the approach works shows that accuracy depends on how well the measurements cover the scene and whether they agree with it, which explains why OMNI-DC remains more accurate on real LiDAR and structure-from-motion inputs.",
+      "arxiv_id": "2611.38013",
+      "arxiv_url": "https://arxiv.org/abs/2611.38013",
+      "authors": [
+        "Chimata Anudeep"
+      ],
+      "bullets": [
+        "Uses a tabular foundation model trained only on synthetic tables to predict every pixel’s depth.",
+        "Inputs include pixel position, colour, self-supervised image features, and optionally monocular depth predictions.",
+        "With 500 NYUv2 measurements, it reaches 0.117 m RMSE, near OMNI-DC’s 0.111 m and better than classical regressors at 0.168 m.",
+        "With monocular depth input, it outperforms OMNI-DC across NYUv2, VOID, and 20 synthetic-pattern settings on four unseen datasets.",
+        "Performance depends on measurement coverage and consistency; OMNI-DC remains stronger for real LiDAR and structure-from-motion inputs."
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 2: The method, on a real example. Frozen encoders turn the image into per-pixel columns: position, colour, self-supervised image features, and optionally the output of a monocular depth network. Each pixel is one row. The N measured pixels carry a depth label and form the context; every other pixel is a query. A frozen tabular foundation model predicts the label of each query row from the context, and nothing is trained.",
+          "figure_id": "figure-2-9",
+          "figure_number": "2",
+          "height": 231,
+          "image_path": "figures/2611.38013/figure-001.webp",
+          "kind": "figure",
+          "page": 4,
+          "width": 894
+        },
+        {
+          "caption": "Figure 5: Three measurement layouts. From top: 500 random points, 500 clustered points, and 500 points of which 20% are replaced by random depths. Numbers are RMSE on the image. With clustered points the direct construction degrades away from the clusters. With corrupted points k-NN reproduces the outliers and the tabular model’s median does not.",
+          "figure_id": "figure-5-8",
+          "figure_number": "5",
+          "height": 362,
+          "image_path": "figures/2611.38013/figure-002.webp",
+          "kind": "figure",
+          "page": 8,
+          "width": 890
+        },
+        {
+          "caption": "Figure 1: Depth from 500 measurements with a model trained only on synthetic tables. Each pixel is a row of a table and the 500 measured depths (dots, left) are its labels; a frozen tabular foundation model predicts the depth of every other pixel. Second column: TabDepth-D, which uses pixel position, colour, and self-supervised image features, so no component has been trained on depth. Third column: TabDepth-P, which also uses a frozen monocular depth network. Numbers give the root-mean-square error (RMSE) of each map in metres; lower is better. NYUv2 test images.",
+          "figure_id": "figure-1-3",
+          "figure_number": "1",
+          "height": 328,
+          "image_path": "figures/2611.38013/figure-003.webp",
+          "kind": "figure",
+          "page": 2,
+          "width": 882
+        },
+        {
+          "caption": "Figure 3: All benchmark settings at once. Bars give the RMSE of TabDepth-P relative to the published OMNI-DC on the same data; a bar below zero is a lower error. Circles give TabDepth-D where it was run. Black lines give KITTI with the occlusion pre-filter. The method has lower error on NYUv2, VOID, and every synthetic-pattern setting shown, and higher error on real structure-from-motion points and real LiDAR, the two settings in which a few percent of the measurements are grossly wrong (Sec. 4.7).",
+          "figure_id": "figure-3-5",
+          "figure_number": "3",
+          "height": 224,
+          "image_path": "figures/2611.38013/figure-004.webp",
+          "kind": "figure",
+          "page": 7,
+          "width": 890
+        },
+        {
+          "caption": "Figure 4: Error against distance to the nearest measurement. NYUv2, 654 images, three point layouts. Near a measurement the direct construction is as accurate as the prior-assisted one. Far from every measurement the direct error keeps growing, while the prior-assisted error approaches that of the aligned monocular prior (dotted).",
+          "figure_id": "figure-4-7",
+          "figure_number": "4",
+          "height": 223,
+          "image_path": "figures/2611.38013/figure-005.webp",
+          "kind": "figure",
+          "page": 8,
+          "width": 888
+        },
+        {
+          "caption": "Table 5: Other layouts of the measurements, same method. RMSE (m), NYUv2, 654 test images; we run the two baselines on identical inputs. Super-resolution: depth known at the centre of every 8× 8 or 16× 16 block. Missing square: depth known everywhere except a 76× 76 square. Prior Depth Anything is unstable on the dense input with a hole under its public interface, and we leave the cell empty.",
+          "figure_id": "table-5-10",
+          "figure_number": "5",
+          "height": 196,
+          "image_path": "figures/2611.38013/table-006.webp",
+          "kind": "table",
+          "page": 9,
+          "width": 590
+        },
+        {
+          "caption": "Table 7: Clustered corruption raises the error of the tabular model far more than scattered corruption. RMSE (m) on NYUv2 development images with 500 measurements, of which 6% or 20% are made 1.5 times deeper, either at random points or in spatial clusters of about ten neighbouring points. 97 development images.",
+          "figure_id": "table-7-6",
+          "figure_number": "7",
+          "height": 163,
+          "image_path": "figures/2611.38013/table-007.webp",
+          "kind": "table",
+          "page": 10,
+          "width": 560
+        },
+        {
+          "caption": "Table 1: The same table given to different regressors. RMSE (m) on NYUv2, 654 test images, for 500, 200, and 100 measured points. Each classical regressor is tuned on development scenes. The first two blocks use no depth-trained network.",
+          "figure_id": "table-1-12",
+          "figure_number": "1",
+          "height": 344,
+          "image_path": "figures/2611.38013/table-008.webp",
+          "kind": "table",
+          "page": 5,
+          "width": 427
+        },
+        {
+          "caption": "Table 3: VOID, ETH3D with COLMAP points, and KITTI with real LiDAR. RMSE (m); baselines are published numbers. †Marigold-DC [25] with its 10-member ensemble, evaluated in its own paper on the same VOID input maps. TabDepth-D reaches .541 on VOID 1500. The last row drops LiDAR returns that are more than 10% deeper than another return within a 5× 7 window before building the table (Sec. 4.7); the window was chosen on the KITTI validation split.",
+          "figure_id": "table-3-1",
+          "figure_number": "3",
+          "height": 244,
+          "image_path": "figures/2611.38013/table-009.webp",
+          "kind": "table",
+          "page": 6,
+          "width": 602
+        },
+        {
+          "caption": "Table 2: NYUv2. RMSE (m), 654 test images, OMNI-DC evaluation data. Baselines are published numbers except the aligned DA-V2 row, which is the starting map of TabDepth-P in our run (published: .309 at 500 points). On the 557 test images not used for any choice, the error of TabDepth-P is lower than on all 654 at every density (.107 at 500 points; Appendix). †Published under its own protocol (500 random points, its own resolution), shown for reference.",
+          "figure_id": "table-2-2",
+          "figure_number": "2",
+          "height": 242,
+          "image_path": "figures/2611.38013/table-010.webp",
+          "kind": "table",
+          "page": 6,
+          "width": 556
+        },
+        {
+          "caption": "Table 4: Synthetic sampling patterns on four datasets whose test images were not used for any choice. RMSE (m), averaged over subsets as in [33]. N5, N10: 5% and 10% noise; L64 to L8: LiDAR scan patterns. Baselines are published numbers. TabDepth-D reaches .093 indoors and 1.21 outdoors at 0.7% density.",
+          "figure_id": "table-4-4",
+          "figure_number": "4",
+          "height": 130,
+          "image_path": "figures/2611.38013/table-011.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 904
+        },
+        {
+          "caption": "Table 6: Replacing values at fixed checked pixels reduces RMSE by 75% to 80% on ETH3D and by 21% on KITTI validation. RMSE (m) of TabDepth-P. Checked pixels: only the released points that fall on a pixel with reference depth. Same pixels: those same points with their values replaced by the reference depth; this column and the previous one use identical locations. Random pixels: as many points as released, at random pixels with reference depth. KITTI: 160 validation frames. The random-pixel column uses 132 and 131 of the ETH3D images and all 251 KITTI validation frames.",
+          "figure_id": "table-6-11",
+          "figure_number": "6",
+          "height": 140,
+          "image_path": "figures/2611.38013/table-012.webp",
+          "kind": "table",
+          "page": 9,
+          "width": 740
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2611.38013/hero.webp",
+      "novelty": 7,
+      "pdf_url": "https://arxiv.org/pdf/2611.38013",
+      "relevance": 6,
+      "selection_reason": "Depth completion is a 3D perception task, and the in-context tabular regression approach is a technically interesting alternative to trained depth-completion networks.",
+      "summary_status": "generated",
+      "title": "Depth Completion as In-Context Tabular Regression",
+      "tldr": "TabDepth reframes depth completion as in-context tabular regression, achieving competitive or better performance without depth-specific training or parameter updates.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [],
+          "topic_id": "3d-vision"
+        }
+      ]
+    },
+    {
+      "abstract": "Machine learning models often treat predictions as unconstrained points, although real outputs must satisfy semantic constraints: trajectories should avoid obstacles, physical quantities obey laws, and engineering designs must be feasible. To represent predictive uncertainty while respecting constraints, probabilistic algebraic layers compositionally combines unconstrained probabilistic predictions with domain-specific algebraic constraints, restricting their support to outputs that satisfy these constraints. However, exact normalization becomes inefficient as dimensionality grows. To overcome this limitation, we design a new family of plug-and-play differentiable prediction layers, CiPAL, that exploit structure common in real-world constrained problems: constraints often involve only subsets of variables; their feasibility boundaries are usually spatially localized; as well as data, requiring to deal with constraints in an adaptive way. We showcase CiPAL on real-world applications in trajectory prediction and optical engineering, where it outperforms existing methods in both log-likelihood and point-prediction metrics, while guaranteeing the satisfaction of the constraints.",
+      "arxiv_id": "2611.37861",
+      "arxiv_url": "https://arxiv.org/abs/2611.37861",
+      "authors": [
+        "Leander Kurscheidt",
+        "Antonio Vergari"
+      ],
+      "bullets": [
+        "Addresses the inefficiency of exact normalization in probabilistic models with high-dimensional algebraic constraints.",
+        "Uses plug-and-play differentiable layers that exploit subset-based constraints, localized feasibility boundaries, and data-dependent structure.",
+        "Applies to trajectory prediction and optical engineering.",
+        "Reports better log-likelihood and point-prediction metrics than existing methods while guaranteeing constraint satisfaction."
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 3: Exploiting structure scales GASP! in both dimensionality and resolution. Decomposition (S1) and sparsity (S2) enable high-dimensional integration (left), while adaptive refinement (S3) provides high resolution where needed (right). Details in Section A.3.2.",
+          "figure_id": "figure-3-3",
+          "figure_number": "3",
+          "height": 228,
+          "image_path": "figures/2611.37861/figure-001.webp",
+          "kind": "figure",
+          "page": 3,
+          "width": 413
+        },
+        {
+          "caption": "Figure 8: By refining hot cells we increase resolution where it matters. We statically analyze the which cells are commonly used and recursively refine them with a denser grid. We show unconstrained gaussian (left), coarse-cell (middle) and hot-cell (right) prediction for a Full-Stokes prediction (5.2).",
+          "figure_id": "figure-8-1",
+          "figure_number": "8",
+          "height": 168,
+          "image_path": "figures/2611.37861/figure-002.webp",
+          "kind": "figure",
+          "page": 6,
+          "width": 473
+        },
+        {
+          "caption": "Figure 6: Exploiting sparsity limits expensive constrained integration to where it is needed. As resolution increases, cells cut by the constraint boundary become increasingly sparse relative to fully feasible cells. We show their absolute numbers (left) and relative shares (right) for Full-Stokes (5.2). See Section A.3.2 for details.",
+          "figure_id": "figure-6-7",
+          "figure_number": "6",
+          "height": 185,
+          "image_path": "figures/2611.37861/figure-003.webp",
+          "kind": "figure",
+          "page": 5,
+          "width": 423
+        },
+        {
+          "caption": "Table 3: CiPAL composition adapts the same predictor to more specific domain knowledge. Replacing the general 4D constraints with the task-specific 2D surface substantially improves point-prediction accuracy.",
+          "figure_id": "table-3-5",
+          "figure_number": "3",
+          "height": 179,
+          "image_path": "figures/2611.37861/table-004.webp",
+          "kind": "table",
+          "page": 9,
+          "width": 481
+        },
+        {
+          "caption": "Table 2: CiPAL improves predictions by composition with constraints. Without changing the underlying predictor, CiPAL improves both in log-likelihood and prediction accuracy.",
+          "figure_id": "table-2-4",
+          "figure_number": "2",
+          "height": 126,
+          "image_path": "figures/2611.37861/table-005.webp",
+          "kind": "table",
+          "page": 8,
+          "width": 477
+        },
+        {
+          "caption": "Table 1: CiPAL combines guaranteed constraint satisfaction and exact log-likelihoods with high-quality trajectory predictions. We compare CiPAL against two GMM baselines and Y-Net, reporting log-likelihood (LL) and best-of-n average/final displacement errors.",
+          "figure_id": "table-1-2",
+          "figure_number": "1",
+          "height": 108,
+          "image_path": "figures/2611.37861/table-006.webp",
+          "kind": "table",
+          "page": 7,
+          "width": 485
+        },
+        {
+          "caption": "Table 4: Comparison of CiPAL, GMM(RNN), GMM and Y-Net on trajectory prediction on OOD-scenes.",
+          "figure_id": "table-4-6",
+          "figure_number": "4",
+          "height": 131,
+          "image_path": "figures/2611.37861/table-007.webp",
+          "kind": "table",
+          "page": 20,
+          "width": 600
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2611.37861/hero.webp",
+      "novelty": 6,
+      "pdf_url": "https://arxiv.org/pdf/2611.37861",
+      "relevance": 6,
+      "selection_reason": "Constrained probabilistic trajectory prediction is applicable to robot navigation and planning.",
+      "summary_status": "generated",
+      "title": "CiPAL: Scaling Probabilistic Learning Under Algebraic Constraints",
+      "tldr": "CiPAL enables scalable probabilistic prediction that guarantees algebraic constraint satisfaction while preserving predictive uncertainty.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "robot-navigation"
+          ],
+          "topic_id": "embodied-ai"
+        }
+      ]
+    },
+    {
+      "abstract": "Model-based reinforcement learning (RL) enables additional computation at decision time to improve policies before executing them. Traditionally, an online planner uses the model to specialize a learned policy prior to the current state, an approach that has yielded sample-efficient continuous control. At the same time, a model that enables online planning can also generate simulated experience for updating the agent's policy or value function via model-free RL. To this end, we introduce Anytime Model-Based $π$-Improvement (AMBI), a model-based RL algorithm for continuous control that leverages model-free RL for policy improvement at decision time. Specifically, AMBI treats each decision as a reinforcement learning problem rooted in the current state. Starting from policy and value priors learned through real interaction, AMBI interleaves policy evaluation and improvement on imagined rollouts from the current state. By updating the critic to reflect the expected return under the evolving policy, AMBI uses the model's predictions to guide successive rounds of policy improvement. Using actor-critic in place of action search, AMBI is competitive with TD-MPC2 on several high-dimensional continuous-control tasks. Ablations show that decision-time refinement substantially improves on the learned policy prior, and that critic updates are key to this improvement.",
+      "arxiv_id": "2611.37844",
+      "arxiv_url": "https://arxiv.org/abs/2611.37844",
+      "authors": [
+        "Richard Gao",
+        "Shane Parr",
+        "George Konidaris"
+      ],
+      "bullets": [
+        "Addresses how to use a learned model for online policy improvement beyond conventional action planning.",
+        "Treats each decision as a reinforcement-learning problem initialized with learned policy and value priors.",
+        "Alternates policy evaluation and improvement on model-generated trajectories, updating the critic to guide refinement.",
+        "Uses actor-critic updates instead of action search and is competitive with TD-MPC2 on several high-dimensional continuous-control tasks.",
+        "Ablations find that decision-time refinement helps substantially, with critic updates being essential to the gains."
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "figure_status": "ready",
+      "figures": [
+        {
+          "caption": "Figure 1: Continuous-control benchmarks. (a) DMControl episode return with and without decision-time refinement at the same ten-critic AMBI checkpoints. The average weights all seven tasks equally. We linearly interpolate the released DreamerV3 results within each seed on DMControl. (b) Meta-World final-step success. Lines show means over three training seeds and bands show pointwise 95% percentile-bootstrap intervals.",
+          "figure_id": "figure-1-4",
+          "figure_number": "1",
+          "height": 530,
+          "image_path": "figures/2611.37844/figure-001.webp",
+          "kind": "figure",
+          "page": 12,
+          "width": 808
+        },
+        {
+          "caption": "Figure 2: Decision-time budget on Humanoid tasks. Each point averages ten consecutive episodes per training seed. The navy line weights tasks equally. Shading shows pointwise 95% percentile-bootstrap intervals over three seeds.",
+          "figure_id": "figure-2-5",
+          "figure_number": "2",
+          "height": 264,
+          "image_path": "figures/2611.37844/figure-002.webp",
+          "kind": "figure",
+          "page": 12,
+          "width": 804
+        },
+        {
+          "caption": "Figure 3: Local 𝑄 scale ?̃? across actor updates within one Humanoid Walk decision.",
+          "figure_id": "figure-3-2",
+          "figure_number": "3",
+          "height": 185,
+          "image_path": "figures/2611.37844/figure-003.webp",
+          "kind": "figure",
+          "page": 13,
+          "width": 451
+        },
+        {
+          "caption": "Table 1: Benchmark performance at one million environment steps. We report mean episode return on DMControl and final-step success (%) on Meta-World, with 95% percentile-bootstrap intervals over three training seeds. Bold and underlined values mark the best and second-best means. The released DreamerV3 results lack complete three-seed evaluations on DMControl at this step.",
+          "figure_id": "table-1-1",
+          "figure_number": "1",
+          "height": 423,
+          "image_path": "figures/2611.37844/table-004.webp",
+          "kind": "table",
+          "page": 11,
+          "width": 668
+        },
+        {
+          "caption": "Table 2: AMBI hyperparameters. Settings for the ten-critic configuration. Suite-specific values are listed in DMControl / Meta-World order.",
+          "figure_id": "table-2-3",
+          "figure_number": "2",
+          "height": 1143,
+          "image_path": "figures/2611.37844/table-005.webp",
+          "kind": "table",
+          "page": 17,
+          "width": 736
+        }
+      ],
+      "first_seen_at": "2026-12-26T21:00:00-05:00",
+      "hero_figure": "figures/2611.37844/hero.webp",
+      "novelty": 7,
+      "pdf_url": "https://arxiv.org/pdf/2611.37844",
+      "relevance": 8,
+      "selection_reason": "Model-based RL for continuous control directly targets robot learning and manipulation.",
+      "summary_status": "generated",
+      "title": "AMBI: Anytime Model-Based $π$-Improvement",
+      "tldr": "AMBI improves continuous-control policies at decision time by interleaving actor-critic learning on imagined rollouts from the current state.",
+      "topic_assignments": [
+        {
+          "subtopic_ids": [
+            "robot-learning-and-manipulation"
+          ],
+          "topic_id": "embodied-ai"
+        }
+      ]
+    }
+  ],
+  "schema_version": 1
+}

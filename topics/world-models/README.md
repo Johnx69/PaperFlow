@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # World Models
 
-**2347 papers total**
+**2348 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [Extrapolative Operator Inference with State Correction: An Error-Triggered Windowed 4D-Var Framework](https://arxiv.org/abs/2611.38085) | World Models | An error-triggered, intermittently corrected ROM can maintain accurate long-horizon predictions using short-horizon fidelity and sparse, strategically placed observations. | 5 | 6 |
 | 2026-12-25 | [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](https://arxiv.org/abs/2612.39090) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | StreamRender-H3 combines deterministic code-based world simulation with real-time streaming diffusion to render coherent, photorealistic interactive worlds. | 8 | 8 |
 | 2026-12-24 | [WorldShop: Training-Free Scene Editing for Interactive World Models](https://arxiv.org/abs/2612.41455) | World Models: Interactive World Models | WorldShop enables persistent, training-free scene edits during interactive exploration by modifying and synchronizing a world model’s latent context memory. | 8 | 7 |
 | 2026-12-24 | [Motion World Models for Robot Control](https://arxiv.org/abs/2612.41448) | Embodied AI: Vision-Language-Action; World Models: Video World Models | Motion World Models improve language-conditioned robot control by predicting future visuals, pixel motion, and depth together, then converting these features into action chunks. | 9 | 9 |

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient Attention
 
-**522 papers total**
+**523 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [Direct access attention: associative recall at a fraction of the compute of softmax, linear attention and state-space models](https://arxiv.org/abs/2611.38402) | Efficient AI: Efficient Attention | Direct access attention uses learned binary addresses for constant-time memory lookup, matching softmax recall accuracy while greatly reducing retrieval computation. | 8 | 8 |
 | 2026-12-24 | [A Progressively Compensated Linear Indexer for Sparse Attention](https://arxiv.org/abs/2612.41318) | Efficient AI: Token Pruning and Eviction, Efficient Attention | PCLI progressively compensates linear indexing to use a few attention heads for accurate sparse-attention pruning. | 8 | 7 |
 | 2026-12-24 | [AXEL: Axial Attention with Centered Linear Compensation for Efficient Video Diffusion](https://arxiv.org/abs/2612.41284) | Video Generation and Understanding: Video Diffusion; Efficient AI: Efficient Attention | AXEL combines near-linear axial and centered linear attention with short-rollout distillation to greatly accelerate high-quality video diffusion while preserving global coherence and resolution extrapolation. | 8 | 8 |
 | 2026-12-24 | [HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models](https://arxiv.org/abs/2612.41283) | Multimodal Foundation Models: Multimodal Large Language Models; Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | HyLin combines modality-aware global compression with exact text retrieval to make ultra-long-context vision-language and video models substantially faster and more memory-efficient while preserving quality. | 8 | 7 |

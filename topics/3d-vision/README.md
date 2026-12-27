@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Vision
 
-**1893 papers total**
+**1896 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets](https://arxiv.org/abs/2612.39800) | Embodied AI: Robot Learning and Manipulation; 3D Vision: 3D Foundation Models | A bottom-up autoregressive model generates detailed 3D geometry together with compact articulation and physical properties, producing assets suitable for simulation and sim-to-real robot learning. | 8 | 8 |
+| 2026-12-26 | [EViL: Tomographic Error-Volume-in-the-Loop Densification for 3DGS](https://arxiv.org/abs/2612.39566) | 3D Vision | EViL improves 3D Gaussian Splatting densification by reconstructing a 3D error volume from multi-view losses and using it to place new primitives. | 7 | 8 |
+| 2026-12-26 | [Depth Completion as In-Context Tabular Regression](https://arxiv.org/abs/2611.38013) | 3D Vision | TabDepth reframes depth completion as in-context tabular regression, achieving competitive or better performance without depth-specific training or parameter updates. | 6 | 7 |
 | 2026-12-25 | [ReSegMap: Online Zero-Shot 3D Instance Segmentation with Continual Correction in Evolving Scenes](https://arxiv.org/abs/2612.34265) | 3D Vision; Adaptation and Memory: Embodied Memory | ReSegMap enables online zero-shot 3D instance segmentation by continually correcting object associations and stale geometry in evolving scenes. | 9 | 8 |
 | 2026-12-25 | [COIN: Training-Free Remote-Sensing Mapping From a Few Labeled Regions via TabPFN In-Context Learning](https://arxiv.org/abs/2612.06662) | Multimodal Foundation Models; 3D Vision | COIN enables training-free remote-sensing segmentation from a few labeled regions by using superpixel descriptors and TabPFN in-context prediction. | 7 | 8 |
 | 2026-12-24 | [Group-Splat: Ray-Consistently Quantized Gaussian Features for 3D Scene Segmentation](https://arxiv.org/abs/2612.41358) | 3D Vision | Group-Splat improves 3D Gaussian Splatting scene segmentation by enforcing consistent, discrete instance groups across Gaussians and rendered rays despite noisy 2D pseudo-labels. | 5 | 6 |

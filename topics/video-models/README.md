@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Generation and Understanding
 
-**2184 papers total**
+**2185 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [Watch, Don't Glance: A Procedurally Generated Video Benchmark for Temporal Geometric and Physical Reasoning](https://arxiv.org/abs/2611.38033) | Video Generation and Understanding: Video Understanding | GRIP-V shows that current vision-language models can track video dynamics but struggle with multi-step counterfactual reasoning and detecting rule violations. | 8 | 8 |
 | 2026-12-25 | [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](https://arxiv.org/abs/2612.39090) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | StreamRender-H3 combines deterministic code-based world simulation with real-time streaming diffusion to render coherent, photorealistic interactive worlds. | 8 | 8 |
 | 2026-12-25 | [GEMS: Geometry-Enhanced Modeling and Sampling for HOI Video Generation](https://arxiv.org/abs/2612.32805) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Video Diffusion | GEMS improves physically plausible hand-object interaction video generation by integrating explicit geometric constraints into latent-video denoising. | 7 | 7 |
 | 2026-12-25 | [EOV-Bench: An Evidence-Oriented Benchmark for Long-Horizon Streaming Video Understanding](https://arxiv.org/abs/2611.38004) | Video Generation and Understanding: Video Understanding | EOV-Bench evaluates whether systems can reliably use distant evidence in low-latency streaming video, and AsyncMemFlow improves historical understanding through asynchronous, structured memory construction. | 9 | 7 |

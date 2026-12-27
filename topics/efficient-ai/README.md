@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient AI
 
-**4275 papers total**
+**4276 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [Direct access attention: associative recall at a fraction of the compute of softmax, linear attention and state-space models](https://arxiv.org/abs/2611.38402) | Efficient AI: Efficient Attention | Direct access attention uses learned binary addresses for constant-time memory lookup, matching softmax recall accuracy while greatly reducing retrieval computation. | 8 | 8 |
 | 2026-12-25 | [Surface, Pairwise, or Joint: When to Escalate Context Selection under Reducible Uncertainty](https://arxiv.org/abs/2612.41020) | Efficient AI: Token Pruning and Eviction; Language Foundation Models: LLM Memory | Certified Escalation selects context progressively and certifies when a fixed-size memory retains maximum task information, improving accuracy and evidence retention over query-agnostic compression. | 6 | 7 |
 | 2026-12-25 | [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](https://arxiv.org/abs/2612.39090) | World Models: Interactive World Models; Video Generation and Understanding: Video Diffusion; Efficient AI: KV Cache and Memory Efficiency | StreamRender-H3 combines deterministic code-based world simulation with real-time streaming diffusion to render coherent, photorealistic interactive worlds. | 8 | 8 |
 | 2026-12-24 | [CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps](https://arxiv.org/abs/2612.41338) | Efficient AI: Token Pruning and Eviction | CDLM-Solver is a training-free sampler that improves long-text generation while reducing continuous diffusion language model sampling to 16 function evaluations. | 8 | 8 |

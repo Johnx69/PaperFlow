@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Understanding
 
-**1196 papers total**
+**1197 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-26 | [Watch, Don't Glance: A Procedurally Generated Video Benchmark for Temporal Geometric and Physical Reasoning](https://arxiv.org/abs/2611.38033) | Video Generation and Understanding: Video Understanding | GRIP-V shows that current vision-language models can track video dynamics but struggle with multi-step counterfactual reasoning and detecting rule violations. | 8 | 8 |
 | 2026-12-25 | [EOV-Bench: An Evidence-Oriented Benchmark for Long-Horizon Streaming Video Understanding](https://arxiv.org/abs/2611.38004) | Video Generation and Understanding: Video Understanding | EOV-Bench evaluates whether systems can reliably use distant evidence in low-latency streaming video, and AsyncMemFlow improves historical understanding through asynchronous, structured memory construction. | 9 | 7 |
 | 2026-12-24 | [StreamFork: Ultra-Fast Parallel Streaming Video Reasoning](https://arxiv.org/abs/2612.41453) | Video Generation and Understanding: Video Understanding | StreamFork speeds up proactive streaming video assistants by monitoring cheaply, sharing frame encoding, and invoking the responder only when needed. | 7 | 7 |
 | 2026-12-24 | [Every Sign Counts: Human-in-the-Loop Mining for Sign Spotting in News Videos](https://arxiv.org/abs/2612.41394) | Video Generation and Understanding: Video Understanding | A human-in-the-loop mining pipeline uses a BSL-pretrained model and subtitle cues to build the first large-scale sign-level annotation resource for Indian Sign Language (ISL). | 5 | 6 |
