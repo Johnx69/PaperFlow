@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**136 papers total**
+**138 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-28 | [Subject-Consistent Multi-Shot Video Generation via Condition Selection](https://arxiv.org/abs/2612.43285) | Video Generation and Understanding: Autoregressive Video Models | CondiShot improves multi-shot video prompt responsiveness while preserving subject consistency by selecting useful visual conditions at test time without fine-tuning the generator. | 7 | 7 |
+| 2026-12-28 | [LTX2.5-SVS: Toward Streaming Joint Singing and Video Generation](https://arxiv.org/abs/2612.42539) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | LTX2.5-SVS is a streaming model that jointly generates singing voice and synchronized video in autoregressive minute-long rollouts. | 7 | 8 |
 | 2026-12-27 | [SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation](https://arxiv.org/abs/2612.42023) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | SpectralMemory improves interactive autoregressive video generation by frequency-aware KV-cache control that balances prompt responsiveness with temporal consistency. | 9 | 8 |
 | 2026-12-27 | [Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past](https://arxiv.org/abs/2612.41961) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | StepRelay accelerates autoregressive video diffusion by pipelining chunks across GPUs and progressively refining the history passed between denoising steps. | 8 | 7 |
 | 2026-12-27 | [SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion](https://arxiv.org/abs/2612.41851) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models; Efficient AI | SpecAhead accelerates autoregressive video diffusion by drafting future frames with a small model and having a large model verify and commit them, achieving 1.73× faster generation while largely preserving quality. | 8 | 8 |

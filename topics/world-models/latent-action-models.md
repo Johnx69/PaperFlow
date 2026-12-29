@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**256 papers total**
+**257 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-28 | [Parameterized Physics-Informed Learning with a Unified Set-Based Representation Across Physical Parameters and Dimensions](https://arxiv.org/abs/2612.43235) | World Models: Latent Action Models | P³INNs use a unified set-based representation to solve parameterized PDEs across unseen physical parameters and system dimensions without retraining. | 7 | 8 |
 | 2026-12-27 | [Do We Really Need Video Pretraining for Learning Latent Actions?](https://arxiv.org/abs/2612.41733) | World Models: Latent Action Models | State-Motion Disentanglement lets image encoders learn video-like latent actions from just two RGB frames by separating scene state from motion. | 8 | 7 |
 | 2026-12-27 | [Temporally Abstract Bisimulation in Learned World Models](https://arxiv.org/abs/2611.38427) | Embodied AI: Robot Navigation; World Models: Latent Action Models, Interactive World Models | Temporally abstract skills enable learned world models to discard more low-level state detail, yielding more compact representations for long-horizon planning. | 7 | 8 |
 | 2026-12-24 | [Spatial World Model: Spatially Structured Latent Dynamics and Planning](https://arxiv.org/abs/2612.41156) | World Models: Latent Action Models | SWM learns spatially organized latent dynamics and uses them to guide long-horizon goal-directed planning. | 8 | 8 |
