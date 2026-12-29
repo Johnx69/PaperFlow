@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient Attention
 
-**523 papers total**
+**524 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [Mild Joint Perturbations of Attention Keys for Sequence Regression](https://arxiv.org/abs/2612.41949) | Efficient AI: Efficient Attention | Joint Gaussian-process perturbations of Transformer attention keys regularize sequence regression and improve test error after the perturbations are removed. | 7 | 6 |
 | 2026-12-26 | [Direct access attention: associative recall at a fraction of the compute of softmax, linear attention and state-space models](https://arxiv.org/abs/2611.38402) | Efficient AI: Efficient Attention | Direct access attention uses learned binary addresses for constant-time memory lookup, matching softmax recall accuracy while greatly reducing retrieval computation. | 8 | 8 |
 | 2026-12-24 | [A Progressively Compensated Linear Indexer for Sparse Attention](https://arxiv.org/abs/2612.41318) | Efficient AI: Token Pruning and Eviction, Efficient Attention | PCLI progressively compensates linear indexing to use a few attention heads for accurate sparse-attention pruning. | 8 | 7 |
 | 2026-12-24 | [AXEL: Axial Attention with Centered Linear Compensation for Efficient Video Diffusion](https://arxiv.org/abs/2612.41284) | Video Generation and Understanding: Video Diffusion; Efficient AI: Efficient Attention | AXEL combines near-linear axial and centered linear attention with short-rollout distillation to greatly accelerate high-quality video diffusion while preserving global coherence and resolution extrapolation. | 8 | 8 |

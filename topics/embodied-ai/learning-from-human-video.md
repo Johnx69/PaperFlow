@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**508 papers total**
+**510 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [JoyBench 1.0: A Benchmark and Paired Egocentric Dataset for Long-Horizon Robotic Manipulation](https://arxiv.org/abs/2612.41875) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | JoyBench combines a scalable simulation benchmark with over 1,000 hours of aligned egocentric demonstrations to evaluate long-horizon household robot manipulation, revealing major limitations in current policies. | 9 | 7 |
+| 2026-12-27 | [Decoupling High-Frequency Kinematics from Open-Vocabulary Semantics for Egocentric Temporal Action Captioning](https://arxiv.org/abs/2612.41830) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Understanding | Ego-chunking decouples precise, non-overlapping temporal segmentation from open-vocabulary action labeling, improving egocentric action captioning accuracy and speed. | 8 | 8 |
 | 2026-12-24 | [YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations](https://arxiv.org/abs/2612.41243) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation, Learning from Human Videos | YanLing uses contact-centric representations to turn language and human demonstrations into adaptable whole-body humanoid skills. | 8 | 8 |
 | 2026-12-24 | [DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos](https://arxiv.org/abs/2612.40788) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | DexTrust improves dexterous manipulation learned from noisy monocular human-video estimates by trusting different reference components before and after contact. | 8 | 7 |
 | 2026-12-24 | [Hi-H2H: Human Motion Mid-Training for Data-Efficient Humanoid Learning](https://arxiv.org/abs/2612.40758) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | Hi-H2H uses wearable-captured human video and motion as an intermediate training stage to reduce real-robot demonstration time for long-horizon humanoid loco-manipulation. | 8 | 7 |

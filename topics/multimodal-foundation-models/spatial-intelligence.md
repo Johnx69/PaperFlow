@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Spatial Intelligence
 
-**1367 papers total**
+**1372 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [AeroGround: Language Grounding in Large-Scale Aerial Gaussian Scenes](https://arxiv.org/abs/2612.42302) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision | AeroGround grounds language queries in large-scale aerial Gaussian scenes by actively exploring views and refining 3D target structure without scene-specific semantic optimization. | 8 | 7 |
+| 2026-12-27 | [Soccer4D: Monocular Match Reconstruction via Specialist Perception and Vision-Language Reasoning](https://arxiv.org/abs/2612.42206) | Multimodal Foundation Models: Spatial Intelligence | Soccer4D reconstructs a soccer play in 4D from one broadcast view by combining specialist perception, physics-based ball modeling, and vision-language reasoning. | 7 | 7 |
+| 2026-12-27 | [Don't Lose the Reference: Preserving Visual Grounding under Token Compression](https://arxiv.org/abs/2612.41930) | Multimodal Foundation Models: Multimodal Large Language Models, Spatial Intelligence; Efficient AI: Token Pruning and Eviction | FRAME-P preserves visual grounding under aggressive visual-token compression by retaining the image’s positional reference frame. | 8 | 8 |
+| 2026-12-27 | [CADre: Agentic CAD Reverse Engineering via Programmatic Geometry Inspection](https://arxiv.org/abs/2612.41858) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision | CADre uses collaborating LLM agents with programmatic geometry inspection and rendering to reconstruct editable CAD programs from static 3D shapes without training a 3D encoder. | 7 | 8 |
+| 2026-12-27 | [Upside-Down Craters and Inverted Mountains: A Light-from-Above Prior in Monocular Depth Foundation Models](https://arxiv.org/abs/2612.39485) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | Monocular depth foundation models often assume light comes from above, causing them to invert terrain relief when illumination conflicts with image orientation. | 6 | 6 |
 | 2026-12-26 | [Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space](https://arxiv.org/abs/2612.39846) | Multimodal Foundation Models: Spatial Intelligence | A benchmark shows that VLMs can reconstruct metric-scale 3D scenes from a single RGB image, enabling more accurate geometry and successful embodied task transfer. | 9 | 8 |
 | 2026-12-26 | [SERA: Towards Reliable Medical Image Segmentation through Agentic Error Review](https://arxiv.org/abs/2611.38016) | Multimodal Foundation Models: Spatial Intelligence | SERA is an agentic framework that detects, localizes, and explains errors in 3D medical organ segmentations through structured, expert-inspired image review. | 6 | 6 |
 | 2026-12-25 | [GEMS: Geometry-Enhanced Modeling and Sampling for HOI Video Generation](https://arxiv.org/abs/2612.32805) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Video Diffusion | GEMS improves physically plausible hand-object interaction video generation by integrating explicit geometric constraints into latent-video denoising. | 7 | 7 |

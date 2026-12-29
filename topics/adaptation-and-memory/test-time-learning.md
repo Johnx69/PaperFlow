@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Test-Time Learning
 
-**1112 papers total**
+**1114 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1](https://arxiv.org/abs/2612.40549) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning | LoopRUA uses recursive self-improvement to coordinate two mobile robots dressing a seated manikin in a T-shirt, winning Phase 1 of the ICRA 2027 PhyRC challenge. | 8 | 8 |
+| 2026-12-27 | [Beyond Domain Alignment: Restoring Class Discrimination in Open-Set Test-Time Adaptation](https://arxiv.org/abs/2611.38440) | Adaptation and Memory: Test-Time Learning, Continual and Online Learning | ClassReST restores class-discriminative information lost during open-set test-time adaptation, improving known-class recognition and unknown detection under changing corruptions. | 7 | 7 |
 | 2026-12-24 | [AdaFF-SLAM: Dense Monocular SLAM with Adaptive Feed-forward Mapping](https://arxiv.org/abs/2612.41073) | 3D Vision; Adaptation and Memory: Test-Time Learning | AdaFF-SLAM adapts a feed-forward geometric model online using sparse SLAM cues to produce more accurate and globally consistent dense monocular maps. | 7 | 7 |
 | 2026-12-24 | [EmoLoop: A Looped Vision-Language Model for Emotion Recognition and Understanding](https://arxiv.org/abs/2612.40991) | Multimodal Foundation Models: Multimodal Large Language Models; Adaptation and Memory: Test-Time Learning | EmoLoop improves emotion recognition and understanding by adding parameter-shared internal reasoning loops to a vision-language model while enabling adaptive computation through token-level early exits. | 7 | 7 |
 | 2026-12-24 | [How Much of the Satellite-Poverty Temporal Gap Is Survey Noise? Measuring and Respecting the Label-Noise Ceiling](https://arxiv.org/abs/2612.40961) | Multimodal Foundation Models; Adaptation and Memory: Test-Time Learning | Survey sampling noise—not just satellite-model weakness—sets a major ceiling on wealth-change prediction, so changes should be reported only at survey-supported aggregation scales. | 6 | 7 |

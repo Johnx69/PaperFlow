@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Token Pruning and Eviction
 
-**755 papers total**
+**759 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [Enhancing Learned Relevance Eviction with Temporal Optimization and Semantic Decision Models](https://arxiv.org/abs/2612.42192) | Efficient AI: Token Pruning and Eviction; Language Foundation Models: LLM Memory | An enhanced Learned Relevance Eviction approach improves evidence retention and retrieval accessibility in some settings, but results vary by dataset and downstream answer accuracy is unmeasured. | 6 | 6 |
+| 2026-12-27 | [Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models](https://arxiv.org/abs/2612.41959) | Efficient AI: Token Pruning and Eviction | TELL speeds up diffusion language model inference by using token-specific confidence thresholds for adaptive parallel decoding. | 8 | 7 |
+| 2026-12-27 | [Don't Lose the Reference: Preserving Visual Grounding under Token Compression](https://arxiv.org/abs/2612.41930) | Multimodal Foundation Models: Multimodal Large Language Models, Spatial Intelligence; Efficient AI: Token Pruning and Eviction | FRAME-P preserves visual grounding under aggressive visual-token compression by retaining the image’s positional reference frame. | 8 | 8 |
+| 2026-12-27 | [ReBound: Readout-Aware Boundary Pruning for Efficient Mamba Prefill](https://arxiv.org/abs/2612.41482) | Efficient AI: Token Pruning and Eviction | ReBound is a training-free, readout-aware boundary-pruning method that reduces Mamba prefill computation while largely preserving language-model quality. | 8 | 7 |
 | 2026-12-25 | [Surface, Pairwise, or Joint: When to Escalate Context Selection under Reducible Uncertainty](https://arxiv.org/abs/2612.41020) | Efficient AI: Token Pruning and Eviction; Language Foundation Models: LLM Memory | Certified Escalation selects context progressively and certifies when a fixed-size memory retains maximum task information, improving accuracy and evidence retention over query-agnostic compression. | 6 | 7 |
 | 2026-12-24 | [CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps](https://arxiv.org/abs/2612.41338) | Efficient AI: Token Pruning and Eviction | CDLM-Solver is a training-free sampler that improves long-text generation while reducing continuous diffusion language model sampling to 16 function evaluations. | 8 | 8 |
 | 2026-12-24 | [A Progressively Compensated Linear Indexer for Sparse Attention](https://arxiv.org/abs/2612.41318) | Efficient AI: Token Pruning and Eviction, Efficient Attention | PCLI progressively compensates linear indexing to use a few attention heads for accurate sparse-attention pruning. | 8 | 7 |

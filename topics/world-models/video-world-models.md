@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video World Models
 
-**788 papers total**
+**790 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [ProxyAnything: Scalable Video-to-Proxy Synthesis for Code World Models](https://arxiv.org/abs/2612.42000) | World Models: Video World Models | ProxyAnything synthesizes scalable low-poly video proxies from real footage, enabling code-controlled video world models with strong depth, camera-direction, and semantic-edit performance. | 9 | 8 |
+| 2026-12-27 | [BFA-WAM: Bridging Future Motion and Robot Action Generation](https://arxiv.org/abs/2611.38496) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Video World Models, Interactive World Models | BFA-WAM improves robot action generation by explicitly predicting future motion and using it to modulate action refinement. | 7 | 7 |
 | 2026-12-24 | [Motion World Models for Robot Control](https://arxiv.org/abs/2612.41448) | Embodied AI: Vision-Language-Action; World Models: Video World Models | Motion World Models improve language-conditioned robot control by predicting future visuals, pixel motion, and depth together, then converting these features into action chunks. | 9 | 9 |
 | 2026-12-24 | [Strongly Language-Centric Causal World Models](https://arxiv.org/abs/2612.41447) | World Models: Video World Models, Interactive World Models | A strongly language-centric world model uses frequent, dense textual state updates to guide video generation, substantially improving rollout stability and memory. | 9 | 8 |
 | 2026-12-24 | [SocietyFold: Adaptive Multi-Scale Simulation with a Social World Model](https://arxiv.org/abs/2612.41259) | World Models: Video World Models | SocietyFold accurately simulates social cascades by combining individual-level interactions with adaptive group- and population-level reasoning, reducing computation while improving forecasts. | 9 | 8 |

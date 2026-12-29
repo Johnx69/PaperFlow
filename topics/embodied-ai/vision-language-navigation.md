@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**321 papers total**
+**323 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [EvoPMG-Nav: Recursive Self-Improvement for Navigation over Physical Memory Graphs](https://arxiv.org/abs/2612.42242) | Embodied AI: Vision-Language Navigation; Adaptation and Memory: Embodied Memory | EvoPMG-Nav adds persistent spatial memory and evolving recovery rules to frozen VLA policies, substantially improving navigation without facility-specific retraining. | 9 | 8 |
+| 2026-12-27 | [A$^3$-Nav: Hierarchical Active Perception for Training-Free Aerial Object-Goal Navigation](https://arxiv.org/abs/2612.41923) | Embodied AI: Vision-Language Navigation, Robot Navigation | A$^3$-Nav enables training-free UAV object-goal navigation by actively seeking, disambiguating, and verifying visual evidence with hierarchical perception and dual memory. | 8 | 7 |
 | 2026-12-24 | [MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing](https://arxiv.org/abs/2612.40565) | Embodied AI: Vision-Language Navigation | MAC-Nav enables two VLM agents to coordinate in unseen 3D environments by sharing structured reasoning traces, substantially improving navigation success while reducing exploration overlap but increasing path inefficiency. | 8 | 7 |
 | 2026-12-24 | [WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents](https://arxiv.org/abs/2612.30215) | Embodied AI: Vision-Language Navigation, Robot Navigation | WorldWalker turns a general-purpose coding agent into a robust embodied navigator through multimodal fine-tuning and closed-loop reinforcement learning. | 9 | 8 |
 | 2026-12-23 | [Fast-CogNav: Efficient Cognitive Process Modeling for Object Goal Navigation with LLMs](https://arxiv.org/abs/2612.38771) | Embodied AI: Vision-Language Navigation | Fast-CogNav accelerates LLM-guided ObjectNav by reusing visual information and limiting planning updates while maintaining strong navigation performance. | 8 | 6 |

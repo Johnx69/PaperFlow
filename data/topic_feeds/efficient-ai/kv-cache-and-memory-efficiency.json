@@ -1,6 +1,1520 @@
 {
   "days": [
     {
+      "date": "2026-12-27",
+      "paper_count": 7,
+      "papers": [
+        {
+          "abstract": "Modern hybrid foundation models combine sparse or windowed attention caches with fixed-size recurrent linear states, creating two bottlenecks for parallel block speculative decoding. On the memory side, dedicated sliding-window attention (SWA) draft caches add serving overhead, complicate prefill-decode (PD) disaggregation, and degrade sharply on distant context-retrievable tokens, whereas drafters that share only target attention caches miss the query-resolved representations written into target linear states as the target processes the prompt. On the coordination side, parallel draft slots either lack intra-trunk interaction or pass post-FFN low-rank codes that blur token identity. We present DSpine2, a parallel block drafter built around Dual-Path Memory, which pairs shared target attention caches for direct prefix lookup with parallel continuation of target linear states carrying query-resolved context, and Token Spine, which passes sparse token expectations in native embedding space before the upper feed-forward layers ahead of Fused Readout. Across Qwen4-35B-A3B, Qwen3.5-9B, and GLM-5.3-Flash, DSpine2 outperforms SWA and shared-KV baselines across every evaluated domain and delivers up to $3.65\\times$ end-to-end decoding speedup in SGLang. Scaling training to a 261B-token 128K corpus further lifts Qwen4-35B-A3B acceptance from 4.25 to 4.74 Mean Accepted Length (+11.6%) and leads our unified SpecDiag evaluation and token-level diagnostic framework, while transferring cleanly to DeepSeek-V4.1-Flash.",
+          "arxiv_id": "2612.42290",
+          "arxiv_url": "https://arxiv.org/abs/2612.42290",
+          "authors": [
+            "Haohui Zhang",
+            "Keyu Chen",
+            "Bo Ke",
+            "Yuchen Shi",
+            "Jianfeng He",
+            "Dahu Feng",
+            "Wei Wen",
+            "Di Yin",
+            "Bo Jiang",
+            "Ruizhi Qiao",
+            "Zhifeng Shen",
+            "Wensheng Lu",
+            "Taian Guo",
+            "Longhui Zhang",
+            "Qiang Liu",
+            "Jiahao Wang",
+            "Shuhao Chen",
+            "Zhenglei Zhou",
+            "Xinpeng Zhang",
+            "Junru Lu",
+            "Lingfeng Qiao",
+            "Zihan Xu",
+            "Mengdan Zhang",
+            "Peixian Chen",
+            "Sihan Liu",
+            "Pengcheng Yang",
+            "Xiaoqian Ma",
+            "Ke Li",
+            "Weibo Gu",
+            "Fan Ye"
+          ],
+          "bullets": [
+            "Addresses memory overhead and long-context weaknesses of dedicated sliding-window attention draft caches, plus missing target linear-state information.",
+            "Uses Dual-Path Memory: shared target attention caches for prefix access and continued target linear states for query-resolved context.",
+            "Uses Token Spine to pass sparse token expectations in embedding space before upper feed-forward layers.",
+            "Outperforms SWA and shared-KV baselines across evaluated models and domains, with up to 3.65× end-to-end speedup in SGLang.",
+            "Large-scale training raises Qwen4-35B-A3B Mean Accepted Length from 4.25 to 4.74 (+11.6%) and transfers to DeepSeek-V4.1-Flash."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. DSpine2 architecture. Coupled to frozen target fθ , DSpine2 initializes anchor xa and parallel MASK slots with intermediate target hidden taps (Slot Init), reads shared target attention caches in Lower Layers, and co-reads shared attention caches alongside target recurrent linear state S via boundary-aligned causal filtering (Conv), closed-form WY continuation, and channel gate γ in Dual-Path Memory. In the upper trunk layers, Token Spine projects states through P to gather top-k expectations ê from frozen E and injects causal cross-attention A scaled by α ahead of the FFN. Final trunk states enter Fused Readout, combining parallel top-k shortlist extraction over frozen Wlm with sequential one-hop refinement g conditioned on each slot’s selected predecessor ŷ.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 379,
+              "image_path": "figures/2612.42290/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 914
+            },
+            {
+              "caption": "Figure 7. Unified SGLang 1.0.0 draft-model latency and KV-paradigm memory scaling. (a) Single-block CUDA-Graph draft latency Tdraft on Qwen4-35B-A3B at L = 32K across batch concurrencies c ∈ {1, 4, 8, 16, 32}. (b) Draft latency scaling on Qwen3.5-9B at L = 32K, where full-attention draft KV bandwidth grows 4.45× by c = 32. (c) Total resident draft memory (weights, workspace, and persistent draft KV, log2 scale) across KV paradigms at c = 32 from 2K to 128K.",
+              "figure_id": "figure-7-15",
+              "figure_number": "7",
+              "height": 310,
+              "image_path": "figures/2612.42290/figure-002.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 925
+            },
+            {
+              "caption": "Figure 4. SpecDiag 128K suite composition and four-layer token-level attribution. Left: 1,000 Standard Suite and 2,000 Long-Horizon Workflow text trajectories spanning five context bands up to 128K tokens, accompanied by 300 Multimodal VL trajectories. Right: Hierarchical L0–L3 annotation decomposing runtime context, eight capability domains, output channels with four <think> cognitive categories (12 subscenarios), prefix retrieval distance d, and seven-rule first-rejection attribution.",
+              "figure_id": "figure-4-16",
+              "figure_number": "4",
+              "height": 362,
+              "image_path": "figures/2612.42290/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 924
+            },
+            {
+              "caption": "Figure 3. Complementary prefix paths and drafting utility of target linear states on frozen Qwen4-35B-A3B and DSpine2 (full protocol in Section A.1). (a) Across retrieval distances up to 5.2K tokens, swapping cached K/V in the distant source record shifts first-slot preference through shared Sparse QSA (1.00 vs. 0.01 logits beyond 2K), whereas swapping recurrence inputs across the final query shifts preference strongly through upper Linear GDN (4.89 vs. 0.29 logits). (b) Suppressing prefix value writes on natural 6K-token excerpts concentrates GDN loss sensitivity in the final eight pre-anchor tokens (+0.13 nats/token). (c) Restoring historical pre-anchor GDN states at fixed verification boundaries lifts multi-slot survival by up to +3.7 percentage points (4.13 → 4.32 matched tokens).",
+              "figure_id": "figure-3-19",
+              "figure_number": "3",
+              "height": 304,
+              "image_path": "figures/2612.42290/figure-004.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 932
+            },
+            {
+              "caption": "Figure 1. Multi-backbone acceptance and unified SGLang serving speedup. (a) Controlled greedy Mean Accepted Length (MAL) across three hybrid foundation models, with parenthetical gains measured over DFlash2. (b) End-to-end Time-Per-Output-Token (TPOT) speedup across batch concurrencies on Qwen4-35B-A3B in SGLang.",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 242,
+              "image_path": "figures/2612.42290/figure-005.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 913
+            },
+            {
+              "caption": "Figure 6. Cross-backbone component attribution and slot-horizon acceptance (N = 1,403). (a) Greedy Macro-8 MAL gain contributed by each module across three hybrid targets. (b) Conditional slot acceptance (ARk) across proposal slots 1 . . . 7 on Qwen4-35B-A3B (T = 0).",
+              "figure_id": "figure-6-2",
+              "figure_number": "6",
+              "height": 325,
+              "image_path": "figures/2612.42290/figure-006.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 903
+            },
+            {
+              "caption": "Figure 9. Token-level SpecDiag diagnostics on Qwen4-35B-A3B (3,000 text trajectories, 0–128K). (a) Greedy MAL shift from the Standard Suite (1,000 prompts) to the Long-Horizon Workflow Suite (2,000 prompts). (b) Greedy MAL stratified by L3 prefix retrieval distance d, contrasting the 41%–48% drop across W = 2,048 on SWA-2K drafters with DSpine2’s 6.74–7.01 MAL beyond 2K. (c) Greedy MAL across the four L2 <think> cognitive categories.",
+              "figure_id": "figure-9-10",
+              "figure_number": "9",
+              "height": 322,
+              "image_path": "figures/2612.42290/figure-007.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 932
+            },
+            {
+              "caption": "Figure 8. Large-scale training-token scaling on Qwen4-35B-A3B (N = 1,403 eight-suite rollouts). (a) Overall eight-benchmark fixedanchor Macro-8 MAL as a function of cumulative training tokens (80B–744B) under greedy (T = 0) and stochastic (T = 1) decoding. (b) Corresponding greedy MAL scaling trajectories broken down across Math, Code, Long-Context, and Chat suites.",
+              "figure_id": "figure-8-9",
+              "figure_number": "8",
+              "height": 297,
+              "image_path": "figures/2612.42290/figure-008.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 901
+            },
+            {
+              "caption": "Figure 10. Slot-level acceptance on DeepSeek-V4.1-Flash (2,999 Balanced text trajectories, T = 0.6). (a) Per-slot conditional acceptance rate across proposal slots 1 . . . 8 for official DSpark (B = 5) and DSpine2 (B = 8). (b) Cumulative multi-slot survival rate across accepted prefix depths 1 . . . 8.",
+              "figure_id": "figure-10-21",
+              "figure_number": "10",
+              "height": 397,
+              "image_path": "figures/2612.42290/figure-009.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 944
+            },
+            {
+              "caption": "Figure 5. Per-suite greedy MAL (T = 0) across all eight benchmarks on three hybrid targets under matched 1.26M-trajectory five-epoch training (N = 1,403 rollouts). DSpine2 leads every benchmark across all three model families (24/24 suite comparisons).",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 97,
+              "image_path": "figures/2612.42290/figure-010.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 934
+            },
+            {
+              "caption": "Table 5. Unified SGLang 1.0.0 static CUDA-Graph draft latency Tdraft and end-to-end TPOT speedup ˆ︁S(c, L) over 1.00× autoregressive target decoding across three hybrid foundation models (Equation (4); target TAR and Tverify latencies are listed in Section A.2). Parentheses denote the draft KV paradigm. On 8-way tensor-parallel GLM-5.3-Flash, single-stream (c = 1) Macro-8 and Long-3 speedups are reported in the 2K and 32K c = 1 columns, respectively.",
+              "figure_id": "table-5-18",
+              "figure_number": "5",
+              "height": 540,
+              "image_path": "figures/2612.42290/table-011.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 948
+            },
+            {
+              "caption": "Table 3. Controlled 5-epoch multi-backbone comparison across three hybrid foundation models (1.26M on-policy trajectories per target, B = 7 draft tokens, N = 1,403 rollouts across 8 benchmarks). We report per-benchmark greedy MAL (T = 0.0) across five short-to-medium suites and three long-context suites alongside overall Macro-8 MAL under greedy (T = 0) and stochastic (T = 1) decoding. Persistent draft KV is measured at c = 32, L = 32K.",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 914,
+              "image_path": "figures/2612.42290/table-012.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 940
+            },
+            {
+              "caption": "Table 6. Domain-resolved and aggregate acceptance (MAL) on the SpecDiag 128K suite (3,000 text trajectories, 24–114,098 prompt tokens; B denotes proposed draft tokens per step excluding the anchor). Major capability domains group Code & SWE (C1, C2), Agent & Struct. (C3, C7), Math & STEM (C4, C5), and RAG & Chat (C6, C8); full eight-category scores appear in Table 10. All models run live in SGLang except †offline top-128 replay.",
+              "figure_id": "table-6-4",
+              "figure_number": "6",
+              "height": 314,
+              "image_path": "figures/2612.42290/table-013.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 948
+            },
+            {
+              "caption": "Table 2. Two-phase 261.17B-token 128K scaling corpus by task modality (16.26M total sequences across disjoint Phase 1 Foundation and Phase 2 Annealing splits). Token volume, corpus share, mean sequence length, supervised tokens, and internal <think> tokens are reported per modality slice.",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 394,
+              "image_path": "figures/2612.42290/table-014.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 948
+            },
+            {
+              "caption": "Table 4. Leave-one-out component ablations and iso-parameter controls by domain across three hybrid targets (1.26M trajectories, 5 epochs, N = 1,403), grouping Math (GSM8K, MATH-500), Code (MBPP, HumanEval), Chat (MT-Bench), and Long-Ctx (LongSpec, CodeSpan, LongSWE).",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 496,
+              "image_path": "figures/2612.42290/table-015.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 940
+            },
+            {
+              "caption": "Table 12. Per-suite MAL on Qwen3.5-9B (5L Dense-8192, 1.26M trajectories, 5 epochs, N = 1,403).",
+              "figure_id": "table-12-14",
+              "figure_number": "12",
+              "height": 350,
+              "image_path": "figures/2612.42290/table-016.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 940
+            },
+            {
+              "caption": "Table 11. Per-suite MAL on Qwen4-35B-A3B (5L Dense-6144, 1.26M trajectories, 5 epochs, N = 1,403).",
+              "figure_id": "table-11-12",
+              "figure_number": "11",
+              "height": 327,
+              "image_path": "figures/2612.42290/table-017.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 940
+            },
+            {
+              "caption": "Table 13. Per-suite MAL on GLM-5.3-Flash (5L Dense-12288, 1.26M trajectories, 5 epochs, N = 1,403).",
+              "figure_id": "table-13-13",
+              "figure_number": "13",
+              "height": 304,
+              "image_path": "figures/2612.42290/table-018.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 940
+            },
+            {
+              "caption": "Table 7. Token-level SpecDiag attribution across <think> cognitive categories, output channels, and L3 first-rejection root causes on Qwen4-35B-A3B (3,000 trajectories, greedy T = 0.0). <think> categories account for 46.6% of generated tokens (Recall 42.0%, Trace 9.5%, Plan 5.0%, Pivot 43.4% of <think>); Prose (38.8%) and Tool JSON (13.3%) cover primary visible output channels. Rightmost columns report first-rejection events per 1K output tokens (lower is better).",
+              "figure_id": "table-7-3",
+              "figure_number": "7",
+              "height": 221,
+              "image_path": "figures/2612.42290/table-019.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 932
+            },
+            {
+              "caption": "Table 1. Unified DSpine2 instantiation across four foundation backbones (B = 7 proposed draft tokens on hybrid backbones and B = 8 on DeepSeek-V4.1-Flash; shared frozen E and Wlm). Active exported parameter counts are listed.",
+              "figure_id": "table-1-17",
+              "figure_number": "1",
+              "height": 144,
+              "image_path": "figures/2612.42290/table-020.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 940
+            },
+            {
+              "caption": "Table 8. Domain-resolved cross-family evaluation on attention-only DeepSeek-V4.1-Flash (T = 0.6, p = 0.95, k = 20; 2,999 text and 300 multimodal prompts, where B denotes proposed draft tokens per step excluding the anchor).",
+              "figure_id": "table-8-20",
+              "figure_number": "8",
+              "height": 39,
+              "image_path": "figures/2612.42290/table-021.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 944
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.42290/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.42290",
+          "relevance": 8,
+          "selection_reason": "Speculative decoding for hybrid LLMs with cache and memory efficiency; directly relevant to efficient inference.",
+          "summary_status": "generated",
+          "title": "DSpine2: Scaling Speculative Decoding with Hybrid Linear-Sparse Context and Layer-Wise Propagation",
+          "tldr": "DSpine2 accelerates block speculative decoding by combining shared attention-cache lookup with parallel propagation of target linear states and token-level coordination.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Interactive autoregressive video generation requires balancing prompt responsiveness with temporal consistency. Retaining the key-value (KV) cache can hinder adaptation to a new prompt, whereas clearing it can disrupt visual continuity. Existing cache management strategies primarily focus on compressing or selectively retaining historical information. However, the roles of different memory sources in video generation remain poorly understood. By analyzing attention outputs across heads and denoising steps, we uncover a spectral division of labor among memory sources. Persistent sink memory primarily provides low-frequency information that supports global structure, whereas recent memory contributes relatively more high-frequency details that help maintain local continuity. Attention to the current block increases with motion magnitude. Motivated by these findings, we propose SpectralMemory, a training-free method that selectively attenuates high-frequency components in persistent sink values and low-frequency components in pre-switch short-term memory. The attenuation strength adapts to the semantic distance between prompts. We further introduce ARIS-256, a dedicated benchmark for interactive video generation comprising 256 prompt pairs across seven representative scenarios, from local object edits to complete scene changes. It jointly evaluates prompt adoption, source retention, and transition smoothness with scenario-specific weights. SpectralMemory achieves the highest ARIS scores on both Self-Forcing and LongLive, outperforming native caching by 2.0 and 2.4 points, respectively. Our work establishes spatial frequency as a complementary dimension to temporal position in autoregressive cache management, enabling finer control over the trade-off between prompt responsiveness and temporal consistency.",
+          "arxiv_id": "2612.42023",
+          "arxiv_url": "https://arxiv.org/abs/2612.42023",
+          "authors": [
+            "Jia Li",
+            "Xiaomeng Fu"
+          ],
+          "bullets": [
+            "Persistent sink memory mainly preserves low-frequency global structure, while recent memory supports high-frequency local continuity; current-block attention rises with motion.",
+            "The training-free method attenuates high frequencies in persistent sink values and low frequencies in pre-switch short-term memory.",
+            "Attenuation adapts to the semantic distance between the old and new prompts.",
+            "ARIS-256 evaluates prompt adoption, source retention, and transition smoothness across 256 prompt pairs and seven scenarios.",
+            "SpectralMemory achieves the highest ARIS scores on Self-Forcing and LongLive, improving over native caching by 2.0 and 2.4 points, respectively."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Overview of SpectralMemory for interactive autoregressive video generation. (a) Upon a prompt switch A → B, the KV cache comprises persistent memory (sink ), pre-switch short-term memory (oldA), and the current block (self B). (b) SpectralMemory applies source-specific spectral modulation to cached value tensors, selectively attenuating the highfrequency components of Vsink and the low-frequency components of VoldA . A semantic gate z, derived from the cosine distance between the CLIP text embeddings of prompts A and B, controls the modulation strength. (c) The pretrained denoiser operates on the updated values V ′ sink and V ′ oldA , preserving all keys, cache membership, and Vself B .",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 287,
+              "image_path": "figures/2612.42023/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1054
+            },
+            {
+              "caption": "Figure 2: Attention readouts across 100 prompts reveal a spectral division of labor in AR video diffusion. Persistent memory (sink ) primarily contributes low-frequency scene structure, whereas recent memory (recent) provides relatively more highfrequency detail. (a) Per-head DC gap (∆DC). Circles mark heads with ∆DC > 0.25 and sink attention mass above 0.10. The hotspot mean (0.154) is computed over all heads in layers 18 and 21–24. (b) Mean query-level effective token counts per source frame (top), with a mean per-prompt sink/recent ratio of 2.16×, and representative spatial attention maps for L22H06 (bottom). (c) Attention mass by source and relative changes from the lowest to the highest within-prompt motion quintile. (d) DC gap across denoising steps (top) and changes in attention mass relative to the noisiest step (bottom, in percentage points). Bands and error bars show 95% prompt-level bootstrap CIs.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 588,
+              "image_path": "figures/2612.42023/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1040
+            },
+            {
+              "caption": "Figure 5: Representative prompt pairs for (a) scene continuation, (b) local-action stress, and (c) hard cut in ARIS-256. Blue and orange highlight the relevant semantic cues in the source prompt A and target prompt B, respectively.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 754,
+              "image_path": "figures/2612.42023/figure-003.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 1018
+            },
+            {
+              "caption": "Figure 3: Qualitative comparison of prompt adoption and source retention across two ARIS-256 scenarios with contrasting requirements for visual continuity. (a) In the hard cut, the prompt switches from a library to a nighttime carnival. (b) In the localized edit, prompts A and B describe the same scientist holding a red ball and a flaming torch, respectively. SpecMem denotes SpectralMemory. Columns show frames before and at the prompt switch, followed by early and late responses.",
+              "figure_id": "figure-3-5",
+              "figure_number": "3",
+              "height": 404,
+              "image_path": "figures/2612.42023/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1054
+            },
+            {
+              "caption": "Figure 4: Head-wise spatial specialization of attention across memory sources. Across the six selected heads in layers 22–24, sink attention exhibits broader spatial coverage than recent attention, whereas L07H08 displays nearly uniform attention within each source. Colors encode relative attention density 1,560 p̄h,g(j) on a shared logarithmic scale, with unity corresponding to a uniform distribution.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 413,
+              "image_path": "figures/2612.42023/figure-005.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 1005
+            },
+            {
+              "caption": "Table 3: Prompt switching performance on ARIS-256 across the Self-Forcing and LongLive backbones. KV-Recache denotes LongLive’s prompt switching method. ARIS averages over 256 prompt pairs, while Macro averages over seven scenarios. Worst is the lowest scenario mean. A–R HMean is the harmonic mean of the average prompt adoption and source retention scores. For each backbone, bold marks the best score and underlining the second best.",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 289,
+              "image_path": "figures/2612.42023/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 500
+            },
+            {
+              "caption": "Table 4: Spectral specialization and spatial attention patterns across memory sources in Self-Forcing. (a) The six heads with the largest DC gaps between sink and recent . (b) Within-frame attention uniformity and effective token counts by memory source. (c) Evolution of the DC gap and attention allocation throughout denoising, from t = 1000 (noisiest) to t = 0 (clean). Brackets denote 95% bootstrap confidence intervals across 100 prompts.",
+              "figure_id": "table-4-6",
+              "figure_number": "4",
+              "height": 390,
+              "image_path": "figures/2612.42023/table-007.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 1052
+            },
+            {
+              "caption": "Table 2: ARIS-256 scenario distribution and score weights.",
+              "figure_id": "table-2-14",
+              "figure_number": "2",
+              "height": 208,
+              "image_path": "figures/2612.42023/table-008.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 500
+            },
+            {
+              "caption": "Table 7: Effect of RoPE on spatial attention uniformity and the DC gap at the final denoising step. We ablate RoPE only in the attention probe. We report means and 95% bootstrap confidence intervals across 10 prompts. The Sink/Recent uniformity ratio is computed within each prompt before averaging.",
+              "figure_id": "table-7-12",
+              "figure_number": "7",
+              "height": 207,
+              "image_path": "figures/2612.42023/table-009.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 1052
+            },
+            {
+              "caption": "Table 6: Effective spatial support of attention across eight selected heads. We report the participation ratio PR(p̄h,g) of each aggregated attention map in Figure 4. The final column gives the ratio of sink to recent effective token counts.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 254,
+              "image_path": "figures/2612.42023/table-010.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 500
+            },
+            {
+              "caption": "Table 10: Mean ARIS scores by switching scenario. N denotes the number of prompt pairs. Bold indicates the highest score for each scenario and backbone, including ties at the reported precision.",
+              "figure_id": "table-10-10",
+              "figure_number": "10",
+              "height": 261,
+              "image_path": "figures/2612.42023/table-011.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1052
+            },
+            {
+              "caption": "Table 9: Mean scores (0–100) for prompt adoption, source retention, and transition smoothness across all 256 prompt pairs in ARIS-256. The Stale-V Flush control is evaluated only on Self-Forcing. Reported gains are computed from unrounded scores.",
+              "figure_id": "table-9-9",
+              "figure_number": "9",
+              "height": 218,
+              "image_path": "figures/2612.42023/table-012.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1052
+            },
+            {
+              "caption": "Table 8: Metric-specific normalization bounds for the three evaluation dimensions of ARIS-256.",
+              "figure_id": "table-8-8",
+              "figure_number": "8",
+              "height": 246,
+              "image_path": "figures/2612.42023/table-013.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 500
+            },
+            {
+              "caption": "Table 5: Correlations between temporal dynamics and attention allocation across memory sources. Each entry reports the mean within-prompt Pearson correlation between a temporal measure and the attention mass assigned to each source at the final denoising step. Brackets denote 95% bootstrap confidence intervals across 100 prompts.",
+              "figure_id": "table-5-3",
+              "figure_number": "5",
+              "height": 160,
+              "image_path": "figures/2612.42023/table-014.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 1052
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.42023/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.42023",
+          "relevance": 9,
+          "selection_reason": "Frequency-aware KV cache control for interactive autoregressive video generation, directly relevant to efficient inference and video generation.",
+          "summary_status": "generated",
+          "title": "SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation",
+          "tldr": "SpectralMemory improves interactive autoregressive video generation by frequency-aware KV-cache control that balances prompt responsiveness with temporal consistency.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "autoregressive-video-models"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "In large mixture-of-experts serving systems with limited GPU memory, expert weights and key-value (KV) state compete for capacity, yet most existing systems statically partition this memory between them. Since only a subset of resident experts is activated per token, substantial expert memory can remain underutilized. Therefore, static GPU memory partitioning prevents the underutilized memory from being used by the KV cache, causing requests to wait for KV capacity and reducing overall memory efficiency. To address this limitation, we present ReFrame, a serving runtime that dynamically shares GPU memory between expert weights and KV cache while preserving sufficient expert residency. First, typed frame rebinding enables GPU memory to alternate between expert and KV cache while retaining the native tensor and block views required by each consumer. Second, a bounded allocation policy coordinates when and how much memory to borrow, confines each loan to the triggering request, and uses private capacity first to leave shared blocks available for other requests. Finally, we evaluate ReFrame on two mixed workloads with Qwen3-235B-A22B. Against CPU-offloading baselines, the complete system achieves geometric mean speedups of 2.75 over vLLM 0.29 and 2.94x over SGLang 0.5.17 in trace completion time. An independent matched-batch comparison with vLLM 0.29 yields 2.74x, and a separate comparison with its 2,048-token batch budget yields 3.15x.",
+          "arxiv_id": "2612.41967",
+          "arxiv_url": "https://arxiv.org/abs/2612.41967",
+          "authors": [
+            "Bo Liu",
+            "Zhaozong wang",
+            "Yu Zhang",
+            "pengfei gao",
+            "Yupeng Wei",
+            "Yongping Zhang"
+          ],
+          "bullets": [
+            "Targets inefficient static GPU memory partitioning, where underused expert memory cannot support KV caching.",
+            "Uses typed frame rebinding to let memory alternate between expert weights and KV blocks while preserving required tensor views.",
+            "Applies bounded, request-scoped allocation with private-capacity preference to preserve expert residency and fairness.",
+            "On Qwen3-235B-A22B mixed workloads, reports 2.75× and 2.94× geometric-mean trace-completion speedups over vLLM and SGLang CPU-offloading baselines.",
+            "Scope is evaluated on two mixed workloads and the specified Qwen3-235B-A22B model."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 11: Mean request latency by arrival phase on the two mixed workloads. Solid segments measure planned arrival to first content token; hatched segments measure first content token to HTTP completion. End labels give the mean end-to-end latency in seconds. Each short cohort contains 10 requests and each long cohort 16; panels use different horizontal scales. These are the same six qualified runs used in the main three-framework comparison.",
+              "figure_id": "figure-11-22",
+              "figure_number": "11",
+              "height": 408,
+              "image_path": "figures/2612.41967/figure-001.webp",
+              "kind": "figure",
+              "page": 19,
+              "width": 817
+            },
+            {
+              "caption": "Figure 1: From fixed pools to typed frames. The vLLM-style layout assigns separate GPU regions to resident experts and KV cache. ReFrame retains separate logical views while assigning the physical frames to either type.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 273,
+              "image_path": "figures/2612.41967/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 790
+            },
+            {
+              "caption": "Figure 13: Finite-trace arrival-density sensitivity with all nine qualified system–density combinations. Lines connect measured endpoints. Prompt text and output lengths are fixed while all planned arrival times are divided by the density factor. Lower is better.",
+              "figure_id": "figure-13-8",
+              "figure_number": "13",
+              "height": 266,
+              "image_path": "figures/2612.41967/figure-003.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 808
+            },
+            {
+              "caption": "Figure 14: Request latency distributions for the mixed SummScreenFD/WildChat workload. Each empirical curve contains the 36 requests from one qualified system run. TTFT and end-to-end latency include waiting from planned arrival; output-token intervals use 128-token generations. Curves summarize request heterogeneity, not independent system repetitions.",
+              "figure_id": "figure-14-17",
+              "figure_number": "14",
+              "height": 249,
+              "image_path": "figures/2612.41967/figure-004.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 807
+            },
+            {
+              "caption": "Figure 7: Arrival-density sensitivity on Mixed workload 1; lower is better. Each group compares the three systems at the same relative density.",
+              "figure_id": "figure-7-27",
+              "figure_number": "7",
+              "height": 172,
+              "image_path": "figures/2612.41967/figure-005.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 780
+            },
+            {
+              "caption": "Figure 10: Arrival geometry and empirical prompt-length distributions. Both mixed workloads share the schedule in panel (a). Panel (b) includes all 36 inputs per workload; near-overlapping mixed and SummScreenFD curves reflect their deliberately similar token budgets. The short-request workload instead uses 36 arrivals at 15-s intervals.",
+              "figure_id": "figure-10-32",
+              "figure_number": "10",
+              "height": 279,
+              "image_path": "figures/2612.41967/figure-006.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 804
+            },
+            {
+              "caption": "Figure 4: Source-matched ReFrame speedups. Geometric means cover workloads 1–2; additionalsource results compare with vLLM 0.29 and SGLang.",
+              "figure_id": "figure-4-6",
+              "figure_number": "4",
+              "height": 250,
+              "image_path": "figures/2612.41967/figure-007.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 749
+            },
+            {
+              "caption": "Figure 3: Schematic borrowing and return in a 16-frame arena. F8/F9 become KV-usable only after source retirement, materialization, and publication. Return follows release of all attached KV blocks and reconstruction of the expert owner.",
+              "figure_id": "figure-3-30",
+              "figure_number": "3",
+              "height": 194,
+              "image_path": "figures/2612.41967/figure-008.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 612
+            },
+            {
+              "caption": "Figure 2: Typed frame rebinding connects native logical views to a shared frame arena. Ownership transactions publish ready backing for requesteligible native execution. Active KV pins whole frames. Tiles are schematic.",
+              "figure_id": "figure-2-13",
+              "figure_number": "2",
+              "height": 284,
+              "image_path": "figures/2612.41967/figure-009.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 406
+            },
+            {
+              "caption": "Figure 12: Short-request service without runtime borrowing. Panels (a) and (b) show the 36 request order statistics for each selected qualified run. In panel (c), colored lines span the final planned arrival at 525 s to HTTP trace completion; top-to-bottom rows are ReFrame, vLLM, and SGLang. The values are individual trace endpoints, not independent repeated-run averages.",
+              "figure_id": "figure-12-2",
+              "figure_number": "12",
+              "height": 293,
+              "image_path": "figures/2612.41967/figure-010.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 811
+            },
+            {
+              "caption": "Figure 5: Latency distributions for ReFrame and all three baselines. Each curve contains 36 requests; farther left is better on logarithmic axes.",
+              "figure_id": "figure-5-18",
+              "figure_number": "5",
+              "height": 159,
+              "image_path": "figures/2612.41967/figure-011.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 817
+            },
+            {
+              "caption": "Figure 8: Retrospectively selected complete internal pairs; larger latency reductions are better. Each control has four repetitions, and selection uses the lowest paired long-request TTFT ratio. All endpoints from each selected pair are shown.",
+              "figure_id": "figure-8-10",
+              "figure_number": "8",
+              "height": 182,
+              "image_path": "figures/2612.41967/figure-012.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 703
+            },
+            {
+              "caption": "Figure 9: Comparison of static K94/K95/K96 partitions and ReFrame initialized from K96, using the same 1,974-frame physical arena per rank. Panels report trace completion time, TTFT p95, and TPOT p95 for traces A and B.",
+              "figure_id": "figure-9-11",
+              "figure_number": "9",
+              "height": 152,
+              "image_path": "figures/2612.41967/figure-013.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 704
+            },
+            {
+              "caption": "Figure 6: Completion trajectories under matched planned arrivals. Shading marks the long burst at 300–303.75 s. Every run completes all 36 requests; axes retain the full trace duration.",
+              "figure_id": "figure-6-19",
+              "figure_number": "6",
+              "height": 125,
+              "image_path": "figures/2612.41967/figure-014.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 682
+            },
+            {
+              "caption": "Figure 15: Ownership and device-memory samples in the first mixed-workload repetition (a,b), with internal native request-preemption counts across four repeats (c).",
+              "figure_id": "figure-15-1",
+              "figure_number": "15",
+              "height": 157,
+              "image_path": "figures/2612.41967/figure-015.webp",
+              "kind": "figure",
+              "page": 25,
+              "width": 788
+            },
+            {
+              "caption": "Table 2: Complete-system results in seconds; lower is better. ReFrame is shown once per workload. Bold marks the lowest value per metric. Every row completes 36 requests and 4,608 output tokens.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 337,
+              "image_path": "figures/2612.41967/table-016.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 828
+            },
+            {
+              "caption": "Table 1: Execution profiles. Memory controls have framework-specific meanings.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 163,
+              "image_path": "figures/2612.41967/table-017.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 828
+            },
+            {
+              "caption": "Table 4: Cohort-wise median latency. TTFT and E2E are in seconds; TPOT is in seconds per output token. Lower is better. Bold marks the lowest value within each matched comparison.",
+              "figure_id": "table-4-26",
+              "figure_number": "4",
+              "height": 288,
+              "image_path": "figures/2612.41967/table-018.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 827
+            },
+            {
+              "caption": "Table 15: Supplementary latency metrics for the three-system extension; lower is better and bold marks each condition’s minimum. Main-text tables and figures report completion and tail latencies.",
+              "figure_id": "table-15-16",
+              "figure_number": "15",
+              "height": 342,
+              "image_path": "figures/2612.41967/table-019.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 828
+            },
+            {
+              "caption": "Table 3: Additional-source results on SummScreenFD + WildChat, in seconds; lower is better. Each system completes 36 requests and 4,608 output tokens. Bold marks the lowest value per metric.",
+              "figure_id": "table-3-20",
+              "figure_number": "3",
+              "height": 163,
+              "image_path": "figures/2612.41967/table-020.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 827
+            },
+            {
+              "caption": "Table 11: Additional median endpoints and execution order for the repeated framework comparison. TTFT starts at planned arrival; lower is better.",
+              "figure_id": "table-11-21",
+              "figure_number": "11",
+              "height": 180,
+              "image_path": "figures/2612.41967/table-021.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 827
+            },
+            {
+              "caption": "Table 9: Initial arrival-phase speedups over vLLM 0.29 (upper block) and vLLM 0.11 (lower block): baseline/ReFrame nearest-rank medians. Higher is better. E2E spans planned arrival to HTTP completion.",
+              "figure_id": "table-9-14",
+              "figure_number": "9",
+              "height": 419,
+              "image_path": "figures/2612.41967/table-022.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 827
+            },
+            {
+              "caption": "Table 8: ReFrame and the earlier vLLM 0.29 profile. These are separate runs from the later threesystem comparison in Table 2. Lower is better; bold marks the lowest value per workload and metric. Percentiles use nearest ranks; vLLM uses CPU offload.",
+              "figure_id": "table-8-23",
+              "figure_number": "8",
+              "height": 213,
+              "image_path": "figures/2612.41967/table-023.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 827
+            },
+            {
+              "caption": "Table 16: All repetitions of the original K94 ablation. TTFT and completion are in seconds; TPOT is in seconds per token. Lower is better.",
+              "figure_id": "table-16-24",
+              "figure_number": "16",
+              "height": 327,
+              "image_path": "figures/2612.41967/table-024.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 827
+            },
+            {
+              "caption": "Table 5: Source-matched short-request latencies; lower is better and bold marks the lowest displayed value per metric. ReFrame, vLLM 0.29, and SGLang share one campaign; vLLM 0.11 and Static ReFrame retain their separately measured absolute values.",
+              "figure_id": "table-5-9",
+              "figure_number": "5",
+              "height": 172,
+              "image_path": "figures/2612.41967/table-025.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 827
+            },
+            {
+              "caption": "Table 14: Qualified arrival-density endpoints in seconds, all with 36 completed requests and 4,608 output tokens. Bold marks the lowest endpoint at each density. The final planned arrivals are 1,590, 795, and 397.5 s at 0.5×, 1×, and 2×.",
+              "figure_id": "table-14-7",
+              "figure_number": "14",
+              "height": 246,
+              "image_path": "figures/2612.41967/table-026.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 622
+            },
+            {
+              "caption": "Table 6: Frozen workload inventory. Token counts refer to inputs; each request generates exactly 128 output tokens. The SummScreenFD variant reuses the 20 short requests of Mixed workload 1.",
+              "figure_id": "table-6-12",
+              "figure_number": "6",
+              "height": 129,
+              "image_path": "figures/2612.41967/table-027.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 677
+            },
+            {
+              "caption": "Table 10: Qualified matched-batch comparison. TTFT starts at planned arrival; lower is better. Order is the actual sequence within each workload.",
+              "figure_id": "table-10-15",
+              "figure_number": "10",
+              "height": 179,
+              "image_path": "figures/2612.41967/table-028.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 828
+            },
+            {
+              "caption": "Table 13: MoE-Infinity comparison across the main-text workloads. Entries are MoEInfinity/ReFrame, and the last column is the completion-time ratio. Every run completes 36 requests with 128 output tokens per request.",
+              "figure_id": "table-13-28",
+              "figure_number": "13",
+              "height": 192,
+              "image_path": "figures/2612.41967/table-029.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 827
+            },
+            {
+              "caption": "Table 12: Oneiros comparison across the main-text workloads. Entries are Oneiros/ReFrame, and the last column is the completion-time ratio. Every run completes 36 requests with 128 output tokens per request.",
+              "figure_id": "table-12-29",
+              "figure_number": "12",
+              "height": 191,
+              "image_path": "figures/2612.41967/table-030.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 827
+            },
+            {
+              "caption": "Table 17: Equal-budget fixed partitions and ReFrame starting from K96. A/B denote Mixed workloads 1/2. The ReFrame runs from K96 were measured in a separate campaign. Each row completes 36 requests and 4,608 output tokens.",
+              "figure_id": "table-17-25",
+              "figure_number": "17",
+              "height": 223,
+              "image_path": "figures/2612.41967/table-031.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 827
+            },
+            {
+              "caption": "Table 7: Construction of the supplemental traces. A construction contract does not by itself imply a completed performance comparison; qualified coverage is stated in Appendix F.",
+              "figure_id": "table-7-31",
+              "figure_number": "7",
+              "height": 35,
+              "image_path": "figures/2612.41967/table-032.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 827
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.41967/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.41967",
+          "relevance": 7,
+          "selection_reason": "Introduces elastic expert-KV memory sharing for MoE serving, a direct contribution to KV cache and memory-efficient inference.",
+          "summary_status": "generated",
+          "title": "ReFrame: Elastic Expert-KV Memory Sharing for Mixture-of-Experts Serving",
+          "tldr": "ReFrame dynamically shares GPU memory between Mixture-of-Experts weights and KV cache to reduce KV-capacity bottlenecks and accelerate serving.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Multi-LLM collaboration has emerged as a promising paradigm for solving complex tasks with complementary model capabilities. Existing collaborative systems predominantly rely on text-based communication, which suffers from decoding latency, semantic loss, and growing context overhead. Recent studies have explored cache-level latent collaboration methods, which enable richer semantic transfer by sharing KV caches as a communication interface between models. However, they require transmitting large layer-wise cache states whose size scales with context length and model architecture, incurring substantial communication cost. In this paper, we propose CacheWhisper, a lightweight yet efficient cache sketch sharing framework for latent collaboration among LLM agents. Instead of transmitting the full KV cache, CacheWhisper distills layer-wise key and value caches into fixed-size input-conditioned thought sketches, which serve as a compact latent communication interface. Specifically, the sharer utilizes a query-based Thought Sketcher to summarize the sharer's layer-wise caches into compact sketches, while the receiver uses a Thought Reader to retrieve relevant sketch information and fuses it into the receiver cache to enhance its subsequent decoding. Extensive experiments on reasoning and knowledge-intensive benchmarks show that CacheWhisper achieves comparable or higher accuracy than existing collaboration methods, and reduces cross-device communication by orders of magnitude compared with full KV-cache transfer.",
+          "arxiv_id": "2612.41954",
+          "arxiv_url": "https://arxiv.org/abs/2612.41954",
+          "authors": [
+            "Yibin Wang",
+            "Hongcheng Li",
+            "Xiaoyan Gu",
+            "Rong Yin",
+            "Yanwei Liu",
+            "Weiping Wang"
+          ],
+          "bullets": [
+            "Addresses the latency, semantic-loss, context-growth, and communication-cost limitations of text- and cache-based LLM collaboration.",
+            "Distills layer-wise key/value caches into fixed-size sketches using a query-based Thought Sketcher.",
+            "Uses a Thought Reader to retrieve relevant sketch information and fuse it into the receiving model’s cache.",
+            "Experiments on reasoning and knowledge-intensive benchmarks show comparable or higher accuracy than existing collaboration methods.",
+            "Reduces cross-device communication by orders of magnitude relative to full KV-cache sharing."
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.MA"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of CacheWhisper. Only the fixed-size thought sketches produced from the sharer’s layer-wise KV cache are transmitted for receiver-conditioned reading and cache fusion.",
+              "figure_id": "figure-2-14",
+              "figure_number": "2",
+              "height": 323,
+              "image_path": "figures/2612.41954/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1004
+            },
+            {
+              "caption": "Figure 1: Deployment overhead of cache-level communication. (a) C2C requires cross-device KV cache transfer when the models are deployed separately. (b) The KV cache transfer size grows rapidly with context length and model scale.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 540,
+              "image_path": "figures/2612.41954/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 477
+            },
+            {
+              "caption": "Figure 3: Receiver-side time-to-first-token (R-TTFT) breakdown on MMLU-Redux under cross-device deployment.",
+              "figure_id": "figure-3-4",
+              "figure_number": "3",
+              "height": 202,
+              "image_path": "figures/2612.41954/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Figure 4: Hyperparameter sensitivity of CacheWhisper on the number of latent queries and the query latent dimension.",
+              "figure_id": "figure-4-6",
+              "figure_number": "4",
+              "height": 180,
+              "image_path": "figures/2612.41954/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table 1: Results across four benchmarks with the receiver model fixed as Qwen3-0.6B. We report task accuracy (Acc, %) and receiver-side time-to-first-token (R-TTFT, s) per query. The best results among collaborative methods are highlighted in bold.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 354,
+              "image_path": "figures/2612.41954/table-005.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1050
+            },
+            {
+              "caption": "Table 5: Main results across four benchmarks with the receiver model fixed as Qwen2.5-0.5B-Instruct. We report task accuracy (Acc, %) and receiver-observed time-to-first-token (R-TTFT, s) per query. The best results are highlighted in bold.",
+              "figure_id": "table-5-5",
+              "figure_number": "5",
+              "height": 359,
+              "image_path": "figures/2612.41954/table-006.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 1048
+            },
+            {
+              "caption": "Table 2: Cross-device communication overhead (MB). Our CacheWhisper maintains a fixed overhead across models.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 156,
+              "image_path": "figures/2612.41954/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 494
+            },
+            {
+              "caption": "Table 8: Training cost (500 steps) comparison under different sharer models.",
+              "figure_id": "table-8-16",
+              "figure_number": "8",
+              "height": 142,
+              "image_path": "figures/2612.41954/table-008.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 496
+            },
+            {
+              "caption": "Table 3: Results of context-length scaling on LongBench-E.",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 164,
+              "image_path": "figures/2612.41954/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 498
+            },
+            {
+              "caption": "Table 7: Context reconstruction attack results under different communication interfaces.",
+              "figure_id": "table-7-15",
+              "figure_number": "7",
+              "height": 180,
+              "image_path": "figures/2612.41954/table-010.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 498
+            },
+            {
+              "caption": "Table 10: Sharer-side inference overhead of CacheWhisper under different context-length ranges on LongBench.",
+              "figure_id": "table-10-12",
+              "figure_number": "10",
+              "height": 211,
+              "image_path": "figures/2612.41954/table-011.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 498
+            },
+            {
+              "caption": "Table 9: Sharer-side inference overhead of CacheWhisper in the main setting, averaged across the four benchmarks.",
+              "figure_id": "table-9-11",
+              "figure_number": "9",
+              "height": 206,
+              "image_path": "figures/2612.41954/table-012.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 498
+            },
+            {
+              "caption": "Table 13: Cross-context results on HotpotQA and 2WikiMultihopQA with Qwen2.5-0.5B-Instruct fixed as the receiver. We report task accuracy (Acc, %) and receiver-observed time-to-first-token (R-TTFT, s) per query.",
+              "figure_id": "table-13-9",
+              "figure_number": "13",
+              "height": 256,
+              "image_path": "figures/2612.41954/table-013.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 498
+            },
+            {
+              "caption": "Table 4: Ablation study of CacheWhisper. All variants use the same sketch budget as CacheWhisper.",
+              "figure_id": "table-4-7",
+              "figure_number": "4",
+              "height": 96,
+              "image_path": "figures/2612.41954/table-014.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table 6: Average cross-device response payload per sample (MB) under different context-length ranges.",
+              "figure_id": "table-6-17",
+              "figure_number": "6",
+              "height": 131,
+              "image_path": "figures/2612.41954/table-015.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 496
+            },
+            {
+              "caption": "Table 11: Accuracy (%) comparison between CacheWhisper and C2C with different KV cache compression strategies under the same communication budget.",
+              "figure_id": "table-11-10",
+              "figure_number": "11",
+              "height": 125,
+              "image_path": "figures/2612.41954/table-016.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 498
+            },
+            {
+              "caption": "Table 12: Accuracy (%) under different adaptation and collaboration settings with Qwen3-0.6B as the receiver.",
+              "figure_id": "table-12-13",
+              "figure_number": "12",
+              "height": 107,
+              "image_path": "figures/2612.41954/table-017.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 498
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.41954/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.41954",
+          "relevance": 8,
+          "selection_reason": "Proposes a framework for efficient multi-LLM collaboration by compressing and sharing KV caches, directly addressing memory efficiency in LLM inference.",
+          "summary_status": "generated",
+          "title": "CacheWhisper: Efficient Latent Communication for Multi-LLM Collaboration via Cache Sketch Sharing",
+          "tldr": "CacheWhisper enables efficient multi-LLM collaboration by replacing costly full KV-cache transfers with compact, input-conditioned latent thought sketches.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Autonomous agents face three structural barriers under monolithic serving: (i) generation-decision interference when fine-tuning a generalist backbone on structured decisions; (ii) chain-of-thought (CoT) tail latency and overthinking on perceptual or intuitive judgments; and (iii) ultra-long context scaling beyond dense attention capacity. We introduce APUS-Reflex4-10M, a decoupled dual-pathway foundation architecture on a checksum-pinned Qwen4-35B-A3B hybrid MoE spine (35B backbone, 3B active; 30 Gated DeltaNet + 10 global QSA layers). Keeping 100% of original backbone weights invariant, it encodes each input token once per decision and executes refinement passes without re-encoding across three pillars: (1) a dedicated multimodal decision pathway using request-scoped FP32 surgical attention adaptation on 30 projections in L28-L39 (bypassed during generation or isolated in shard 33) feeding a 64.12M bidirectional _DecisionHead over text, GUI screenshots, and 6-frame videos (choice, noul, score); (2) one-pass zero-CoT latent refinement via a 24.20M 6-slot _LatentLoop (T1 -> T2 -> T3) with optional evidence_kv readback (capped at 8,192 tokens); and (3) a 10M-scale sparse memory subsystem integrating HASA-2.0 (Mix-v6G-5G, 20.70M params) and APUS-FlashKV tiered NVMe storage, achieving a verified 10,485,760-token capacity on one H200 with bit-exact parity. On APUS Decision Benchmark V1 Dev (n=5,400; 10,000 total with 4,000 sealed Confirm), APUS-Reflex4-10M (64M/r=64, 101.88M trainable params, 100K gold) reaches 59.63% T3 (+8.00 pp over matched frozen Base 51.63%; NLL 1.048), passes 16/16 exact generation bypass and 0.0 max delta on 32/32 frozen decision probes, and achieves 109-171 ms P50 latency on one H200. We also report a 64M/r=32 six-arm baseline (56.00%, +4.56 pp, 2.19x dual-state counterfactual accuracy), scaling tradeoffs, and four follow-up tracks (F1-F4).",
+          "arxiv_id": "2612.41873",
+          "arxiv_url": "https://arxiv.org/abs/2612.41873",
+          "authors": [
+            "Yipeng Cheng",
+            "Chuanqi Zhu",
+            "Xu Zhang",
+            "Xiaobo Deng"
+          ],
+          "bullets": [
+            "Addresses generation–decision interference, CoT latency and overthinking, and dense-attention limits for ultra-long contexts.",
+            "Adds a dedicated multimodal DecisionHead for text, GUI screenshots, and videos, plus a one-pass three-stage latent refinement loop.",
+            "Combines HASA-2.0 with tiered NVMe FlashKV storage for a verified 10,485,760-token capacity on one H200.",
+            "On APUS Decision Benchmark V1 Dev, reaches 59.63% T3 accuracy, 8.00 percentage points above the matched frozen base, with 109–171 ms P50 latency.",
+            "Preserves original backbone weights: it passes 16/16 generation-bypass checks and shows zero maximum delta on 32 frozen decision probes."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: APUS-Reflex4-10M Unified Foundation Architecture. Structured decisions encode each input token once through the 40-layer Qwen4-35B-A3B spine (L00–L27: 21 GDN + 7 global QSA; L28–L39: 9 GDN + 3 global QSA)—via a singleton adapted pass in isolated-adapter/native routes or 4,096-token chunked prefill + cached suffix on long—and never re-encode the backbone on T2, T3, whereas generation routes use standard autoregressive decoding with decision weights inactive. Decoupled pathways separate 10M sparse memory (HASA-2.0 / Mix-v6G-5G, companion report), top-12-layer surgical attention adaptation (r=32 in six-arm/E1; r=64 in APUS-Reflex4-10M), and zero-CoT latent refinement (64.12M bidirectional decision head + 24.20M 6-slot loop with optional evidence_kv, full unpadded sequence on native and ≤ 8,192 tokens on long).",
+              "figure_id": "figure-1-7",
+              "figure_number": "1",
+              "height": 387,
+              "image_path": "figures/2612.41873/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 983
+            },
+            {
+              "caption": "Figure 7: Self-Contained 33-Shard Delivery Snapshot and Dual-Port Serving Architecture. One 114.66 GB snapshot serves both high-concurrency OpenAI-compatible chat (Port 8000, unmodified Qwen4) and unified generation, long-context memory, and zero-CoT multimodal decisions (Port 8001) on a single H200. Isolating adapted projections in shard 33 prevents the 503/600 short-generation mutations observed under permanent BF16 LoRA merging.",
+              "figure_id": "figure-7-13",
+              "figure_number": "7",
+              "height": 506,
+              "image_path": "figures/2612.41873/figure-002.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 974
+            },
+            {
+              "caption": "Figure 5: Low-Latency Execution and Multimodal Grounding Verification. (a) One-pass zero-CoT execution keeps P95 latency under 183 ms across text, screenshots, and 6-frame video on a single H200 (S50-R32; final APUS-Reflex4-10M and long-document latencies remain to be benchmarked separately). (b) Controlled media perturbations on Stage-2 10K confirm strong reliance on pixels, multi-frame context, and temporal order.",
+              "figure_id": "figure-5-8",
+              "figure_number": "5",
+              "height": 318,
+              "image_path": "figures/2612.41873/figure-003.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 982
+            },
+            {
+              "caption": "Figure 6: Six-arm empirical results on exploratory APUS Decision Benchmark V1 Dev. (a) Zero-based family comparison shows broad gains from the 64M decision pathway (Arm A) without modifying base weights. (b) Separating discrete arms from the fixed-64M KD ladder (B → C → D) highlights visual sub-track drops at fixed head capacity and KD policy (while training steps, sources, and KD eligibility coverage still vary across 50K–200K).",
+              "figure_id": "figure-6-1",
+              "figure_number": "6",
+              "height": 401,
+              "image_path": "figures/2612.41873/figure-004.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 978
+            },
+            {
+              "caption": "Figure 2: Unrolled execution of One-Pass Backbone + Zero-CoT Latent Loop. Backbone features (h, c, ℓbase) are extracted once. Six-Arm runs (A–F) use the compressed loop without the dashed blue branch. In APUS-Reflex4-10M and E1, entering Pass T2 triggers a single projection of selected sequence states Esel (capped at 8,192 tokens on long documents) using shared Encc, RMSNormhead, and write K/V projections, read via independent softmax across T2, T3.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 195,
+              "image_path": "figures/2612.41873/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 962
+            },
+            {
+              "caption": "Table 2: APUS Decision Benchmark V1 Specification. All 10,000 prompts passed CPU preflight with the exact Qwen4 tokenizer and image processor (max length 3,959 tokens). Dev is exploratory for model selection; Confirm remains sealed for single-shot follow-up evaluation (F4).",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 427,
+              "image_path": "figures/2612.41873/table-006.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 983
+            },
+            {
+              "caption": "Table 7: Planned Follow-Up Evaluation Roadmap (F1 to F4) closing the four open scientific and systems tracks identified in this release (exact thresholds and endpoints to be timestamp-frozen prior to GPU launch).",
+              "figure_id": "table-7-10",
+              "figure_number": "7",
+              "height": 379,
+              "image_path": "figures/2612.41873/table-007.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 983
+            },
+            {
+              "caption": "Table 1: Modular Parameter Accounting of APUS-Reflex4-10M (exact numel() counts from module implementations and release manifests). Decision pathway configurations and sparse memory selectors are itemized separately across versioned configurations.",
+              "figure_id": "table-1-9",
+              "figure_number": "1",
+              "height": 425,
+              "image_path": "figures/2612.41873/table-008.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 983
+            },
+            {
+              "caption": "Table 3: Explicit Model Lineage Across All Reported Configurations. Every milestone and diagnostic checkpoint is separated by adapter rank, head size, readback path, training pool, and verified evaluation scope.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 142,
+              "image_path": "figures/2612.41873/table-009.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 983
+            },
+            {
+              "caption": "Table 4: Same-Process H200 Control Evaluation on Exploratory V1 Dev (n=5,400 decision questions, 4,500 parent scenes). Unconstrained 5-fold parent-CV temperature scaling (T ∈ [0.1, 50.0]) separates pure logit calibration from genuine learned accuracy, Dual-CF, and residual NLL gains.",
+              "figure_id": "table-4-11",
+              "figure_number": "4",
+              "height": 193,
+              "image_path": "figures/2612.41873/table-010.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 983
+            },
+            {
+              "caption": "Table 5: Released APUS-Reflex4-10M and Matched Control Evaluations on V1 Dev (n=5,400). Each run is paired against a frozen-identical reference checkpoint on the same host. In its matched environment (Base 51.63%, global CV temp NLL 1.215), APUS-Reflex4-10M reaches 59.63% T3 (+8.00 pp vs. Base; +1.52 pp vs. Mix15 re-test).",
+              "figure_id": "table-5-12",
+              "figure_number": "5",
+              "height": 114,
+              "image_path": "figures/2612.41873/table-011.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 983
+            },
+            {
+              "caption": "Table 8: Exact Parameter Breakdown of the 30-Matrix L28–L39 Surgical LoRA Allowlist. SixArm A–F and E1 use r=32 (6,782,976 FP32 parameters); APUS-Reflex4-10M (Release) uses r=64 (13,565,952 parameters); r=16 is shown for theoretical capacity reference only.",
+              "figure_id": "table-8-2",
+              "figure_number": "8",
+              "height": 150,
+              "image_path": "figures/2612.41873/table-012.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 983
+            },
+            {
+              "caption": "Table 9: Early 1,000-Question Capacity Screening Pilot (60-item multimodal dev set; exploratory only).",
+              "figure_id": "table-9-4",
+              "figure_number": "9",
+              "height": 121,
+              "image_path": "figures/2612.41873/table-013.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 983
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.41873/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.41873",
+          "relevance": 9,
+          "selection_reason": "Multimodal MoE foundation architecture with long-context memory and efficient KV cache.",
+          "summary_status": "generated",
+          "title": "APUS-Reflex4-10M: A Unified Foundation Architecture for Zero-CoT Multimodal Decision Modeling at 10M-Token Scale",
+          "tldr": "APUS-Reflex4-10M uses decoupled decision, zero-CoT refinement, and sparse memory pathways to support multimodal agent decisions at 10M-token context scale while preserving the base model.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "multimodal-large-language-models"
+              ],
+              "topic_id": "multimodal-foundation-models"
+            },
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models",
+                "llm-memory",
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Low-rank adaptation (LoRA and QLoRA) trains a rank-$r$ update $Δ= (α/r) B A$ over group-quantized weights $W_0 \\in \\mathcal{Q}_{b,G}$, yet deployment forces a trade-off: an unmerged floating-point sidecar adds 27.7%-31.4% batch-1 latency on embedded models, whereas naive dequantize-merge-requantize (DMR) into 3-4-bit weights degrades accuracy. Prior work conflates sub-step entrywise deletion with scale-perturbation drift on untouched base weights and lacks a calibration-free fix for unconstrained adapters. We close both gaps. First, an eight-arm counterfactual protocol with a No-Adapter Requantization Control snaps $W_0$ onto DMR's post-merge scales before attaching exact $Δ$, proving via the Sub-Step Deletion Law $p_{\\mathrm{del}}(κ_g) = \\mathrm{erf}((2\\sqrt{2}κ_g)^{-1})$ (0.05 pp MAE across 34 configurations) that 98%-100% of 3-4-bit LoRA entries vanish inside half a grid step while weight Frobenius error anticorrelates with KL divergence ($ρ_{\\mathrm{Spearman}} = -0.83$ to $-0.91$). Second, Subspace-Compensated Folding (SCF-Merge) pairs Scale-Aware Grid Optimization (SAGO) with Woodbury $O(d_{\\mathrm{in}} r^2)$ Cholesky error feedback on a Rayleigh-normalized Adapter-Gramian $H_{\\mathrm{free}} = I + η\\tilde{F}^\\top \\tilde{F}$. Using zero calibration data and zero extra runtime bytes, SCF-Merge cuts 4-bit post-merge KL divergence by 75.7%-87.9% (95.1%-97.3% calibrated) across Qwen2.5-1.5B, SmolLM2-1.7B, and Pythia-1.4B (5 seeds) and by 82.2%-95.8% on production Shoonya-350M Rank-64 specialists.",
+          "arxiv_id": "2612.41870",
+          "arxiv_url": "https://arxiv.org/abs/2612.41870",
+          "authors": [
+            "Sandeep Kunkunuru",
+            "Madhulatha Mandarapu"
+          ],
+          "bullets": [
+            "An eight-arm counterfactual study shows that most 3–4-bit LoRA entries disappear within half a quantization-grid step, while scale perturbation affects untouched base weights separately.",
+            "The Sub-Step Deletion Law predicts adapter-entry deletion accurately, with 0.05 percentage-point MAE across 34 configurations.",
+            "SCF-Merge combines scale-aware grid optimization with Woodbury-based subspace error feedback using no calibration data or extra runtime bytes.",
+            "Across three language models, it reduces 4-bit post-merge KL divergence by 75.7%–87.9% without calibration and 95.1%–97.3% with calibration.",
+            "On production Shoonya-350M Rank-64 specialists, KL divergence falls by 82.2%–95.8%."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: (a) Analytical Sub-Step Deletion Law pdel(κg) = erf((2 √ 2κg)−1) versus empirical frozen-grid deletion across 3–, 4–, and 8-bit Shoonya-350M and Qwen2.5-1.5B layers. (b) Held-out 4-bit (G = 128) post-merge token-level KL(pW0+∆ ∥ p ˆ︁W ) across three Transformer families (5 adapter seeds ±1 SD).",
+              "figure_id": "figure-1-5",
+              "figure_number": "1",
+              "height": 363,
+              "image_path": "figures/2612.41870/figure-001.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 999
+            },
+            {
+              "caption": "Figure 2: (a) Subspace vs. Frobenius proxy divergence across Rayleigh precision η ∈ [0, 512] on 4-bit Shoonya-350M validation: total weight Frobenius error rises from 3.33% to 6.29% while KL divergence drops 554× (2.429→ 0.0044 nats). (b) Held-out Top-1 token agreement with unmerged Rank-64 SQL/PGQ sidecar across INT8, INT4, and INT3.",
+              "figure_id": "figure-2-2",
+              "figure_number": "2",
+              "height": 363,
+              "image_path": "figures/2612.41870/figure-002.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 988
+            },
+            {
+              "caption": "Table 2: Multi-family 4-bit (b = 4, G = 128, r = 16) QLoRA merging across 5 seeds (42..46) on held-out sql-create-context + GSM8K (96 test sequences), plus Qwen2.5-1.5B bit-width, group-size, and rank regime sweep (3 seeds). Every folded method uses 0 extra runtime bytes and runs at 1.00× base quantized GEMM speed.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 243,
+              "image_path": "figures/2612.41870/table-003.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1022
+            },
+            {
+              "caption": "Table 3: Held-out production Shoonya-350M-v1.8 Rank-64 specialist merging across SQL/PGQ (80 heldout SQL-Bench-100 + PGQ-Bench-50 queries) and Rust (64 held-out Strandset/Systems tasks) at locked η = 64.0 (0 calibration data, 0 extra bytes). Unmerged Rank-64 sidecar adds +31.37% batch-1 latency on SQL/PGQ (10.106 ms vs. 7.693 ms) and +27.65% on Rust (9.741 ms vs. 7.631 ms).",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 184,
+              "image_path": "figures/2612.41870/table-004.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 1022
+            },
+            {
+              "caption": "Table 1: Revision and SHA-256 provenance of all datasets, public Transformer checkpoints, and production Shoonya Rank-64 specialist artifacts evaluated in Paper 45.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 213,
+              "image_path": "figures/2612.41870/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1022
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.41870/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.41870",
+          "relevance": 6,
+          "selection_reason": "Calibration-free LoRA merging into quantized weights reduces deployment memory/latency, fitting Efficient AI.",
+          "summary_status": "generated",
+          "title": "Where Does the Adapter Go? Disentangling Sub-Step Deletion from Group-Scale Collateral Damage in Quantized LoRA Merging via Subspace-Compensated Folding",
+          "tldr": "SCF-Merge enables calibration-free folding of LoRA adapters into 3–4-bit quantized weights while sharply reducing post-merge divergence and separating adapter deletion from base-weight scale drift.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Long-context LLM inference is increasingly constrained by the KV cache, whose memory footprint and per-step access cost grow with context length. To mitigate this bottleneck, KV retrieval preserves the complete historical cache for later access and dynamically selects a subset of KV pairs at each decode step. However, many existing retrieval methods reduce per-head selection cost by grouping tokens into pages and ranking pages rather than individual positions. We instead reduce full-history scoring along the head dimension. We find that each KV head can reuse token indices from one of a few source KV heads, yielding outputs closer to those under its own token-level top-$b$ indices than those from page-level proxies. Based on this observation, we propose SourceKV, which performs one-time offline calibration to select source heads and target-to-source routes. During decoding, only the selected source heads perform token-level scoring over the complete history; each KV head reuses its routed source indices and computes attention with its own retrieved KV pairs. Experiments on four long-context benchmarks and six models spanning dense, MoE, and hybrid-attention architectures show that SourceKV matches or outperforms all evaluated KV cache compression baselines while remaining close to FullKV, with 17.7% lower decode latency than FreeKV on an A800 GPU at 128K context.",
+          "arxiv_id": "2612.41824",
+          "arxiv_url": "https://arxiv.org/abs/2612.41824",
+          "authors": [
+            "Chengwu Long",
+            "Weizhong Huang",
+            "Yue Zhang",
+            "Zhipiao Liu",
+            "Xutao Weng",
+            "Yiwu Yao",
+            "Zhixiang Ren",
+            "Yan Zhang"
+          ],
+          "bullets": [
+            "KV retrieval reduces long-context KV-cache costs by selecting historical key-value pairs during decoding.",
+            "SourceKV identifies a small set of source KV heads offline and routes other heads to reuse their token indices.",
+            "Only source heads perform full-history token-level scoring; each target head still computes attention using its own retrieved KV pairs.",
+            "Across four benchmarks and six diverse models, SourceKV matched or outperformed evaluated KV-cache compression baselines and stayed close to FullKV.",
+            "At 128K context on an A800, SourceKV reduced decode latency by 17.7% versus FreeKV."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of SourceKV. The left part illustrates offline calibration: candidate source heads perform token-level scoring, and the output-approximation MSE matrix is used to select source heads and construct the route map. The right part illustrates decode-time retrieval: selected source heads compute top-b indices on the GPU, target heads reuse the routed indices, and retrieve their own KV pairs from the CPU cache.",
+              "figure_id": "figure-2-12",
+              "figure_number": "2",
+              "height": 551,
+              "image_path": "figures/2612.41824/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1046
+            },
+            {
+              "caption": "Figure 4: End-to-end latency comparison.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 441,
+              "image_path": "figures/2612.41824/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 483
+            },
+            {
+              "caption": "Figure 5: Source-head count ablation.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 329,
+              "image_path": "figures/2612.41824/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 479
+            },
+            {
+              "caption": "Figure 3: Decode-time maximum output MSE across heads.",
+              "figure_id": "figure-3-14",
+              "figure_number": "3",
+              "height": 258,
+              "image_path": "figures/2612.41824/figure-004.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 488
+            },
+            {
+              "caption": "Figure 1: Average attention-output NMSE by layer pair.",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 238,
+              "image_path": "figures/2612.41824/figure-005.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 334
+            },
+            {
+              "caption": "Table 3: Generalization across models under the fixed-cache protocol with a budget of 2048 tokens.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 192,
+              "image_path": "figures/2612.41824/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 498
+            },
+            {
+              "caption": "Table 2: Main comparison under the fixed-cache protocol with a budget of 2048 tokens.",
+              "figure_id": "table-2-13",
+              "figure_number": "2",
+              "height": 253,
+              "image_path": "figures/2612.41824/table-007.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 498
+            },
+            {
+              "caption": "Table 6: Comparison with OmniKV under the prefill-only protocol with a budget of 2048 tokens.",
+              "figure_id": "table-6-4",
+              "figure_number": "6",
+              "height": 182,
+              "image_path": "figures/2612.41824/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 9: SourceKV ablations on RULER.",
+              "figure_id": "table-9-10",
+              "figure_number": "9",
+              "height": 160,
+              "image_path": "figures/2612.41824/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 502
+            },
+            {
+              "caption": "Table 8: Memory-matched generation throughput.",
+              "figure_id": "table-8-9",
+              "figure_number": "8",
+              "height": 140,
+              "image_path": "figures/2612.41824/table-010.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Table 4: Budget sensitivity on Llama-3.1-8B-Instruct.",
+              "figure_id": "table-4-2",
+              "figure_number": "4",
+              "height": 140,
+              "image_path": "figures/2612.41824/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 5: Comparison on RULER under the prefill-only protocol with a budget of 2048 tokens.",
+              "figure_id": "table-5-3",
+              "figure_number": "5",
+              "height": 129,
+              "image_path": "figures/2612.41824/table-012.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 7: Decode latency breakdown at 128K input and 512 output (ms/token).",
+              "figure_id": "table-7-8",
+              "figure_number": "7",
+              "height": 116,
+              "image_path": "figures/2612.41824/table-013.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Table 1: Maximum NMSE across heads by routing rule.",
+              "figure_id": "table-1-11",
+              "figure_number": "1",
+              "height": 89,
+              "image_path": "figures/2612.41824/table-014.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 484
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.41824/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.41824",
+          "relevance": 8,
+          "selection_reason": "Head-level index sharing for KV retrieval reduces long-context LLM inference memory and latency.",
+          "summary_status": "generated",
+          "title": "SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing",
+          "tldr": "SourceKV accelerates long-context LLM inference by sharing token-retrieval indices across KV heads while preserving near-full-cache quality.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "paper_count": 1,
       "papers": [
@@ -92024,121 +93538,10 @@
             "cs.LG",
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Table 3: Expert pruning results for GLM-4.5-Air on math (MATH-500 pass1) and coding (LiveCodeBench pass1). Results are mean accuracy in % over three calibration seeds.",
-              "figure_id": "table-3-8",
-              "figure_number": "3",
-              "height": 294,
-              "image_path": "figures/2610.27123/table-001.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 660
-            },
-            {
-              "caption": "Table 1: Expert pruning results for Qwen3-30B-A3B on math (MATH-500 pass@1) and coding (LiveCodeBench pass@1). Results are mean accuracy in % over three calibration seeds.",
-              "figure_id": "table-1-3",
-              "figure_number": "1",
-              "height": 293,
-              "image_path": "figures/2610.27123/table-002.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 660
-            },
-            {
-              "caption": "Table 2: Expert pruning results for Qwen3-235B-A22B on math (MATH-500 pass@1) and coding (LiveCodeBench pass@1). Results are mean accuracy in % over three calibration seeds.",
-              "figure_id": "table-2-9",
-              "figure_number": "2",
-              "height": 293,
-              "image_path": "figures/2610.27123/table-003.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 660
-            },
-            {
-              "caption": "Table 4: Expert pruning results for Mixtral-8x7B-v0.1 on math (GSM8K flexible extraction) and coding (MBPP standard pass@1). Results are mean accuracy in % over five seeds.",
-              "figure_id": "table-4-7",
-              "figure_number": "4",
-              "height": 333,
-              "image_path": "figures/2610.27123/table-004.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 494
-            },
-            {
-              "caption": "Table 5: Expert pruning on Qwen3-30B-A3B, evaluated on MATH-500. Results are mean accuracy ± standard error over three calibration seeds.",
-              "figure_id": "table-5-10",
-              "figure_number": "5",
-              "height": 361,
-              "image_path": "figures/2610.27123/table-005.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 636
-            },
-            {
-              "caption": "Table 6: Expert pruning on Qwen3-30B-A3B, evaluated on LiveCodeBench v4–v5. Results are mean accuracy ± standard error over three calibration seeds.",
-              "figure_id": "table-6-11",
-              "figure_number": "6",
-              "height": 360,
-              "image_path": "figures/2610.27123/table-006.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 636
-            },
-            {
-              "caption": "Table 7: Expert pruning on Qwen3-235B-A22B, evaluated on MATH-500. Results are mean accuracy ± standard error over three calibration seeds.",
-              "figure_id": "table-7-1",
-              "figure_number": "7",
-              "height": 361,
-              "image_path": "figures/2610.27123/table-007.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 636
-            },
-            {
-              "caption": "Table 8: Expert pruning on Qwen3-235B-A22B, evaluated on LiveCodeBench v4–v5. Results are mean accuracy ± standard error over three calibration seeds.",
-              "figure_id": "table-8-2",
-              "figure_number": "8",
-              "height": 360,
-              "image_path": "figures/2610.27123/table-008.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 636
-            },
-            {
-              "caption": "Table 9: Expert pruning on GLM-4.5-Air, evaluated on MATH-500. Results are mean accuracy ± standard error over three calibration seeds.",
-              "figure_id": "table-9-4",
-              "figure_number": "9",
-              "height": 361,
-              "image_path": "figures/2610.27123/table-009.webp",
-              "kind": "table",
-              "page": 22,
-              "width": 636
-            },
-            {
-              "caption": "Table 10: Expert pruning on GLM-4.5-Air, evaluated on LiveCodeBench v4–v5. Results are mean accuracy ± standard error over three calibration seeds.",
-              "figure_id": "table-10-5",
-              "figure_number": "10",
-              "height": 360,
-              "image_path": "figures/2610.27123/table-010.webp",
-              "kind": "table",
-              "page": 22,
-              "width": 636
-            },
-            {
-              "caption": "Table 11: Expert pruning results for Mixtral-8x7B-v0.1 on math (GSM8K flexible extraction) and coding (MBPP standard pass@1). Results are mean accuracy ± standard error in % over five seeds.",
-              "figure_id": "table-11-6",
-              "figure_number": "11",
-              "height": 463,
-              "image_path": "figures/2610.27123/table-011.webp",
-              "kind": "table",
-              "page": 23,
-              "width": 852
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-27T21:00:00-05:00",
-          "hero_figure": "figures/2610.27123/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2610.27123",
           "relevance": 7,
@@ -122474,5 +123877,5 @@
   "schema_version": 1,
   "subtopic_id": "kv-cache-and-memory-efficiency",
   "topic_id": "efficient-ai",
-  "total_paper_count": 1162
+  "total_paper_count": 1169
 }

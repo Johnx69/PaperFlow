@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Continual and Online Learning
 
-**1176 papers total**
+**1177 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [Beyond Domain Alignment: Restoring Class Discrimination in Open-Set Test-Time Adaptation](https://arxiv.org/abs/2611.38440) | Adaptation and Memory: Test-Time Learning, Continual and Online Learning | ClassReST restores class-discriminative information lost during open-set test-time adaptation, improving known-class recognition and unknown detection under changing corruptions. | 7 | 7 |
 | 2026-12-24 | [Evolving Agent Expertise from Conversational Feedback](https://arxiv.org/abs/2612.41207) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | SkillWeave improves LLM agents from conversational feedback by jointly learning facts, procedures, and when those procedures apply—without parameter updates or a success oracle. | 7 | 7 |
 | 2026-12-24 | [Improving Plasticity in Continual Reinforcement Learning via Orthogonal Equivalence Transformation](https://arxiv.org/abs/2612.41191) | Adaptation and Memory: Continual and Online Learning | COET preserves continual reinforcement learning plasticity by orthogonally transforming hidden weights while retaining their initial singular values and balancing update magnitudes. | 7 | 7 |
 | 2026-12-24 | [CoLES: A Continual Learning Evaluation Suite for Forgetting and Plasticity in LLM Post-Training](https://arxiv.org/abs/2612.40958) | Adaptation and Memory: Continual and Online Learning | CoLES is a continual-learning benchmark for studying how LLM post-training balances acquiring new capabilities with retaining old ones. | 6 | 6 |

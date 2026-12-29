@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**254 papers total**
+**256 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [Do We Really Need Video Pretraining for Learning Latent Actions?](https://arxiv.org/abs/2612.41733) | World Models: Latent Action Models | State-Motion Disentanglement lets image encoders learn video-like latent actions from just two RGB frames by separating scene state from motion. | 8 | 7 |
+| 2026-12-27 | [Temporally Abstract Bisimulation in Learned World Models](https://arxiv.org/abs/2611.38427) | Embodied AI: Robot Navigation; World Models: Latent Action Models, Interactive World Models | Temporally abstract skills enable learned world models to discard more low-level state detail, yielding more compact representations for long-horizon planning. | 7 | 8 |
 | 2026-12-24 | [Spatial World Model: Spatially Structured Latent Dynamics and Planning](https://arxiv.org/abs/2612.41156) | World Models: Latent Action Models | SWM learns spatially organized latent dynamics and uses them to guide long-horizon goal-directed planning. | 8 | 8 |
 | 2026-12-24 | [Gromov-Wasserstein Geometric Flow for Whole Slide Image Prognosis Prediction](https://arxiv.org/abs/2612.40915) | World Models: Latent Action Models | GlowSurv improves WSI prognosis prediction by modeling patient-specific morphology as a continuous geometric flow toward a shared population reference. | 5 | 7 |
 | 2026-12-24 | [ORIGIN-0: Embracing Action-Centric Physical AI Pretraining](https://arxiv.org/abs/2612.40796) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Interactive World Models | ORIGIN-0 proposes action-centric RAW learning and a physics-native World Transformer to pretrain a compact, unified foundation model for diverse Physical AI tasks. | 9 | 9 |

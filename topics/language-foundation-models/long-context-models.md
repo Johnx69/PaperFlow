@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**269 papers total**
+**271 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [APUS-Reflex4-10M: A Unified Foundation Architecture for Zero-CoT Multimodal Decision Modeling at 10M-Token Scale](https://arxiv.org/abs/2612.41873) | Multimodal Foundation Models: Multimodal Large Language Models; Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models, LLM Memory, Long-Context Models | APUS-Reflex4-10M uses decoupled decision, zero-CoT refinement, and sparse memory pathways to support multimodal agent decisions at 10M-token context scale while preserving the base model. | 9 | 8 |
+| 2026-12-27 | [SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing](https://arxiv.org/abs/2612.41824) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | SourceKV accelerates long-context LLM inference by sharing token-retrieval indices across KV heads while preserving near-full-cache quality. | 8 | 7 |
 | 2026-12-24 | [Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference](https://arxiv.org/abs/2612.40067) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | PSA predicts important KV-cache keys before each query, enabling overlapped host-memory prefetching for faster long-context LLM inference with near-dense-attention quality. | 9 | 8 |
 | 2026-12-24 | [Local Large Language Models on a Consumer Mac Approach Cloud Accuracy but Lag on Long Contexts](https://arxiv.org/abs/2612.39960) | Language Foundation Models: Large Language Models, Long-Context Models | A consumer Mac can run private local LLMs with near-cloud accuracy and faster first responses, but cloud models remain much faster for generation and long-context tasks. | 6 | 6 |
 | 2026-12-23 | [Session Master Kit: Running a Long-Lived Autonomous Loop](https://arxiv.org/abs/2612.39690) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: LLM Memory, Long-Context Models | Session Master Kit coordinates long-running autonomous coding agents across sessions while preserving decisions and controlling context and token use. | 6 | 6 |

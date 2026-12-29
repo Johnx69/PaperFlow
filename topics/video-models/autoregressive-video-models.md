@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**133 papers total**
+**136 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-27 | [SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation](https://arxiv.org/abs/2612.42023) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | SpectralMemory improves interactive autoregressive video generation by frequency-aware KV-cache control that balances prompt responsiveness with temporal consistency. | 9 | 8 |
+| 2026-12-27 | [Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past](https://arxiv.org/abs/2612.41961) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | StepRelay accelerates autoregressive video diffusion by pipelining chunks across GPUs and progressively refining the history passed between denoising steps. | 8 | 7 |
+| 2026-12-27 | [SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion](https://arxiv.org/abs/2612.41851) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models; Efficient AI | SpecAhead accelerates autoregressive video diffusion by drafting future frames with a small model and having a large model verify and commit them, achieving 1.73× faster generation while largely preserving quality. | 8 | 8 |
 | 2026-12-22 | [Sound Follows Contact: Streaming Audio-Visual Generation with Contact-Aware State Grounding](https://arxiv.org/abs/2612.36346) | Video Generation and Understanding: Autoregressive Video Models | Tora-live improves long-horizon streaming audio-visual generation by grounding both modalities in online contact-aware state to keep sound synchronized with physical contact. | 6 | 8 |
 | 2026-12-21 | [CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation](https://arxiv.org/abs/2612.34071) | Embodied AI: Robot Learning and Manipulation; Video Generation and Understanding: Autoregressive Video Models | CoSiT enables robots to learn from simulated trial-and-error and transfer that experience to real manipulation, reducing real-world execution effort. | 9 | 8 |
 | 2026-12-21 | [GLARE-Face: Global-to-Local DINO-Guided Visual Autoregressive Blind Face Restoration](https://arxiv.org/abs/2612.32835) | Video Generation and Understanding: Autoregressive Video Models | GLARE-Face improves blind face restoration by combining global-to-local DINO guidance with a context-aware visual autoregressive refinement process. | 8 | 7 |

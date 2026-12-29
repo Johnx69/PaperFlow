@@ -1,6 +1,390 @@
 {
   "days": [
     {
+      "date": "2026-12-27",
+      "paper_count": 2,
+      "papers": [
+        {
+          "abstract": "Autonomous agents face three structural barriers under monolithic serving: (i) generation-decision interference when fine-tuning a generalist backbone on structured decisions; (ii) chain-of-thought (CoT) tail latency and overthinking on perceptual or intuitive judgments; and (iii) ultra-long context scaling beyond dense attention capacity. We introduce APUS-Reflex4-10M, a decoupled dual-pathway foundation architecture on a checksum-pinned Qwen4-35B-A3B hybrid MoE spine (35B backbone, 3B active; 30 Gated DeltaNet + 10 global QSA layers). Keeping 100% of original backbone weights invariant, it encodes each input token once per decision and executes refinement passes without re-encoding across three pillars: (1) a dedicated multimodal decision pathway using request-scoped FP32 surgical attention adaptation on 30 projections in L28-L39 (bypassed during generation or isolated in shard 33) feeding a 64.12M bidirectional _DecisionHead over text, GUI screenshots, and 6-frame videos (choice, noul, score); (2) one-pass zero-CoT latent refinement via a 24.20M 6-slot _LatentLoop (T1 -> T2 -> T3) with optional evidence_kv readback (capped at 8,192 tokens); and (3) a 10M-scale sparse memory subsystem integrating HASA-2.0 (Mix-v6G-5G, 20.70M params) and APUS-FlashKV tiered NVMe storage, achieving a verified 10,485,760-token capacity on one H200 with bit-exact parity. On APUS Decision Benchmark V1 Dev (n=5,400; 10,000 total with 4,000 sealed Confirm), APUS-Reflex4-10M (64M/r=64, 101.88M trainable params, 100K gold) reaches 59.63% T3 (+8.00 pp over matched frozen Base 51.63%; NLL 1.048), passes 16/16 exact generation bypass and 0.0 max delta on 32/32 frozen decision probes, and achieves 109-171 ms P50 latency on one H200. We also report a 64M/r=32 six-arm baseline (56.00%, +4.56 pp, 2.19x dual-state counterfactual accuracy), scaling tradeoffs, and four follow-up tracks (F1-F4).",
+          "arxiv_id": "2612.41873",
+          "arxiv_url": "https://arxiv.org/abs/2612.41873",
+          "authors": [
+            "Yipeng Cheng",
+            "Chuanqi Zhu",
+            "Xu Zhang",
+            "Xiaobo Deng"
+          ],
+          "bullets": [
+            "Addresses generation–decision interference, CoT latency and overthinking, and dense-attention limits for ultra-long contexts.",
+            "Adds a dedicated multimodal DecisionHead for text, GUI screenshots, and videos, plus a one-pass three-stage latent refinement loop.",
+            "Combines HASA-2.0 with tiered NVMe FlashKV storage for a verified 10,485,760-token capacity on one H200.",
+            "On APUS Decision Benchmark V1 Dev, reaches 59.63% T3 accuracy, 8.00 percentage points above the matched frozen base, with 109–171 ms P50 latency.",
+            "Preserves original backbone weights: it passes 16/16 generation-bypass checks and shows zero maximum delta on 32 frozen decision probes."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: APUS-Reflex4-10M Unified Foundation Architecture. Structured decisions encode each input token once through the 40-layer Qwen4-35B-A3B spine (L00–L27: 21 GDN + 7 global QSA; L28–L39: 9 GDN + 3 global QSA)—via a singleton adapted pass in isolated-adapter/native routes or 4,096-token chunked prefill + cached suffix on long—and never re-encode the backbone on T2, T3, whereas generation routes use standard autoregressive decoding with decision weights inactive. Decoupled pathways separate 10M sparse memory (HASA-2.0 / Mix-v6G-5G, companion report), top-12-layer surgical attention adaptation (r=32 in six-arm/E1; r=64 in APUS-Reflex4-10M), and zero-CoT latent refinement (64.12M bidirectional decision head + 24.20M 6-slot loop with optional evidence_kv, full unpadded sequence on native and ≤ 8,192 tokens on long).",
+              "figure_id": "figure-1-7",
+              "figure_number": "1",
+              "height": 387,
+              "image_path": "figures/2612.41873/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 983
+            },
+            {
+              "caption": "Figure 7: Self-Contained 33-Shard Delivery Snapshot and Dual-Port Serving Architecture. One 114.66 GB snapshot serves both high-concurrency OpenAI-compatible chat (Port 8000, unmodified Qwen4) and unified generation, long-context memory, and zero-CoT multimodal decisions (Port 8001) on a single H200. Isolating adapted projections in shard 33 prevents the 503/600 short-generation mutations observed under permanent BF16 LoRA merging.",
+              "figure_id": "figure-7-13",
+              "figure_number": "7",
+              "height": 506,
+              "image_path": "figures/2612.41873/figure-002.webp",
+              "kind": "figure",
+              "page": 16,
+              "width": 974
+            },
+            {
+              "caption": "Figure 5: Low-Latency Execution and Multimodal Grounding Verification. (a) One-pass zero-CoT execution keeps P95 latency under 183 ms across text, screenshots, and 6-frame video on a single H200 (S50-R32; final APUS-Reflex4-10M and long-document latencies remain to be benchmarked separately). (b) Controlled media perturbations on Stage-2 10K confirm strong reliance on pixels, multi-frame context, and temporal order.",
+              "figure_id": "figure-5-8",
+              "figure_number": "5",
+              "height": 318,
+              "image_path": "figures/2612.41873/figure-003.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 982
+            },
+            {
+              "caption": "Figure 6: Six-arm empirical results on exploratory APUS Decision Benchmark V1 Dev. (a) Zero-based family comparison shows broad gains from the 64M decision pathway (Arm A) without modifying base weights. (b) Separating discrete arms from the fixed-64M KD ladder (B → C → D) highlights visual sub-track drops at fixed head capacity and KD policy (while training steps, sources, and KD eligibility coverage still vary across 50K–200K).",
+              "figure_id": "figure-6-1",
+              "figure_number": "6",
+              "height": 401,
+              "image_path": "figures/2612.41873/figure-004.webp",
+              "kind": "figure",
+              "page": 15,
+              "width": 978
+            },
+            {
+              "caption": "Figure 2: Unrolled execution of One-Pass Backbone + Zero-CoT Latent Loop. Backbone features (h, c, ℓbase) are extracted once. Six-Arm runs (A–F) use the compressed loop without the dashed blue branch. In APUS-Reflex4-10M and E1, entering Pass T2 triggers a single projection of selected sequence states Esel (capped at 8,192 tokens on long documents) using shared Encc, RMSNormhead, and write K/V projections, read via independent softmax across T2, T3.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 195,
+              "image_path": "figures/2612.41873/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 962
+            },
+            {
+              "caption": "Table 2: APUS Decision Benchmark V1 Specification. All 10,000 prompts passed CPU preflight with the exact Qwen4 tokenizer and image processor (max length 3,959 tokens). Dev is exploratory for model selection; Confirm remains sealed for single-shot follow-up evaluation (F4).",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 427,
+              "image_path": "figures/2612.41873/table-006.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 983
+            },
+            {
+              "caption": "Table 7: Planned Follow-Up Evaluation Roadmap (F1 to F4) closing the four open scientific and systems tracks identified in this release (exact thresholds and endpoints to be timestamp-frozen prior to GPU launch).",
+              "figure_id": "table-7-10",
+              "figure_number": "7",
+              "height": 379,
+              "image_path": "figures/2612.41873/table-007.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 983
+            },
+            {
+              "caption": "Table 1: Modular Parameter Accounting of APUS-Reflex4-10M (exact numel() counts from module implementations and release manifests). Decision pathway configurations and sparse memory selectors are itemized separately across versioned configurations.",
+              "figure_id": "table-1-9",
+              "figure_number": "1",
+              "height": 425,
+              "image_path": "figures/2612.41873/table-008.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 983
+            },
+            {
+              "caption": "Table 3: Explicit Model Lineage Across All Reported Configurations. Every milestone and diagnostic checkpoint is separated by adapter rank, head size, readback path, training pool, and verified evaluation scope.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 142,
+              "image_path": "figures/2612.41873/table-009.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 983
+            },
+            {
+              "caption": "Table 4: Same-Process H200 Control Evaluation on Exploratory V1 Dev (n=5,400 decision questions, 4,500 parent scenes). Unconstrained 5-fold parent-CV temperature scaling (T ∈ [0.1, 50.0]) separates pure logit calibration from genuine learned accuracy, Dual-CF, and residual NLL gains.",
+              "figure_id": "table-4-11",
+              "figure_number": "4",
+              "height": 193,
+              "image_path": "figures/2612.41873/table-010.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 983
+            },
+            {
+              "caption": "Table 5: Released APUS-Reflex4-10M and Matched Control Evaluations on V1 Dev (n=5,400). Each run is paired against a frozen-identical reference checkpoint on the same host. In its matched environment (Base 51.63%, global CV temp NLL 1.215), APUS-Reflex4-10M reaches 59.63% T3 (+8.00 pp vs. Base; +1.52 pp vs. Mix15 re-test).",
+              "figure_id": "table-5-12",
+              "figure_number": "5",
+              "height": 114,
+              "image_path": "figures/2612.41873/table-011.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 983
+            },
+            {
+              "caption": "Table 8: Exact Parameter Breakdown of the 30-Matrix L28–L39 Surgical LoRA Allowlist. SixArm A–F and E1 use r=32 (6,782,976 FP32 parameters); APUS-Reflex4-10M (Release) uses r=64 (13,565,952 parameters); r=16 is shown for theoretical capacity reference only.",
+              "figure_id": "table-8-2",
+              "figure_number": "8",
+              "height": 150,
+              "image_path": "figures/2612.41873/table-012.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 983
+            },
+            {
+              "caption": "Table 9: Early 1,000-Question Capacity Screening Pilot (60-item multimodal dev set; exploratory only).",
+              "figure_id": "table-9-4",
+              "figure_number": "9",
+              "height": 121,
+              "image_path": "figures/2612.41873/table-013.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 983
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.41873/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.41873",
+          "relevance": 9,
+          "selection_reason": "Multimodal MoE foundation architecture with long-context memory and efficient KV cache.",
+          "summary_status": "generated",
+          "title": "APUS-Reflex4-10M: A Unified Foundation Architecture for Zero-CoT Multimodal Decision Modeling at 10M-Token Scale",
+          "tldr": "APUS-Reflex4-10M uses decoupled decision, zero-CoT refinement, and sparse memory pathways to support multimodal agent decisions at 10M-token context scale while preserving the base model.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "multimodal-large-language-models"
+              ],
+              "topic_id": "multimodal-foundation-models"
+            },
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models",
+                "llm-memory",
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Long-context LLM inference is increasingly constrained by the KV cache, whose memory footprint and per-step access cost grow with context length. To mitigate this bottleneck, KV retrieval preserves the complete historical cache for later access and dynamically selects a subset of KV pairs at each decode step. However, many existing retrieval methods reduce per-head selection cost by grouping tokens into pages and ranking pages rather than individual positions. We instead reduce full-history scoring along the head dimension. We find that each KV head can reuse token indices from one of a few source KV heads, yielding outputs closer to those under its own token-level top-$b$ indices than those from page-level proxies. Based on this observation, we propose SourceKV, which performs one-time offline calibration to select source heads and target-to-source routes. During decoding, only the selected source heads perform token-level scoring over the complete history; each KV head reuses its routed source indices and computes attention with its own retrieved KV pairs. Experiments on four long-context benchmarks and six models spanning dense, MoE, and hybrid-attention architectures show that SourceKV matches or outperforms all evaluated KV cache compression baselines while remaining close to FullKV, with 17.7% lower decode latency than FreeKV on an A800 GPU at 128K context.",
+          "arxiv_id": "2612.41824",
+          "arxiv_url": "https://arxiv.org/abs/2612.41824",
+          "authors": [
+            "Chengwu Long",
+            "Weizhong Huang",
+            "Yue Zhang",
+            "Zhipiao Liu",
+            "Xutao Weng",
+            "Yiwu Yao",
+            "Zhixiang Ren",
+            "Yan Zhang"
+          ],
+          "bullets": [
+            "KV retrieval reduces long-context KV-cache costs by selecting historical key-value pairs during decoding.",
+            "SourceKV identifies a small set of source KV heads offline and routes other heads to reuse their token indices.",
+            "Only source heads perform full-history token-level scoring; each target head still computes attention using its own retrieved KV pairs.",
+            "Across four benchmarks and six diverse models, SourceKV matched or outperformed evaluated KV-cache compression baselines and stayed close to FullKV.",
+            "At 128K context on an A800, SourceKV reduced decode latency by 17.7% versus FreeKV."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of SourceKV. The left part illustrates offline calibration: candidate source heads perform token-level scoring, and the output-approximation MSE matrix is used to select source heads and construct the route map. The right part illustrates decode-time retrieval: selected source heads compute top-b indices on the GPU, target heads reuse the routed indices, and retrieve their own KV pairs from the CPU cache.",
+              "figure_id": "figure-2-12",
+              "figure_number": "2",
+              "height": 551,
+              "image_path": "figures/2612.41824/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1046
+            },
+            {
+              "caption": "Figure 4: End-to-end latency comparison.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 441,
+              "image_path": "figures/2612.41824/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 483
+            },
+            {
+              "caption": "Figure 5: Source-head count ablation.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 329,
+              "image_path": "figures/2612.41824/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 479
+            },
+            {
+              "caption": "Figure 3: Decode-time maximum output MSE across heads.",
+              "figure_id": "figure-3-14",
+              "figure_number": "3",
+              "height": 258,
+              "image_path": "figures/2612.41824/figure-004.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 488
+            },
+            {
+              "caption": "Figure 1: Average attention-output NMSE by layer pair.",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 238,
+              "image_path": "figures/2612.41824/figure-005.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 334
+            },
+            {
+              "caption": "Table 3: Generalization across models under the fixed-cache protocol with a budget of 2048 tokens.",
+              "figure_id": "table-3-5",
+              "figure_number": "3",
+              "height": 192,
+              "image_path": "figures/2612.41824/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 498
+            },
+            {
+              "caption": "Table 2: Main comparison under the fixed-cache protocol with a budget of 2048 tokens.",
+              "figure_id": "table-2-13",
+              "figure_number": "2",
+              "height": 253,
+              "image_path": "figures/2612.41824/table-007.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 498
+            },
+            {
+              "caption": "Table 6: Comparison with OmniKV under the prefill-only protocol with a budget of 2048 tokens.",
+              "figure_id": "table-6-4",
+              "figure_number": "6",
+              "height": 182,
+              "image_path": "figures/2612.41824/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 9: SourceKV ablations on RULER.",
+              "figure_id": "table-9-10",
+              "figure_number": "9",
+              "height": 160,
+              "image_path": "figures/2612.41824/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 502
+            },
+            {
+              "caption": "Table 8: Memory-matched generation throughput.",
+              "figure_id": "table-8-9",
+              "figure_number": "8",
+              "height": 140,
+              "image_path": "figures/2612.41824/table-010.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Table 4: Budget sensitivity on Llama-3.1-8B-Instruct.",
+              "figure_id": "table-4-2",
+              "figure_number": "4",
+              "height": 140,
+              "image_path": "figures/2612.41824/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 5: Comparison on RULER under the prefill-only protocol with a budget of 2048 tokens.",
+              "figure_id": "table-5-3",
+              "figure_number": "5",
+              "height": 129,
+              "image_path": "figures/2612.41824/table-012.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 496
+            },
+            {
+              "caption": "Table 7: Decode latency breakdown at 128K input and 512 output (ms/token).",
+              "figure_id": "table-7-8",
+              "figure_number": "7",
+              "height": 116,
+              "image_path": "figures/2612.41824/table-013.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 500
+            },
+            {
+              "caption": "Table 1: Maximum NMSE across heads by routing rule.",
+              "figure_id": "table-1-11",
+              "figure_number": "1",
+              "height": 89,
+              "image_path": "figures/2612.41824/table-014.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 484
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.41824/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.41824",
+          "relevance": 8,
+          "selection_reason": "Head-level index sharing for KV retrieval reduces long-context LLM inference memory and latency.",
+          "summary_status": "generated",
+          "title": "SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing",
+          "tldr": "SourceKV accelerates long-context LLM inference by sharing token-retrieval indices across KV heads while preserving near-full-cache quality.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "paper_count": 2,
       "papers": [
@@ -24124,5 +24508,5 @@
   "schema_version": 1,
   "subtopic_id": "long-context-models",
   "topic_id": "language-foundation-models",
-  "total_paper_count": 269
+  "total_paper_count": 271
 }

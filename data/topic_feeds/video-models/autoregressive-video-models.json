@@ -1,6 +1,564 @@
 {
   "days": [
     {
+      "date": "2026-12-27",
+      "paper_count": 3,
+      "papers": [
+        {
+          "abstract": "Interactive autoregressive video generation requires balancing prompt responsiveness with temporal consistency. Retaining the key-value (KV) cache can hinder adaptation to a new prompt, whereas clearing it can disrupt visual continuity. Existing cache management strategies primarily focus on compressing or selectively retaining historical information. However, the roles of different memory sources in video generation remain poorly understood. By analyzing attention outputs across heads and denoising steps, we uncover a spectral division of labor among memory sources. Persistent sink memory primarily provides low-frequency information that supports global structure, whereas recent memory contributes relatively more high-frequency details that help maintain local continuity. Attention to the current block increases with motion magnitude. Motivated by these findings, we propose SpectralMemory, a training-free method that selectively attenuates high-frequency components in persistent sink values and low-frequency components in pre-switch short-term memory. The attenuation strength adapts to the semantic distance between prompts. We further introduce ARIS-256, a dedicated benchmark for interactive video generation comprising 256 prompt pairs across seven representative scenarios, from local object edits to complete scene changes. It jointly evaluates prompt adoption, source retention, and transition smoothness with scenario-specific weights. SpectralMemory achieves the highest ARIS scores on both Self-Forcing and LongLive, outperforming native caching by 2.0 and 2.4 points, respectively. Our work establishes spatial frequency as a complementary dimension to temporal position in autoregressive cache management, enabling finer control over the trade-off between prompt responsiveness and temporal consistency.",
+          "arxiv_id": "2612.42023",
+          "arxiv_url": "https://arxiv.org/abs/2612.42023",
+          "authors": [
+            "Jia Li",
+            "Xiaomeng Fu"
+          ],
+          "bullets": [
+            "Persistent sink memory mainly preserves low-frequency global structure, while recent memory supports high-frequency local continuity; current-block attention rises with motion.",
+            "The training-free method attenuates high frequencies in persistent sink values and low frequencies in pre-switch short-term memory.",
+            "Attenuation adapts to the semantic distance between the old and new prompts.",
+            "ARIS-256 evaluates prompt adoption, source retention, and transition smoothness across 256 prompt pairs and seven scenarios.",
+            "SpectralMemory achieves the highest ARIS scores on Self-Forcing and LongLive, improving over native caching by 2.0 and 2.4 points, respectively."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Overview of SpectralMemory for interactive autoregressive video generation. (a) Upon a prompt switch A → B, the KV cache comprises persistent memory (sink ), pre-switch short-term memory (oldA), and the current block (self B). (b) SpectralMemory applies source-specific spectral modulation to cached value tensors, selectively attenuating the highfrequency components of Vsink and the low-frequency components of VoldA . A semantic gate z, derived from the cosine distance between the CLIP text embeddings of prompts A and B, controls the modulation strength. (c) The pretrained denoiser operates on the updated values V ′ sink and V ′ oldA , preserving all keys, cache membership, and Vself B .",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 287,
+              "image_path": "figures/2612.42023/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1054
+            },
+            {
+              "caption": "Figure 2: Attention readouts across 100 prompts reveal a spectral division of labor in AR video diffusion. Persistent memory (sink ) primarily contributes low-frequency scene structure, whereas recent memory (recent) provides relatively more highfrequency detail. (a) Per-head DC gap (∆DC). Circles mark heads with ∆DC > 0.25 and sink attention mass above 0.10. The hotspot mean (0.154) is computed over all heads in layers 18 and 21–24. (b) Mean query-level effective token counts per source frame (top), with a mean per-prompt sink/recent ratio of 2.16×, and representative spatial attention maps for L22H06 (bottom). (c) Attention mass by source and relative changes from the lowest to the highest within-prompt motion quintile. (d) DC gap across denoising steps (top) and changes in attention mass relative to the noisiest step (bottom, in percentage points). Bands and error bars show 95% prompt-level bootstrap CIs.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 588,
+              "image_path": "figures/2612.42023/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1040
+            },
+            {
+              "caption": "Figure 5: Representative prompt pairs for (a) scene continuation, (b) local-action stress, and (c) hard cut in ARIS-256. Blue and orange highlight the relevant semantic cues in the source prompt A and target prompt B, respectively.",
+              "figure_id": "figure-5-7",
+              "figure_number": "5",
+              "height": 754,
+              "image_path": "figures/2612.42023/figure-003.webp",
+              "kind": "figure",
+              "page": 14,
+              "width": 1018
+            },
+            {
+              "caption": "Figure 3: Qualitative comparison of prompt adoption and source retention across two ARIS-256 scenarios with contrasting requirements for visual continuity. (a) In the hard cut, the prompt switches from a library to a nighttime carnival. (b) In the localized edit, prompts A and B describe the same scientist holding a red ball and a flaming torch, respectively. SpecMem denotes SpectralMemory. Columns show frames before and at the prompt switch, followed by early and late responses.",
+              "figure_id": "figure-3-5",
+              "figure_number": "3",
+              "height": 404,
+              "image_path": "figures/2612.42023/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1054
+            },
+            {
+              "caption": "Figure 4: Head-wise spatial specialization of attention across memory sources. Across the six selected heads in layers 22–24, sink attention exhibits broader spatial coverage than recent attention, whereas L07H08 displays nearly uniform attention within each source. Colors encode relative attention density 1,560 p̄h,g(j) on a shared logarithmic scale, with unity corresponding to a uniform distribution.",
+              "figure_id": "figure-4-2",
+              "figure_number": "4",
+              "height": 413,
+              "image_path": "figures/2612.42023/figure-005.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 1005
+            },
+            {
+              "caption": "Table 3: Prompt switching performance on ARIS-256 across the Self-Forcing and LongLive backbones. KV-Recache denotes LongLive’s prompt switching method. ARIS averages over 256 prompt pairs, while Macro averages over seven scenarios. Worst is the lowest scenario mean. A–R HMean is the harmonic mean of the average prompt adoption and source retention scores. For each backbone, bold marks the best score and underlining the second best.",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 289,
+              "image_path": "figures/2612.42023/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 500
+            },
+            {
+              "caption": "Table 4: Spectral specialization and spatial attention patterns across memory sources in Self-Forcing. (a) The six heads with the largest DC gaps between sink and recent . (b) Within-frame attention uniformity and effective token counts by memory source. (c) Evolution of the DC gap and attention allocation throughout denoising, from t = 1000 (noisiest) to t = 0 (clean). Brackets denote 95% bootstrap confidence intervals across 100 prompts.",
+              "figure_id": "table-4-6",
+              "figure_number": "4",
+              "height": 390,
+              "image_path": "figures/2612.42023/table-007.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 1052
+            },
+            {
+              "caption": "Table 2: ARIS-256 scenario distribution and score weights.",
+              "figure_id": "table-2-14",
+              "figure_number": "2",
+              "height": 208,
+              "image_path": "figures/2612.42023/table-008.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 500
+            },
+            {
+              "caption": "Table 7: Effect of RoPE on spatial attention uniformity and the DC gap at the final denoising step. We ablate RoPE only in the attention probe. We report means and 95% bootstrap confidence intervals across 10 prompts. The Sink/Recent uniformity ratio is computed within each prompt before averaging.",
+              "figure_id": "table-7-12",
+              "figure_number": "7",
+              "height": 207,
+              "image_path": "figures/2612.42023/table-009.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 1052
+            },
+            {
+              "caption": "Table 6: Effective spatial support of attention across eight selected heads. We report the participation ratio PR(p̄h,g) of each aggregated attention map in Figure 4. The final column gives the ratio of sink to recent effective token counts.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 254,
+              "image_path": "figures/2612.42023/table-010.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 500
+            },
+            {
+              "caption": "Table 10: Mean ARIS scores by switching scenario. N denotes the number of prompt pairs. Bold indicates the highest score for each scenario and backbone, including ties at the reported precision.",
+              "figure_id": "table-10-10",
+              "figure_number": "10",
+              "height": 261,
+              "image_path": "figures/2612.42023/table-011.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1052
+            },
+            {
+              "caption": "Table 9: Mean scores (0–100) for prompt adoption, source retention, and transition smoothness across all 256 prompt pairs in ARIS-256. The Stale-V Flush control is evaluated only on Self-Forcing. Reported gains are computed from unrounded scores.",
+              "figure_id": "table-9-9",
+              "figure_number": "9",
+              "height": 218,
+              "image_path": "figures/2612.42023/table-012.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 1052
+            },
+            {
+              "caption": "Table 8: Metric-specific normalization bounds for the three evaluation dimensions of ARIS-256.",
+              "figure_id": "table-8-8",
+              "figure_number": "8",
+              "height": 246,
+              "image_path": "figures/2612.42023/table-013.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 500
+            },
+            {
+              "caption": "Table 5: Correlations between temporal dynamics and attention allocation across memory sources. Each entry reports the mean within-prompt Pearson correlation between a temporal measure and the attention mass assigned to each source at the final denoising step. Brackets denote 95% bootstrap confidence intervals across 100 prompts.",
+              "figure_id": "table-5-3",
+              "figure_number": "5",
+              "height": 160,
+              "image_path": "figures/2612.42023/table-014.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 1052
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.42023/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.42023",
+          "relevance": 9,
+          "selection_reason": "Frequency-aware KV cache control for interactive autoregressive video generation, directly relevant to efficient inference and video generation.",
+          "summary_status": "generated",
+          "title": "SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation",
+          "tldr": "SpectralMemory improves interactive autoregressive video generation by frequency-aware KV-cache control that balances prompt responsiveness with temporal consistency.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "autoregressive-video-models"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Autoregressive video diffusion models typically require each video chunk to be fully denoised before generating the next, limiting their efficiency in real-time applications. While overlapping consecutive chunks offers a natural solution, naive overlap can introduce visible temporal seams, or abrupt changes at chunk boundaries. In this work, we show that the causal constraints of autoregressive video diffusion are finer-grained than commonly assumed. Different denoising steps require different levels of information from the preceding chunk, allowing early steps to proceed with coarse predictions while later steps benefit from progressively refined history. These observations suggest two principles for early reads. The relevant content should have largely settled, and its representation should be legible to the model. Building on these insights, we introduce StepRelay, a training-free framework that pipelines consecutive chunks across GPUs by progressively re-encoding clean predictions. StepRelay achieves a $1.93\\times$ denoising speedup while maintaining comparable video quality.",
+          "arxiv_id": "2612.41961",
+          "arxiv_url": "https://arxiv.org/abs/2612.41961",
+          "authors": [
+            "Zekun Zhang",
+            "Yixiang Cai",
+            "Zhenyi Deng",
+            "Tianle Liu",
+            "Tianxiang Wang",
+            "Zhengyang Huang",
+            "Yuxi Liu",
+            "Kun Yuan"
+          ],
+          "bullets": [
+            "Naively overlapping video chunks can cause visible temporal seams at chunk boundaries.",
+            "Different denoising steps need different levels of information from the preceding chunk.",
+            "Early reads work when prior content is mostly settled and represented in a model-readable form.",
+            "StepRelay is training-free and progressively re-encodes clean predictions for inter-chunk communication.",
+            "It reports a 1.93× denoising speedup with comparable video quality."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1 History reads and start intervals w for consecutive chunks. In (c), each step reads the re-encoded clean prediction from the corresponding step of the preceding chunk (Section 4.3).",
+              "figure_id": "figure-1-16",
+              "figure_number": "1",
+              "height": 620,
+              "image_path": "figures/2612.41961/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 986
+            },
+            {
+              "caption": "Figure 2 Compare frames within each row. The insets show the seam under NoisyStep. We report the pixel-space excess seam ratio ∆Rpixel at this boundary (Sections A.2 and D).",
+              "figure_id": "figure-2-20",
+              "figure_number": "2",
+              "height": 504,
+              "image_path": "figures/2612.41961/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 986
+            },
+            {
+              "caption": "Figure 4 Low frequencies settle first. (a) Relative residual energy ρb(j) as a percentage. (b) Effect of restoring a single band. Error bars show 95% bootstrap intervals (Equations (9) and (10)).",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 360,
+              "image_path": "figures/2612.41961/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 971
+            },
+            {
+              "caption": "Figure 5 Refreshing history reduces seams even at shorter waits. Squares show the states read at steps 0–3 from left to right. Error bars show 95% bootstrap intervals (Section A.2).",
+              "figure_id": "figure-5-14",
+              "figure_number": "5",
+              "height": 438,
+              "image_path": "figures/2612.41961/figure-004.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 790
+            },
+            {
+              "caption": "Figure 3 We replace only the read at step s with (a) P0 or (b) Ps. Hatching marks P1 at step 0. Light bars show no significant increase after correction. Error bars show 95% bootstrap intervals (Section A.2).",
+              "figure_id": "figure-3-21",
+              "figure_number": "3",
+              "height": 293,
+              "image_path": "figures/2612.41961/figure-005.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 816
+            },
+            {
+              "caption": "Figure 6 Single-read interventions. Each cell shows ∆Rb when only step s (column) reads the state in the indicated row. Bold marks significant changes after correction. The dashed line separates j < s from j ≥ s.",
+              "figure_id": "figure-6-13",
+              "figure_number": "6",
+              "height": 289,
+              "image_path": "figures/2612.41961/figure-006.webp",
+              "kind": "figure",
+              "page": 13,
+              "width": 784
+            },
+            {
+              "caption": "Figure 10 Café at night. A faint second outline of the canopy post appears under NoisyStep. Its pixel seam ratio is close to one (1.08), yet it exceeds the standard decoder’s ratio at the same boundary (0.81) by 0.27.",
+              "figure_id": "figure-10-8",
+              "figure_number": "10",
+              "height": 561,
+              "image_path": "figures/2612.41961/figure-007.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 936
+            },
+            {
+              "caption": "Figure 9 Courtyard. The edges of the columns blur where they meet the arches under NoisyStep. Several outlines trace each arch under NoisyCommit. In the first two rows, even the narrow bands around the column bases remain visible across the boundary.",
+              "figure_id": "figure-9-7",
+              "figure_number": "9",
+              "height": 561,
+              "image_path": "figures/2612.41961/figure-008.webp",
+              "kind": "figure",
+              "page": 21,
+              "width": 936
+            },
+            {
+              "caption": "Figure 8 Storefront. A line appears across the blue-green panel under NoisyStep. Under NoisyCommit, tall illuminated panels replace a plain wall in a single frame. The wall lights and railing retain their shapes under standard decoding and StepRelay, respectively.",
+              "figure_id": "figure-8-18",
+              "figure_number": "8",
+              "height": 456,
+              "image_path": "figures/2612.41961/figure-009.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 760
+            },
+            {
+              "caption": "Figure 7 Utility pole. The distant pole doubles under NoisyStep. The foreground pole breaks just below the wire under NoisyCommit.",
+              "figure_id": "figure-7-19",
+              "figure_number": "7",
+              "height": 454,
+              "image_path": "figures/2612.41961/figure-010.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 760
+            },
+            {
+              "caption": "Table 3 Cross-model results using VBench-I2V prompts. Bold marks the better early schedule per metric. Section B.5 reports paired comparisons.",
+              "figure_id": "table-3-17",
+              "figure_number": "3",
+              "height": 240,
+              "image_path": "figures/2612.41961/table-011.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 986
+            },
+            {
+              "caption": "Table 1 Wait counts forward passes between chunk starts. Bold marks the lowest excess seam ratio in each column. †The paired StepRelay result for this control appears in Table 4.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 225,
+              "image_path": "figures/2612.41961/table-012.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 986
+            },
+            {
+              "caption": "Table 4 Wan rerun (H100, 32 clips, base seeds 142–145). All early schedules wait two passes. The shifted control uses the same rules as StepRelay for older chunks and cache construction. The comparison includes re-noising. Asterisks mark significant changes from standard decoding (Section A.2).",
+              "figure_id": "table-4-11",
+              "figure_number": "4",
+              "height": 217,
+              "image_path": "figures/2612.41961/table-013.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 991
+            },
+            {
+              "caption": "Table 5 One seed, 32 clips (†8 clips).",
+              "figure_id": "table-5-12",
+              "figure_number": "5",
+              "height": 171,
+              "image_path": "figures/2612.41961/table-014.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 359
+            },
+            {
+              "caption": "Table 9 Median speedups on eight 81-frame Wan clips (Section A.1). Cumulative speedup uses the single-GPU standard baseline from the same run. Incremental speedup compares successive configurations within a run. Host-side indexing is measured against a fresh four-GPU StepRelay baseline.",
+              "figure_id": "table-9-10",
+              "figure_number": "9",
+              "height": 271,
+              "image_path": "figures/2612.41961/table-015.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 986
+            },
+            {
+              "caption": "Table 11 Full rollouts relative to standard decoding (seed 42).",
+              "figure_id": "table-11-3",
+              "figure_number": "11",
+              "height": 140,
+              "image_path": "figures/2612.41961/table-016.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 359
+            },
+            {
+              "caption": "Table 2 Quality and latency for 81 frames. Latency covers all seven chunks. Chunk denotes the steady-state output interval. Timing entries are medians over eight clips. We compute speedups per clip relative to single-GPU Standard. Bold marks the best results excluding both Standard rows. We did not measure ∆R for AsyncDiff.",
+              "figure_id": "table-2-15",
+              "figure_number": "2",
+              "height": 148,
+              "image_path": "figures/2612.41961/table-017.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 986
+            },
+            {
+              "caption": "Table 7 Offset ablation on four H800s, 81 frames.",
+              "figure_id": "table-7-9",
+              "figure_number": "7",
+              "height": 106,
+              "image_path": "figures/2612.41961/table-018.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 486
+            },
+            {
+              "caption": "Table 10 Additional VBench-I2V scores and FVD. The last three columns report VBench means reconstructed from the standard scores and paired differences, rounded to two decimals. For NoisyStep, these three VBench scores use the original run. The six in Table 2 use the recalibrated evaluation.",
+              "figure_id": "table-10-5",
+              "figure_number": "10",
+              "height": 188,
+              "image_path": "figures/2612.41961/table-019.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 986
+            },
+            {
+              "caption": "Table 13 Band-wise ∆Rb at equal wait (seeds 42–45). Diff. is StepRelay minus SingleCommit0.",
+              "figure_id": "table-13-4",
+              "figure_number": "13",
+              "height": 141,
+              "image_path": "figures/2612.41961/table-020.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 991
+            },
+            {
+              "caption": "Table 12 Local ∆Rb for a single read of P2 (seeds 42 and 43). Diff. is step 3 minus step 2, computed before rounding.",
+              "figure_id": "table-12-6",
+              "figure_number": "12",
+              "height": 140,
+              "image_path": "figures/2612.41961/table-021.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 599
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.41961/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.41961",
+          "relevance": 8,
+          "selection_reason": "Presents a training-free framework to accelerate autoregressive video diffusion via early reads of clean predictions, directly advancing video world prediction and generation efficiency.",
+          "summary_status": "generated",
+          "title": "Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past",
+          "tldr": "StepRelay accelerates autoregressive video diffusion by pipelining chunks across GPUs and progressively refining the history passed between denoising steps.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion",
+                "autoregressive-video-models"
+              ],
+              "topic_id": "video-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Autoregressive video diffusion models, the basis of interactive world models and streaming generation, generate a video frame by frame with a KV cache; even a four-step large model runs four denoising passes and a commit pass per frame. We present SpecAhead, in which a small Drafter drafts upcoming frames while a frozen large Target writes all the memory. After an anchor frame's first denoising step, Lookahead Scheduling predicts the drafting error of the next frames from the current anchor's difficulty estimate and a position prior and chooses how many to draft under a budget $λ$. Lockstep Speculative Decoding denoises the drafts at the anchor's noise level from the Target's in-flight features and clean estimate, has the Target commit every drafted frame, and trains the Drafter by lockstep trajectory distillation. With a 14B few-step Target and a 1.3B Drafter, SpecAhead speeds up the generation loop by a measured $1.73\\times$ when 51\\% of the latent frames are drafted, is orthogonal to step distillation, and spans Target-only generation to the densest route with one $λ$. On a VBench subset, SpecAhead maintains broadly comparable performance to Target-only generation across evaluated dimensions, with aesthetic, imaging, and consistency-related scores within 0.88 points.",
+          "arxiv_id": "2612.41851",
+          "arxiv_url": "https://arxiv.org/abs/2612.41851",
+          "authors": [
+            "Ruiqiang Zhang",
+            "Zhenxin Zhu",
+            "Zhijian Huang",
+            "Xiuyuan Ma",
+            "Bing Wang",
+            "Guang Chen",
+            "Hangjun Ye",
+            "Zehua Ma",
+            "Weiming Zhang"
+          ],
+          "bullets": [
+            "Targets the costly per-frame denoising and commit passes in autoregressive video generation.",
+            "Uses Lookahead Scheduling to predict drafting difficulty and select the number of speculative frames under a budget.",
+            "Applies lockstep speculative decoding, with a frozen large Target validating drafts and a small Drafter trained by trajectory distillation.",
+            "With a 14B Target and 1.3B Drafter, 51% of latent frames are drafted and the loop reaches a measured 1.73× speedup.",
+            "On a VBench subset, quality remains broadly comparable to Target-only generation, with selected scores within 0.88 points.],"
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Inference of SpecAhead. (a) Lookahead Scheduling: after the Target’s first step on a candidate anchor j, the head predicts ĉv,j anew and scales it by the position prior to obtain êj,h = πj,hĉv,j , and the anchor drafts k = argmink ∑︁ h≤k(êh − λ) frames; bottom: routes of three prompts under one λ. (b) Lockstep Speculative Decoding: the k drafts are denoised in lockstep with the anchor, and Drafter step s depends only on Target step s. (c) One lockstep step (k = 3): the Drafter reads fused multi-layer Target features, the anchor’s clean estimate and committed context; one Target forward commits each drafted frame.",
+              "figure_id": "figure-2-5",
+              "figure_number": "2",
+              "height": 611,
+              "image_path": "figures/2612.41851/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1004
+            },
+            {
+              "caption": "Figure 3. Training. (a)–(c) Lockstep trajectory distillation. (a) Target-only labels depend on noise drawn after the current step, so L2 regression averages many targets into a blur; lockstep labels are fixed by the Drafter’s inputs. (b) The Lockstep Teacher runs the lockstep schedule with the Target alone and records it. (c) Replaying recorded steps through the inference-time draft operator trains only the Bridge, the Projector and the LoRA. (d) Replay against Target-only continuations gives each drafted frame’s error eh; its mean over training videos is the prior π, and the difficulty head predicts the log of the video’s mean eh/πj,h from pooled Target features at step 0 of anchor j.",
+              "figure_id": "figure-3-6",
+              "figure_number": "3",
+              "height": 495,
+              "image_path": "figures/2612.41851/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1004
+            },
+            {
+              "caption": "Figure 5. Difficulty and scheduling. (a) Mean prediction ĉv across all candidate indices versus measured video difficulty ϕv for 35 probes; lines join stable and event versions. (b) Drafting error per anchor for the 15 pairs (geometric mean, interquartile range); dashed: the flag pair of Figure 1(d). (c) Routes for the 160 evaluation videos, ordered from easy to hard, at three λ (orange: Drafter; pale blue: Target).",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 337,
+              "image_path": "figures/2612.41851/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1001
+            },
+            {
+              "caption": "Figure 6. Target-only generation (top) and SpecAhead (bottom), same prompt and seed; orange: drafted, blue: Target frames; the strip shows the route of all 21 latent frames. Bottom: the bracketed group to time scale, one cell per Target forward (blue: denoising step; purple: commit; orange: Drafter step, run alongside), 20 forwards with Target-only generation and 8 with SpecAhead. The whole video has a calibrated speedup of 1.54× (as in Table 1); prompt in Appendix H.",
+              "figure_id": "figure-6-3",
+              "figure_number": "6",
+              "height": 317,
+              "image_path": "figures/2612.41851/figure-004.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 1009
+            },
+            {
+              "caption": "Figure 1 summarizes SpecAhead: under one budget λ, harder prompts draft fewer frames, and raising λ increases the fraction of drafted frames from Target-only generation toward the densest route. Upcoming conditions can be drafted while they remain fixed over a group, with k = 0 when they change. SpecAhead keeps the few-step Target frozen, so it is orthogonal to step distillation. Our contributions are:",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 1032,
+              "image_path": "figures/2612.41851/figure-005.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 494
+            },
+            {
+              "caption": "Table 2. Drafter inputs. MSE of sampled drafts relative to configuration A, with one frame drafted at a time under teacher forcing on ground-truth history (50 UniPC steps (Zhao et al., 2023), 10 samples). F is our final configuration.",
+              "figure_id": "table-2-4",
+              "figure_number": "2",
+              "height": 358,
+              "image_path": "figures/2612.41851/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 493
+            }
+          ],
+          "first_seen_at": "2026-12-27T21:00:00-05:00",
+          "hero_figure": "figures/2612.41851/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.41851",
+          "relevance": 8,
+          "selection_reason": "Speculative decoding accelerates autoregressive video diffusion, fitting video generation and efficiency.",
+          "summary_status": "generated",
+          "title": "SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion",
+          "tldr": "SpecAhead accelerates autoregressive video diffusion by drafting future frames with a small model and having a large model verify and commit them, achieving 1.73× faster generation while largely preserving quality.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-diffusion",
+                "autoregressive-video-models"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "paper_count": 1,
       "papers": [
@@ -14964,5 +15522,5 @@
   "schema_version": 1,
   "subtopic_id": "autoregressive-video-models",
   "topic_id": "video-models",
-  "total_paper_count": 133
+  "total_paper_count": 136
 }
