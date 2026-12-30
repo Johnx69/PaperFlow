@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**138 papers total**
+**141 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-29 | [Non-Orthogonal Binary Hypercube Quantization for Discrete Visual Tokenization](https://arxiv.org/abs/2612.46560) | Video Generation and Understanding: Autoregressive Video Models | Non-Orthogonal Binary Hypercube Quantization efficiently represents exponentially many discrete visual codes with compact, non-orthogonal generators and shows strong 20-bit tokenizer results. | 5 | 8 |
+| 2026-12-29 | [GuideStar: Architecture-Native Spatial Guidance for Space-Time Autoregression Video Generation](https://arxiv.org/abs/2612.46257) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Autoregressive Video Models | GuideStar enables fine-grained spatial control in spatiotemporal-pyramid autoregressive video generation by aligning guidance with each generation stage. | 8 | 8 |
+| 2026-12-29 | [Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion](https://arxiv.org/abs/2612.46189) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: Token Pruning and Eviction, Efficient Attention, KV Cache and Memory Efficiency | A training-free sparse-attention method accelerates long-rollout autoregressive video diffusion by exploiting attention-head stability, achieving 1.74× speedup on 30-second videos while closely matching full-attention outputs. | 9 | 9 |
 | 2026-12-28 | [Subject-Consistent Multi-Shot Video Generation via Condition Selection](https://arxiv.org/abs/2612.43285) | Video Generation and Understanding: Autoregressive Video Models | CondiShot improves multi-shot video prompt responsiveness while preserving subject consistency by selecting useful visual conditions at test time without fine-tuning the generator. | 7 | 7 |
 | 2026-12-28 | [LTX2.5-SVS: Toward Streaming Joint Singing and Video Generation](https://arxiv.org/abs/2612.42539) | Video Generation and Understanding: Video Diffusion, Autoregressive Video Models | LTX2.5-SVS is a streaming model that jointly generates singing voice and synchronized video in autoregressive minute-long rollouts. | 7 | 8 |
 | 2026-12-27 | [SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation](https://arxiv.org/abs/2612.42023) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: KV Cache and Memory Efficiency | SpectralMemory improves interactive autoregressive video generation by frequency-aware KV-cache control that balances prompt responsiveness with temporal consistency. | 9 | 8 |

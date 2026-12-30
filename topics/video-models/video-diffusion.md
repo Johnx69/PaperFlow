@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**730 papers total**
+**735 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-29 | [PwP: Panoramas without Panoramas: Camera-Controlled 360$^\\circ$ Video from Any View via Perspective-Only Adaptation](https://arxiv.org/abs/2612.46997) | Embodied AI: Robot Navigation; Video Generation and Understanding: Video Diffusion | PwP adapts 360° video generation to new domains using only perspective multi-view videos, producing camera-controlled full panoramas from partial views. | 7 | 8 |
+| 2026-12-29 | [DCA$^{2}$: $\\underline{D}$irection-$\\underline{C}$orrected $\\underline{A}$daptive $\\underline{Ca}$che Reuse for Efficient Multimodal Diffusion Inference](https://arxiv.org/abs/2612.46222) | Video Generation and Understanding: Video Diffusion; Efficient AI | DCA² is a training-free diffusion-cache reuse method that corrects directional errors to reduce inference latency while preserving generation quality. | 7 | 7 |
+| 2026-12-29 | [LumiField: Light Videos Like CG - Video Relighting with Surface-Aligned Irradiance Fields](https://arxiv.org/abs/2612.46125) | Video Generation and Understanding: Video Diffusion | LumiField enables CG-like video relighting by conditioning a frozen video diffusion model on surface-aligned, geometry-aware illumination fields. | 8 | 8 |
+| 2026-12-29 | [Compile, Don't Render: Direct Code-to-Video Generation Without 3D Proxy](https://arxiv.org/abs/2612.45812) | Video Generation and Understanding: Video Diffusion | PROFIT directly compiles 3D scene code into video-model conditioning latents, eliminating proxy rendering while improving controllability, speed, and video quality. | 8 | 8 |
+| 2026-12-29 | [YiMu: Direct Your Avatar in Real Time with Versatile Control](https://arxiv.org/abs/2612.45409) | Video Generation and Understanding: Video Diffusion | YiMu v1 generates synchronized, real-time avatar speech and video from reference media and ongoing text instructions, supporting versatile control over voice, movement, object interaction, and scene edits. | 8 | 7 |
 | 2026-12-28 | [Generalization through Bayesian Prediction in Diffusion Models](https://arxiv.org/abs/2612.45077) | Video Generation and Understanding: Video Diffusion | Diffusion models may generalize from limited data because they implicitly approximate a Bayesian predictive distribution that converges toward the true data distribution. | 4 | 7 |
 | 2026-12-28 | [CodeVFX: Programmable Proxies for Controllable and Editable Visual Effects](https://arxiv.org/abs/2612.44984) | Video Generation and Understanding: Video Diffusion | CodeVFX makes visual effects more controllable and editable by using executable proxy programs to guide diffusion rendering and preserve edits across revisions. | 8 | 8 |
 | 2026-12-28 | [WanDrive: Factorized Conditioning for Multi-View Driving Video Generation](https://arxiv.org/abs/2612.44723) | Video Generation and Understanding: Video Diffusion | WanDrive improves controllable multi-view driving video generation by factorizing how text, camera, layout, motion, and road-map conditions are injected into a pretrained video model. | 7 | 8 |

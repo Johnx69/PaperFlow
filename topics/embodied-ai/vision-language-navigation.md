@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**330 papers total**
+**334 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-29 | [TopoBound: From Pixel Proximity to Path Topology for Vision-Language Reasoning on Dense Maps](https://arxiv.org/abs/2612.46826) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | TopoBound improves VLM reasoning on dense maps by replacing pixel-proximity cues with topology-aware visual representations and step-level route feedback. | 8 | 8 |
+| 2026-12-29 | [Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.46016) | Embodied AI: Vision-Language Navigation, Robot Navigation, Vision-Language-Action, Robot Learning and Manipulation | Patch2Fly improves aerial vision-language navigation by densely aligning image patches with candidate 3D flight actions and jointly predicting progress and collision-clearance maps. | 9 | 8 |
+| 2026-12-29 | [GATOR: What Makes Conversations Successful in Collaborative Navigation?](https://arxiv.org/abs/2612.45603) | Embodied AI: Vision-Language Navigation | GATOR shows that successful collaborative navigation conversations use descriptive landmark-based language, clarification before action, and prompt participation. | 7 | 6 |
+| 2026-12-29 | [MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps](https://arxiv.org/abs/2612.45578) | Embodied AI: Vision-Language Navigation, Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | MapNavBench benchmarks how vision-language-model-driven robots navigate when human-made maps differ from the real world, revealing that map grounding—not navigation—becomes the main bottleneck. | 8 | 7 |
 | 2026-12-28 | [AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search](https://arxiv.org/abs/2612.44292) | Embodied AI: Vision-Language Navigation, Robot Navigation, Vision-Language-Action; World Models: Interactive World Models | AeroEVA improves embodied aerial search by combining local visual foresight, action verification, and VLM policy learning. | 9 | 8 |
 | 2026-12-28 | [A Quadrupedal Guide Robot for Multi-Floor Indoor Navigation with Blind and Low-Vision Users](https://arxiv.org/abs/2612.44241) | Embodied AI: Vision-Language Navigation | A quadrupedal robot successfully guided blind and low-vision users through multi-floor buildings, while revealing persistent challenges with user-operated elevator controls. | 7 | 6 |
 | 2026-12-28 | [IntentRecall: Grounding Instructions in Pixels and Paths through Revisable Memory](https://arxiv.org/abs/2612.44021) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence; Adaptation and Memory: Embodied Memory | IntentRecall improves embodied instruction following by grounding language in revisable visual-spatial memory that guides real-time navigation. | 10 | 8 |

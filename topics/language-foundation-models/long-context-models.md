@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**276 papers total**
+**281 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-29 | [ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090](https://arxiv.org/abs/2612.47041) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | ZeroLattice fits and runs a 95B language model with 2M-token context on a single 32 GB RTX 5090 by combining aggressive compression, optimized execution, and tiered KV-cache storage. | 8 | 8 |
+| 2026-12-29 | [FlipBack: Self-Cued Back-and-Forth Reading for Long-Context Understanding](https://arxiv.org/abs/2612.46736) | Language Foundation Models: Long-Context Models | FlipBack improves long-context LLM understanding by having the model state what it still needs and reread the passages its attention identifies. | 8 | 7 |
+| 2026-12-29 | [BFPS: A Bidirectional Folded Prefix Scan Context Parallelism for Linear Attention](https://arxiv.org/abs/2612.46190) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | BFPS enables efficient context parallelism for linear attention with zigzag partitioning by reducing communication and temporary storage costs. | 7 | 7 |
+| 2026-12-29 | [Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection](https://arxiv.org/abs/2612.45860) | Language Foundation Models: Long-Context Models | SNAS efficiently selects long-context pretraining documents by calibrating attention heads to naturally occurring distant evidence rather than relying on document length alone. | 8 | 7 |
+| 2026-12-29 | [BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression](https://arxiv.org/abs/2612.45573) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | BRACE-KV is a framework that selects a per-request KV-cache budget while controlling the probability of underallocation, achieving lower mean budget usage than fixed policies without sacrificing task score under a risk limit. | 9 | 8 |
 | 2026-12-28 | [RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection](https://arxiv.org/abs/2612.45342) | Language Foundation Models: Long-Context Models | RoPE-Filter selects long-context training data by measuring how much weakening low-frequency RoPE components harms long-range predictions. | 8 | 7 |
 | 2026-12-28 | [LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader](https://arxiv.org/abs/2612.45079) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | LEND enables speculative drafters trained on short inputs to use ultra-long contexts by borrowing far-context information from one group of the target model’s attention heads. | 9 | 9 |
 | 2026-12-28 | [OrgLaw: Bridging Organizational Topology and Context Representation via Scaling Laws](https://arxiv.org/abs/2612.44876) | Language Foundation Models: Long-Context Models | OrgLaw shows that organizational context structure predicts both LLM-agent success and cost, enabling condition-aware selection of more effective and token-efficient context representations. | 7 | 7 |

@@ -1,6 +1,1192 @@
 {
   "days": [
     {
+      "date": "2026-12-29",
+      "paper_count": 5,
+      "papers": [
+        {
+          "abstract": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. Yet shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth, and recurrent-state rollback keep the GPU waiting. We present ZeroLattice, a standalone C++20 and CUDA engine that keeps the entire 95B model inside 32 GB of VRAM with zero host weight offload under a locked 420 W power cap. It combines mixed-precision compression with two-stream execution, fast vocabulary screening, 2-bit sparse KV compression backed by Linux hugepage and NVMe tiers, and a compressed speculative drafter with exact recurrent rollback. On stock clocks, ZeroLattice reaches 320-333 tok/s raw decode (1.58-1.64x vs. llama.cpp), 10k tok/s prefill, 1,830 tok/s bit-exact code edits, and 2M-token single-GPU context residency. Across public benchmarks it scores 93.33% on AIME 2025, 89.33% on LiveCodeBench v6, resolves 39/50 first-pass (41/50 post-retry) on SWE-bench Verified faster than llama.cpp, and completes 3,382 zero-error requests in a 25-minute soak. We release the open v1.0.0 engine, kernels, weights, and reproducible benchmarks.",
+          "arxiv_id": "2612.47041",
+          "arxiv_url": "https://arxiv.org/abs/2612.47041",
+          "authors": [
+            "Chafik Moucharaf, Ashish Gupta, Prayush Adhikari"
+          ],
+          "bullets": [
+            "Addresses VRAM limits, host-offload slowdowns, non-MoE memory traffic, Python overhead, and KV-cache growth.",
+            "Uses a standalone C++20/CUDA engine with mixed-precision compression, two-stream execution, vocabulary screening, sparse 2-bit KV compression, hugepage/NVMe tiers, and exact recurrent rollback.",
+            "Keeps the full model in GPU memory without host weight offload under a 420 W power cap.",
+            "Reports 320–333 tok/s raw decode, 10k tok/s prefill, 1,830 tok/s bit-exact code editing, and 2M-token context residency.",
+            "The open v1.0.0 release includes the engine, kernels, weights, and reproducible benchmarks."
+          ],
+          "categories": [
+            "cs.NE",
+            "cs.CL",
+            "cs.DC"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: A. Single-slab 32 GB VRAM budget for both Dual-Profile operating points (FP8 default ≤ 128k with shortlist + MTP-3 ON vs. ZL2 2.0M mode with both OFF), linked to Tier-2 28 GiB HugeTLB DDR4 swaps and Tier-3 io_uring O_DIRECT NVMe slabs. B. One-block 2-stream CUDA Graph decode timeline on sm_120a: routed experts run on s_moe concurrently with mixers and shared_w1 on s_main, delivering +15.2% (B=1) and +18.0% (B=8) with zero numerical drift.",
+              "figure_id": "figure-1-6",
+              "figure_number": "1",
+              "height": 417,
+              "image_path": "figures/2612.47041/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1028
+            },
+            {
+              "caption": "Figure 6: A. Paired M08 Dual-Profile comparison across identical harnesses (why lossless FP8 defaults ≤ 128k; *M08 MRCR used max_new=768). B. Public benchmarks and head-to-head agentic coding with 95% CIs: problem-level Wilson CI on AIME 2025 maj@16 (N=30), problem-clustered bootstrap CI on LCB v6 avg@3 (N=175), full-budget MRCR (19/20), and both first-pass and post-retry SWE-bench Verified. On TB2, all 6 llama-only wins were ZeroLattice timeouts (0 non-timeout losses; 1.53× median speedup on 25 clean both_pass pairs). (†Rollout-level CI.)",
+              "figure_id": "figure-6-8",
+              "figure_number": "6",
+              "height": 372,
+              "image_path": "figures/2612.47041/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 975
+            },
+            {
+              "caption": "Figure 2: Cumulative engineering progression across milestones at stock 420.00 W clocks. Panel A tracks raw B=1 decode (2.67× over Python/Triton). Panel B tracks B=8 aggregate (4.62× total); the 2.68× jump bundles Tensor Core mma.m16n8k16, the 16 KB SMEM LUT, and 2-stream overlap. The isolated 2-stream gain (+18.0%) is called out explicitly and listed in Table 4.",
+              "figure_id": "figure-2-10",
+              "figure_number": "2",
+              "height": 367,
+              "image_path": "figures/2612.47041/figure-003.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 934
+            },
+            {
+              "caption": "Figure 3: A. Active decode traffic per token (3,882.9 MB base, 3,460.5 MB with shortlist; 87.7% non-MoE) alongside utilization across three GDDR7 references. B. Controlled single-factor runtime ablations at stock 420 W, including the negative PDL result (−1.5%, killed).",
+              "figure_id": "figure-3-11",
+              "figure_number": "3",
+              "height": 360,
+              "image_path": "figures/2612.47041/figure-004.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 934
+            },
+            {
+              "caption": "Figure 5: Regime-separated throughput shootout on 1× RTX 5090 (stock 420.00 W) vs. 100% GPU-resident Linux CUDA llama.cpp (8899c49, UD-IQ2_XXS). A. Raw B=1 decode. B. Prefill. C. Batch aggregate vs. speculative B=1 (accepted-only; *identical-prompt B=8; †post-[/THINK] timed). The seeded 2,235.13 tok/s verifier replay ceiling is separated into Appendix C.",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 353,
+              "image_path": "figures/2612.47041/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 942
+            },
+            {
+              "caption": "Figure 4: A. Peak nvidia-smi VRAM for ZL2 (1,424 B/tok) up to 2M tokens (31,421 MiB) and 3×500k sessions, showing draft+shortlist ON/OFF settings across post-hotfix chunk=2048 runs (*earlier chunk=1024 verification passed 1.0M verbatim and partitioned 3×500k 3/3). B. Matched 500k reload latencies across memory tiers (log scale).",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 360,
+              "image_path": "figures/2612.47041/figure-006.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 922
+            },
+            {
+              "caption": "Table 4: Controlled ablation summary. Part A: Quantization ladder from reproduce/results_frozen/ABLATIONS.json (32-prompt suite). Part B: Single-factor runtime ablations at stock 420.00 W (v2_zl_stock_improve.json, m09_group0_wins.json, GRAVEYARD G048).",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 428,
+              "image_path": "figures/2612.47041/table-007.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 1076
+            },
+            {
+              "caption": "Table 5: Positioning ZeroLattice against foundational methods and concurrent disclosures.",
+              "figure_id": "table-5-5",
+              "figure_number": "5",
+              "height": 89,
+              "image_path": "figures/2612.47041/table-008.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 1076
+            },
+            {
+              "caption": "Table 6: 5-Gate Daily Efficiency Profile vs. Factory Stock 420 W.",
+              "figure_id": "table-6-7",
+              "figure_number": "6",
+              "height": 225,
+              "image_path": "figures/2612.47041/table-009.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 531
+            },
+            {
+              "caption": "Table 2: Throughput and perplexity summary at factory-stock 420.00 W (nvidia-open 620.70.10, CUDA 13.5, NO -lmc). Daily 420 W tuned profile is in Appendix B. Perplexity spans are uncalibrated across engines (§4.2).",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 132,
+              "image_path": "figures/2612.47041/table-010.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1076
+            },
+            {
+              "caption": "Table 3: Public external benchmarks and head-to-head agentic coding vs. llama.cpp UD-IQ2_XXS (factorystock 420.00 W, FP8 default except NIAH ZL2; exact task IDs & seeds in benchmarks.json).",
+              "figure_id": "table-3-9",
+              "figure_number": "3",
+              "height": 36,
+              "image_path": "figures/2612.47041/table-011.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1076
+            }
+          ],
+          "first_seen_at": "2026-12-29T21:00:00-05:00",
+          "hero_figure": "figures/2612.47041/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.47041",
+          "relevance": 8,
+          "selection_reason": "Engine for running a 95B LLM with 2M context on a single GPU via KV compression and efficient inference; directly relevant to long-context and memory efficiency.",
+          "summary_status": "generated",
+          "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+          "tldr": "ZeroLattice fits and runs a 95B language model with 2M-token context on a single 32 GB RTX 5090 by combining aggressive compression, optimized execution, and tiered KV-cache storage.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Large language models (LLMs) lose accuracy as their input grows, largely because they fail to locate the few passages holding the evidence, which the question rarely points to. Skilled readers instead read back and forth: they work out what they still need and flip back to reread it. We show that LLMs can do the same. When a Qwen3 model states in a short line what it still needs, the attention of its retrieval heads while it writes that line finds the evidence about twice as often as its attention from the question. We propose FlipBack, a training-free method in which the model repeatedly states what it still needs and rereads verbatim the passages its attention links to it. On six long-context benchmarks, FlipBack raises average accuracy of Qwen3-4B and Qwen3-8B by 40% and 43% over the vanilla model and by more than 12 points over the strongest training-free baseline, at 1.67 $\\times$ the model time of direct answering. It also helps Gemma 4 12B with self-selected heads. Ablations show that the gains come from rereading the passages the statement points to, guided by the model's evolving need. The gains are consistent across length, holding at every context length up to 128K tokens.",
+          "arxiv_id": "2612.46736",
+          "arxiv_url": "https://arxiv.org/abs/2612.46736",
+          "authors": [
+            "Heng Wang, Kartik Balasubramaniam, Sambit Sahu, William M. Campbell, Yue Wu, Jiawei Han, Heng Ji"
+          ],
+          "bullets": [
+            "Targets evidence-location failures that worsen as context length increases.",
+            "Uses a training-free, iterative loop: state the remaining need, then reread linked passages verbatim.",
+            "Raises average accuracy by 40% for Qwen3-4B and 43% for Qwen3-8B across six benchmarks.",
+            "Outperforms the strongest training-free baseline by over 12 points at 1.67× the model time.",
+            "Improvements remain consistent through 128K-token contexts and also transfer to Gemma 4 12B with self-selected heads."
+          ],
+          "categories": [
+            "cs.CL",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Overview of FlipBack. Given a long context and a question, the model generates a short self-cue stating what information it still needs. Attention from the model’s retrieval heads identifies relevant unread passages, which are copied verbatim into the decoding trajectory for rereading. The model then generates a new self-cue in light of the retrieved evidence and repeats the process for up to K lookbacks, optionally stopping early when the cue no longer points to new evidence.",
+              "figure_id": "figure-1-11",
+              "figure_number": "1",
+              "height": 281,
+              "image_path": "figures/2612.46736/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 946
+            },
+            {
+              "caption": "Figure 2: 2Wiki accuracy (token-F1 ≥ 0.5) at a fixed budget of four reread passages, with the first lookback alone (one read of 2) for reference. One read of 4: the first statement’s top four passages, reread at once. Static 2+2: two lookbacks, but the second rereads the first statement’s passages ranked 3–4. Dashed line: Vanilla.",
+              "figure_id": "figure-2-5",
+              "figure_number": "2",
+              "height": 166,
+              "image_path": "figures/2612.46736/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 429
+            },
+            {
+              "caption": "Figure 3: Accuracy of Qwen3-8B as a function of context length, on the same questions padded with distractor passages. (a) HotpotQA (SubEM, 300 questions from 8K to 64K; the 128K point uses the 198 questions of Table 1). (b) 2Wiki (token-F1 ≥ 0.5, 200 questions). DySCO stays within 2.5 points of Vanilla at every length in both panels.",
+              "figure_id": "figure-3-6",
+              "figure_number": "3",
+              "height": 408,
+              "image_path": "figures/2612.46736/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 422
+            },
+            {
+              "caption": "Table 1: Main results across six long-context tasks. Dark and light shading highlight the strongest scores per model and benchmark. Bold indicates best and significantly better than the second best (paired bootstrap, p < 0.05).",
+              "figure_id": "table-1-16",
+              "figure_number": "1",
+              "height": 569,
+              "image_path": "figures/2612.46736/table-004.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 895
+            },
+            {
+              "caption": "Table 2: What drives the read (Qwen3-8B; metrics as in Table 1). The reread passages are chosen by BM25 or an embedding model with the statement or the question as the query, or are quoted by the model itself instead of copied; everything else is as in FlipBack. Bold: best; underlined: second best.",
+              "figure_id": "table-2-2",
+              "figure_number": "2",
+              "height": 215,
+              "image_path": "figures/2612.46736/table-005.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 401
+            },
+            {
+              "caption": "Table 4: The statement is a better cue than the question only when the model’s attention follows it. Gold passage found: share of HotpotQA-128K questions whose picks include a gold passage, for the top two passages of the question’s own attention (Question), the two picks of the first statement (Statement), and all four picks of FlipBack (Both). Gain: FlipBack’s gain over Vanilla in points.",
+              "figure_id": "table-4-4",
+              "figure_number": "4",
+              "height": 144,
+              "image_path": "figures/2612.46736/table-006.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 448
+            },
+            {
+              "caption": "Table 3: Number of read rounds (Qwen3-8B) for FlipBack on each benchmark, on the full test sets.",
+              "figure_id": "table-3-1",
+              "figure_number": "3",
+              "height": 173,
+              "image_path": "figures/2612.46736/table-007.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 379
+            },
+            {
+              "caption": "Table 6: Evaluation sets: the six main benchmarks and HotpotQA at shorter lengths (§4.4; the 128K point is HotpotQA-128K). n: items (claim pairs on CLIPPER); Spans: mean number of candidate spans per item.",
+              "figure_id": "table-6-9",
+              "figure_number": "6",
+              "height": 252,
+              "image_path": "figures/2612.46736/table-008.webp",
+              "kind": "table",
+              "page": 13,
+              "width": 397
+            },
+            {
+              "caption": "Table 7: Hyperparameters of FlipBack. The adaptive stop is not used: every FlipBack item runs two rounds (App. F.4).",
+              "figure_id": "table-7-3",
+              "figure_number": "7",
+              "height": 381,
+              "image_path": "figures/2612.46736/table-009.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 457
+            },
+            {
+              "caption": "Table 9: Accuracy under the LLM judge (%). ↑: FlipBack at least 3 points above Vanilla with p < 0.05 (paired bootstrap).",
+              "figure_id": "table-9-14",
+              "figure_number": "9",
+              "height": 252,
+              "image_path": "figures/2612.46736/table-010.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 339
+            },
+            {
+              "caption": "Table 11: Cue precision: % of picks that are labelled gold (of 792 picks, 396 for one round, on HotpotQA128K; 800 and 400 on NovelHopQA) and % of items with at least one gold pick. Rows: Template replay, BM25 replay, BM25-cued read, One-round read and FlipBack. +copies: further picks that are verbatim copies of a gold passage.",
+              "figure_id": "table-11-12",
+              "figure_number": "11",
+              "height": 173,
+              "image_path": "figures/2612.46736/table-011.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 435
+            },
+            {
+              "caption": "Table 13: Adaptive stopping against two fixed rounds (Qwen3-8B, full test sets, two rounds as in Table 1). Rounds: mean number of lookbacks with the adaptive stop.",
+              "figure_id": "table-13-7",
+              "figure_number": "13",
+              "height": 186,
+              "image_path": "figures/2612.46736/table-012.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 393
+            },
+            {
+              "caption": "Table 8: FlipBack−Vanilla under the three metrics (Qwen3-8B; FlipBack as in Table 1, joined by item with the Vanilla of the main run, or of its own run on SagaScale), with 95% intervals and p. ↑: at least 3 points above Vanilla and p < .05. aNot among our pre-specified metrics on 2Wiki. bPaired accuracy over 200 pairs. cPer-claim accuracy over 400 claims.",
+              "figure_id": "table-8-13",
+              "figure_number": "8",
+              "height": 138,
+              "image_path": "figures/2612.46736/table-013.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 904
+            },
+            {
+              "caption": "Table 12: Ablation of the read on HotpotQA (Qwen38B; 288 questions at 64K, 189 at 128K; Vanilla and FlipBack as in Table 1 and Figure 3). With the statements kept but template-cue or random spans pasted, the gain disappears, and the statement’s cue retrieves far more gold passages. R1/R2: share of gold passages retrieved in round 1/2 (%). EM: strict exact match.",
+              "figure_id": "table-12-8",
+              "figure_number": "12",
+              "height": 425,
+              "image_path": "figures/2612.46736/table-014.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 415
+            },
+            {
+              "caption": "Table 10: Gemma 4 12B with heads selected by our task-independent procedure (metrics as in Table 1).",
+              "figure_id": "table-10-15",
+              "figure_number": "10",
+              "height": 90,
+              "image_path": "figures/2612.46736/table-015.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 293
+            },
+            {
+              "caption": "Table 5: A 2Wiki question answered by Qwen3-8B. The second statement asks for a name that only the first read revealed. Static 2+2 shares the first statement, read and second statement, but rereads the first statement’s passages ranked 3–4.",
+              "figure_id": "table-5-10",
+              "figure_number": "5",
+              "height": 72,
+              "image_path": "figures/2612.46736/table-016.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 458
+            }
+          ],
+          "first_seen_at": "2026-12-29T21:00:00-05:00",
+          "hero_figure": "figures/2612.46736/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.46736",
+          "relevance": 8,
+          "selection_reason": "Training-free long-context reading method that improves evidence location and accuracy.",
+          "summary_status": "generated",
+          "title": "FlipBack: Self-Cued Back-and-Forth Reading for Long-Context Understanding",
+          "tldr": "FlipBack improves long-context LLM understanding by having the model state what it still needs and reread the passages its attention identifies.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Context parallelism (CP) scales linear attention to long contexts, and hybrid models adopt zigzag partitioning to balance causal attention workloads. However, recovering boundary states across non-contiguous chunks under non-diagonal transitions remains challenging, incurring high communication and storage costs. In this paper, we propose Bidirectional Folded Prefix Scan (BFPS), an efficient three-stage CP strategy supporting zigzag partitioning and non-diagonal transitions. First, adjacent devices exchange affine summaries to fold chunks into contiguous two-chunk intervals. Second, odd and even device domains concurrently run prefix scans over their sequence halves. Third, BFPS distributes the prefixes in one round for boundary-state recovery. This design achieves logarithmic communication depth and per-device transfer volume with constant temporary storage, while overlapping computation and communication via head-group pipelining. On 256 Ascend 950DT NPUs, BFPS accelerates Kimi Delta Attention (KDA) by $2.36\\times$ over KCP at a sequence length of $16\\text{K}$ per NPU. For a 1B hybrid model with a sequence length of $1\\text{K}$ per NPU, BFPS improves end-to-end training throughput by $49.7\\%$ while keeping the temporary memory required for the KDA scan nearly constant as the CP size increases.",
+          "arxiv_id": "2612.46190",
+          "arxiv_url": "https://arxiv.org/abs/2612.46190",
+          "authors": [
+            "Ruiyu Qiu, Weiqiang Wu, Peng Guo, Zhi Li, Jiangben Wang"
+          ],
+          "bullets": [
+            "Addresses costly boundary-state recovery across non-contiguous chunks and non-diagonal transitions.",
+            "Uses a three-stage bidirectional folded prefix scan: affine-summary exchange, parallel odd/even prefix scans, and one-round prefix distribution.",
+            "Provides logarithmic communication depth, constant temporary storage, and computation–communication overlap through head-group pipelining.",
+            "On 256 Ascend 950DT NPUs, accelerates KDA by 2.36× over KCP at 16K tokens per NPU.",
+            "Improves 1B hybrid-model training throughput by 49.7% at 1K tokens per NPU, with nearly constant KDA scan memory as CP size grows."
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 8. Scalability of BFPS under zigzag partitioning on 8 to 256 Ascend 950DT NPUs. (a-b) compare the KDA operator runtime of 16K and 32K sequence length per NPU, and BFPS shows the stable performance over others. (c-d) compare the end-to-end training throughput of a 1B hybrid model, with 1K and 2K sequence length per NPU, and BFPS achieves the highest throughput.",
+              "figure_id": "figure-8-3",
+              "figure_number": "8",
+              "height": 592,
+              "image_path": "figures/2612.46190/figure-001.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 987
+            },
+            {
+              "caption": "Figure 5. Illustration of dual-domain parallel prefix scans for P = 8 in (log2 P − 1) rounds. (a) Odd ranks run a bidirectional P2P scan over the first half. Solid arrows prepend to both Gk and Hodd",
+              "figure_id": "figure-5-10",
+              "figure_number": "5",
+              "height": 291,
+              "image_path": "figures/2612.46190/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1005
+            },
+            {
+              "caption": "Figure 7. BFPS pipeline for two head groups. In Stage 1, each rank exchanges its first local summary while computing the second. In Stages 2 and 3, communication for one head group overlaps with summary composition for the other.",
+              "figure_id": "figure-7-2",
+              "figure_number": "7",
+              "height": 108,
+              "image_path": "figures/2612.46190/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 991
+            },
+            {
+              "caption": "Figure 3. Communication under zigzag partitioning for P = 8. Numbers denote ranks and D is the summary size. LASP relies on sequential transitions, and KCP gathers all summaries before local prefix recovery. In BFPS, adjacent ranks exchange summaries for folding. Colored arrows show the logical scan order for the first half (odd ranks) and the second half (even ranks). In the final P2P round, all ranks concurrently send prefix information to the previous rank.",
+              "figure_id": "figure-3-8",
+              "figure_number": "3",
+              "height": 277,
+              "image_path": "figures/2612.46190/figure-004.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1008
+            },
+            {
+              "caption": "Figure 9. Temporary memory for the KDA scan under zigzag partitioning.",
+              "figure_id": "figure-9-7",
+              "figure_number": "9",
+              "height": 270,
+              "image_path": "figures/2612.46190/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 476
+            },
+            {
+              "caption": "Figure 2. Contiguous and zigzag partitioning with 8 chunks distributed on 4 ranks. Colors indicate the ownership, and shaded areas indicate the attention computation with causal masking.",
+              "figure_id": "figure-2-5",
+              "figure_number": "2",
+              "height": 233,
+              "image_path": "figures/2612.46190/figure-006.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 486
+            },
+            {
+              "caption": "Figure 6. Illustration of prefix distribution and local recovery for P = 8. All leftward P2P messages run concurrently in one round, after which each rank locally reconstructs both prefix summaries Hi via Equation 7 and evaluates Sin i = Hi(Sinit).",
+              "figure_id": "figure-6-1",
+              "figure_number": "6",
+              "height": 184,
+              "image_path": "figures/2612.46190/figure-007.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 988
+            },
+            {
+              "caption": "Figure 4. Illustration of pairwise folding for P = 8. Adjacent rank pairs exchange one summary and compose contiguous two-chunk intervals in parallel.",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 166,
+              "image_path": "figures/2612.46190/figure-008.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 1008
+            },
+            {
+              "caption": "Table 1. Comparison of context parallelism methods for linear attention. P denotes the CP size and D denotes the per-head state or summary size.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 150,
+              "image_path": "figures/2612.46190/table-009.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 795
+            },
+            {
+              "caption": "Table 2. KDA operator speedup of BFPS over KCP-P2P across 8 to 256 NPUs.",
+              "figure_id": "table-2-6",
+              "figure_number": "2",
+              "height": 119,
+              "image_path": "figures/2612.46190/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 492
+            }
+          ],
+          "first_seen_at": "2026-12-29T21:00:00-05:00",
+          "hero_figure": "figures/2612.46190/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.46190",
+          "relevance": 7,
+          "selection_reason": "Efficient context-parallel prefix scan for linear attention, directly relevant to efficient attention and long-context training.",
+          "summary_status": "generated",
+          "title": "BFPS: A Bidirectional Folded Prefix Scan Context Parallelism for Linear Attention",
+          "tldr": "BFPS enables efficient context parallelism for linear attention with zigzag partitioning by reducing communication and temporary storage costs.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Effective long-context training requires documents with meaningful long-range dependencies, not merely long documents. Existing model-based selectors broadly follow two approaches: prediction-based contrast and attention-based measurement. Prediction-based selectors can measure the contribution of distant context but are costly to apply across a corpus, while attention-based selectors are more efficient yet often aggregate over heads without identifying those responsive to useful distant evidence. We propose SNAS (Semantic-Needle-guided Attention-based data Selection), which uses prediction contrast on a small calibration corpus to identify naturally occurring context-dependent target tokens and localize their distant evidence intervals. SNAS then calibrates model-specific attention heads by their enrichment over these intervals, without synthetic probes or downstream-task labels. For corpus-wide selection, it scores each document in a single forward pass using both distant-attention allocation and retrieved-content signals from the calibrated heads. Across two scoring models and three data domains, SNAS matches or numerically exceeds the strongest baseline in overall score across all six settings. With the Llama-3.1-8B scorer, SNAS achieves 1.8x LongFilter's corpus-scoring throughput and uses 44% fewer GPU-hours; these measurements cover corpus scoring and exclude the one-time calibration cost.",
+          "arxiv_id": "2612.45860",
+          "arxiv_url": "https://arxiv.org/abs/2612.45860",
+          "authors": [
+            "Junhao Feng, Pengtao Ma, Suyu Zhang, Jinlin Yu, Yakun Hu, Wanru Zhang, Runlong Li, Yi Liu, Weichong Yin, Dianhai Yu"
+          ],
+          "bullets": [
+            "Addresses the need to identify documents with meaningful long-range dependencies while avoiding costly corpus-wide prediction-based selection.",
+            "Uses prediction contrast on a small calibration corpus to find context-dependent target tokens and their distant evidence intervals.",
+            "Calibrates model-specific attention heads by how strongly they attend to those intervals, without synthetic probes or downstream-task labels.",
+            "Scores each document in one forward pass using distant-attention allocation and retrieved-content signals.",
+            "Across six scorer/domain settings, matches or numerically exceeds the strongest baseline; with Llama-3.1-8B, it provides 1.8× throughput and uses 44% fewer GPU-hours than LongFilter, excluding calibration cost."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Overview of SNAS: (1) calibrate the semantic long-range dependency heads HM from natural semantic needles; (2) one forward pass per document reads out distant attention (a) and retrieved content (v) at those heads; (3) rank-fuse them into a score S and select under the budget B (Sections 3.2–3.3).",
+              "figure_id": "figure-1-7",
+              "figure_number": "1",
+              "height": 461,
+              "image_path": "figures/2612.45860/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 820
+            },
+            {
+              "caption": "Figure 2: Llama-3.1-8B heads: HM (violet circles) vs. retrieval heads (teal squares).",
+              "figure_id": "figure-2-1",
+              "figure_number": "2",
+              "height": 233,
+              "image_path": "figures/2612.45860/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 381
+            },
+            {
+              "caption": "Figure 3: The eleven semantic needles in Table 21. Left: context extends leftward from the target (red star) toward the document start (vertical bar). The teal band marks the context added at the largest drop in target NLL (red segment on the right). Gray denotes nearer context. Diamonds mark the evidence shown in the examples; short ticks mark other occurrences of the evidence cue (1–9) or target word (10–11). Open circles show full prefixes at their actual lengths; dashed lines mark β = 2 nats.",
+              "figure_id": "figure-3-21",
+              "figure_number": "3",
+              "height": 542,
+              "image_path": "figures/2612.45860/figure-003.webp",
+              "kind": "figure",
+              "page": 20,
+              "width": 810
+            },
+            {
+              "caption": "Table 1: Main results. Column groups indicate the scoring model used for selection (§4.1); the last block averages over the three domains. Best per column within each block in bold, second best underlined. LADM†: LADM with its own attention calculator. Means over three runs.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 550,
+              "image_path": "figures/2612.45860/table-004.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 830
+            },
+            {
+              "caption": "Table 4: Scoring ablation with HM and the token budget fixed. Each block compares scoring rules under one scorer and domain. “Weighted value norm” replaces v with the plain attention-weighted value norm. Means over three seeds. Best per block in bold.",
+              "figure_id": "table-4-17",
+              "figure_number": "4",
+              "height": 306,
+              "image_path": "figures/2612.45860/table-005.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 656
+            },
+            {
+              "caption": "Table 10: Training hyper-parameters for both stages, shared by all base models.",
+              "figure_id": "table-10-23",
+              "figure_number": "10",
+              "height": 565,
+              "image_path": "figures/2612.45860/table-006.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 627
+            },
+            {
+              "caption": "Table 16: Selection overlap with full SNAS when v is modified (16% token budget). ρ: Spearman correlation with the full v on Common Crawl. The last row (no v) is a signal-level control.",
+              "figure_id": "table-16-8",
+              "figure_number": "16",
+              "height": 286,
+              "image_path": "figures/2612.45860/table-007.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 756
+            },
+            {
+              "caption": "Table 7: Cross-model generality on Common Crawl with auxiliary scoring models; the downstream model is a fixed Llama-3-8B-Base. Best score per column within each scorer in bold.",
+              "figure_id": "table-7-5",
+              "figure_number": "7",
+              "height": 141,
+              "image_path": "figures/2612.45860/table-008.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 714
+            },
+            {
+              "caption": "Table 20: The nine retained HELMET∗ tasks, grouped by capability and reported at 32K/64K/128K.",
+              "figure_id": "table-20-13",
+              "figure_number": "20",
+              "height": 472,
+              "image_path": "figures/2612.45860/table-009.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 740
+            },
+            {
+              "caption": "Table 21: The eleven semantic needles shown below (Llama-3.1-8B calibration, 64K and 128K tiers). In examples 1–9 the target word occurs neither in the band nor in the near region. In examples 10–11 it already occurs in the band. d: distance in tokens from the target to the displayed evidence token. NLL in nats at the shortest (4K) and the full context.",
+              "figure_id": "table-21-20",
+              "figure_number": "21",
+              "height": 346,
+              "image_path": "figures/2612.45860/table-010.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 790
+            },
+            {
+              "caption": "Table 12: Calibration cost per length tier (Llama-3.1-8B).",
+              "figure_id": "table-12-24",
+              "figure_number": "12",
+              "height": 140,
+              "image_path": "figures/2612.45860/table-011.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 406
+            },
+            {
+              "caption": "Table 3: Head-selection ablation on Common Crawl with Llama-3.1-8B. All rows share the full SNAS scoring rule and the same budget. Same-layer random heads are drawn layer by layer from all heads of each layer, matching the per-layer head counts of HM (27 of 30 in L9–L16). Best per column in bold.",
+              "figure_id": "table-3-11",
+              "figure_number": "3",
+              "height": 131,
+              "image_path": "figures/2612.45860/table-012.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 690
+            },
+            {
+              "caption": "Table 5: Fixed-length 64K comparison on Common Crawl with Llama-3.1-8B.",
+              "figure_id": "table-5-18",
+              "figure_number": "5",
+              "height": 129,
+              "image_path": "figures/2612.45860/table-013.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 564
+            },
+            {
+              "caption": "Table 6: Head-set stability across disjoint splits.",
+              "figure_id": "table-6-19",
+              "figure_number": "6",
+              "height": 104,
+              "image_path": "figures/2612.45860/table-014.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 399
+            },
+            {
+              "caption": "Table 19: The four evaluation suites used in this work. Each suite contributes a single aggregate score on a 0–100 scale, and Ovr. is their unweighted mean.",
+              "figure_id": "table-19-12",
+              "figure_number": "19",
+              "height": 229,
+              "image_path": "figures/2612.45860/table-015.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 627
+            },
+            {
+              "caption": "Table 22: Literal checks on the selected evidence band for all 64K/128K-tier targets. k: token length of the longest phrase ending at the target that also occurs in the band. Classes are disjoint.",
+              "figure_id": "table-22-3",
+              "figure_number": "22",
+              "height": 202,
+              "image_path": "figures/2612.45860/table-016.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 686
+            },
+            {
+              "caption": "Table 8: Candidate pools. Token counts use the Llama-3.1 tokenizer. The “>64K” column gives the share of documents longer than the 64K scoring window.",
+              "figure_id": "table-8-6",
+              "figure_number": "8",
+              "height": 111,
+              "image_path": "figures/2612.45860/table-017.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 410
+            },
+            {
+              "caption": "Table 9: Continued-pretraining token budget (Llama-3-8B-Base, 128K CPT+SFT). Arrows give the change in Ovr. from the previous budget. Best per column in bold.",
+              "figure_id": "table-9-2",
+              "figure_number": "9",
+              "height": 169,
+              "image_path": "figures/2612.45860/table-018.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 602
+            },
+            {
+              "caption": "Table 11: Training Qwen3-14B-Base (Llama-3.1-8B scorer, Common Crawl, rest as in Table 1).",
+              "figure_id": "table-11-22",
+              "figure_number": "11",
+              "height": 88,
+              "image_path": "figures/2612.45860/table-019.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 564
+            },
+            {
+              "caption": "Table 13: Total selection cost with calibration included, as a function of the candidate-corpus size.",
+              "figure_id": "table-13-14",
+              "figure_number": "13",
+              "height": 129,
+              "image_path": "figures/2612.45860/table-020.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 744
+            },
+            {
+              "caption": "Table 14: Min-max vs. Z-score normalization of the attention statistic (Llama scorer, full pools, 16% token budget). ρ: Spearman correlation of the scores. Overlap: token overlap of the selections.",
+              "figure_id": "table-14-16",
+              "figure_number": "14",
+              "height": 139,
+              "image_path": "figures/2612.45860/table-021.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 602
+            },
+            {
+              "caption": "Table 15: LongAttn on arXiv (Llama scorer) under the two normalizations.",
+              "figure_id": "table-15-15",
+              "figure_number": "15",
+              "height": 109,
+              "image_path": "figures/2612.45860/table-022.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 636
+            },
+            {
+              "caption": "Table 18: Books (Llama-3.1-8B scorer) with the first 64K or the first 128K tokens scored. Means over three seeds.",
+              "figure_id": "table-18-9",
+              "figure_number": "18",
+              "height": 129,
+              "image_path": "figures/2612.45860/table-023.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 644
+            },
+            {
+              "caption": "Table 17: Single-GPU scoring time per Books document of ≥128K tokens (setup as in Table 2).",
+              "figure_id": "table-17-10",
+              "figure_number": "17",
+              "height": 87,
+              "image_path": "figures/2612.45860/table-024.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 452
+            }
+          ],
+          "first_seen_at": "2026-12-29T21:00:00-05:00",
+          "hero_figure": "figures/2612.45860/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.45860",
+          "relevance": 8,
+          "selection_reason": "Proposes a long-context pretraining data selection method using semantic-needle-guided attention calibration.",
+          "summary_status": "generated",
+          "title": "Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection",
+          "tldr": "SNAS efficiently selects long-context pretraining documents by calibrating attention heads to naturally occurring distant evidence rather than relying on document length alone.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "KV-cache memory is a major bottleneck for long-context LLM inference. Most existing KV-cache compression methods assign a fixed cache budget to all requests, resulting in either overallocation, which wastes KV cache, or underallocation, which can cause degradation in the task performance score, a.k.a. the task score. We present BRACE-KV, a framework that selects a cache budget for each request while controlling the probability of KV-cache underallocation. Because the task score does not always increase with a higher cache budget, BRACE-KV defines the stable budget requirement as the smallest cache budget from which all higher tested budgets remain within a predefined performance tolerance of the FullKV score (the task score obtained using the complete KV cache without compression). We prove that KV-cache underallocation is characterized by a single critical score per request, enabling calibration of the decision threshold on held-out data with a high-probability guarantee over the calibration sample that the future underallocation risk does not exceed a user-specified target. Across four 8B model-backend settings on LongBench, BRACE-KV with critical-score calibration uses the lowest mean selected budget of any calibrated policy, 38.86% of FullKV under the prescribed underallocation risk limit. A calibrated fixed policy subject to the same limit uses 2.32x as much budget. A dataset-identity routing diagnostic further indicates that the critical-score policy recovers 91.8% of the fixed-to-routing budget gap without using dataset identity at inference.",
+          "arxiv_id": "2612.45573",
+          "arxiv_url": "https://arxiv.org/abs/2612.45573",
+          "authors": [
+            "Hyunjin Yi, Oteo Mamo, Olga Kogiou, Guang Wang, Weikuan Yu"
+          ],
+          "bullets": [
+            "Defines stable budget requirement as the smallest budget from which all higher budgets stay within a performance tolerance of the FullKV score.",
+            "Proves that underallocation is characterized by a single critical score per request, enabling calibration with a high-probability guarantee on future risk.",
+            "On LongBench with 8B models, BRACE-KV uses 38.86% of FullKV budget under the prescribed risk limit, while a fixed policy uses 2.32x as much.",
+            "A dataset-identity routing diagnostic shows the critical-score policy recovers 91.8% of the fixed-to-routing budget gap without using dataset identity at inference."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: BRACE-KV overview. (a) An offline sweep labels each request’s stable budget requirement B⋆. (b) A classifier assigns each candidate budget a release score qθ (Section 3.1). Ranking these critical scores determines the threshold ˆ︁c. (c) Selection of the smallest budget whose release score exceeds ˆ︁c, or FullKV.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 225,
+              "image_path": "figures/2612.45573/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 948
+            },
+            {
+              "caption": "Figure 1: Allocation outcomes when a 50% KV-cache budget is selected for every request. Bar height indicates the within-category frequency at each FullKV-matching budget. The selected budget is compared with each request’s requirement.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 239,
+              "image_path": "figures/2612.45573/figure-002.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 448
+            },
+            {
+              "caption": "Figure 3: Operating-point frontier. (a) Mean selected budget versus held-out UA across risk limits α. (b) Mean selected budget versus the 10-point excess-loss rate under joint calibration across excess-loss limits β.",
+              "figure_id": "figure-3-12",
+              "figure_number": "3",
+              "height": 183,
+              "image_path": "figures/2612.45573/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 446
+            },
+            {
+              "caption": "Table 7: Dataset-identity routing diagnostic at α=.10, pooled over the four 8B model–backend settings. The dataset-identity router selects each budget from a per-dataset mapping using the stored LongBench dataset identity. In (a), differences are computed as the dataset-identity router minus Critical-score PAC. Budget and event rate differences are percentage points, and P95 and P99 differences are score points. Panel (b) gives a descriptive decomposition of the budget difference from (a).",
+              "figure_id": "table-7-29",
+              "figure_number": "7",
+              "height": 400,
+              "image_path": "figures/2612.45573/table-004.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 729
+            },
+            {
+              "caption": "Table 15: FastKV accounting. Panel (a) reports canonical pooled policy accounting for the two 8B FastKV settings. Panel (b) reports a stratified audit of KV-byte allocation after prefill at batch size one across the 8B, 24B, and 70B settings. Gap is the selected budget minus measured retention in percentage points. The audited budgets in panel (b) were selected by an earlier release-score model; the audit concerns the mapping from configured budget to measured retention.",
+              "figure_id": "table-15-35",
+              "figure_number": "15",
+              "height": 369,
+              "image_path": "figures/2612.45573/table-005.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 900
+            },
+            {
+              "caption": "Table 6: Critical-score policy at α=.10, reported (a) by model–backend setting and (b) by LongBench dataset. Panel (b) is a stratified dataset evaluation conducted after the main analysis of the marginally calibrated policy and does not provide a per-dataset guarantee. P99 is computed within setting and split test cells and is therefore reported only in panel (a).",
+              "figure_id": "table-6-36",
+              "figure_number": "6",
+              "height": 575,
+              "image_path": "figures/2612.45573/table-006.webp",
+              "kind": "table",
+              "page": 16,
+              "width": 573
+            },
+            {
+              "caption": "Table 31: Pooled LongBench results with standard deviations. Each entry reports the mean (standard deviation) across the 80 cells defined by model, backend, and split. Budgets, event rates, and rates of FullKV selection are percentages; P95 and P99 are task-score drops in points computed within each test cell and then averaged across cells. The standard deviations combine model–backend heterogeneity and split variation and are descriptive statistics, not confidence intervals.",
+              "figure_id": "table-31-25",
+              "figure_number": "31",
+              "height": 284,
+              "image_path": "figures/2612.45573/table-007.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 729
+            },
+            {
+              "caption": "Table 12: Sensitivity to the margin variants of Section 2. Writing mb = sfull − sb − ϵ, optimistic relabeling declares a budget safe when mb ≤ ζ and conservative relabeling requires mb ≤ −ζ. In (a), Exact and Within 10 pp report the share of requests whose relabeled B⋆ matches the baseline exactly or within 10 budget percentage points. Panel (b) rebuilds the labels, the releasescore model, the neighbor bank, and the calibrated policy under the earlier fixed-quota protocol, averaged over the 80 cells.",
+              "figure_id": "table-12-20",
+              "figure_number": "12",
+              "height": 377,
+              "image_path": "figures/2612.45573/table-008.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 458
+            },
+            {
+              "caption": "Table 3: FastKV GPU measurements and CPU controller measurements. Panel (a) uses one KV budget for all requests. It reports decode throughput and peak allocated GPU memory. Panel (b) reports CPU controller latency at batch size one. Panel (a) does not execute the budget policy for each request.",
+              "figure_id": "table-3-26",
+              "figure_number": "3",
+              "height": 331,
+              "image_path": "figures/2612.45573/table-009.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 415
+            },
+            {
+              "caption": "Table 2: Pooled LongBench results. UA denotes the underallocation rate. P99 denotes task-score drop relative to FullKV, and other values are percentages. B⋆ is unavailable at deployment. Additional pooled results appear in Appendix Table 31.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 256,
+              "image_path": "figures/2612.45573/table-010.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 379
+            },
+            {
+              "caption": "Table 11: Diagnostics for offline training targets under the earlier fixed-quota protocol. Panel (a) compares policies trained on the stable budget requirement B⋆ and the first-safe budget Bfirst; P99 is computed within each model–backend–split cell and averaged equally over the 80 cells. Panel (b) reports results for the policy trained on the first-safe budget, stratified by whether the deterministic task-score curve is nonmonotone across budgets.",
+              "figure_id": "table-11-17",
+              "figure_number": "11",
+              "height": 208,
+              "image_path": "figures/2612.45573/table-011.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 461
+            },
+            {
+              "caption": "Table 19: FastKV replications at additional benchmarks and model scales over 20 pooled splits. Panel (a) reports the RULER/NIAH replication. Panel (b) reports the Mistral-Small-24B replication with a 32k context cap. Budgets and rates are percentages. P99 is a task-score drop in points.",
+              "figure_id": "table-19-13",
+              "figure_number": "19",
+              "height": 193,
+              "image_path": "figures/2612.45573/table-012.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 471
+            },
+            {
+              "caption": "Table 5: Critical-score calibration operating points. Panel (a) varies the risk limit. Panel (b) varies the number of calibration requests. The row α=.10 in (a) and the row ncal=630 in (b) are the same operating point.",
+              "figure_id": "table-5-7",
+              "figure_number": "5",
+              "height": 367,
+              "image_path": "figures/2612.45573/table-013.webp",
+              "kind": "table",
+              "page": 15,
+              "width": 431
+            },
+            {
+              "caption": "Table 21: Native AdaKV measurements on the same 630 requests. Decode time excludes prefill and policy selection. Peak allocated memory includes model weights, prefill, and decoding. Mean and maximum summarize the peak values across requests.",
+              "figure_id": "table-21-22",
+              "figure_number": "21",
+              "height": 161,
+              "image_path": "figures/2612.45573/table-014.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 385
+            },
+            {
+              "caption": "Table 26: Threshold recalibration using only target requests, with the release-score model trained on source datasets and the neighbor bank fixed. Profiled rows equal K×20 request–budget evaluations per instance of target calibration. The lower block reports paired differences on each matched request set for each K, so these values are not simple differences of the means in the upper block. The zero-shot row pools all held-out appearances. It therefore differs slightly from the averages with equal weight across cells in Table 24.",
+              "figure_id": "table-26-32",
+              "figure_number": "26",
+              "height": 229,
+              "image_path": "figures/2612.45573/table-015.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 779
+            },
+            {
+              "caption": "Table 8: Within-dataset permutation control at α=.10, pooled over the four 8B settings (1,000 permutations). Perm. is the permutation mean, and [P2.5, P97.5] denotes the central 95% interval of the permutation distribution. p≤ is the fraction of permutation draws whose statistic is no greater than the original statistic.",
+              "figure_id": "table-8-30",
+              "figure_number": "8",
+              "height": 153,
+              "image_path": "figures/2612.45573/table-016.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 365
+            },
+            {
+              "caption": "Table 28: Judge results by audit stratum on the same 500 output pairs. Panel (a) reports the AB/BA protocol. Panel (b) reports the protocol that averages judgments from both presentation orders and allows an explicit tie, using fresh judge calls. Degradation is the percentage of pairs whose verdict marks the candidate as worse. In panel (a), the candidate must be judged worse in both presentation orders. Brackets in panel (a) are pointwise 95% percentile intervals from 2,000 bootstrap draws clustered by source request. Values are percentages.",
+              "figure_id": "table-28-5",
+              "figure_number": "28",
+              "height": 383,
+              "image_path": "figures/2612.45573/table-017.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 823
+            },
+            {
+              "caption": "Table 29: Prompt features in stored schema order. Indices define the vector f = (f1, . . . , f15). Content tokens use the lexical rules in this section.",
+              "figure_id": "table-29-6",
+              "figure_number": "29",
+              "height": 361,
+              "image_path": "figures/2612.45573/table-018.webp",
+              "kind": "table",
+              "page": 26,
+              "width": 871
+            },
+            {
+              "caption": "Table 9: Release-score and calibration grid under the earlier fixed-quota protocol. Five unavailable kNN cells are not shown. The Scalar calibration route applies a 0.5-cutoff budget selection with PAC padding to the release scores and is distinct from the Scalar+local PAC baseline of Table 2.",
+              "figure_id": "table-9-18",
+              "figure_number": "9",
+              "height": 262,
+              "image_path": "figures/2612.45573/table-019.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 950
+            },
+            {
+              "caption": "Table 1: B⋆ on the dense LongBench budget grid. Values are percentages and describe offline quantities, not deployment-time policy results.",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 131,
+              "image_path": "figures/2612.45573/table-020.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 461
+            },
+            {
+              "caption": "Table 13: Diagnostics using five decoding seeds on the balanced enriched cohort. In (b), Enriched and Persistent are request counts. Intervals are pointwise percentile intervals from 2,000 dataset-stratified, requestclustered bootstrap draws. Other values are percentages.",
+              "figure_id": "table-13-27",
+              "figure_number": "13",
+              "height": 390,
+              "image_path": "figures/2612.45573/table-021.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 461
+            },
+            {
+              "caption": "Table 20: Offline policy selection over the native AdaKV cap grid under the pooled evaluation protocol. Cap proxy, UA, performance OOT, and L > 10 rates are percentages. Cap proxy is based on the selected native cap relative to prompt length and does not represent measured physical KV retention or GPU memory. P99 is the raw task-score-drop quantile relative to FullKV, computed within each pooled-split test cell and then averaged across the 20 cells; it is reported in score points.",
+              "figure_id": "table-20-14",
+              "figure_number": "20",
+              "height": 138,
+              "image_path": "figures/2612.45573/table-022.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 458
+            },
+            {
+              "caption": "Table 23: Prompt-truncation replay of the main criticalscore policy with vLLM continuous batching on one B200 GPU (Llama-3.1-8B-Instruct, 3,150 requests). Each entry shows Fixed90 / BRACE-KV. Truncation keeps the head and tail of each prompt; it approximates, but is not, FastKV eviction. TTFT excludes controller and preprocessing time. We did not score the generated outputs.",
+              "figure_id": "table-23-21",
+              "figure_number": "23",
+              "height": 129,
+              "image_path": "figures/2612.45573/table-023.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 429
+            },
+            {
+              "caption": "Table 27: Judge audit on 500 output pairs for Llama3.3-70B and Mistral-Small-24B. Panel (a) reports the AB/BA protocol. Each judge evaluates every pair in both presentation orders, yielding 1,000 calls per judge. Panel (b) repeats the audit using fresh judge calls, averages judgments across both presentation orders, and allows an explicit tie. Each pair receives one final verdict in {CAND, FULL, TIE}. Directional disagreement is resolved to TIE. Control accuracy in panel (b) uses the final verdict. Rates are percentages; Cohen’s κ is unscaled (Cohen, 1960).",
+              "figure_id": "table-27-4",
+              "figure_number": "27",
+              "height": 436,
+              "image_path": "figures/2612.45573/table-024.webp",
+              "kind": "table",
+              "page": 25,
+              "width": 461
+            },
+            {
+              "caption": "Table 33: Feasibility of joint excess-loss calibration. Panel (a) reports empirical certification across the 80 cells defined by model, backend, and split. If no compressed threshold is certified, the policy uses FullKV for every request in that cell. Mean selected budgets are percentages of FullKV. UA, OOT, and L>10 are held-out rates in percent, and P99 is the task-score drop in points. Panel (b) reports analytic feasibility as the calibration size varies, holding δ=.05, J=2, and |Λ|=97 fixed. Floor is the smallest one-sided Clopper–Pearson upper bound attainable with zero observed events. Affordable count is the largest number of observed excess-loss events that still certifies the stated value of β; a dash denotes infeasibility even with zero events.",
+              "figure_id": "table-33-9",
+              "figure_number": "33",
+              "height": 179,
+              "image_path": "figures/2612.45573/table-025.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 896
+            },
+            {
+              "caption": "Table 10: Marginal and prespecified calibration for six groups under the earlier fixed-quota protocol. Values are percentages.",
+              "figure_id": "table-10-19",
+              "figure_number": "10",
+              "height": 91,
+              "image_path": "figures/2612.45573/table-026.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 447
+            },
+            {
+              "caption": "Table 16: ReFreeKV comparison on the common FastKV universes (3,069 Llama and 2,008 Ministral request appearances from 763 and 509 request clusters). Panel (a) reports the critical-score BRACE-KV policy at α ∈ {.05, .10} and the stored ReFreeKV operating points. KV is directly measured all-layer KV retention. KV, OOT, and L>10 are percentages, and P99 drop is in score points. Adjacent rows pair operating points by order, not by matched retention; Table 17 reports their paired differences. Panel (b) reports Ministral BRACEKV at α=.02, where a compressed threshold is certified in all 20 splits, minus ReFreeKV at T=.01, with 95% request-cluster bootstrap intervals. Negative differences mean less retained KV, lower rates, or smaller score drops for BRACE-KV.",
+              "figure_id": "table-16-8",
+              "figure_number": "16",
+              "height": 415,
+              "image_path": "figures/2612.45573/table-027.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 461
+            },
+            {
+              "caption": "Table 18: Llama-3.3-70B/FastKV replication on five tasks over 20 pooled splits. KV retention uses stored all-layer KV-entry accounting relative to the same-request FullKV cache. P99 is computed within each test split and averaged across splits. In (b), differences are critical-score minus FS-LTT.",
+              "figure_id": "table-18-16",
+              "figure_number": "18",
+              "height": 123,
+              "image_path": "figures/2612.45573/table-028.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 908
+            },
+            {
+              "caption": "Table 17: Paired differences for the operating-point pairs of Table 16(a), defined as BRACE-KV with critical-score calibration minus ReFreeKV, with pointwise 95% intervals from 2,000 dataset-stratified bootstrap draws clustered by unique request. Retention, OOT, and L>10 differences are percentage points, and P99 differences are score points.",
+              "figure_id": "table-17-15",
+              "figure_number": "17",
+              "height": 51,
+              "image_path": "figures/2612.45573/table-029.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 908
+            },
+            {
+              "caption": "Table 22: Distributions of selected budgets. Budget is the mean with equal weight for each request, Token wt. is the mean weighted by the number of prompt tokens, and Median and P90 are quantiles of the budget selected for each request.",
+              "figure_id": "table-22-23",
+              "figure_number": "22",
+              "height": 114,
+              "image_path": "figures/2612.45573/table-030.webp",
+              "kind": "table",
+              "page": 23,
+              "width": 461
+            },
+            {
+              "caption": "Table 25: Calibration with estimated weights based on density ratios under the zero-shot LODO protocol, pooled over the 1,280 setting–target–repeat cells. Differences are weighted minus unweighted, with pointwise 95% intervals from 2,000 dataset-stratified, request-clustered paired bootstrap draws. Ratios are estimated from 15 features derived from prompts without target labels or dataset identity. Across cells, the median domain AUC is 0.979, and the median calibration effective sample size is 172 of 738. Because the ratios are estimated, the procedure does not inherit the exact guarantee of weighted conformal calibration with known ratios (Tibshirani et al., 2019). Budgets and rates are percentages; P95 and P99 are task-score drops in points. The unweighted values weight cells equally and therefore differ slightly from the zero-shot row of Table 26, which pools appearances.",
+              "figure_id": "table-25-33",
+              "figure_number": "25",
+              "height": 194,
+              "image_path": "figures/2612.45573/table-031.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 950
+            },
+            {
+              "caption": "Table 24: Leave-one-dataset-out diagnostics. All metrics are averages with equal weight over the 1,280 setting, target, and repeat cells. The distance/density variant omits features derived from neighbors’ B⋆ values. No shift guarantee is claimed. P99 is computed within each cell before averaging.",
+              "figure_id": "table-24-34",
+              "figure_number": "24",
+              "height": 123,
+              "image_path": "figures/2612.45573/table-032.webp",
+              "kind": "table",
+              "page": 24,
+              "width": 950
+            },
+            {
+              "caption": "Table 32: Additional pooled diagnostics. Panel (a) reports the length-only policy minus each comparator (columns); entries are differences in percentage points with 95% intervals. A positive budget difference indicates that the length-only policy uses more budget. In panel (b), Gap = BRACE-KV budget −meanB⋆, and the pooled gap has a 95% interval of [15.37, 17.02]. Panel (b) evaluates B⋆ and BRACE-KV on the same held-out test folds using the same aggregation as the policy results. Its B⋆ values may therefore differ slightly from the descriptive statistics for the complete pool in Table 1.",
+              "figure_id": "table-32-24",
+              "figure_number": "32",
+              "height": 177,
+              "image_path": "figures/2612.45573/table-033.webp",
+              "kind": "table",
+              "page": 28,
+              "width": 852
+            },
+            {
+              "caption": "Table 34: Held-out comparison of the jointly calibrated BRACE-KV policy at β=.02 with Fixed75–Fixed95. Differences are BRACE-KV minus the fixed policy; negative values favor BRACE-KV. Budget and differences in event rates are percentage points, whereas differences in the mean drop for the worst-5% and in the P99 drop are score points. Intervals are pointwise paired 95% bootstrap intervals.",
+              "figure_id": "table-34-10",
+              "figure_number": "34",
+              "height": 146,
+              "image_path": "figures/2612.45573/table-034.webp",
+              "kind": "table",
+              "page": 30,
+              "width": 921
+            },
+            {
+              "caption": "Table 14: Policy evaluation across 15 decoding seeds at temperature 0.7. The policy and threshold remain fixed. Each seed uses the same 3,184 test appearances from 205 distinct requests across settings and evaluation splits. The budget is averaged over these appearances.",
+              "figure_id": "table-14-28",
+              "figure_number": "14",
+              "height": 102,
+              "image_path": "figures/2612.45573/table-035.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 351
+            },
+            {
+              "caption": "Table 30: Release-score model comparison using the same features and evaluation splits.",
+              "figure_id": "table-30-31",
+              "figure_number": "30",
+              "height": 92,
+              "image_path": "figures/2612.45573/table-036.webp",
+              "kind": "table",
+              "page": 27,
+              "width": 398
+            }
+          ],
+          "first_seen_at": "2026-12-29T21:00:00-05:00",
+          "hero_figure": "figures/2612.45573/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.45573",
+          "relevance": 9,
+          "selection_reason": "Risk-controlled per-request KV-cache budget selection for long-context LLM inference.",
+          "summary_status": "generated",
+          "title": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression",
+          "tldr": "BRACE-KV is a framework that selects a per-request KV-cache budget while controlling the probability of underallocation, achieving lower mean budget usage than fixed policies without sacrificing task score under a risk limit.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "paper_count": 5,
       "papers": [
@@ -17517,201 +18703,10 @@
             "cs.AI",
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1 Position reindexing for sparse attention and its long-context performance. (a) For one query, the selected keys (colored tokens, including the key corresponding to the query token) receive consecutive indices in their original order, skipping unselected positions (dashed tokens). The model uses these query-specific indices during training, not only at inference; with at most B selected tokens, relative distances stay within [0, B − 1] independently of sequence length. (b) RULER [15] scores for models with the same continued-pretraining recipe. The dashed line marks the 64K training length; shading denotes evaluation beyond it, without further training or changes to positional-encoding settings.",
-              "figure_id": "figure-1-6",
-              "figure_number": "1",
-              "height": 390,
-              "image_path": "figures/2611.37952/figure-001.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 961
-            },
-            {
-              "caption": "Figure 2 Position reindexing: serial versus parallel. (a) A cached key has one id per decoding step, which may change after eviction. (b) The same key can have different query-specific ids simultaneously: π6(4) = 2 and π7(4) = 1. Yellow highlights k4; overbars denote reassigned ids. Query-specific rows are logical views, not KV copies.",
-              "figure_id": "figure-2-1",
-              "figure_number": "2",
-              "height": 360,
-              "image_path": "figures/2611.37952/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 943
-            },
-            {
-              "caption": "Figure 5 LM loss during continued pretraining. Full-RoPE and Sparse-RiRoPE follow the Stage-2 (8K, left) and Stage-3 (64K, right) recipes. Curves show trailing moving averages over 1B training tokens. Insets show the LM-loss gap (RiRoPE minus Full-RoPE) over the boxed final 1B-token regions on a shared vertical scale; the dashed zero line denotes equal loss. Full-RoPE uses YaRN in Stage 3.",
-              "figure_id": "figure-5-15",
-              "figure_number": "5",
-              "height": 360,
-              "image_path": "figures/2611.37952/figure-003.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 943
-            },
-            {
-              "caption": "Figure 4 TrainingwithRiRoPE versus switching at inference. All configurations use a NoPE indexer; arrows in the legend denote training and inference encodings. The ∆ row reports trained RiRoPE minus inference-only switching at each length. Shading marks evaluation beyond the training length. RoPE uses YaRN in Stage 3.",
-              "figure_id": "figure-4-14",
-              "figure_number": "4",
-              "height": 350,
-              "image_path": "figures/2611.37952/figure-004.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 954
-            },
-            {
-              "caption": "Figure 6 Forward overhead of incremental inter-block rotation on NVIDIA H20: the overhead decreases with context length and is lower for GQA with group sizes G=4 and G=8 than for MHA. (a) Real OLMo-3 MHA workloads at 4K–256K, relative to core attention or indexer+preparation+core attention baselines, where preparation comprises gate processing, block-union construction, and output initialization. (b) Calibrated synthetic workloads with 32 query heads and G=Hq/Hkv ∈ {1, 2, 4, 8}; each configuration uses its own PE-off baseline. Error bars: 95% bootstrap CIs. Q/K pre-rotation excluded; lengths above 64K exceed training.",
-              "figure_id": "figure-6-10",
-              "figure_number": "6",
-              "height": 345,
-              "image_path": "figures/2611.37952/figure-005.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 962
-            },
-            {
-              "caption": "Figure 8 Shared-KV attention: head-major tiling and kernel dataflow (Case II; Algorithm 2). All H heads of query i = 19 share KV and A(i) = {0, 3, 8, 14, 18, 19}; the two packed tiles use backward ranks 0–2 and 3–5. The lower panels show unrotated caching, the per-query counter, and the gather–rotate–matmul–accumulate flow; each rotated key is reused across heads, not across query tokens. Tile sizes are schematic.",
-              "figure_id": "figure-8-8",
-              "figure_number": "8",
-              "height": 1066,
-              "image_path": "figures/2611.37952/figure-006.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 918
-            },
-            {
-              "caption": "Figure 9 Absolute forward PE increments for the calibrated synthetic workloads in Figure 6(b). Each point is the mean additional time per core layer over five independent seeds; thin error bars are 95% bootstrap intervals. The vertical axis is logarithmic, with tick labels in milliseconds.",
-              "figure_id": "figure-9-16",
-              "figure_number": "9",
-              "height": 335,
-              "image_path": "figures/2611.37952/figure-007.webp",
-              "kind": "figure",
-              "page": 36,
-              "width": 962
-            },
-            {
-              "caption": "Table 1 Stage-2 (8K mid-training) results. All models start from the same OLMo-3-7B pre-training checkpoint and are trained on 50B tokens of 8K mid-training data. They share OLMo-3’s architecture and differ only in the 8 globalattention layers (dense or block-sparse) and their position encoding; ours is shaded. Sparse attention uses the LogGate scheme described in Section 3.3. Avg. is the mean over all 15 benchmarks. Best per row in bold, second underlined.",
-              "figure_id": "table-1-2",
-              "figure_number": "1",
-              "height": 585,
-              "image_path": "figures/2611.37952/table-008.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 692
-            },
-            {
-              "caption": "Table 2 Stage-3 (64K long-context extension) results on RULER andHELMET. Each model continues from its own Stage-2 checkpoint (Table 1) on 50B tokens of 64K long-context data. The RoPE models are extended with YaRN (factor 8 over the 8K Stage-2 length), whereas HoPE and RiRoPE (ours, shaded) use no scaling. Best per column in bold, second underlined.",
-              "figure_id": "table-2-18",
-              "figure_number": "2",
-              "height": 219,
-              "image_path": "figures/2611.37952/table-009.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 1009
-            },
-            {
-              "caption": "Table 8 Stage-3 HELMET scores by category. Each length contains 21 tasks and 2,100 examples per model. Tasks are averaged equally within each category; Total averages the seven categories equally. 128K exceeds the 64K training length. Best per category and Total at each length is bold; RiRoPE is shaded.",
-              "figure_id": "table-8-19",
-              "figure_number": "8",
-              "height": 813,
-              "image_path": "figures/2611.37952/table-010.webp",
-              "kind": "table",
-              "page": 31,
-              "width": 998
-            },
-            {
-              "caption": "Table 3 Length extrapolation beyond the 64K training length. The same Stage-3 models as Table 2, evaluated at context lengths above the 64K they were trained on. The grey 64K columns provide in-range reference scores and are excluded from ranking. Best per extrapolation column in bold, second underlined. †Five-category HELMET extension (Appendix D).",
-              "figure_id": "table-3-17",
-              "figure_number": "3",
-              "height": 218,
-              "image_path": "figures/2611.37952/table-011.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 892
-            },
-            {
-              "caption": "Table 7 Stage-3 RULER scores by task. 64K is the training length; 128K, 256K, and 512K are extrapolation settings. Each task has 100 examples per model and length; Total averages the 13 tasks equally. Lengths denote target input budgets. Best in each row is bold; RiRoPE is shaded.",
-              "figure_id": "table-7-7",
-              "figure_number": "7",
-              "height": 826,
-              "image_path": "figures/2611.37952/table-012.webp",
-              "kind": "table",
-              "page": 29,
-              "width": 812
-            },
-            {
-              "caption": "Table 4 Training settings for the main experiments. Token budgets are nominal; the same settings apply to Full-RoPE and the four sparse variants within each stage.",
-              "figure_id": "table-4-3",
-              "figure_number": "4",
-              "height": 376,
-              "image_path": "figures/2611.37952/table-013.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 986
-            },
-            {
-              "caption": "Table 10 MSA-KLat8Kmid-training (Stage2). Both models start from the OLMo-3-7B pre-training checkpoint of Table 1 and are trained on the same 50B tokens of 8K mid-training data, which for MSA-KL include the 5.0B-token indexer warmup. Benchmarks and scoring follow Table 1; Avg. is the mean over the 15 benchmarks, and ∆ is MSA-KL minus Full Attn.",
-              "figure_id": "table-10-11",
-              "figure_number": "10",
-              "height": 256,
-              "image_path": "figures/2611.37952/table-014.webp",
-              "kind": "table",
-              "page": 33,
-              "width": 966
-            },
-            {
-              "caption": "Table 11 MSA-KL routes to 64K (Stage 3) on RULER. Full Attn. is the RoPE + YaRN row of Table 2 (dense, 50B tokens of 64K CPT data); all models use RoPE + YaRN. Initialisation is the checkpoint a route starts from (8K or 64K CPT stage); Data states whether the route makes one full pass over the 64K CPT data, uses the part its initialisation has not consumed, or replays it. Tokens are nominal budgets for indexer warmup (dense attention) and sparse KL training; Avg. is the mean over 16K–64K. †An earlier full-attention 64K CPT run with the same recipe, continued from an 8K checkpoint whose learning rate was decayed to 10−4 instead of zero; not the Full Attn. run above. ‡With a 512-token local window alongside the 16 selected blocks. Best per column in bold, second underlined.",
-              "figure_id": "table-11-9",
-              "figure_number": "11",
-              "height": 218,
-              "image_path": "figures/2611.37952/table-015.webp",
-              "kind": "table",
-              "page": 34,
-              "width": 976
-            },
-            {
-              "caption": "Table 7 Stage-3 RULER scores by task (continued).",
-              "figure_id": "table-7-5",
-              "figure_number": "7",
-              "height": 826,
-              "image_path": "figures/2611.37952/table-016.webp",
-              "kind": "table",
-              "page": 30,
-              "width": 812
-            },
-            {
-              "caption": "Table 6 General benchmark evaluation settings. Samples denotes generations per problem; a dash denotes likelihoodbased evaluation. Sampling uses temperature 0.6 and top-p 0.6. All scores are reported on a 0–100 scale.",
-              "figure_id": "table-6-13",
-              "figure_number": "6",
-              "height": 281,
-              "image_path": "figures/2611.37952/table-017.webp",
-              "kind": "table",
-              "page": 28,
-              "width": 986
-            },
-            {
-              "caption": "Table 12 HELMET of the bestMSA-KL route at 64K (Stage 3). Route B of Table 11 against the Full Attn. row of Table 2, under the same HELMET protocol. Avg. is the mean over the four lengths, and ∆ is MSA-KL (B) minus Full Attn.",
-              "figure_id": "table-12-12",
-              "figure_number": "12",
-              "height": 168,
-              "image_path": "figures/2611.37952/table-018.webp",
-              "kind": "table",
-              "page": 35,
-              "width": 529
-            },
-            {
-              "caption": "Table 5 Position encodings in the eight global layers. Stage-3 scaling and the HoPE cutoff are specified in the text. Full-RoPE has no indexer.",
-              "figure_id": "table-5-4",
-              "figure_number": "5",
-              "height": 170,
-              "image_path": "figures/2611.37952/table-019.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 472
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-11-29T21:00:00-05:00",
-          "hero_figure": "figures/2611.37952/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2611.37952",
           "relevance": 8,
@@ -26120,5 +27115,5 @@
   "schema_version": 1,
   "subtopic_id": "long-context-models",
   "topic_id": "language-foundation-models",
-  "total_paper_count": 276
+  "total_paper_count": 281
 }

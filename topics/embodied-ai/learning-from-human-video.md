@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**517 papers total**
+**520 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-29 | [TAVOS: Task-Aware Video Object Segmentation in Egocentric Vision](https://arxiv.org/abs/2612.46920) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Understanding | TAVOS benchmarks whether egocentric video models can identify and segment all objects functionally relevant to a task, including those not explicitly mentioned. | 7 | 7 |
+| 2026-12-29 | [CharmHand: Camera-Space Hand Reconstruction via Anatomical Region Modeling](https://arxiv.org/abs/2612.46540) | Embodied AI: Learning from Human Videos | CharmHand reconstructs camera-space hand meshes from single egocentric RGB images by modeling anatomical regions instead of relying explicitly on keypoints. | 7 | 7 |
+| 2026-12-29 | [Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement](https://arxiv.org/abs/2612.46234) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | Recursive Sim-to-Real alternates between improving a robot policy and refitting its simulator from real-world behavior, enabling accurate piano playing despite the sim-to-real gap. | 8 | 8 |
 | 2026-12-28 | [Motion Retargeting for Physical AI: The Data Translation Layer from Biological Motion to Robot Skill](https://arxiv.org/abs/2612.44714) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | Motion retargeting will remain essential for physical AI because robot bodies cannot reliably infer the forces and purposes behind observed biological motion. | 8 | 7 |
 | 2026-12-28 | [Paidex: Dense Interaction Caption is All You Need](https://arxiv.org/abs/2612.44304) | Embodied AI: Vision-Language-Action, Learning from Human Videos | Paidex scales dexterous manipulation pretraining by pairing egocentric demonstrations with dense captions of hand actions and targets, achieving strong simulated and real-world performance. | 9 | 8 |
 | 2026-12-28 | [Gamma-Zero ($\\gamma_0$): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.44265) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Video World Models | γ₀ is a coarse-to-fine three-level world-action model that uses human egocentric demonstrations to coordinate humanoid locomotion and manipulation across successive interactions. | 9 | 8 |
