@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**735 papers total**
+**738 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-30 | [JOEP: Joint Observation-Extrapolation Planning for Diffusion Caching](https://arxiv.org/abs/2612.48391) | Video Generation and Understanding: Video Diffusion; Efficient AI | JOEP improves diffusion caching by jointly scheduling denoiser observations and guidance refreshes to limit error propagation under a fixed call budget. | 8 | 8 |
+| 2026-12-30 | [DS-Edit: Attribute Disentanglement and Semantic Steering for Image Editing](https://arxiv.org/abs/2612.47819) | Video Generation and Understanding: Video Diffusion | DS-Edit is a training-free diffusion-editing method that uses prompt-induced feature responses to steer localized attribute changes while preserving unrelated image content. | 5 | 6 |
+| 2026-12-30 | [SignDiT: Hand-Faithful Pose-Guided Video Generation for Sign Language](https://arxiv.org/abs/2612.47450) | Video Generation and Understanding: Video Diffusion | SignDiT generates more hand-faithful sign-language videos by combining reliability-aware pose conditioning with localized preference optimization. | 7 | 7 |
 | 2026-12-29 | [PwP: Panoramas without Panoramas: Camera-Controlled 360$^\\circ$ Video from Any View via Perspective-Only Adaptation](https://arxiv.org/abs/2612.46997) | Embodied AI: Robot Navigation; Video Generation and Understanding: Video Diffusion | PwP adapts 360° video generation to new domains using only perspective multi-view videos, producing camera-controlled full panoramas from partial views. | 7 | 8 |
 | 2026-12-29 | [DCA$^{2}$: $\\underline{D}$irection-$\\underline{C}$orrected $\\underline{A}$daptive $\\underline{Ca}$che Reuse for Efficient Multimodal Diffusion Inference](https://arxiv.org/abs/2612.46222) | Video Generation and Understanding: Video Diffusion; Efficient AI | DCA² is a training-free diffusion-cache reuse method that corrects directional errors to reduce inference latency while preserving generation quality. | 7 | 7 |
 | 2026-12-29 | [LumiField: Light Videos Like CG - Video Relighting with Surface-Aligned Irradiance Fields](https://arxiv.org/abs/2612.46125) | Video Generation and Understanding: Video Diffusion | LumiField enables CG-like video relighting by conditioning a frozen video diffusion model on surface-aligned, geometry-aware illumination fields. | 8 | 8 |

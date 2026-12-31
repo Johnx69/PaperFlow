@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**520 papers total**
+**525 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-30 | [AnthroVLA: Towards Human-Like Whole-Body Intelligence](https://arxiv.org/abs/2612.49157) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | AnthroVLA enables smoother, continuous humanoid loco-manipulation by combining human-motion priors with frame-consistent real-time action chunking. | 9 | 8 |
+| 2026-12-30 | [PHOIR: Point-Based Hand-Object Interaction Reconstruction in World Space from Egocentric Videos](https://arxiv.org/abs/2612.48124) | Embodied AI: Learning from Human Videos; 3D Vision | PHOIR reconstructs 3D hand–object interactions in world space from monocular egocentric videos using point correspondences, enabling faster optimization and strong zero-shot accuracy. | 7 | 7 |
+| 2026-12-30 | [ActMirror: Agentic Real2Sim Reconstruction from Monocular Manipulation Videos](https://arxiv.org/abs/2612.48047) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | ActMirror uses an agentic, feedback-driven pipeline to reconstruct editable 3D scenes and synchronized hand–object motion from monocular manipulation videos for robot learning. | 8 | 8 |
+| 2026-12-30 | [MAD: A New Dataset and Challenge for Maintenance Action Understanding](https://arxiv.org/abs/2612.47990) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Understanding | MAD is a large egocentric dataset and benchmark suite for understanding fine-grained maintenance actions, tools, devices, and hand interactions in real workshop settings. | 7 | 6 |
+| 2026-12-30 | [IRL4IDM: Inverse Reinforcement Learning for Inverse Dynamics Model in Video Generative Robot Planner](https://arxiv.org/abs/2612.47745) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | IRL4IDM learns executable robot actions from unlabeled video demonstrations by combining learned rewards, online reinforcement learning, and video-generated subgoals. | 8 | 8 |
 | 2026-12-29 | [TAVOS: Task-Aware Video Object Segmentation in Egocentric Vision](https://arxiv.org/abs/2612.46920) | Embodied AI: Learning from Human Videos; Video Generation and Understanding: Video Understanding | TAVOS benchmarks whether egocentric video models can identify and segment all objects functionally relevant to a task, including those not explicitly mentioned. | 7 | 7 |
 | 2026-12-29 | [CharmHand: Camera-Space Hand Reconstruction via Anatomical Region Modeling](https://arxiv.org/abs/2612.46540) | Embodied AI: Learning from Human Videos | CharmHand reconstructs camera-space hand meshes from single egocentric RGB images by modeling anatomical regions instead of relying explicitly on keypoints. | 7 | 7 |
 | 2026-12-29 | [Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement](https://arxiv.org/abs/2612.46234) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | Recursive Sim-to-Real alternates between improving a robot policy and refitting its simulator from real-world behavior, enabling accurate piano playing despite the sim-to-real gap. | 8 | 8 |

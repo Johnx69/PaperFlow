@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Long-Context Models
 
-**281 papers total**
+**284 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-30 | [Learning When to Forget at Long Contexts](https://arxiv.org/abs/2612.49109) | Language Foundation Models: Long-Context Models | QDecay lets each query dynamically choose how strongly to favor recent tokens, preserving local language modeling while improving long-context recall. | 8 | 9 |
+| 2026-12-30 | [Can LLMs Really Reason on Large Graphs? Capabilities, Bottlenecks, and Limits](https://arxiv.org/abs/2612.48564) | Language Foundation Models: Large Language Models, Long-Context Models | LLMs’ large-graph reasoning is limited first by retrieving relevant information from long-context memory and then by maintaining accurate intermediate state as reasoning expands. | 7 | 7 |
+| 2026-12-30 | [FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving](https://arxiv.org/abs/2612.39343) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | FlashAdapter-KV preserves sparse-attention retrieval quality while reducing GPU KV-cache pressure through cross-layer, head-preserving indexing and asynchronous SSD reads. | 9 | 8 |
 | 2026-12-29 | [ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090](https://arxiv.org/abs/2612.47041) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Long-Context Models | ZeroLattice fits and runs a 95B language model with 2M-token context on a single 32 GB RTX 5090 by combining aggressive compression, optimized execution, and tiered KV-cache storage. | 8 | 8 |
 | 2026-12-29 | [FlipBack: Self-Cued Back-and-Forth Reading for Long-Context Understanding](https://arxiv.org/abs/2612.46736) | Language Foundation Models: Long-Context Models | FlipBack improves long-context LLM understanding by having the model state what it still needs and reread the passages its attention identifies. | 8 | 7 |
 | 2026-12-29 | [BFPS: A Bidirectional Folded Prefix Scan Context Parallelism for Linear Attention](https://arxiv.org/abs/2612.46190) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | BFPS enables efficient context parallelism for linear attention with zigzag partitioning by reducing communication and temporary storage costs. | 7 | 7 |

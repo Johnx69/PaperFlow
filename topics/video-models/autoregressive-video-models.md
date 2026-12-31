@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**141 papers total**
+**143 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-30 | [ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation](https://arxiv.org/abs/2612.48955) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: Token Pruning and Eviction, Efficient Attention, KV Cache and Memory Efficiency | ResAR accelerates spacetime autoregressive video generation by jointly optimizing sparse attention and historical KV-cache compression around the residual errors they introduce. | 8 | 7 |
+| 2026-12-30 | [DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory](https://arxiv.org/abs/2612.48156) | World Models: Interactive World Models; Video Generation and Understanding: Autoregressive Video Models | DriveROM generates controllable, viewpoint-consistent driving videos from recorded logs and query trajectories using read-only memory and autoregressive rollout. | 8 | 8 |
 | 2026-12-29 | [Non-Orthogonal Binary Hypercube Quantization for Discrete Visual Tokenization](https://arxiv.org/abs/2612.46560) | Video Generation and Understanding: Autoregressive Video Models | Non-Orthogonal Binary Hypercube Quantization efficiently represents exponentially many discrete visual codes with compact, non-orthogonal generators and shows strong 20-bit tokenizer results. | 5 | 8 |
 | 2026-12-29 | [GuideStar: Architecture-Native Spatial Guidance for Space-Time Autoregression Video Generation](https://arxiv.org/abs/2612.46257) | Multimodal Foundation Models: Spatial Intelligence; Video Generation and Understanding: Autoregressive Video Models | GuideStar enables fine-grained spatial control in spatiotemporal-pyramid autoregressive video generation by aligning guidance with each generation stage. | 8 | 8 |
 | 2026-12-29 | [Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion](https://arxiv.org/abs/2612.46189) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: Token Pruning and Eviction, Efficient Attention, KV Cache and Memory Efficiency | A training-free sparse-attention method accelerates long-rollout autoregressive video diffusion by exploiting attention-head stability, achieving 1.74× speedup on 30-second videos while closely matching full-attention outputs. | 9 | 9 |

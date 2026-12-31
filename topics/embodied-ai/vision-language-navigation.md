@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**334 papers total**
+**337 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-30 | [Do We Need Agents at Test Time? Rethinking Agentic Vision-and-Language Navigation](https://arxiv.org/abs/2612.49133) | Embodied AI: Vision-Language Navigation | A2G replaces test-time planning agents with an offline-compiled, reusable policy graph whose execution adapts to observations, achieving strong VLN performance without online agent calls. | 9 | 8 |
+| 2026-12-30 | [RG-VLN: Benchmarking Underspecified Request Grounding in Vision-Language Navigation](https://arxiv.org/abs/2612.47997) | Embodied AI: Vision-Language Navigation | RG-VLN introduces a benchmark for navigating from underspecified user requests and shows that reduced route information substantially challenges existing VLN systems, while HiNav improves performance through hierarchical request reasoning and execution. | 9 | 7 |
+| 2026-12-30 | [Where There's a Preference, There's a Way: Embodiment-Aware, Language-Guided Off-Road Planning](https://arxiv.org/abs/2612.47557) | Embodied AI: Vision-Language Navigation | PREFER uses robot-specific embodiment features and language preferences to plan off-road routes that balance local terrain constraints with whole-route time or risk objectives. | 8 | 7 |
 | 2026-12-29 | [TopoBound: From Pixel Proximity to Path Topology for Vision-Language Reasoning on Dense Maps](https://arxiv.org/abs/2612.46826) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | TopoBound improves VLM reasoning on dense maps by replacing pixel-proximity cues with topology-aware visual representations and step-level route feedback. | 8 | 8 |
 | 2026-12-29 | [Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.46016) | Embodied AI: Vision-Language Navigation, Robot Navigation, Vision-Language-Action, Robot Learning and Manipulation | Patch2Fly improves aerial vision-language navigation by densely aligning image patches with candidate 3D flight actions and jointly predicting progress and collision-clearance maps. | 9 | 8 |
 | 2026-12-29 | [GATOR: What Makes Conversations Successful in Collaborative Navigation?](https://arxiv.org/abs/2612.45603) | Embodied AI: Vision-Language Navigation | GATOR shows that successful collaborative navigation conversations use descriptive landmark-based language, clarification before action, and prompt participation. | 7 | 6 |

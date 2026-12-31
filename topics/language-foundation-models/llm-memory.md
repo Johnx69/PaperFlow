@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # LLM Memory
 
-**1170 papers total**
+**1176 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-30 | [Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts](https://arxiv.org/abs/2612.48925) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | SAVOR learns to retain the memories most useful for unknown future tasks under a fixed context budget, improving online LLM memory management across three benchmarks. | 9 | 8 |
+| 2026-12-30 | [EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses](https://arxiv.org/abs/2612.48915) | Language Foundation Models: LLM Memory | EviMap helps LLM agent harnesses improve more reliably by using measured task histories as shared memory and separating genuine gains from fixes that may have worked anyway. | 5 | 5 |
+| 2026-12-30 | [Simeron Recall pairs dual-plane retrieval with encrypted and one-bit memory](https://arxiv.org/abs/2612.48768) | Language Foundation Models: LLM Memory | Simeron Recall combines dual-plane retrieval with encrypted or one-bit storage to reduce plaintext exposure while preserving retrieval and question-answering performance. | 7 | 7 |
+| 2026-12-30 | [SoulStage: Interactive AI Companions in a Simulated Society](https://arxiv.org/abs/2612.47907) | Language Foundation Models: LLM Memory | SoulStage is a multi-agent social simulation framework where humans and autonomous AI companions interact continuously, adapt through memory and reflection, and improve selected capabilities over time. | 4 | 6 |
+| 2026-12-30 | [xSleep-RAG: Retrieval-Augmented Generation for Explainable Sleep Foundation Models](https://arxiv.org/abs/2612.47513) | Language Foundation Models: LLM Memory | xSleep-RAG makes sleep foundation-model disease-risk predictions more interpretable by grounding them in retrieved clinical literature and citations. | 4 | 5 |
+| 2026-12-30 | [Multi-Hop Memory Propagation Attacks in Multi-Agent Systems](https://arxiv.org/abs/2612.47304) | Language Foundation Models: LLM Memory | MemProp shows that a single injected prompt can stealthily spread a dormant malicious instruction through collaborating agents’ persistent memories and later activate it via a trigger. | 5 | 6 |
 | 2026-12-29 | [MemResidue: Measuring Risk Propagation in Evolving Agent Memory](https://arxiv.org/abs/2612.47006) | Language Foundation Models: LLM Memory | MemResidue measures how source-related risk persists and propagates through evolving agent memory, even when current behavior appears safe. | 7 | 7 |
 | 2026-12-29 | [MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory](https://arxiv.org/abs/2612.46914) | Language Foundation Models: LLM Memory | MnemBound shows that agent memory can compose individually valid, provenance-backed fragments into false cross-tenant events, exposing a gap between fragment-level authorization and event-level confidentiality. | 6 | 7 |
 | 2026-12-29 | [The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems](https://arxiv.org/abs/2612.46553) | Language Foundation Models: LLM Memory | Safe write-time reconciliation in LLM-agent memory requires schemas to encode both field names and multiplicity, with extractors that follow them. | 7 | 6 |
