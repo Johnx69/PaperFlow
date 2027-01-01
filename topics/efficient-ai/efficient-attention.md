@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient Attention
 
-**546 papers total**
+**551 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-31 | [Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs](https://arxiv.org/abs/2612.50393) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | HyBridge accelerates long-context prefill for hybrid linear-attention LLMs by sharing full-attention KV caches while independently rewriting linear-attention states. | 8 | 8 |
+| 2026-12-31 | [From Adjacency to Similarity: Mitigating Periodic Weak Spots in Compressed Sparse Attention Indexers](https://arxiv.org/abs/2612.50290) | Efficient AI: Efficient Attention; Language Foundation Models: Long-Context Models | Spark-Regroup replaces adjacent-key grouping with query-aware similarity grouping, sharply reducing periodic performance drops in compressed sparse attention. | 8 | 8 |
+| 2026-12-31 | [Cache Complete Cone Prefill for Local-Attention Decoders](https://arxiv.org/abs/2612.50232) | Efficient AI: Token Pruning and Eviction, Efficient Attention | C3P accelerates local-attention decoder prefill by executing only the dependency cone needed for next-token logits and future cached states, while preserving exactness and the native interface. | 7 | 8 |
+| 2026-12-31 | [Routing by Block Summaries Can Miss High-Scoring Keys in Compressed Sparse Attention](https://arxiv.org/abs/2612.50036) | Efficient AI: Efficient Attention | Block-summary routing can discard needed keys, while coordinate-aware reranking substantially improves sparse-attention retrieval under the same budgets. | 8 | 8 |
+| 2026-12-31 | [XLoom: Weaving One Shared Transformer Through Encoder and Decoder for 0.1M-Parameter Crack Segmentation](https://arxiv.org/abs/2612.49219) | Efficient AI: Efficient Attention | XLoom achieves efficient crack segmentation with an approximately 0.1M-parameter transformer by sharing one transformer across encoder and decoder stages. | 7 | 7 |
 | 2026-12-30 | [ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation](https://arxiv.org/abs/2612.48955) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: Token Pruning and Eviction, Efficient Attention, KV Cache and Memory Efficiency | ResAR accelerates spacetime autoregressive video generation by jointly optimizing sparse attention and historical KV-cache compression around the residual errors they introduce. | 8 | 7 |
 | 2026-12-30 | [Binary Attention: Towards Computationally Efficient Large Language Models](https://arxiv.org/abs/2612.48556) | Efficient AI: Efficient Attention; Language Foundation Models: Large Language Models | Binary Attention aims to make Transformer attention more efficient by selectively narrowing token interactions instead of comparing every token pair. | 8 | 6 |
 | 2026-12-30 | [WaveFit: Wave-Aware Split Selection for INT4 KV-Cache Decode Attention](https://arxiv.org/abs/2612.48034) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency | WaveFit speeds up INT4 KV-cache decode attention by assigning parallel work according to mixed sequence lengths and GPU execution waves. | 8 | 6 |

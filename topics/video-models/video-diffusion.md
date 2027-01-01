@@ -6,10 +6,16 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**738 papers total**
+**744 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-31 | [Clio: Long Video Generation with Memory Caching](https://arxiv.org/abs/2612.51179) | Video Generation and Understanding: Video Diffusion | Clio enables efficient long-video generation by caching and retrieving compact segment-level memories to preserve coherence across distant scenes. | 8 | 7 |
+| 2026-12-31 | [ShadowFiend: HDR Lighting Tokens for Shadow-Consistent Vehicle Insertion in Driving Videos](https://arxiv.org/abs/2612.50313) | Video Generation and Understanding: Video Diffusion | ShadowFiend uses HDR lighting tokens to make inserted vehicles and their cast shadows match the lighting of real driving videos. | 7 | 7 |
+| 2026-12-31 | [Mask Fields in Video Diffusion Transformers: Diagnosing and Calibrating Internal Localization for Training-Free Editing](https://arxiv.org/abs/2612.50053) | Video Generation and Understanding: Video Diffusion | MAFIC calibrates unstable cross-attention fields into coherent, temporally stable video-editing masks without additional training or external segmenters. | 7 | 7 |
+| 2026-12-31 | [DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation](https://arxiv.org/abs/2612.47762) | Video Generation and Understanding: Video Diffusion | DofiAvatar enables cost-efficient real-time avatar generation through multimodal control, few-step streaming, and hardware-aware optimization. | 7 | 6 |
+| 2026-12-31 | [Empowering Video Generators with High Dynamic Range via Decoupled Diffusion](https://arxiv.org/abs/2612.47711) | Video Generation and Understanding: Video Diffusion | A decoupled diffusion framework extends pretrained SDR video generators to HDR by separately generating SDR content and HDR gain maps while preserving temporal consistency and efficiency. | 8 | 7 |
+| 2026-12-31 | [Will It Render? Learned Attention Steering for Object Presence in Text-to-Video](https://arxiv.org/abs/2611.40949) | Video Generation and Understanding: Video Diffusion | AttnSteer learns to steer text-to-video diffusion using intermediate attention to improve whether requested objects appear, without additional video supervision. | 8 | 8 |
 | 2026-12-30 | [JOEP: Joint Observation-Extrapolation Planning for Diffusion Caching](https://arxiv.org/abs/2612.48391) | Video Generation and Understanding: Video Diffusion; Efficient AI | JOEP improves diffusion caching by jointly scheduling denoiser observations and guidance refreshes to limit error propagation under a fixed call budget. | 8 | 8 |
 | 2026-12-30 | [DS-Edit: Attribute Disentanglement and Semantic Steering for Image Editing](https://arxiv.org/abs/2612.47819) | Video Generation and Understanding: Video Diffusion | DS-Edit is a training-free diffusion-editing method that uses prompt-induced feature responses to steer localized attribute changes while preserving unrelated image content. | 5 | 6 |
 | 2026-12-30 | [SignDiT: Hand-Faithful Pose-Guided Video Generation for Sign Language](https://arxiv.org/abs/2612.47450) | Video Generation and Understanding: Video Diffusion | SignDiT generates more hand-faithful sign-language videos by combining reliability-aware pose conditioning with localized preference optimization. | 7 | 7 |

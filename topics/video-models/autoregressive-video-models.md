@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Autoregressive Video Models
 
-**143 papers total**
+**144 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-31 | [Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation](https://arxiv.org/abs/2612.49296) | Video Generation and Understanding: Autoregressive Video Models | Dropout Forcing regularizes historical context in autoregressive video generators, improving long-horizon quality and reducing inference latency by 11.1%. | 8 | 7 |
 | 2026-12-30 | [ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation](https://arxiv.org/abs/2612.48955) | Video Generation and Understanding: Autoregressive Video Models; Efficient AI: Token Pruning and Eviction, Efficient Attention, KV Cache and Memory Efficiency | ResAR accelerates spacetime autoregressive video generation by jointly optimizing sparse attention and historical KV-cache compression around the residual errors they introduce. | 8 | 7 |
 | 2026-12-30 | [DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory](https://arxiv.org/abs/2612.48156) | World Models: Interactive World Models; Video Generation and Understanding: Autoregressive Video Models | DriveROM generates controllable, viewpoint-consistent driving videos from recorded logs and query trajectories using read-only memory and autoregressive rollout. | 8 | 8 |
 | 2026-12-29 | [Non-Orthogonal Binary Hypercube Quantization for Discrete Visual Tokenization](https://arxiv.org/abs/2612.46560) | Video Generation and Understanding: Autoregressive Video Models | Non-Orthogonal Binary Hypercube Quantization efficiently represents exponentially many discrete visual codes with compact, non-orthogonal generators and shows strong 20-bit tokenizer results. | 5 | 8 |

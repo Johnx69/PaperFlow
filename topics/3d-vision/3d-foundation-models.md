@@ -6,10 +6,15 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Foundation Models
 
-**717 papers total**
+**722 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-31 | [CounterGround3D: Probing and Improving 3D LMM Grounding with a Counterfactual Intervention Benchmark](https://arxiv.org/abs/2612.50188) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | CounterGround3D tests whether 3D multimodal models truly use point-cloud evidence, and m2DPO improves their grounding through counterfactual preference training. | 8 | 8 |
+| 2026-12-31 | [The Next Step in 3D Generation Post-Training](https://arxiv.org/abs/2612.50153) | 3D Vision: 3D Foundation Models | Next3DGen is a unified, efficient post-training framework that improves text-to-3D and image-to-3D generation across single- and multi-stage models. | 7 | 7 |
+| 2026-12-31 | [Cryomni: Cryo-EM Foundation Model Using Self-Supervised Learning](https://arxiv.org/abs/2612.49778) | 3D Vision: 3D Foundation Models | Cryomni is a self-supervised cryo-EM foundation model that learns transferable 3D structural representations to improve multiple detection and automated modeling tasks. | 6 | 7 |
+| 2026-12-31 | [Weisfeiler-Leman for embedded graphs: Topological message passing on surfaces](https://arxiv.org/abs/2612.49433) | 3D Vision: 3D Foundation Models | The paper extends Weisfeiler–Leman message passing with embedding topology, improving expressivity and enabling efficient stereochemistry-aware graph learning without full 3D geometry. | 7 | 8 |
+| 2026-12-31 | [Flow4RT: Seeing Motion through Geometry](https://arxiv.org/abs/2611.40995) | 3D Vision: 3D Foundation Models | Flow4RT unifies multi-view geometry, camera motion, reconstruction, and tracking by representing motion as displaced 3D geometry and recovering all outputs through weighted alignment. | 7 | 8 |
 | 2026-12-30 | [A Unified 3D Generation Model for the Agent Era](https://arxiv.org/abs/2612.49085) | 3D Vision: 3D Foundation Models | TRELLIS.3 is a unified 3D foundation model that lets agents generate, inspect, refine, edit, and extend geometry within flexible closed-loop workflows. | 8 | 8 |
 | 2026-12-30 | [City-Mesh3R-v2: Efficient and High-Quality City-Scale 3D Mesh Reconstruction](https://arxiv.org/abs/2612.48892) | Multimodal Foundation Models: Spatial Intelligence; 3D Vision: 3D Foundation Models | City-Mesh3R-v2 efficiently reconstructs high-quality, simulation-ready city-scale 3D meshes from multi-view RGB images by combining hybrid optimization, detail-aware regularization, and boundary-aware partitioning. | 8 | 8 |
 | 2026-12-30 | [GaIR-Agent: Gaussian Inverse Rendering via Closed-Loop Reasoning and Physical Refinement](https://arxiv.org/abs/2612.48566) | 3D Vision: 3D Foundation Models | GaIR-Agent combines closed-loop visual reasoning with physics-based optimization to recover editable materials and lighting from 3D Gaussian scenes more accurately and efficiently. | 7 | 7 |

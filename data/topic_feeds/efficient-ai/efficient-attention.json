@@ -1,6 +1,859 @@
 {
   "days": [
     {
+      "date": "2026-12-31",
+      "paper_count": 5,
+      "papers": [
+        {
+          "abstract": "Hybrid linear-attention models replace most full-attention layers with linear attention to cut decoding KV-cache memory, yet long-context prefill still propagates every prompt token through all layers. Cross-layer cache sharing enables early-exit prefill at an intermediate layer, but existing designs target only full-attention or sparse-attention models. On hybrid linear-attention backbones, directly sharing their recurrent states degrades quality. Full attention has a bilinear readout whose query and output projections can absorb cross-layer KV differences, whereas a linear-attention state is a lossy compression whose discarded information cannot be recovered at readout. We therefore introduce HyBridge, where full-attention layers share the KV cache and linear-attention layers independently rewrite their states. This allows prefill to exit early at the split point while cutting the KV cache in half. We implement this early-exit prefill engine in SGLang, achieving a 1.95x prefill speedup at 1M context and a 1.83x gain in online serving throughput. Across four model scales from 1B to 9B, HyBridge consistently achieves lower language modeling loss than iso-compute baselines, while matching or outperforming them on general and long-context benchmarks, and further scales to a 32B model with consistent loss and downstream gains.",
+          "arxiv_id": "2612.50393",
+          "arxiv_url": "https://arxiv.org/abs/2612.50393",
+          "authors": [
+            "Yunjia Xi, Di Yin, Qiang Lin"
+          ],
+          "bullets": [
+            "Hybrid models reduce decoding cache memory, but conventional prefill still processes every prompt token through all layers.",
+            "Sharing recurrent linear-attention states directly loses information and degrades quality, unlike full-attention KV sharing.",
+            "HyBridge exits prefill at an intermediate split point, halves KV-cache usage, and preserves linear-attention states through independent rewriting.",
+            "Implemented in SGLang, it delivers 1.95× prefill speedup at 1M context and 1.83× online serving throughput.",
+            "Across 1B–32B models, it reports lower language-modeling loss and comparable or improved general and long-context benchmark performance versus iso-compute baselines."
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. Overview of HyBridge illustrated on an 8-layer hybrid model (layers are 0-indexed). (a) Vanilla prefill. (b) HyBridge: linear layers rewrite states from split-point state Hs and full layers share the KV cache of layer 3. (c) Measured prefill speedups.",
+              "figure_id": "figure-1-3",
+              "figure_number": "1",
+              "height": 333,
+              "image_path": "figures/2612.50393/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 979
+            },
+            {
+              "caption": "Figure 2. Online serving performance of the 9B model under an equal KV-memory budget with 64K input, 256-token output, and Poisson arrivals. (a) TTFT versus request arrival rate. (b) Completed requests per second.",
+              "figure_id": "figure-2-14",
+              "figure_number": "2",
+              "height": 379,
+              "image_path": "figures/2612.50393/figure-002.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 979
+            },
+            {
+              "caption": "Figure 3. (a) Training loss versus compute for Vanilla and HyBridge. (b) Compute efficiency CVanilla/CHyBridge.",
+              "figure_id": "figure-3-7",
+              "figure_number": "3",
+              "height": 364,
+              "image_path": "figures/2612.50393/figure-003.webp",
+              "kind": "figure",
+              "page": 10,
+              "width": 976
+            },
+            {
+              "caption": "Table 8. Single-component ablations on 1B model.",
+              "figure_id": "table-8-11",
+              "figure_number": "8",
+              "height": 144,
+              "image_path": "figures/2612.50393/table-004.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 408
+            },
+            {
+              "caption": "Table 2. Model configurations across four scales, where activated parameters exclude embeddings.",
+              "figure_id": "table-2-8",
+              "figure_number": "2",
+              "height": 139,
+              "image_path": "figures/2612.50393/table-005.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 976
+            },
+            {
+              "caption": "Table 1. Properties and 1B pilot comparison when extending existing cross-layer caching schemes to hybrid linearattention models. Exact indicates mathematical equivalence between early-exit prefill and a full forward pass, and Cont. ∆ denotes the paired held-out continuation-loss difference relative to Vanilla, where lower is better.",
+              "figure_id": "table-1-9",
+              "figure_number": "1",
+              "height": 125,
+              "image_path": "figures/2612.50393/table-006.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 906
+            },
+            {
+              "caption": "Table 3. Downstream benchmark performance of 9B models at TPP = 200.",
+              "figure_id": "table-3-6",
+              "figure_number": "3",
+              "height": 77,
+              "image_path": "figures/2612.50393/table-007.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 856
+            },
+            {
+              "caption": "Table 4. RULER scores of 9B models after long-context pretraining.",
+              "figure_id": "table-4-1",
+              "figure_number": "4",
+              "height": 95,
+              "image_path": "figures/2612.50393/table-008.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 527
+            },
+            {
+              "caption": "Table 7. Split-point ablation on 1B model. Vanilla WikiText PPL is 16.54.",
+              "figure_id": "table-7-10",
+              "figure_number": "7",
+              "height": 104,
+              "image_path": "figures/2612.50393/table-009.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 473
+            },
+            {
+              "caption": "Table 5. Position-bucketed NLL on 32K held-out documents after long-context pretraining.",
+              "figure_id": "table-5-2",
+              "figure_number": "5",
+              "height": 85,
+              "image_path": "figures/2612.50393/table-010.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 806
+            },
+            {
+              "caption": "Table A11. Full RULER average scores for 9B models before and after 32K continual pretraining.",
+              "figure_id": "table-A11-4",
+              "figure_number": "A11",
+              "height": 162,
+              "image_path": "figures/2612.50393/table-011.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 756
+            },
+            {
+              "caption": "Table A12. 9B language modeling metrics before and after 32K continual pretraining with cosine LR decay.",
+              "figure_id": "table-A12-5",
+              "figure_number": "A12",
+              "height": 139,
+              "image_path": "figures/2612.50393/table-012.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 756
+            },
+            {
+              "caption": "Table 9. Paired comparison of Vanilla and HyBridge on a 1B Gated DeltaNet (GDN) [28] backbone.",
+              "figure_id": "table-9-12",
+              "figure_number": "9",
+              "height": 85,
+              "image_path": "figures/2612.50393/table-013.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 468
+            },
+            {
+              "caption": "Table 6. 2 × 2 ablation of KV and linear-state construction. Cells report held-out text ∆ / WikiText token PPL.",
+              "figure_id": "table-6-13",
+              "figure_number": "6",
+              "height": 86,
+              "image_path": "figures/2612.50393/table-014.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 391
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.50393/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.50393",
+          "relevance": 8,
+          "selection_reason": "Early-exit prefill for hybrid linear-attention LLMs; directly reduces KV cache and improves prefill efficiency.",
+          "summary_status": "generated",
+          "title": "Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs",
+          "tldr": "HyBridge accelerates long-context prefill for hybrid linear-attention LLMs by sharing full-attention KV caches while independently rewriting linear-attention states.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention",
+                "kv-cache-and-memory-efficiency"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "large-language-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Recent large language models (LLMs) use sparse attention for efficient long-context inference, with lightweight indexers selecting relevant keys for each query. Compressing adjacent keys into a single index key further reduces indexing cost, but it might introduce periodic weak spots: model performance can vary systematically as critical information shifts within a chunk and degrade substantially near chunk ends. We hypothesize that signal dilution accounts for this phenomenon and derive two-sided bounds relating within-group logit variance to signal dilution. To mitigate periodic weak spots, we introduce Spark-Regroup, which groups keys by query-aware similarity rather than positional adjacency. Spark-Regroup employs nested temporal and feature-space bisections to construct equal-sized groups within fully visible query--key rectangles, allowing groups to span original chunk boundaries. We evaluate Spark-Regroup against contiguous chunking using a training-free sparse-attention adaptation of Qwen3.6-35B-A3B. In a needle-in-a-haystack evaluation at a context length of 256K tokens, the contiguous baseline yields a best-to-worst phase gap of 28.71 percentage points, compared with 0.78 for Spark-Regroup. Overall, our results show that grouping keys by query-aware similarity mitigates periodic weak spots in compressed sparse attention indexers.",
+          "arxiv_id": "2612.50290",
+          "arxiv_url": "https://arxiv.org/abs/2612.50290",
+          "authors": [
+            "Zecheng Tang, Peijie Diao, Jiaye Fu, Xinyao Rao, Liuxuan Sun, Minjun Yu, Qiu Shen, Wei Li"
+          ],
+          "bullets": [
+            "Compressed sparse attention indexers can develop periodic weak spots when critical information moves within an adjacent-key chunk, especially near chunk boundaries.",
+            "The paper attributes this effect to signal dilution and derives bounds connecting within-group logit variance to that dilution.",
+            "Spark-Regroup uses nested temporal and feature-space bisections to form equal-sized, query-aware groups that can cross original chunk boundaries.",
+            "In a 256K-token needle-in-a-haystack evaluation, the phase gap fell from 28.71 percentage points with contiguous chunking to 0.78 with Spark-Regroup.",
+            "The method is evaluated as a training-free adaptation of Qwen3.6-35B-A3B for sparse attention."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. Two bisections in Spark-Regroup. Queries in each rectangle share a key partition. Gray triangles retain exact local attention. In the outlined 4× 4 block, darker cells indicate higher logits. One split pairs A with C and B with D based on logit similarity across queries. We use m = 2 only for illustration. All sparse configurations use m = 4.",
+              "figure_id": "figure-1-8",
+              "figure_number": "1",
+              "height": 229,
+              "image_path": "figures/2612.50290/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 483
+            },
+            {
+              "caption": "Figure 2. Accuracy with four- and eight-token records. Each prompt contains 16,000 records. Qwen3.6 uses GQA-shared selection and ReLU–Sum. Each point reports accuracy over 256 prompts.",
+              "figure_id": "figure-2-2",
+              "figure_number": "2",
+              "height": 163,
+              "image_path": "figures/2612.50290/figure-002.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 482
+            },
+            {
+              "caption": "Figure 3. Phase gaps with four- and eight-token records. We evaluate Qwen3.6 with GQA-shared selection on prompts containing 16,000 records. Worst gain measures the increase in worstphase accuracy over contiguous chunking in percentage points.",
+              "figure_id": "figure-3-3",
+              "figure_number": "3",
+              "height": 163,
+              "image_path": "figures/2612.50290/figure-003.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 482
+            },
+            {
+              "caption": "Table 1. NIAH with four-token records. At 128K with GQA-shared selection and ReLU–Sum, Spark-Regroup narrows the phase gap from 20.70 to 1.56 pp and raises worst-phase accuracy from 75.00% to 87.70%.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 277,
+              "image_path": "figures/2612.50290/table-004.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1017
+            },
+            {
+              "caption": "Table 2. NIAH with eight-token records. At 256K with GQA-shared selection and ReLU–Sum, Spark-Regroup narrows the phase gap from 28.71 to 0.78 pp and raises worst-phase accuracy from 61.72% to 88.09%.",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 277,
+              "image_path": "figures/2612.50290/table-005.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 1017
+            },
+            {
+              "caption": "Table 4. Mean time per request in seconds (↓). For both four- and eight-token records, we time prefill and up to eight decoding steps on H20 GPUs using the same 128 prompts per column.",
+              "figure_id": "table-4-7",
+              "figure_number": "4",
+              "height": 277,
+              "image_path": "figures/2612.50290/table-006.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 1017
+            },
+            {
+              "caption": "Table 3. A potential retrieval shortcut in contiguous chunking. For four- and eight-token records, we report the accuracy of contiguous chunking relative to dense attention over phases 0 and 1 at matched record counts.",
+              "figure_id": "table-3-4",
+              "figure_number": "3",
+              "height": 141,
+              "image_path": "figures/2612.50290/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 492
+            },
+            {
+              "caption": "Table 5. Local attention and periodic weak spots on frozen Qwen3.6. For both four- and eight-token records, all variants use GQA-shared selection, ReLU–Sum aggregation, and at most 512 historical entries per KV head. Contiguous uses the unfinished chunk for local attention (Tables 1 and 2).",
+              "figure_id": "table-5-6",
+              "figure_number": "5",
+              "height": 277,
+              "image_path": "figures/2612.50290/table-008.webp",
+              "kind": "table",
+              "page": 14,
+              "width": 1017
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.50290/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.50290",
+          "relevance": 8,
+          "selection_reason": "Improves sparse attention indexers for long-context LLMs via query-aware grouping, relevant to efficient attention and long-context processing.",
+          "summary_status": "generated",
+          "title": "From Adjacency to Similarity: Mitigating Periodic Weak Spots in Compressed Sparse Attention Indexers",
+          "tldr": "Spark-Regroup replaces adjacent-key grouping with query-aware similarity grouping, sharply reducing periodic performance drops in compressed sparse attention.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            },
+            {
+              "subtopic_ids": [
+                "long-context-models"
+              ],
+              "topic_id": "language-foundation-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Prefill processes a prompt before generation begins and contributes directly to the time to first token. In decoders with local attention, part of this work affects neither the next token nor any later one. We propose Cache Complete Cone Prefill (C3P), a training- and calibration-free accelerator for local-attention decoders that retains pretrained weights and the native decoding interface. C3P traces dependencies backward from the requested logits and the cached state read by later decoding, then executes only the resulting cone. We prove that it reproduces both exactly in real arithmetic and is minimal among schedules that only delete original operations. We derive closed-form expressions for how many token positions each layer must process, explaining how prompt length, attention window size, and model depth determine the available savings. On an A100, C3P reduces BF16 Mistral-7B prefill latency by up to 10.6% over a FlashAttention-2 baseline that already uses final-layer slicing, and the gain holds inside the vLLM serving engine. It carries over to current hybrid models, including mixture-of-experts models, where it grows with prompt length. We further ask whether an exact method could keep less by storing the cached state in another form, and establish conditions under which the information in the cone's inputs cannot be discarded. In sum, C3P combines training-free, plug-and-play prefill acceleration with rigorous guarantees on exactness and computational minimality.",
+          "arxiv_id": "2612.50232",
+          "arxiv_url": "https://arxiv.org/abs/2612.50232",
+          "authors": [
+            "Zhaoyun Chen, Kehan Liu, Li Ao, Yiyang Liu, Xianquan Yan"
+          ],
+          "bullets": [
+            "Targets prefill latency, where some prompt computation cannot affect current or future decoding in local-attention models.",
+            "Traces dependencies backward from requested logits and cached states, requiring no training or calibration and retaining pretrained weights.",
+            "Proves exact reproduction in real arithmetic and minimality among schedules that only remove original operations.",
+            "Derives closed-form processed-token counts based on prompt length, attention window, and model depth.",
+            "Reduces BF16 Mistral-7B prefill latency by up to 10.6% over a FlashAttention-2 baseline; gains also hold in vLLM and hybrid models."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.CL"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: Trace backward from both logits and the state needed for decoding. A 12-token prompt, nine layers, and a three-token window (n = 12, L = 9, w = 3). Purple Q bands require full outputs, including queries, attention outputs, and feed-forward work; purple KV bands require key/value projections. Orange work is skipped, and teal entries form the continuation state. The top layer needs one full-output row and three K/V rows. Their dependencies expand the suffix by two positions per layer toward the input.",
+              "figure_id": "figure-1-2",
+              "figure_number": "1",
+              "height": 369,
+              "image_path": "figures/2612.50232/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 704
+            },
+            {
+              "caption": "Figure 3: C3P gains persist with FA2. BF16 Mistral-7B on an A100 40GB. (a,b) Mean prefill latency at the indicated prompt lengths, with separate horizontal scales; stars mark C3P. (c) Paired geometric speedups over each comparator; circles denote 16,384 tokens and diamonds 32,512. Error bars are 95% within-text paired bootstrap intervals over three texts and 20 paired repetitions; those in (c) are very short. FLS is final-layer slicing; HF–FA2* aligns the window convention with the shared FA2 executor (Appendix C.3).",
+              "figure_id": "figure-3-4",
+              "figure_number": "3",
+              "height": 271,
+              "image_path": "figures/2612.50232/figure-002.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 826
+            },
+            {
+              "caption": "Figure 2: The geometry predicts which configurations benefit. All 25 depth and window configurations with 8K-token prompts, relative to FLS. (a) Logical MAC saving from Equation (9). (b) A100 FP32 prefill speedup over three initializations and 20 paired repetitions each. (c) Peak allocated memory reduction, using each schedule’s maximum across initializations. Parameters and cache layouts are identical across schedules.",
+              "figure_id": "figure-2-3",
+              "figure_number": "2",
+              "height": 252,
+              "image_path": "figures/2612.50232/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 826
+            },
+            {
+              "caption": "Figure 4: Depth and window size determine the logical saving over FLS. FLS denotes final-layer slicing. Both panels show the same 1,344 configurations, L = 1, . . . , 96 and w ∈ {20, 21, . . . , 213}, with logarithmic window axes. Each value is 100(1−MC3P/MFLS), where M sums Equation (9) over layers and includes the output head. We fix n = 8192, d = 512, dkv = 128, dff = 2048, and nvoc = 512, and every schedule keeps the same rolling buffer cache of min(n,w − 1) rows per layer.",
+              "figure_id": "figure-4-19",
+              "figure_number": "4",
+              "height": 311,
+              "image_path": "figures/2612.50232/figure-004.webp",
+              "kind": "figure",
+              "page": 17,
+              "width": 794
+            },
+            {
+              "caption": "Figure 5: Mistral-7B prefill gains grow with prompt length. BF16 Mistral-7B-v0.1 on an A100, with speed normalized to FLS. Each length uses three text fragments and 20 paired repetitions per fragment and schedule. Lines connect geometric means of paired speed ratios across fragments, and markers show individual fragments. Dense denotes prefill in the shared executor without row removal. Matched HF denotes the Hugging Face forward pass with matched tiled attention and rolling cache; FLS denotes final-layer slicing. All four schedules use the same attention kernel and cache conventions.",
+              "figure_id": "figure-5-14",
+              "figure_number": "5",
+              "height": 296,
+              "image_path": "figures/2612.50232/figure-005.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 429
+            },
+            {
+              "caption": "Table 16: Two-GPU pipeline and tensor parallelism. Speedups of C3P over FLS. TTFT is the time to first token, and throughput uses the cost-balanced split. The last three columns give the all-reduce volume per prefill under tensor parallelism.",
+              "figure_id": "table-16-11",
+              "figure_number": "16",
+              "height": 264,
+              "image_path": "figures/2612.50232/table-006.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 822
+            },
+            {
+              "caption": "Table 5: Architectures with local operators and their role in this paper. Layers are numbered from one throughout the paper.",
+              "figure_id": "table-5-13",
+              "figure_number": "5",
+              "height": 232,
+              "image_path": "figures/2612.50232/table-007.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 822
+            },
+            {
+              "caption": "Table 12: C3P on current hybrid models. Speedups of C3P over FLS and over dense prefill in the same executor, and the time saved per prompt relative to FLS.",
+              "figure_id": "table-12-10",
+              "figure_number": "12",
+              "height": 615,
+              "image_path": "figures/2612.50232/table-008.webp",
+              "kind": "table",
+              "page": 33,
+              "width": 772
+            },
+            {
+              "caption": "Table 11: Current hybrid models. Sliced layers are the last global layer and the layers above it.",
+              "figure_id": "table-11-21",
+              "figure_number": "11",
+              "height": 392,
+              "image_path": "figures/2612.50232/table-009.webp",
+              "kind": "table",
+              "page": 32,
+              "width": 822
+            },
+            {
+              "caption": "Table 2: Prefill gains across workloads. A100 GPUs; K denotes 1,024 tokens, and 256K denotes 262,000. Synthetic ranges cover the 20 configurations with windows shorter than the prompt. Gemma and LFM2 use their protocols’ median aggregates. The last four rows report geometric means over books (Appendix G.1).",
+              "figure_id": "table-2-16",
+              "figure_number": "2",
+              "height": 232,
+              "image_path": "figures/2612.50232/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 627
+            },
+            {
+              "caption": "Table 8: Complete FA2 prefill latency in milliseconds. Arithmetic means over 20 repetitions per method and text, or 60 for each length aggregate. HF–FA2* is the window-corrected Hugging Face comparator.",
+              "figure_id": "table-8-5",
+              "figure_number": "8",
+              "height": 231,
+              "image_path": "figures/2612.50232/table-011.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 606
+            },
+            {
+              "caption": "Table 14: Chunked prefill. Speedup of C3P over FLS and over dense prefill with the same chunks, the one-shot speedup over dense prefill from Table 12, and the time saved per prompt relative to FLS with the same chunks.",
+              "figure_id": "table-14-8",
+              "figure_number": "14",
+              "height": 367,
+              "image_path": "figures/2612.50232/table-012.webp",
+              "kind": "table",
+              "page": 34,
+              "width": 764
+            },
+            {
+              "caption": "Table 3: The gain holds in serving configurations. Speedup of C3P over FLS in the same setting, in BF16 on A100 GPUs. The vLLM rows cover concurrency 1 to 32.",
+              "figure_id": "table-3-15",
+              "figure_number": "3",
+              "height": 195,
+              "image_path": "figures/2612.50232/table-013.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 776
+            },
+            {
+              "caption": "Table 1: Plan backward, execute forward. Each attention operation uses the original parameters, absolute positions, masks, head mapping, and cache conventions.",
+              "figure_id": "table-1-17",
+              "figure_number": "1",
+              "height": 140,
+              "image_path": "figures/2612.50232/table-014.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 794
+            },
+            {
+              "caption": "Table 7: Complete synthetic performance grid. All savings and speedups are relative to FLS at the same configuration, with n = 8192. The MAC saving is analytical. Speedup, peak allocated-memory saving, and GPU energy saving are measured, the energy in the independent FP32 experiment. Full-window speed ratios keep four decimals.",
+              "figure_id": "table-7-1",
+              "figure_number": "7",
+              "height": 660,
+              "image_path": "figures/2612.50232/table-015.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 736
+            },
+            {
+              "caption": "Table 9: C3P speedups on FA2. Paired geometric means with 95% confidence intervals from 10,000 within-text paired bootstrap resamples. Saved latency is the difference of arithmetic means.",
+              "figure_id": "table-9-6",
+              "figure_number": "9",
+              "height": 186,
+              "image_path": "figures/2612.50232/table-016.webp",
+              "kind": "table",
+              "page": 22,
+              "width": 622
+            },
+            {
+              "caption": "Table 4: Mixer supports and state supports play separate roles. The window size wℓ includes the current position. For a convolution, wℓ is the kernel width. A suffix buffer is sized by what later decoding steps actually read.",
+              "figure_id": "table-4-20",
+              "figure_number": "4",
+              "height": 165,
+              "image_path": "figures/2612.50232/table-017.webp",
+              "kind": "table",
+              "page": 17,
+              "width": 814
+            },
+            {
+              "caption": "Table 15: Batched prefill. Speedup of C3P over FLS when B prompts are prefilled in one call.",
+              "figure_id": "table-15-7",
+              "figure_number": "15",
+              "height": 198,
+              "image_path": "figures/2612.50232/table-018.webp",
+              "kind": "table",
+              "page": 34,
+              "width": 648
+            },
+            {
+              "caption": "Table 6: Observed errors in the independent CPU checks. Each precision covers 48 combinations of schedule, configuration, and seed. Cache errors include keys and values at every layer.",
+              "figure_id": "table-6-18",
+              "figure_number": "6",
+              "height": 98,
+              "image_path": "figures/2612.50232/table-019.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 790
+            },
+            {
+              "caption": "Table 13: Throughput inside vLLM with continuous batching. C3P relative to FLS in the same engine, BF16 Mistral-7B on one A100.",
+              "figure_id": "table-13-9",
+              "figure_number": "13",
+              "height": 94,
+              "image_path": "figures/2612.50232/table-020.webp",
+              "kind": "table",
+              "page": 33,
+              "width": 718
+            },
+            {
+              "caption": "Table 17: Prefill of a fresh suffix after a cached prefix. Speedup of C3P over FLS on LFM2.5-8B-A1B.",
+              "figure_id": "table-17-12",
+              "figure_number": "17",
+              "height": 128,
+              "image_path": "figures/2612.50232/table-021.webp",
+              "kind": "table",
+              "page": 35,
+              "width": 472
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.50232/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.50232",
+          "relevance": 7,
+          "selection_reason": "Training-free prefill acceleration for local-attention decoders via dependency-cone execution and token-position skipping.",
+          "summary_status": "generated",
+          "title": "Cache Complete Cone Prefill for Local-Attention Decoders",
+          "tldr": "C3P accelerates local-attention decoder prefill by executing only the dependency cone needed for next-token logits and future cached states, while preserving exactness and the native interface.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction",
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "A compressed block can rank below a router's cutoff even when it contains a key that the query needs. We isolate this effect by varying the grid used to build stored summaries independently of the grid used to select raw tokens. At a fixed summary-grid origin, changing the routing grid changes final-word predictions on 24.46% of natural documents on average. We then test Axis16, which scores retained keys on 16 query-selected coordinates and reranks 32 candidates for 16 attention links. Across three fixed Qwen3-0.6B checkpoints and 512 retrieval examples at 8K context, worst-phase accuracy reaches 98.57%, compared with 95.51% for the original block router and 93.62% for a control that admits every closed block overlapping the 48 nonlocal raw positions. The gain after boundary repair is 4.95 percentage points. With the same weights, stored history and final link budget, how the router discovers candidates determines which retained evidence the model can use.",
+          "arxiv_id": "2612.50036",
+          "arxiv_url": "https://arxiv.org/abs/2612.50036",
+          "authors": [
+            "Jin Kang, Lin Tian"
+          ],
+          "bullets": [
+            "The study isolates routing-grid effects by varying summary and raw-token grids independently.",
+            "Changing the routing grid alters final-word predictions for 24.46% of natural documents on average.",
+            "Axis16 scores retained keys on 16 query-selected coordinates and reranks 32 candidates for 16 attention links.",
+            "Across three fixed Qwen3-0.6B checkpoints at 8K context, worst-phase accuracy reaches 98.57%, versus 95.51% for the original router.",
+            "Boundary repair adds 4.95 percentage points; results are limited to 512 retrieval examples and the tested checkpoints."
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 2. A D63 sample and two attention-query positions. K* and V* label actual single-token key/value identities in AD logical example 0, source phase 0 (seed 514717); the prompt has 16 records. The overview omits other records and is not to scale. Both window zooms show 64 equal-width token slots: 48 extra raw positions (blue) and 16 local positions (green), including the current token. The purple outline marks the final eight-token query suffix, which repeats K* at position 2044. D63 means 63 index steps, with 62 intervening tokens; the final query cannot directly retrieve V* from the raw window.",
+              "figure_id": "figure-2-9",
+              "figure_number": "2",
+              "height": 552,
+              "image_path": "figures/2612.50036/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1054
+            },
+            {
+              "caption": "Fig. 3. Independent paired retrieval confirmation. Dots show E, L, and S57 checkpoint contrasts with 95% intervals; diamonds show the prespecified three-block average with 97.5% intervals. All intervals resample complete logical examples and preserve cross-checkpoint pairing.",
+              "figure_id": "figure-3-12",
+              "figure_number": "3",
+              "height": 454,
+              "image_path": "figures/2612.50036/figure-002.webp",
+              "kind": "figure",
+              "page": 5,
+              "width": 510
+            },
+            {
+              "caption": "Fig. 1. Structural eligibility of retained extra raw keys for query position 127. Blue cells can enter some eligible compressed block; orange cells are excluded before coarse ranking. Raw-token discovery can score all retained keys at every compression origin.",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 356,
+              "image_path": "figures/2612.50036/figure-003.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 510
+            },
+            {
+              "caption": "Fig. 4. Crossed summary/routing-grid loss surfaces on 512 new natural documents, using a shared color scale. The dotted diagonal reproduces the original coupled-grid baseline. Off-diagonal conditions change routing and summary origins independently; later hidden states remain free to respond.",
+              "figure_id": "figure-4-1",
+              "figure_number": "4",
+              "height": 298,
+              "image_path": "figures/2612.50036/figure-004.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 510
+            },
+            {
+              "caption": "Fig. 5. Paired 97.5% intervals for the two prespecified differences in all-grid correctness on the candidate-control documents.",
+              "figure_id": "figure-5-5",
+              "figure_number": "5",
+              "height": 216,
+              "image_path": "figures/2612.50036/figure-005.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 511
+            },
+            {
+              "caption": "TABLE V CANDIDATE CONTROLS ON 512 FURTHER NATURAL DOCUMENTS",
+              "figure_id": "table-V-3",
+              "figure_number": "V",
+              "height": 245,
+              "image_path": "figures/2612.50036/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 512
+            },
+            {
+              "caption": "TABLE I CANDIDATE DISCOVERY AND FINAL CONNECTIVITY",
+              "figure_id": "table-I-8",
+              "figure_number": "I",
+              "height": 227,
+              "image_path": "figures/2612.50036/table-007.webp",
+              "kind": "table",
+              "page": 3,
+              "width": 512
+            },
+            {
+              "caption": "TABLE VII INCREMENTAL DECODING AT 8K ON ONE NVIDIA L40S",
+              "figure_id": "table-VII-6",
+              "figure_number": "VII",
+              "height": 207,
+              "image_path": "figures/2612.50036/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 512
+            },
+            {
+              "caption": "TABLE VI FINAL-WORD PREDICTION ON THE BOUNDARY-STUDY DOCUMENTS",
+              "figure_id": "table-VI-7",
+              "figure_number": "VI",
+              "height": 181,
+              "image_path": "figures/2612.50036/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 511
+            },
+            {
+              "caption": "TABLE II WORST-SOURCE-PHASE RETRIEVAL ACCURACY AT 8K (%)",
+              "figure_id": "table-II-11",
+              "figure_number": "II",
+              "height": 175,
+              "image_path": "figures/2612.50036/table-010.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 511
+            },
+            {
+              "caption": "TABLE IV NATURAL TRANSFER ON 1,024 DISJOINT DOCUMENTS",
+              "figure_id": "table-IV-2",
+              "figure_number": "IV",
+              "height": 152,
+              "image_path": "figures/2612.50036/table-011.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 511
+            },
+            {
+              "caption": "TABLE III PAIRED RETRIEVAL CONTRASTS ACROSS LENGTHS AND PERTURBATIONS",
+              "figure_id": "table-III-10",
+              "figure_number": "III",
+              "height": 150,
+              "image_path": "figures/2612.50036/table-012.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 512
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.50036/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.50036",
+          "relevance": 8,
+          "selection_reason": "Analyzes and improves routing in compressed sparse attention, directly relevant to efficient attention mechanisms.",
+          "summary_status": "generated",
+          "title": "Routing by Block Summaries Can Miss High-Scoring Keys in Compressed Sparse Attention",
+          "tldr": "Block-summary routing can discard needed keys, while coordinate-aware reranking substantially improves sparse-attention retrieval under the same budgets.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Crack segmentation is essential for structural inspection and maintenance, and a classic application of efficient AI on resource-constrained edge devices. Recent methods use Mamba-based state space models (SSMs) to balance accuracy and efficiency, but still require millions of parameters. We take a different path and ask how far a transformer can be shrunk through parameter sharing. Sharing the transformer removes 53.6% of the parameters with only a slight drop in performance. We therefore propose XLoom, an ultra-light crack segmentation model with only ~0.1M parameters. XLoom weaves one two-block transformer through two encoder and two decoder stages at two resolutions, each stage pooling its features into a fixed 14x14 token grid, so the transformer's cost does not grow with the input size. Inside the shared transformer, a routed multi-head subspace attention (RMSA) uses 47% fewer parameters than standard multi-head self-attention. Compared with 14 recent methods on four benchmarks, XLoom has the fewest parameters, achieves new state-of-the-art results on Crack500 (79.75% mIoU) and CrackMap (83.05% mIoU), and is competitive on DeepCrack and TUT. Code and checkpoints will be released upon publication.",
+          "arxiv_id": "2612.49219",
+          "arxiv_url": "https://arxiv.org/abs/2612.49219",
+          "authors": [
+            "Xin Xing, Zhexiao Xiong, Peng Jiang, Jong-Hoon Youn, Xiaomin Lin, Nathan Jacobs"
+          ],
+          "bullets": [
+            "Targets accurate crack segmentation on resource-constrained edge devices.",
+            "Shares one two-block transformer across two encoder and two decoder stages, reducing parameters by 53.6%.",
+            "Pools features to a fixed 14×14 token grid so transformer cost does not scale with input size.",
+            "Uses routed multi-head subspace attention (RMSA), which has 47% fewer parameters than standard multi-head self-attention.",
+            "Outperforms 14 recent methods on Crack500 and CrackMap, while remaining competitive on DeepCrack and TUT."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2. Illustration of the XLoom architecture. (a) XLoom. (b) RepStrip block. (c) LRG skip connection. (d) SplitFuse block. The Loom stage is shown in Fig. 3.",
+              "figure_id": "figure-2-6",
+              "figure_number": "2",
+              "height": 489,
+              "image_path": "figures/2612.49219/figure-001.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 929
+            },
+            {
+              "caption": "Figure 4. Visualization of crack segmentation results on the Crack500 dataset against SoTA methods. XLoom produces more complete and continuous crack predictions with fewer false positives across challenging scenarios.",
+              "figure_id": "figure-4-7",
+              "figure_number": "4",
+              "height": 374,
+              "image_path": "figures/2612.49219/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1032
+            },
+            {
+              "caption": "Figure 1. Visualization of the accuracy–efficiency trade-off on Crack500 [61, 65]: mIoU vs. parameters (M) of XLoom and stateof-the-art crack segmentation methods. Among these methods, XLoom achieves the highest mIoU with the fewest parameters and FLOPs.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 388,
+              "image_path": "figures/2612.49219/figure-003.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 492
+            },
+            {
+              "caption": "Figure 3. Illustration of the Loom stage. (a) A Loom stage pools its input to a 14×14 grid and calls the shared transformer T . (b) One of the two blocks of T . (c) Routed multi-head subspace attention (RMSA).",
+              "figure_id": "figure-3-9",
+              "figure_number": "3",
+              "height": 489,
+              "image_path": "figures/2612.49219/figure-004.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 932
+            },
+            {
+              "caption": "Figure 5. Visualization of Loom-stage attention for a crack query (white box; ground truth in green).",
+              "figure_id": "figure-5-8",
+              "figure_number": "5",
+              "height": 318,
+              "image_path": "figures/2612.49219/figure-005.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 492
+            },
+            {
+              "caption": "Table 1. Comparison with SoTA methods on four datasets (Crack500, DeepCrack, CrackMap, and TUT). The best results are highlighted",
+              "figure_id": "table-1-2",
+              "figure_number": "1",
+              "height": 746,
+              "image_path": "figures/2612.49219/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1036
+            },
+            {
+              "caption": "Table 2. Comparison of complexity with other methods. The",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 353,
+              "image_path": "figures/2612.49219/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 517
+            },
+            {
+              "caption": "Table 4. Ablation study on transformer sharing on the Crack500 dataset: different ways of sharing the transformer among the stages E4, E5, D2 and D3.",
+              "figure_id": "table-4-3",
+              "figure_number": "4",
+              "height": 173,
+              "image_path": "figures/2612.49219/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 462
+            },
+            {
+              "caption": "Table 3. Ablation study on the core components of XLoom on the Crack500 dataset.",
+              "figure_id": "table-3-4",
+              "figure_number": "3",
+              "height": 155,
+              "image_path": "figures/2612.49219/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 346
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.49219/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.49219",
+          "relevance": 7,
+          "selection_reason": "Ultra-light transformer with parameter sharing and routed multi-head subspace attention, fitting efficient attention.",
+          "summary_status": "generated",
+          "title": "XLoom: Weaving One Shared Transformer Through Encoder and Decoder for 0.1M-Parameter Crack Segmentation",
+          "tldr": "XLoom achieves efficient crack segmentation with an approximately 0.1M-parameter transformer by sharing one transformer across encoder and decoder stages.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "efficient-attention"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "paper_count": 6,
       "papers": [
@@ -34893,131 +35746,10 @@
             "cs.LG",
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: PICKPACK makes context extension faster and more accurate. We compare PICKPACK at 50% sparsity with dense attention under the same position map (Tang et al., 2026), on a four-task RULER subset (Table 2) for Qwen3 base models at 64K and 128K (a) and on LOFT for Qwen3.5 at one million tokens, with 27B on two GPUs (b). PICKPACK is up to 1.2× faster, and more accurate at three of the four sizes at 64K and at every size at 128K and 1M.",
-              "figure_id": "figure-1-3",
-              "figure_number": "1",
-              "height": 361,
-              "image_path": "figures/2612.01902/figure-001.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 772
-            },
-            {
-              "caption": "Table 3: Against the recipe each released model ships with, PICKPACK is 1.0–11.0 points more accurate and up to 1.2× faster. The released recipes are YaRN ×4 or DCA, both with dense attention; PICKPACK uses LogN scaling. Accuracy is on RULER needles (mean of passkey, multiquery, and multi-value) and on LOFT and QAMPARI (subspan exact match; LOFT is the mean of five datasets); speedups are per query, over dense attention. Qwen2.5-7B-Instruct beyond 256K is in Appendix C.",
-              "figure_id": "table-3-10",
-              "figure_number": "3",
-              "height": 248,
-              "image_path": "figures/2612.01902/table-002.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 827
-            },
-            {
-              "caption": "Table 1: PICKPACK keeps or improves the quality of every PACK recipe, and with PACKJL it runs 1.12–1.21× faster. RULER-13 accuracy, PG19 perplexity, and speedup (per query) for Qwen3-8B base (W=32K), with each recipe run dense, with PICK at 50–59% sparsity, and with PICK and LogN scaling (+ LogN; Section 4.4), calibrated per task to 50% sparsity; parentheses give the change from dense. †Reported by Tang et al. (2026) in our setting; dashes: not reported. ∼Estimated from the PACKJL timing, since the recipe does not change the kernel’s cost.",
-              "figure_id": "table-1-7",
-              "figure_number": "1",
-              "height": 342,
-              "image_path": "figures/2612.01902/table-003.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 827
-            },
-            {
-              "caption": "Table 5: PICKPACK outperforms sparse-attention methods on Llama-3. RULER-4 accuracy (the hard tasks MK2, VT, FWE, and QA1, and their mean) for Llama-3-8B-Instruct (W=8K) at 4× and 8× its window, with PICK at 50% sparsity; PICKPACK uses LogN scaling; parentheses give the change from dense PACKJL.",
-              "figure_id": "table-5-5",
-              "figure_number": "5",
-              "height": 123,
-              "image_path": "figures/2612.01902/table-004.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 827
-            },
-            {
-              "caption": "Table 11: RULER needle retrieval from 128K to 1M, Qwen2.5-7B. String-match accuracy over 20, 20, 15, and 10 samples per task at 128K, 256K, 512K, and 1M (15 at 1M for DCA and PICKBL ◦ PACKJL + LogN on the 1M checkpoint). DCA on the 1M checkpoint uses its released attention temperature. PICKBL ◦ PACKJL + LogN runs at 50% sparsity, calibrated per task, and on Qwen2.57B-Instruct was run up to 256K. The 1M checkpoint is trained to 256K, so its PACKJL rows start at 512K; dashes mark cells not run.",
-              "figure_id": "table-11-8",
-              "figure_number": "11",
-              "height": 243,
-              "image_path": "figures/2612.01902/table-005.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 828
-            },
-            {
-              "caption": "Table 2: PICKPACK is up to 1.2× faster and more accurate at seven of eight. RULER-4 accuracy (mean of the hard tasks MK2, VT, FWE, and QA1) and speedup (per query) for Qwen3 base models (W=32K) under PACKJL: dense, with PICKPACK at 47–50% sparsity, and with LogN scaling (+ LogN) at 50%.",
-              "figure_id": "table-2-11",
-              "figure_number": "2",
-              "height": 138,
-              "image_path": "figures/2612.01902/table-006.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 826
-            },
-            {
-              "caption": "Table 7: On the post-trained Qwen3-8B, PICKPACK is more accurate than dense attention up to 60% sparsity, where it runs 1.16–1.25× faster. Per-task RULER-13 under PACKJL at 64K and 128K; PICKPACK uses LogN scaling; parentheses give the change in average from dense; speedups are end-to-end prefill. S = single needle, MK = multi-key, MV/MQ = multi-value/multi-query, VT = variable tracking, CWE/FWE = common/frequent word extraction, QA = question answering.",
-              "figure_id": "table-7-4",
-              "figure_number": "7",
-              "height": 210,
-              "image_path": "figures/2612.01902/table-007.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 827
-            },
-            {
-              "caption": "Table 6: PICKPACK is faster at higher sparsity without hurting perplexity. (a) Prefill speedup of PICKPACK on Qwen3.5-4B over dense attention (the same kernel at near-zero sparsity) under PACKJL at three thresholds; the observed sparsity rises with length, so each row gives a range. (b) PG19 perplexity of the post-trained Qwen3-8B at 128K under PACKJL; PICKPACK uses LogN (+ LogN).",
-              "figure_id": "table-6-6",
-              "figure_number": "6",
-              "height": 147,
-              "image_path": "figures/2612.01902/table-008.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 817
-            },
-            {
-              "caption": "Table 4: PICKPACK scales better with context length than the released recipe. Qwen3.5-9B (256K window) at 4×, 8×, and 16× its window: needle retrieval, as the mean of passkey, multiquery, and multi-value (Needles) and of multi-query and multi-value alone (MQ+MV), and LOFT QAMPARI coverage over 50 queries. Speedups are over dense attention at the query level (H200).",
-              "figure_id": "table-4-9",
-              "figure_number": "4",
-              "height": 83,
-              "image_path": "figures/2612.01902/table-009.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 827
-            },
-            {
-              "caption": "Table 8: PICKPACK speeds up both prefill and decoding. Time (s) for one request on Qwen3-8B base that generates 8K tokens, under PACKJL with LogN scaling, with dense attention and with PICKPACK (H200; two GPUs at 1M); speedups are over dense attention under the same map.",
-              "figure_id": "table-8-1",
-              "figure_number": "8",
-              "height": 143,
-              "image_path": "figures/2612.01902/table-010.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 827
-            },
-            {
-              "caption": "Table 9: PICK lowers the simulated extension error of PACKJL. Relative error of the attention output (lower is better) for PACKJL simulating a G× extension, dense and with PICK at 50% sparsity.",
-              "figure_id": "table-9-2",
-              "figure_number": "9",
-              "height": 158,
-              "image_path": "figures/2612.01902/table-011.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 579
-            },
-            {
-              "caption": "Table 10: BLASST’s threshold factor, calibrated to 50% sparsity on Qwen2.5-7B. Each cell is the factor that reached a tile sparsity of 0.495–0.507 for that task, length, and checkpoint within one or two attempts; multi-value reused the multi-query factor.",
-              "figure_id": "table-10-12",
-              "figure_number": "10",
-              "height": 116,
-              "image_path": "figures/2612.01902/table-012.webp",
-              "kind": "table",
-              "page": 16,
-              "width": 527
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01902/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2612.01902",
           "relevance": 9,
@@ -35059,81 +35791,10 @@
             "cs.AI",
             "cs.PF"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 1. Layer- and head-wise attention density of Llama-3.1-8B-Instruct for two LongBench prompts at a target of 97% retained attention mass. Each cell shows the attention density of a head in a specific layer.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 241,
-              "image_path": "figures/2612.01823/figure-001.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 502
-            },
-            {
-              "caption": "Fig. 2. Representative attention patterns across layers and heads of Llama3.1-8B-Instruct [2].",
-              "figure_id": "figure-2-2",
-              "figure_number": "2",
-              "height": 181,
-              "image_path": "figures/2612.01823/figure-002.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 525
-            },
-            {
-              "caption": "TABLE I SINGLE-LAYER ATTENTION SPEEDUPS AT LAYERS 1, 12, AND 25 OF LLAMA-3.1-8B-INSTRUCT, RELATIVE TO FLASHATTENTION 2 ON A100 AND FLASHATTENTION 3 ON H20. NUMBERS IN PARENTHESES DENOTE THE SAMPLING STRIDE FOR XATTENTION AND PATCH SIZE Bp FOR DBA. FOR EACH GPU, LAYER, AND SEQUENCE LENGTH, THE HIGHEST AND SECOND-HIGHEST SPEEDUPS ARE SHOWN IN BOLD AND UNDERLINED, RESPECTIVELY.",
-              "figure_id": "table-I-5",
-              "figure_number": "I",
-              "height": 432,
-              "image_path": "figures/2612.01823/table-003.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 1076
-            },
-            {
-              "caption": "TABLE IV LLAMA-3.1-8B-INSTRUCT SCORES ON LONGBENCH. DBA USES Bp = 16, AND XATTENTION USES A SAMPLING STRIDE OF 16. THE BEST AND SECOND-BEST SPARSE RESULTS ARE BOLDED AND UNDERLINED, RESPECTIVELY.",
-              "figure_id": "table-IV-3",
-              "figure_number": "IV",
-              "height": 354,
-              "image_path": "figures/2612.01823/table-004.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 1076
-            },
-            {
-              "caption": "TABLE II SPARSITY RATIOS (%) OF DBA AND XATTENTION AT EARLY (1), MIDDLE (12), AND LATE (25) LAYERS OF LLAMA-3.1-8B-INSTRUCT.",
-              "figure_id": "table-II-6",
-              "figure_number": "II",
-              "height": 323,
-              "image_path": "figures/2612.01823/table-005.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 508
-            },
-            {
-              "caption": "TABLE III LLAMA-3.1-8B-INSTRUCT SCORES ON RULER. THE BEST AND SECOND-BEST SPARSE RESULTS ARE BOLDED AND UNDERLINED, RESPECTIVELY. PARENTHESES DENOTE THE PATCH SIZE Bp FOR DBA AND SAMPLING STRIDE FOR XATTENTION.",
-              "figure_id": "table-III-7",
-              "figure_number": "III",
-              "height": 186,
-              "image_path": "figures/2612.01823/table-006.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 500
-            },
-            {
-              "caption": "TABLE V VIDEO GENERATION FIDELITY OF DBA AND XATTENTION IN HUNYUANVIDEO ACROSS 12 VBENCH PROMPTS, USING A FIVE-STEP DENSE-ATTENTION WARM-UP AND τ = 0.9. DENSE-ATTENTION VIDEOS SERVE AS THE REFERENCES.",
-              "figure_id": "table-V-4",
-              "figure_number": "V",
-              "height": 82,
-              "image_path": "figures/2612.01823/table-007.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 379
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01823/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2612.01823",
           "relevance": 8,
@@ -35169,201 +35830,10 @@
             "cs.CL",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 4: Architecture of AttnEx: offline per-layer calibration and online serving execution.",
-              "figure_id": "figure-4-19",
-              "figure_number": "4",
-              "height": 300,
-              "image_path": "figures/2612.01233/figure-001.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 1036
-            },
-            {
-              "caption": "Figure 9: Whole-model H100 prefill speedup by component.",
-              "figure_id": "figure-9-7",
-              "figure_number": "9",
-              "height": 301,
-              "image_path": "figures/2612.01233/figure-002.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 497
-            },
-            {
-              "caption": "Figure 8: Chat coverage and PG-19 loss of both models.",
-              "figure_id": "figure-8-6",
-              "figure_number": "8",
-              "height": 240,
-              "image_path": "figures/2612.01233/figure-003.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 493
-            },
-            {
-              "caption": "Figure 10: Serving in vLLM on eight H200 GPUs.",
-              "figure_id": "figure-10-8",
-              "figure_number": "10",
-              "height": 625,
-              "image_path": "figures/2612.01233/figure-004.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 492
-            },
-            {
-              "caption": "Figure 6: Indexer kernels.",
-              "figure_id": "figure-6-17",
-              "figure_number": "6",
-              "height": 267,
-              "image_path": "figures/2612.01233/figure-005.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 1046
-            },
-            {
-              "caption": "Figure 1: Sparse-attention indexer latency and quality.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 348,
-              "image_path": "figures/2612.01233/figure-006.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 493
-            },
-            {
-              "caption": "Figure 7: Coverage curves and allocations by layer.",
-              "figure_id": "figure-7-18",
-              "figure_number": "7",
-              "height": 309,
-              "image_path": "figures/2612.01233/figure-007.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 495
-            },
-            {
-              "caption": "Figure 3: Coverage loss and heads needed by layer.",
-              "figure_id": "figure-3-15",
-              "figure_number": "3",
-              "height": 250,
-              "image_path": "figures/2612.01233/figure-008.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 490
-            },
-            {
-              "caption": "Figure 5: Streaming top-k on one streaming multiprocessor.",
-              "figure_id": "figure-5-2",
-              "figure_number": "5",
-              "height": 250,
-              "image_path": "figures/2612.01233/figure-009.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 490
-            },
-            {
-              "caption": "Figure 2: Key scoring and top-k selection in the indexer.",
-              "figure_id": "figure-2-9",
-              "figure_number": "2",
-              "height": 169,
-              "image_path": "figures/2612.01233/figure-010.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 493
-            },
-            {
-              "caption": "Figure 13: Scoring time and coverage of indexer variants.",
-              "figure_id": "figure-13-4",
-              "figure_number": "13",
-              "height": 310,
-              "image_path": "figures/2612.01233/figure-011.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 497
-            },
-            {
-              "caption": "Figure 11: Score-matrix budget and three 1M-token requests.",
-              "figure_id": "figure-11-5",
-              "figure_number": "11",
-              "height": 274,
-              "image_path": "figures/2612.01233/figure-012.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 496
-            },
-            {
-              "caption": "Figure 12: Budget sensitivity and head pruning.",
-              "figure_id": "figure-12-3",
-              "figure_number": "12",
-              "height": 261,
-              "image_path": "figures/2612.01233/figure-013.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 496
-            },
-            {
-              "caption": "Figure 14: AttnEx beyond its calibration length and domain.",
-              "figure_id": "figure-14-16",
-              "figure_number": "14",
-              "height": 244,
-              "image_path": "figures/2612.01233/figure-014.webp",
-              "kind": "figure",
-              "page": 12,
-              "width": 497
-            },
-            {
-              "caption": "Table 3: Evaluation benchmarks and calibration documents.",
-              "figure_id": "table-3-12",
-              "figure_number": "3",
-              "height": 312,
-              "image_path": "figures/2612.01233/table-015.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 502
-            },
-            {
-              "caption": "Table 2: Evaluated indexer and serving-kernel baselines.",
-              "figure_id": "table-2-13",
-              "figure_number": "2",
-              "height": 266,
-              "image_path": "figures/2612.01233/table-016.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 494
-            },
-            {
-              "caption": "Table 1: Properties of existing approaches and of AttnEx.",
-              "figure_id": "table-1-14",
-              "figure_number": "1",
-              "height": 205,
-              "image_path": "figures/2612.01233/table-017.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 452
-            },
-            {
-              "caption": "Table 4: Evaluated sparse-attention models.",
-              "figure_id": "table-4-10",
-              "figure_number": "4",
-              "height": 102,
-              "image_path": "figures/2612.01233/table-018.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 476
-            },
-            {
-              "caption": "Table 5: Hardware and software platforms.",
-              "figure_id": "table-5-11",
-              "figure_number": "5",
-              "height": 86,
-              "image_path": "figures/2612.01233/table-019.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 494
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01233/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2612.01233",
           "relevance": 8,
@@ -35398,271 +35868,10 @@
           "categories": [
             "cs.CL"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 4 | NCA architecture. For each attention head, an MLP scorer keeps the highest-scoring tokens of each chunk as anchors, and the remaining tokens of each block are merged into one summary token. The sinks and the recent window stay uncompressed. Heads keep different numbers of anchors, so their caches differ in size, and each head ℎ attends to its own cache with its own query 𝑞𝑡,ℎ, as in Equation (1). The example uses 𝐶=𝑊=8, 𝐵=4 and one sink.",
-              "figure_id": "figure-4-26",
-              "figure_number": "4",
-              "height": 581,
-              "image_path": "figures/2612.00550/figure-001.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 956
-            },
-            {
-              "caption": "Figure 6 | Accuracy score vs. compression ratio. (a–c) Long context: average of RULER, HELMET and LongBench. (d–e) Long reasoning: average of AIME, MATH-500 and LiveCodeBench. Both settings use up to 64K tokens. NCA matches or surpasses all other compression methods in every panel. It also stays close to the uncompressed model at 4× and 8× compression. TriAttention requires rotary position embeddings (RoPE), which Nemotron-3-Nano-4B lacks.",
-              "figure_id": "figure-6-24",
-              "figure_number": "6",
-              "height": 350,
-              "image_path": "figures/2612.00550/figure-002.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 977
-            },
-            {
-              "caption": "Figure 2 | (a) An agent’s cache grows in both phases. Cumulative input and generated tokens after each turn of a median-length reasoning-agent session from Open-SWE-Traces. (b) Compressing one or all layers: full attention vs. hybrid. Accuracy change when one attention layer is compressed 4× by KVzip, against the layer’s relative depth, on RULER at 64K (left) and HELMET recall and RAG (right). The dashed lines show all attention layers of a model compressed at once, each keeping the same fraction of its cache.",
-              "figure_id": "figure-2-11",
-              "figure_number": "2",
-              "height": 396,
-              "image_path": "figures/2612.00550/figure-003.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 977
-            },
-            {
-              "caption": "Figure 7 | Attention time vs. context length on Qwen3.5-4B. Time of one attention layer at batch 4 (log scale) for the uncompressed model and NCA, whose time includes its compression components (scorer, LoRAs, selection and summary tokens). Every head uses the ratio’s average budget. Labels give the speedup over the uncompressed model in (a) prefill and (b) decode, with compression cost amortized over the steps.",
-              "figure_id": "figure-7-10",
-              "figure_number": "7",
-              "height": 318,
-              "image_path": "figures/2612.00550/figure-004.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 978
-            },
-            {
-              "caption": "Figure 8 | Estimated throughput under static batching on Qwen3.5-4B at 4× compression on a single H100, with equal numbers of prompt and generated tokens per request. Request throughput relative to the uncompressed model (dashed) at the same length, (a) at batch 4 and (b) at the largest tested batch that fits in memory. Estimates combine measured prefill and sampled decode timings (Appendix D).",
-              "figure_id": "figure-8-1",
-              "figure_number": "8",
-              "height": 344,
-              "image_path": "figures/2612.00550/figure-005.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 977
-            },
-            {
-              "caption": "Figure 3 | Importance is concentrated in a few heads and tokens. (a) Share of the attention heads’ importance held by the most important heads, where a head’s importance is the positive part of its estimated negative log-likelihood (NLL) cost at anchor share 0 under the globally rescaled calibration proxy. (b) Share of a chunk’s KVzip importance held by its most important tokens, averaged over chunks and heads, with the range over layers shaded. On the dashed diagonals, all heads or all tokens would count equally.",
-              "figure_id": "figure-3-15",
-              "figure_number": "3",
-              "height": 347,
-              "image_path": "figures/2612.00550/figure-006.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 978
-            },
-            {
-              "caption": "Figure 5 | Per-head budgets at 4× compression. Share 𝑠ℎ of every attention head in every attention layer. A head with share 0 reads only summary tokens and the recent window, and a head with share 𝛼=4 keeps the whole chunk. The calibration assigns a share of 0 to 44–50% of the heads of the hybrid-attention models, compared with 9% on Qwen3-4B-Instruct-2507.",
-              "figure_id": "figure-5-9",
-              "figure_number": "5",
-              "height": 253,
-              "image_path": "figures/2612.00550/figure-007.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 973
-            },
-            {
-              "caption": "Figure 9 | Calibration curves at 4× compression. Change in answer NLL, normalized by the NLL of the compressed reference with all shares set to 1, as one head’s share 𝑠ℎ varies. Each gray line corresponds to one head. A head’s sensitivity is its cost at share 0, namely the increase in NLL when its share drops from 1 to 0, and the three most sensitive heads are highlighted, with layers numbered as in the model.",
-              "figure_id": "figure-9-16",
-              "figure_number": "9",
-              "height": 289,
-              "image_path": "figures/2612.00550/figure-008.webp",
-              "kind": "figure",
-              "page": 19,
-              "width": 978
-            },
-            {
-              "caption": "Figure 10 | Per-head budgets at 8× (top) and 16× (bottom) compression ratios, as used in training, on the candidate shares up to 𝛼. As the budget shrinks, more heads drop to share 0 and the remaining budget concentrates in fewer heads.",
-              "figure_id": "figure-10-17",
-              "figure_number": "10",
-              "height": 551,
-              "image_path": "figures/2612.00550/figure-009.webp",
-              "kind": "figure",
-              "page": 19,
-              "width": 972
-            },
-            {
-              "caption": "Figure 12 | Periodic weak spots: NCA vs. CSA on Qwen3.5-4B at 4× compression. Retrieval accuracy by source-key position modulo 32. Alternating bands mark groups of four tokens, which is CSA’s block size.",
-              "figure_id": "figure-12-23",
-              "figure_number": "12",
-              "height": 286,
-              "image_path": "figures/2612.00550/figure-010.webp",
-              "kind": "figure",
-              "page": 24,
-              "width": 494
-            },
-            {
-              "caption": "Table 6 | Long reasoning per benchmark, the scores averaged in Figure 6d–e: mean ± standard error over 8 seeds for AIME (the 2024 and 2025 problems) and 4 seeds for MATH-500 and LiveCodeBench (LCB). Best compressed method in bold.",
-              "figure_id": "table-6-13",
-              "figure_number": "6",
-              "height": 557,
-              "image_path": "figures/2612.00550/table-011.webp",
-              "kind": "table",
-              "page": 23,
-              "width": 860
-            },
-            {
-              "caption": "Table 3 | Non-uniform vs. uniform KV compression on Qwen3.5-4B. Best variant per ratio in bold.",
-              "figure_id": "table-3-2",
-              "figure_number": "3",
-              "height": 275,
-              "image_path": "figures/2612.00550/table-012.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 860
-            },
-            {
-              "caption": "Table 7 | Training without compression. Original models, uncompressed controls fine-tuned with the data and settings of NCA’s compressed-training stage, and NCA at 4× compression, evaluated as in Figure 6. Qwen3-4B-Instruct-2507 has no thinking mode and is not evaluated on long reasoning.",
-              "figure_id": "table-7-12",
-              "figure_number": "7",
-              "height": 309,
-              "image_path": "figures/2612.00550/table-013.webp",
-              "kind": "table",
-              "page": 23,
-              "width": 808
-            },
-            {
-              "caption": "Table 1 | Model configurations. Percentages are relative to the model’s parameters.",
-              "figure_id": "table-1-14",
-              "figure_number": "1",
-              "height": 140,
-              "image_path": "figures/2612.00550/table-014.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 971
-            },
-            {
-              "caption": "Table 9 | HELMET at 64K per category, Qwen3-4B-Instruct-2507.",
-              "figure_id": "table-9-22",
-              "figure_number": "9",
-              "height": 479,
-              "image_path": "figures/2612.00550/table-015.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 983
-            },
-            {
-              "caption": "Table 8 | RULER at 64K per task, Qwen3-4B-Instruct-2507.",
-              "figure_id": "table-8-21",
-              "figure_number": "8",
-              "height": 426,
-              "image_path": "figures/2612.00550/table-016.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 951
-            },
-            {
-              "caption": "Table 11 | RULER at 64K per task, Qwen3.5-4B.",
-              "figure_id": "table-11-3",
-              "figure_number": "11",
-              "height": 427,
-              "image_path": "figures/2612.00550/table-017.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 969
-            },
-            {
-              "caption": "Table 12 | HELMET at 64K per category, Qwen3.5-4B.",
-              "figure_id": "table-12-5",
-              "figure_number": "12",
-              "height": 415,
-              "image_path": "figures/2612.00550/table-018.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 983
-            },
-            {
-              "caption": "Table 10 | LongBench per task, Qwen3-4B-Instruct-2507.",
-              "figure_id": "table-10-4",
-              "figure_number": "10",
-              "height": 437,
-              "image_path": "figures/2612.00550/table-019.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 914
-            },
-            {
-              "caption": "Table 18 | HELMET per category at each context length on Qwen3.5-4B, with NCA at 4× compression ratio trained on 64K-token sequences. The 64K rows are the runs of Figure 6.",
-              "figure_id": "table-18-19",
-              "figure_number": "18",
-              "height": 498,
-              "image_path": "figures/2612.00550/table-020.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 983
-            },
-            {
-              "caption": "Table 15 | HELMET at 64K per category, Nemotron-3-Nano-4B.",
-              "figure_id": "table-15-7",
-              "figure_number": "15",
-              "height": 415,
-              "image_path": "figures/2612.00550/table-021.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 983
-            },
-            {
-              "caption": "Table 14 | RULER at 64K per task, Nemotron-3-Nano-4B.",
-              "figure_id": "table-14-8",
-              "figure_number": "14",
-              "height": 427,
-              "image_path": "figures/2612.00550/table-022.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 951
-            },
-            {
-              "caption": "Table 13 | LongBench per task, Qwen3.5-4B.",
-              "figure_id": "table-13-6",
-              "figure_number": "13",
-              "height": 437,
-              "image_path": "figures/2612.00550/table-023.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 923
-            },
-            {
-              "caption": "Table 16 | LongBench per task, Nemotron-3-Nano-4B.",
-              "figure_id": "table-16-18",
-              "figure_number": "16",
-              "height": 437,
-              "image_path": "figures/2612.00550/table-024.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 905
-            },
-            {
-              "caption": "Table 2 | Contexts longer than in training, on Qwen3.5-4B. NCA is trained at 4× compression on 64K-token sequences. HELMET’s settings stop at 128K.",
-              "figure_id": "table-2-25",
-              "figure_number": "2",
-              "height": 128,
-              "image_path": "figures/2612.00550/table-025.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 619
-            },
-            {
-              "caption": "Table 17 | RULER per task at each context length on Qwen3.5-4B, with NCA at 4× compression ratio trained on 64K-token sequences. The 64K rows are the runs of Figure 6.",
-              "figure_id": "table-17-20",
-              "figure_number": "17",
-              "height": 118,
-              "image_path": "figures/2612.00550/table-026.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 905
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.00550/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2612.00550",
           "relevance": 9,
@@ -35704,711 +35913,10 @@
             "cs.LG",
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 4: Serving performance of LFM3-1.7B on data-center GPUs. (a) Output throughput versus concurrency on one B300 (SGLang, BF16, 1,024 input / 256 output tokens, mean of 3 runs). (b, c) p95 end-to-end latency on one B200 under random traffic for two request shapes. LFM3-1.7B is served with Liquid’s RIPL and the baselines with vLLM, so these panels compare serving systems. Curves end where a model saturates or at the highest rate tested.",
-              "figure_id": "figure-4-2",
-              "figure_number": "4",
-              "height": 280,
-              "image_path": "figures/2612.00514/figure-001.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 953
-            },
-            {
-              "caption": "Fig. 2: LFM3 backbone architecture. Left: each of the 24 layers applies a sequence block and a SwiGLU feedforward network, each wrapped in sandwich normalization (RMSNorm before and after) with a residual connection. Right: the two sequence blocks. The gated short convolution multiplies a causal depthwise convolution by input-dependent gates B and C. Gated GQA applies RMSNorm to queries and keys, rotary embeddings (partial in global layers, full in sliding-window layers), and a per-head sigmoid output gate computed from the layer input. Bottom: the layer pattern.",
-              "figure_id": "figure-2-16",
-              "figure_number": "2",
-              "height": 862,
-              "image_path": "figures/2612.00514/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 840
-            },
-            {
-              "caption": "Fig. 8: LiquidCodec architecture.",
-              "figure_id": "figure-8-25",
-              "figure_number": "8",
-              "height": 352,
-              "image_path": "figures/2612.00514/figure-003.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 932
-            },
-            {
-              "caption": "Fig. 1: The LFM3 family and its post-training paths. All models share the LFM3-1.7B-Base backbone, and LFM3-Omni-2B starts from the audio mid-training checkpoint. The Liquid vision encoder is used in the VL, Omni, and both d1 models, the causal audio encoder in Audio, Omni, and d1-Omni, and LiquidCodec for speech output in Audio and Omni.",
-              "figure_id": "figure-1-33",
-              "figure_number": "1",
-              "height": 550,
-              "image_path": "figures/2612.00514/figure-004.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 976
-            },
-            {
-              "caption": "Fig. 10: Post-training pipeline of LFM3-1.7B. Six specialist teachers are trained with RL from the mixed-RL checkpoint and distilled back into it by MOPD.",
-              "figure_id": "figure-10-52",
-              "figure_number": "10",
-              "height": 402,
-              "image_path": "figures/2612.00514/figure-005.webp",
-              "kind": "figure",
-              "page": 19,
-              "width": 894
-            },
-            {
-              "caption": "Fig. 14: LFM3-Omni-2B architecture. Speech, images or video, and text are encoded into one input sequence for the LFM3-1.7B backbone. The language-model head produces text and tool calls, and the depth decoder and LiquidCodec turn backbone outputs into 24 kHz speech. In interleaved mode, the output alternates 6 text tokens with 12 speech frames (0.96 s of audio).",
-              "figure_id": "figure-14-20",
-              "figure_number": "14",
-              "height": 330,
-              "image_path": "figures/2612.00514/figure-006.webp",
-              "kind": "figure",
-              "page": 34,
-              "width": 582
-            },
-            {
-              "caption": "Fig. 5: LFM3-VL-2B architecture. Images use dynamic-resolution processing without spatial tiling. Video frames are embedded in pairs, and encoder layers operate independently within each pair. Each 2 × 2 block of patches becomes one visual token for the language backbone.",
-              "figure_id": "figure-5-39",
-              "figure_number": "5",
-              "height": 83,
-              "image_path": "figures/2612.00514/figure-007.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 803
-            },
-            {
-              "caption": "Fig. 3: Peak memory and decode speed versus context length with llama.cpp (Q4 0 weights, batch size 1, GPU offload, and decode generates 100 tokens after the prompt), on the devices and builds of Table 4. On the AMD device, memory is the sum of the host and GPU peaks. On the iPhone 17 Pro, a baseline’s curve ends at the last length before its run was killed (signal 9). LFM3-1.7B was measured for memory up to 262,144 tokens and for decode up to 131,072 tokens.",
-              "figure_id": "figure-3-3",
-              "figure_number": "3",
-              "height": 491,
-              "image_path": "figures/2612.00514/figure-008.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 898
-            },
-            {
-              "caption": "Fig. 16: Held-out wind-turbine inspection examples. Green dashed boxes are annotated defects, purple boxes are predictions of the fine-tuned LFM3-VL-2B, and orange boxes are predictions of GPT-6 Luna. Text below each image gives the predicted types. The top row and bottom center show defects found by the fine-tuned model. Bottom left and bottom right show the correct type predicted with a box that does not meet the overlap criterion. Examples are taken from the 18 qualitative examples released with the LFM3 announcement and are not a random sample. Images from WTBs2025 (Zhang, 2025), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boxes and labels were added by us.",
-              "figure_id": "figure-16-36",
-              "figure_number": "16",
-              "height": 767,
-              "image_path": "figures/2612.00514/figure-009.webp",
-              "kind": "figure",
-              "page": 46,
-              "width": 902
-            },
-            {
-              "caption": "Fig. 15: LFM3-Omni-2B compared with the specialist models. Normalized scores of LFM3-Omni-2B (solid) and of the specialist models (dashed: LFM3-1.7B, LFM3-VL-2B, and LFM3-Audio-2B) across text, vision, audio, and omni tasks (Table 50). The radius is proportional to the square root of the score, and rings mark 25, 50, 75, and 100. Omni-only tasks (dark arc) have no specialist counterpart.",
-              "figure_id": "figure-15-45",
-              "figure_number": "15",
-              "height": 612,
-              "image_path": "figures/2612.00514/figure-010.webp",
-              "kind": "figure",
-              "page": 40,
-              "width": 748
-            },
-            {
-              "caption": "Fig. 12: Serving performance of LFM3-VL-2B on data-center GPUs. (a) Output throughput versus concurrency on one B300 (SGLang, BF16, one 512 × 512 image with 1,024 input and at most 256 output tokens, mean of 3 runs). (b, c) p95 end-to-end latency on one B200 under random traffic with one 512 × 512 image for two request shapes. LFM models are served with RIPL and baselines with vLLM. Curves end where a model saturates or at the highest rate tested.",
-              "figure_id": "figure-12-14",
-              "figure_number": "12",
-              "height": 281,
-              "image_path": "figures/2612.00514/figure-011.webp",
-              "kind": "figure",
-              "page": 30,
-              "width": 953
-            },
-            {
-              "caption": "Fig. 6: Vision encoder quality versus compute. Mean accuracy over 13 vision-language benchmarks with a shared LFM2.5-230M language backbone, against theoretical encoder-plus-projector FLOPs. The Liquid encoder matches the Qwen3.5-2B encoder at 2.2× lower compute. Compared encoders: Qwen3.5 (Qwen Team, 2026), SigLIP2 (Tschannen et al., 2025), C-RADIOv4 (Ranzinger et al., 2026), Penguin (Zhang et al., 2026a), and Kimi-K3 (Kimi Team, 2026).",
-              "figure_id": "figure-6-40",
-              "figure_number": "6",
-              "height": 270,
-              "image_path": "figures/2612.00514/figure-012.webp",
-              "kind": "figure",
-              "page": 13,
-              "width": 565
-            },
-            {
-              "caption": "Fig. 13: LFM3-Audio-2B architecture. Input audio is encoded causally into 80 ms tokens. Generated speech is a sequence of frames of 12 LiquidCodec codes at 12.5 frames per second, which a small bidirectional depth decoder predicts from the backbone’s hidden state.",
-              "figure_id": "figure-13-64",
-              "figure_number": "13",
-              "height": 196,
-              "image_path": "figures/2612.00514/figure-013.webp",
-              "kind": "figure",
-              "page": 31,
-              "width": 886
-            },
-            {
-              "caption": "Fig. 20: Data mixtures of LFM3-Omni-2B. Share of sampled rows in omni mid-training and in SFT.",
-              "figure_id": "figure-20-15",
-              "figure_number": "20",
-              "height": 418,
-              "image_path": "figures/2612.00514/figure-014.webp",
-              "kind": "figure",
-              "page": 75,
-              "width": 832
-            },
-            {
-              "caption": "Fig. 7: Causal audio encoder. Every 8 spectrogram frames (80 ms) become one audio token. Because every layer is causal with bounded state, tokens are computed and prefilled into the backbone while the user is still speaking.",
-              "figure_id": "figure-7-26",
-              "figure_number": "7",
-              "height": 77,
-              "image_path": "figures/2612.00514/figure-015.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 822
-            },
-            {
-              "caption": "Fig. 11: MOPD makes responses longer. Mean response length after each post-training stage, averaged over AIME 2025, GPQA Diamond, IFBench, and MMLU-Pro.",
-              "figure_id": "figure-11-60",
-              "figure_number": "11",
-              "height": 216,
-              "image_path": "figures/2612.00514/figure-016.webp",
-              "kind": "figure",
-              "page": 24,
-              "width": 380
-            },
-            {
-              "caption": "Fig. 9: Pre-training stages of LFM3-1.7B-Base. Token counts are approximate, and the stages sum to about 22T tokens. Box widths are not to scale.",
-              "figure_id": "figure-9-54",
-              "figure_number": "9",
-              "height": 115,
-              "image_path": "figures/2612.00514/figure-017.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 860
-            },
-            {
-              "caption": "Fig. 17: Orchestration. One logged turn for “Open the drawer and put the red block into it”, after the first pull slipped off the drawer knob. The scene is the VLO’s camera input; orange: the point it emits for a second grasp, which a perception tool turns into a 3-D handle. Results and the next frame return for verification; the d1-2B monitor can cancel running skills.",
-              "figure_id": "figure-17-68",
-              "figure_number": "17",
-              "height": 232,
-              "image_path": "figures/2612.00514/figure-018.webp",
-              "kind": "figure",
-              "page": 48,
-              "width": 972
-            },
-            {
-              "caption": "Fig. 19: Manipulation. One decision at step 200 of a LIBERO-Long rollout (scene: agent-view input). The embodiment (teal) adds the projected proprioceptive state Wes at the placeholder token ⟨s⟩ and selects one of 15 output layers (Appendix I.3); right, the next eight normalized actions (dark gripper: closed; padding masked). Dashed teal: new or repurposed parameters.",
-              "figure_id": "figure-19-41",
-              "figure_number": "19",
-              "height": 71,
-              "image_path": "figures/2612.00514/figure-019.webp",
-              "kind": "figure",
-              "page": 50,
-              "width": 890
-            },
-            {
-              "caption": "Fig. 18: Navigation. One decision at step 65 of R2R val-unseen episode 1600 (Matterport3D; the instruction ends “stop on the left of the first dining chair”). Both cell tokens select the cell beside the chair (orange), and the residual codes decode to ten SE(2) waypoints (Equation 13 in Appendix I.2), drawn on the current frame (left, blue; inset: cell grid) and top-down in the robot frame with one, two, and three codes.",
-              "figure_id": "figure-18-49",
-              "figure_number": "18",
-              "height": 61,
-              "image_path": "figures/2612.00514/figure-020.webp",
-              "kind": "figure",
-              "page": 49,
-              "width": 760
-            },
-            {
-              "caption": "Table 2: Hardware-in-the-loop search targets in LFM3 and the designs selected for each.",
-              "figure_id": "table-2-1",
-              "figure_number": "2",
-              "height": 406,
-              "image_path": "figures/2612.00514/table-021.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 977
-            },
-            {
-              "caption": "Table 3: LFM3 backbone hyperparameters compared with LFM2. LFM2 values are taken from Liquid AI (2025). KV cache per token counts keys and values of all layers whose cache grows with context, at 2 bytes per element. Both LFM3 and LFM2 use QK-Norm and tied embeddings. ρ is the fraction of each head that is rotated and b is the RoPE base.",
-              "figure_id": "table-3-61",
-              "figure_number": "3",
-              "height": 379,
-              "image_path": "figures/2612.00514/table-022.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 794
-            },
-            {
-              "caption": "Table 4: Edge inference of LFM3-1.7B with llama.cpp (Q4 0 weights, 32K context, batch size 1, 100 generated tokens, GPU offload). Prefill and decode in tokens/s, peak memory in GB. Best per column in bold. The last row gives the advantage of LFM3-1.7B over the best baseline on each metric (throughput ratio for prefill and decode, and baseline-to-LFM3-1.7B ratio for memory). On the AMD device, peak memory is the sum of the host and GPU peaks from the same run, which can slightly overstate usage. On Apple devices, it is the process footprint, which includes Metal allocations.",
-              "figure_id": "table-4-22",
-              "figure_number": "4",
-              "height": 306,
-              "image_path": "figures/2612.00514/table-023.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 977
-            },
-            {
-              "caption": "Table 1: Released LFM3 checkpoints: the base model and the six post-trained models. Parameter counts and context lengths are those of the released checkpoints. LFM3-VL-2B comprises the 1.73B-parameter language model, a 164M-parameter vision encoder, and a 25M-parameter projector.",
-              "figure_id": "table-1-66",
-              "figure_number": "1",
-              "height": 245,
-              "image_path": "figures/2612.00514/table-024.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 977
-            },
-            {
-              "caption": "Table 16: Audio evaluation. Best per row in bold, second best underlined. A dash indicates that the model does not support the task or was not evaluated. Benchmark references are listed in Appendix J. VoiceBench is evaluated directly from audio to text for all models, without an ASR-then-text cascade for NVIDIA Audex. The VoiceBench average is the mean of its 9 subsets, with the three judge scores (1–5) multiplied by 20.",
-              "figure_id": "table-16-34",
-              "figure_number": "16",
-              "height": 821,
-              "image_path": "figures/2612.00514/table-025.webp",
-              "kind": "table",
-              "page": 33,
-              "width": 980
-            },
-            {
-              "caption": "Table 21: Vision results of LFM3-Omni-2B. Best per row in bold, second best underlined. OCRBench is out of 1,000, and DocVQA and InfoVQA use ANLS. RefCOCO boxes are parsed in each model’s native coordinate format (Phi-4-multimodal outputs could not be parsed reliably and are not scored). MVBench and Video-MME use frames without audio.",
-              "figure_id": "table-21-18",
-              "figure_number": "21",
-              "height": 639,
-              "image_path": "figures/2612.00514/table-026.webp",
-              "kind": "table",
-              "page": 39,
-              "width": 882
-            },
-            {
-              "caption": "Table 15: Edge inference of LFM3-VL-2B with llama.cpp, using a Q4 0 language model and an F16 vision projector. Each request contains one 512 × 512 image and 1,024 text tokens and generates 256 tokens. Prefill and decode in tokens/s, peak memory in GB. Best per column in bold. The last row is defined as in Table 4, and values below 1 mean that a baseline is better.",
-              "figure_id": "table-15-17",
-              "figure_number": "15",
-              "height": 295,
-              "image_path": "figures/2612.00514/table-027.webp",
-              "kind": "table",
-              "page": 29,
-              "width": 980
-            },
-            {
-              "caption": "Table 5: Edge inference of LFM3-1.7B at 128K context with llama.cpp (Q4 0 weights, 131,072-token prompt, batch size 1, 100 generated tokens, GPU offload), on the devices and builds of Table 4. Prefill and decode in tokens/s, peak memory in GB. killed: the app was killed (signal 9) during the run, so no value was recorded. The last row gives the advantage of LFM3-1.7B over the best baseline, computed as in Table 4.",
-              "figure_id": "table-5-23",
-              "figure_number": "5",
-              "height": 269,
-              "image_path": "figures/2612.00514/table-028.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 973
-            },
-            {
-              "caption": "Table 10: Components of the RL objective (Equation 5) in each RL stage. Seq-mean is seq-mean-tokenmean. A scale s of 1 means that advantages are not divided by the standard deviation of the group, and βKL = 0 means no KL penalty. The specialist teachers use their own settings.",
-              "figure_id": "table-10-65",
-              "figure_number": "10",
-              "height": 333,
-              "image_path": "figures/2612.00514/table-029.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 978
-            },
-            {
-              "caption": "Table 12: Evaluation of LFM3-1.7B. The SFT, Mixed RL, and MOPD columns are earlier checkpoints of LFM3-1.7B, and the Agentic RL column is the released model. Best score per row among the released models in bold, second best underlined. All models are evaluated by Liquid AI and served the same way (vLLM, BF16, full context length). For AA-Omniscience we report the index together with its accuracy and non-hallucination components. The index scores +1 for a correct answer, −1 for an incorrect one, and 0 for an abstention, scaled to [−100, 100]. The non-hallucination rate is the share of questions not answered correctly on which the model did not give an incorrect answer. Benchmark references are listed in Appendix J.",
-              "figure_id": "table-12-6",
-              "figure_number": "12",
-              "height": 885,
-              "image_path": "figures/2612.00514/table-030.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 975
-            },
-            {
-              "caption": "Table 52: Codec reconstruction quality. Bold and underlined scores indicate the best and second-best distinct values per test set and metric, including ties at the reported precision.",
-              "figure_id": "table-52-69",
-              "figure_number": "52",
-              "height": 779,
-              "image_path": "figures/2612.00514/table-031.webp",
-              "kind": "table",
-              "page": 84,
-              "width": 956
-            },
-            {
-              "caption": "Table 42: Full vision-language results (part 1).",
-              "figure_id": "table-42-62",
-              "figure_number": "42",
-              "height": 691,
-              "image_path": "figures/2612.00514/table-032.webp",
-              "kind": "table",
-              "page": 76,
-              "width": 975
-            },
-            {
-              "caption": "Table 43: Full vision-language results (part 2).",
-              "figure_id": "table-43-44",
-              "figure_number": "43",
-              "height": 677,
-              "image_path": "figures/2612.00514/table-033.webp",
-              "kind": "table",
-              "page": 77,
-              "width": 977
-            },
-            {
-              "caption": "Table 28: Accuracy of the quantized GGUF files, measured on AMD MI325X GPUs. ∆ is the change of the average. Top: LFM3-1.7B with thinking on, temperature 0.6, top-p 1.0, no top-k cutoff, no repetition penalty, and a 32,768-token context. Middle: LFM3-VL-2B with the F16 vision projector, thinking on, temperature 0.1, top-k 50, repetition penalty 1.1, and at most 16,384 output tokens. Bottom: LFM3-Audio-2B word error rate in % (lower is better) on llama.cpp with greedy decoding. English is the mean over the eight English test sets of Table 16, with URGENT 2024 (Zhang et al., 2024b) shown on its own, and FLEURS is the mean over seven languages. Q4 0, no QAD is not released. It shows the quality of plain post-training quantization to Q4 0.",
-              "figure_id": "table-28-37",
-              "figure_number": "28",
-              "height": 523,
-              "image_path": "figures/2612.00514/table-034.webp",
-              "kind": "table",
-              "page": 45,
-              "width": 980
-            },
-            {
-              "caption": "Table 50: Normalized scores underlying Figure 15. The vision rows match Table 14. In the audio rows, speech recognition is 100 minus the word error rate and TTS quality is 20 times the UTMOSv2 score, and all audio scores come from Tables 16 and 22. The LFM3-1.7B scores for IFEval, BFCL V4, and RULER are those of Table 12. GSM8K and MMLU-Pro are not in Table 12 and are evaluated with the same setup (Section 7.6), with MMLU-Pro averaged over four runs. LFM3-1.7B is tested on RULER at 128K tokens, as in Table 12, and LFM3-Omni-2B at its full 32K context. LFM3-Omni-2B answers MMLU-Pro with at most 4,096 output tokens.",
-              "figure_id": "table-50-63",
-              "figure_number": "50",
-              "height": 628,
-              "image_path": "figures/2612.00514/table-035.webp",
-              "kind": "table",
-              "page": 83,
-              "width": 802
-            },
-            {
-              "caption": "Table 7: Speech generation ablation. Each cell gives the word or character error rate (%, lower is better) / UTMOSv2 (higher is better). All TTS models use a pre-trained LFM3-1.7B backbone with a six-layer autoregressive depth decoder. Speech is generated from text alone, without a reference speech prompt. Scores aggregate three generation trials.",
-              "figure_id": "table-7-9",
-              "figure_number": "7",
-              "height": 190,
-              "image_path": "figures/2612.00514/table-036.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 980
-            },
-            {
-              "caption": "Table 20: Cross-modal evaluation of LFM3-Omni-2B. Best per row in bold, second best underlined. POPE is the F1 score over the adversarial, popular, and random subsets.",
-              "figure_id": "table-20-7",
-              "figure_number": "20",
-              "height": 413,
-              "image_path": "figures/2612.00514/table-037.webp",
-              "kind": "table",
-              "page": 38,
-              "width": 894
-            },
-            {
-              "caption": "Table 17: Edge inference of LFM3-Audio-2B with llama.cpp. Prefill and decode in tokens/s, peak memory in GB. Baselines are Qwen2.5-Omni-3B (Xu et al., 2025), Gemma 4 E4B (Google DeepMind, 2026), Voxtral Mini 3B (Liu et al., 2025a), and MiniCPM-o 4.5 (Cui et al., 2026). Best per column in bold. The last row is defined as in Table 4.",
-              "figure_id": "table-17-21",
-              "figure_number": "17",
-              "height": 295,
-              "image_path": "figures/2612.00514/table-038.webp",
-              "kind": "table",
-              "page": 34,
-              "width": 977
-            },
-            {
-              "caption": "Table 51: LiquidCodec configuration.",
-              "figure_id": "table-51-70",
-              "figure_number": "51",
-              "height": 323,
-              "image_path": "figures/2612.00514/table-039.webp",
-              "kind": "table",
-              "page": 84,
-              "width": 872
-            },
-            {
-              "caption": "Table 25: d1-Omni-2B with written versus spoken input. Scores are effective accuracy (0 is chance, 100 is all correct). In the second group, synthetic voices read the question and short state of 1,284 test rows aloud in each row’s language.",
-              "figure_id": "table-25-5",
-              "figure_number": "25",
-              "height": 356,
-              "image_path": "figures/2612.00514/table-040.webp",
-              "kind": "table",
-              "page": 43,
-              "width": 727
-            },
-            {
-              "caption": "Table 14: Vision-language results by category. The number of benchmarks per category is given in parentheses. Best per row in bold, second best underlined. A dash in the parameter row marks a model whose size is not reported. InternVL3.5-4B has no agentic capabilities, and its average is over 61 benchmarks.",
-              "figure_id": "table-14-38",
-              "figure_number": "14",
-              "height": 248,
-              "image_path": "figures/2612.00514/table-041.webp",
-              "kind": "table",
-              "page": 28,
-              "width": 975
-            },
-            {
-              "caption": "Table 23: Question types supported by the d1 models. A value or box with P(found) < 0.5 is reported as missing.",
-              "figure_id": "table-23-27",
-              "figure_number": "23",
-              "height": 245,
-              "image_path": "figures/2612.00514/table-042.webp",
-              "kind": "table",
-              "page": 42,
-              "width": 977
-            },
-            {
-              "caption": "Table 19: Cross-modal SFT data of LFM3-Omni-2B, 9.3M chats in total. A chat is one conversation in one pair of input and output modalities. Tasks are listed from largest to smallest.",
-              "figure_id": "table-19-48",
-              "figure_number": "19",
-              "height": 254,
-              "image_path": "figures/2612.00514/table-043.webp",
-              "kind": "table",
-              "page": 36,
-              "width": 849
-            },
-            {
-              "caption": "Table 47: Vision benchmarks of the d1 models. Best per row in bold, second best underlined.",
-              "figure_id": "table-47-47",
-              "figure_number": "47",
-              "height": 440,
-              "image_path": "figures/2612.00514/table-044.webp",
-              "kind": "table",
-              "page": 81,
-              "width": 456
-            },
-            {
-              "caption": "Table 24: Decision benchmarks. Best per row in bold, second best underlined. The average is over the 25 public benchmarks scored for all four models (the seven public decision benchmarks above and the 18 vision benchmarks in Table 47). Benchmark references are listed in Appendix J.",
-              "figure_id": "table-24-28",
-              "figure_number": "24",
-              "height": 312,
-              "image_path": "figures/2612.00514/table-045.webp",
-              "kind": "table",
-              "page": 42,
-              "width": 577
-            },
-            {
-              "caption": "Table 9: The two phases of SFT for LFM3-1.7B. Both phases use AdamW with β2 = 0.95, a weight decay of 0.1, and gradient clipping at 1.0, on packed sequences with the loss on assistant turns only. The first phase warms up for 200 steps. Trained tokens include padding from sequence packing.",
-              "figure_id": "table-9-51",
-              "figure_number": "9",
-              "height": 185,
-              "image_path": "figures/2612.00514/table-046.webp",
-              "kind": "table",
-              "page": 19,
-              "width": 514
-            },
-            {
-              "caption": "Table 11: MOPD results across domains. Each score is the mean over the domain’s benchmarks. ∆ is MOPD minus Mixed RL, and Rec. is the share of the teacher’s gain the student recovers. Bold marks a student above its teacher.",
-              "figure_id": "table-11-11",
-              "figure_number": "11",
-              "height": 216,
-              "image_path": "figures/2612.00514/table-047.webp",
-              "kind": "table",
-              "page": 21,
-              "width": 977
-            },
-            {
-              "caption": "Table 46: Training-stage results continued from Table 44 (3/3). Scores are on a 0–100 scale.",
-              "figure_id": "table-46-67",
-              "figure_number": "46",
-              "height": 1173,
-              "image_path": "figures/2612.00514/table-048.webp",
-              "kind": "table",
-              "page": 80,
-              "width": 973
-            },
-            {
-              "caption": "Table 44: Per-benchmark results across vision training stages, with and without thinking. Scores are on a 0–100 scale.",
-              "figure_id": "table-44-24",
-              "figure_number": "44",
-              "height": 873,
-              "image_path": "figures/2612.00514/table-049.webp",
-              "kind": "table",
-              "page": 78,
-              "width": 973
-            },
-            {
-              "caption": "Table 45: Training-stage results continued from Table 44 (2/3). Scores are on a 0–100 scale.",
-              "figure_id": "table-45-13",
-              "figure_number": "45",
-              "height": 856,
-              "image_path": "figures/2612.00514/table-050.webp",
-              "kind": "table",
-              "page": 79,
-              "width": 970
-            },
-            {
-              "caption": "Table 6: Codec speed. Real-time factor (processing time divided by audio duration, lower is better) in FP32 on a single CPU thread of an Apple M4 Max.",
-              "figure_id": "table-6-10",
-              "figure_number": "6",
-              "height": 140,
-              "image_path": "figures/2612.00514/table-051.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 760
-            },
-            {
-              "caption": "Table 8: Pre-training stages. The mid-training phase accounts for the final 3.5T tokens.",
-              "figure_id": "table-8-53",
-              "figure_number": "8",
-              "height": 206,
-              "image_path": "figures/2612.00514/table-052.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 890
-            },
-            {
-              "caption": "Table 22: Audio results of LFM3-Omni-2B. Metrics as in Table 16. VoiceBench is the mean of its 9 subsets, with the three judge scores (1–5) multiplied by 20. Phi-4-multimodal does not support Korean speech and is not scored on multilingual ASR.",
-              "figure_id": "table-22-19",
-              "figure_number": "22",
-              "height": 231,
-              "image_path": "figures/2612.00514/table-053.webp",
-              "kind": "table",
-              "page": 39,
-              "width": 886
-            },
-            {
-              "caption": "Table 29: Embodied models built from the LFM3-VL-2B SFT checkpoint. Episodes: unique episodes in the training data, excluding non-robot VL samples. Latency: end-to-end on a Jetson AGX Orin, TensorRT (NVIDIA, 2026d), FP16 (Appendix I).",
-              "figure_id": "table-29-12",
-              "figure_number": "29",
-              "height": 162,
-              "image_path": "figures/2612.00514/table-054.webp",
-              "kind": "table",
-              "page": 47,
-              "width": 977
-            },
-            {
-              "caption": "Table 39: Training data mixture by task category for LFM3-Audio-2B. Audio hours count input and output audio over the distinct datasets used in either stage. Proportions are shares of training context positions (text tokens plus audio frames at 12.5 Hz). These shares are sampling weights corrected for average item length.",
-              "figure_id": "table-39-31",
-              "figure_number": "39",
-              "height": 254,
-              "image_path": "figures/2612.00514/table-055.webp",
-              "kind": "table",
-              "page": 74,
-              "width": 590
-            },
-            {
-              "caption": "Table 35: Domain breakdown of the multimodal mid-training data mixture for LFM3-VL-2B. Shares are by examples in the final mix.",
-              "figure_id": "table-35-58",
-              "figure_number": "35",
-              "height": 254,
-              "image_path": "figures/2612.00514/table-056.webp",
-              "kind": "table",
-              "page": 73,
-              "width": 518
-            },
-            {
-              "caption": "Table 36: Domain breakdown of the multimodal SFT mixture for LFM3-VL-2B. Shares are by examples in the final mix after filtering and deduplication.",
-              "figure_id": "table-36-30",
-              "figure_number": "36",
-              "height": 254,
-              "image_path": "figures/2612.00514/table-057.webp",
-              "kind": "table",
-              "page": 74,
-              "width": 518
-            },
-            {
-              "caption": "Table 27: Released checkpoint formats. BF16, FP8, and NVFP4 target GPU serving. GGUF (llama.cpp), MLX (Apple silicon), and ONNX (ONNX Runtime) target on-device inference.",
-              "figure_id": "table-27-59",
-              "figure_number": "27",
-              "height": 208,
-              "image_path": "figures/2612.00514/table-058.webp",
-              "kind": "table",
-              "page": 44,
-              "width": 606
-            },
-            {
-              "caption": "Table 38: Hyperparameters of vision RL.",
-              "figure_id": "table-38-32",
-              "figure_number": "38",
-              "height": 254,
-              "image_path": "figures/2612.00514/table-059.webp",
-              "kind": "table",
-              "page": 74,
-              "width": 468
-            },
-            {
-              "caption": "Table 37: Domain breakdown of the vision RL mixture. Shares are by training prompts.",
-              "figure_id": "table-37-29",
-              "figure_number": "37",
-              "height": 231,
-              "image_path": "figures/2612.00514/table-060.webp",
-              "kind": "table",
-              "page": 74,
-              "width": 468
-            },
-            {
-              "caption": "Table 33: Scores of LFM3-1.7B after each post-training stage. Each row is the checkpoint that the stage passes on to the next one, and the last row is the released model (Table 12). The last column is the AAOmniscience index, which is not an accuracy. EOps-Gym stands for EnterpriseOps-Gym and LCB for LiveCodeBench.",
-              "figure_id": "table-33-56",
-              "figure_number": "33",
-              "height": 54,
-              "image_path": "figures/2612.00514/table-061.webp",
-              "kind": "table",
-              "page": 73,
-              "width": 978
-            },
-            {
-              "caption": "Table 48: Output throughput (tokens/s) of LFM3-1.7B and baselines versus number of concurrent requests (1,024 input / 256 output tokens). Best per column in bold.",
-              "figure_id": "table-48-46",
-              "figure_number": "48",
-              "height": 186,
-              "image_path": "figures/2612.00514/table-062.webp",
-              "kind": "table",
-              "page": 81,
-              "width": 973
-            },
-            {
-              "caption": "Table 49: Output throughput (tokens/s) of LFM3-VL-2B and baselines versus number of concurrent requests (one 512 × 512 image, 1,024 input / 256 output tokens). Best per column in bold.",
-              "figure_id": "table-49-43",
-              "figure_number": "49",
-              "height": 181,
-              "image_path": "figures/2612.00514/table-063.webp",
-              "kind": "table",
-              "page": 82,
-              "width": 973
-            },
-            {
-              "caption": "Table 26: Decision latency in milliseconds (last column: states per second). Warm calls after compilation in BF16, median of 20 calls, best of three runs on H100 and M5 Pro.",
-              "figure_id": "table-26-4",
-              "figure_number": "26",
-              "height": 194,
-              "image_path": "figures/2612.00514/table-064.webp",
-              "kind": "table",
-              "page": 43,
-              "width": 818
-            },
-            {
-              "caption": "Table 31: Manipulation success rates (%). Checkpoint: final training data (one checkpoint per LIBERO suite where marked); several baselines start from broader robot pre-training. Published results, 10–200 evaluation episodes per task (ours: 50); GR00T N1 uses 300 GR1 demonstrations per task; StarVLA-α 2B: size ablation.",
-              "figure_id": "table-31-42",
-              "figure_number": "31",
-              "height": 174,
-              "image_path": "figures/2612.00514/table-065.webp",
-              "kind": "table",
-              "page": 50,
-              "width": 890
-            },
-            {
-              "caption": "Table 32: Mixed RL data. Share of training prompts per domain, rounded.",
-              "figure_id": "table-32-55",
-              "figure_number": "32",
-              "height": 146,
-              "image_path": "figures/2612.00514/table-066.webp",
-              "kind": "table",
-              "page": 73,
-              "width": 980
-            },
-            {
-              "caption": "Table 13: Training before vision RL. Token counts include text and visual tokens.",
-              "figure_id": "table-13-8",
-              "figure_number": "13",
-              "height": 140,
-              "image_path": "figures/2612.00514/table-067.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 973
-            },
-            {
-              "caption": "Table 18: Training of LFM3-Omni-2B before RL. Token counts include text, visual, and audio tokens. Every stage trains on about 4.2M tokens per step. SFT packs conversations into sequences of 43K tokens, with attention restricted to each conversation.",
-              "figure_id": "table-18-35",
-              "figure_number": "18",
-              "height": 120,
-              "image_path": "figures/2612.00514/table-068.webp",
-              "kind": "table",
-              "page": 35,
-              "width": 790
-            },
-            {
-              "caption": "Table 34: Mean response length of LFM3-1.7B in tokens after each post-training stage. A dash marks a stage that was not evaluated on that benchmark.",
-              "figure_id": "table-34-57",
-              "figure_number": "34",
-              "height": 83,
-              "image_path": "figures/2612.00514/table-069.webp",
-              "kind": "table",
-              "page": 73,
-              "width": 977
-            },
-            {
-              "caption": "Table 30: Navigation on val-unseen. Results use 1,000 episodes per split under a strict protocol: continuous control, no wall sliding, and success only on the agent’s own stop (LightNav-0’s evaluation enables sliding and credits a stop at the budget). SR: success rate; SPL: success weighted by path length; NE: final goal distance (m); OSR: oracle success rate.",
-              "figure_id": "table-30-50",
-              "figure_number": "30",
-              "height": 61,
-              "image_path": "figures/2612.00514/table-070.webp",
-              "kind": "table",
-              "page": 49,
-              "width": 760
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.00514/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2612.00514",
           "relevance": 9,
@@ -36449,181 +35957,10 @@
           "categories": [
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Overview of NSF.",
-              "figure_id": "figure-1-17",
-              "figure_number": "1",
-              "height": 813,
-              "image_path": "figures/2612.00301/figure-001.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 333
-            },
-            {
-              "caption": "Figure 2: One recurrent solving step of NSF. The current error logits induce soft syndrome feedback, which conditions edge-gated message passing and a sample- and step-dependent global controller. Check-node states are updated first by Rc; the updated check states then inform the variable-node update Rv . The resulting variable states produce a correction to the error logits. The updated error estimate is checked against the observed syndrome: decoding stops when the parity constraints are satisfied, or proceeds to the next iteration, up to Tmax. The same learned transition is shared across iterations.",
-              "figure_id": "figure-2-8",
-              "figure_number": "2",
-              "height": 542,
-              "image_path": "figures/2612.00301/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 796
-            },
-            {
-              "caption": "Figure 3: BER comparison on six long-code benchmarks. NSF and NSF-Shared are compared with EfficientMPT and BP-50; MMPD is shown where available.",
-              "figure_id": "figure-3-12",
-              "figure_number": "3",
-              "height": 438,
-              "image_path": "figures/2612.00301/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 817
-            },
-            {
-              "caption": "Figure 4: BER comparison on the two longest LDPC codes.",
-              "figure_id": "figure-4-11",
-              "figure_number": "4",
-              "height": 436,
-              "image_path": "figures/2612.00301/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 292
-            },
-            {
-              "caption": "Figure 5: BER comparison on LDPC codes. NSF and NSF-Shared are compared with BP-50, the Cammerer GNN, and the Tian EW-GNN at T = 8 and T = 30.",
-              "figure_id": "figure-5-5",
-              "figure_number": "5",
-              "height": 212,
-              "image_path": "figures/2612.00301/figure-005.webp",
-              "kind": "figure",
-              "page": 26,
-              "width": 545
-            },
-            {
-              "caption": "Figure 6: FER comparison on LDPC (1056, 880) for BP-50, EfficientMPT, NSF, and NSF-Shared.",
-              "figure_id": "figure-6-7",
-              "figure_number": "6",
-              "height": 203,
-              "image_path": "figures/2612.00301/figure-006.webp",
-              "kind": "figure",
-              "page": 26,
-              "width": 279
-            },
-            {
-              "caption": "Table 2: Computational efficiency. Percentages are relative to EfficientMPT (100%) for the same code. Memory denotes the model-related peak inference footprint. The NSF / NSF-S columns at 4 dB use the measured mean stopping time; NSF max uses all Tmax = 12 iterations.",
-              "figure_id": "table-2-16",
-              "figure_number": "2",
-              "height": 487,
-              "image_path": "figures/2612.00301/table-007.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 830
-            },
-            {
-              "caption": "Table 1: Comparison of decoding performance at three SNR values (4, 5, 6 dB) for EfficientMPT, CrossMPT, MMPD, and NSF. Results are reported as the negative natural logarithm of BER (− ln(BER) ↑). We additionally report the average number of recurrent iterations used by NSF before termination, denoted by TNSF.",
-              "figure_id": "table-1-1",
-              "figure_number": "1",
-              "height": 138,
-              "image_path": "figures/2612.00301/table-008.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 822
-            },
-            {
-              "caption": "Table 3: Additional short-code decoding results at three SNR values (4, 5, and 6 dB). Results are reported as − ln(BER)↑. EfficientMPT and CrossMPT values are converted from the BER results reported by Park et al. (2026).",
-              "figure_id": "table-3-2",
-              "figure_number": "3",
-              "height": 233,
-              "image_path": "figures/2612.00301/table-009.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 818
-            },
-            {
-              "caption": "Table 5: Component ablations on LDPC (1056, 880). Results are reported as − ln(BER) ↑. Each variant changes a single component of NSF.",
-              "figure_id": "table-5-14",
-              "figure_number": "5",
-              "height": 129,
-              "image_path": "figures/2612.00301/table-010.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 644
-            },
-            {
-              "caption": "Table 4: Component ablations on LDPC (121, 60). Results are reported as − ln(BER)↑. Each variant changes a single component of NSF while retaining the same training and evaluation protocol.",
-              "figure_id": "table-4-13",
-              "figure_number": "4",
-              "height": 129,
-              "image_path": "figures/2612.00301/table-011.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 477
-            },
-            {
-              "caption": "Table 6: Comparison of message-passing rules on short codes. Results are reported as − ln(BER)↑ after 1000 training epochs. All variants share the same recurrent NSF solver and differ only in the message aggregation rule.",
-              "figure_id": "table-6-10",
-              "figure_number": "6",
-              "height": 140,
-              "image_path": "figures/2612.00301/table-012.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 740
-            },
-            {
-              "caption": "Table 8: Code-dependent quantities used in the computational-efficiency analysis. Here, m is the number of parity checks, E = ∥H∥0 is the number of Tanner-graph edges, and the last two columns report the mean recurrent stopping times at 4 dB for NSF and NSF-Shared.",
-              "figure_id": "table-8-15",
-              "figure_number": "8",
-              "height": 332,
-              "image_path": "figures/2612.00301/table-013.webp",
-              "kind": "table",
-              "page": 24,
-              "width": 546
-            },
-            {
-              "caption": "Table 10: Comparison with graph-based neural decoders on LDPC (121, 60). Results are reported as the negative natural logarithm of BER (− ln(BER) ↑).",
-              "figure_id": "table-10-4",
-              "figure_number": "10",
-              "height": 656,
-              "image_path": "figures/2612.00301/table-014.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 540
-            },
-            {
-              "caption": "Table 9: Mean number of recurrent iterations T for NSF and NSF-S. (a) Short BCH and Polar codes",
-              "figure_id": "table-9-3",
-              "figure_number": "9",
-              "height": 114,
-              "image_path": "figures/2612.00301/table-015.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 827
-            },
-            {
-              "caption": "Table 11: Frame error rate (FER↓) on LDPC (121, 60) at Eb/N0 = {4, 5, 6} dB.",
-              "figure_id": "table-11-6",
-              "figure_number": "11",
-              "height": 77,
-              "image_path": "figures/2612.00301/table-016.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 582
-            },
-            {
-              "caption": "Table 7: Message-passing variants on the long LDPC (576, 432) code. Results are − ln(BER)↑.",
-              "figure_id": "table-7-9",
-              "figure_number": "7",
-              "height": 109,
-              "image_path": "figures/2612.00301/table-017.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 360
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.00301/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2612.00301",
           "relevance": 6,
@@ -36658,191 +35995,10 @@
             "cs.CL",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: The routed part of a mixture-of-experts module. Each selected expert receives the same token state, and the router’s weights determine how their outputs are combined. The inset expands one gated feed-forward expert.",
-              "figure_id": "figure-1-10",
-              "figure_number": "1",
-              "height": 575,
-              "image_path": "figures/2611.41874/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 876
-            },
-            {
-              "caption": "Figure 6: Expert-streaming tradeoffs for Q3 on a 24GB M5 MacBook Air with short prompts and native attention. RAM is peak decode process footprint. The points are measured settings retained after filtering, and the faces linearly interpolate KL between them. The star marks the 32-resident, +1.5-bias benchmark setting.",
-              "figure_id": "figure-6-18",
-              "figure_number": "6",
-              "height": 610,
-              "image_path": "figures/2611.41874/figure-002.webp",
-              "kind": "figure",
-              "page": 16,
-              "width": 922
-            },
-            {
-              "caption": "Figure 4: Attention streaming with Residency-Biased Attention (RBA). The index covers the entire history. Early queries control residency of full KV blocks. In the reranking policy the current query chooses active blocks from the resident pool, and the selected full keys and values define the attention output.",
-              "figure_id": "figure-4-16",
-              "figure_number": "4",
-              "height": 994,
-              "image_path": "figures/2611.41874/figure-003.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 994
-            },
-            {
-              "caption": "Figure 2: Qwen Sparse Attention. The indexer scores compact reference keys to select blocks. The main attention computation uses the individual keys and values at the selected positions.",
-              "figure_id": "figure-2-17",
-              "figure_number": "2",
-              "height": 769,
-              "image_path": "figures/2611.41874/figure-004.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 810
-            },
-            {
-              "caption": "Figure 3: Expert streaming. Early scores determine admissions to the resident pool. The destination layer selects active experts from that pool using its current hidden state.",
-              "figure_id": "figure-3-1",
-              "figure_number": "3",
-              "height": 673,
-              "image_path": "figures/2611.41874/figure-005.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 722
-            },
-            {
-              "caption": "Figure 5: Example of grouped quantization for a single expert neuron. The code determines a relative value and the scale determines the magnitude shared across the group. Recovery updates the scale while the codes stay fixed.",
-              "figure_id": "figure-5-7",
-              "figure_number": "5",
-              "height": 535,
-              "image_path": "figures/2611.41874/figure-006.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 552
-            },
-            {
-              "caption": "Table 2: Effect of Residency-Biased Attention (RBA) on Q3 task scores (%). GPU evaluation applies the phone’s selection policy with simulated KV residency. Both Q3 configurations use the same checkpoint and expert streaming settings. Qwen3.8-Flash-Next is the parent-model reference.",
-              "figure_id": "table-2-2",
-              "figure_number": "2",
-              "height": 277,
-              "image_path": "figures/2611.41874/table-007.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 690
-            },
-            {
-              "caption": "Table 3: Ternary task scores (%) under a low-memory deployment configuration and an unrestricted baseline. Both use the same ternary checkpoint and native attention selection. Expert routing and KV precision change together. Qwen3.8-Flash-Next is the parent-model reference.",
-              "figure_id": "table-3-15",
-              "figure_number": "3",
-              "height": 247,
-              "image_path": "figures/2611.41874/table-008.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 752
-            },
-            {
-              "caption": "Table 9: Sampled answer-generation throughput on phones. Long-context runs restore a saved document prefix of about 990K tokens. Timing starts after the input is processed. Each row gives the fastest measured run for the listed configuration and the number of output tokens measured.",
-              "figure_id": "table-9-5",
-              "figure_number": "9",
-              "height": 341,
-              "image_path": "figures/2611.41874/table-009.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 864
-            },
-            {
-              "caption": "Table 1: Effective bit rates and file sizes for the two Millie 2 checkpoints. Bit rates include scale overhead. Complete checkpoint rates also include file metadata. The format names refer to the routed expert weights.",
-              "figure_id": "table-1-14",
-              "figure_number": "1",
-              "height": 198,
-              "image_path": "figures/2611.41874/table-010.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 532
-            },
-            {
-              "caption": "Table 5: Agent task pass rates (%) with Millie 2 inference on phones and Qwen3.8-Flash-Next inference on a server. Millie 2 uses expert and attention streaming. The phone runs the model that chooses actions, and the separate task harness executes actions and grades the final state.",
-              "figure_id": "table-5-12",
-              "figure_number": "5",
-              "height": 113,
-              "image_path": "figures/2611.41874/table-011.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 926
-            },
-            {
-              "caption": "Table 10: Q3 context capacity and decode speed on phones. Both phones reach the model’s supported length of 1M tokens using Residency-Biased Attention (RBA). To measure decode speed beyond that length, we repeated the saved document cache to construct a longer history. All repeated-prefix measurements use the Q3 release model with 65,536 resident KV positions per attention layer and a +0.5 attention residency bias.",
-              "figure_id": "table-10-6",
-              "figure_number": "10",
-              "height": 169,
-              "image_path": "figures/2611.41874/table-012.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 952
-            },
-            {
-              "caption": "Table 6: Mean teacher-to-Q3 KL divergence in nats/token on fixed continuations. An earlier Q3 checkpoint uses native prefill, then decodes with native attention on the full input, Residency-Biased Attention (RBA) with a simulated 16K-token resident pool on the full input, or native attention on a recent suffix within a 16K-token context budget. Change is the RBA KL minus the native full-input KL.",
-              "figure_id": "table-6-13",
-              "figure_number": "6",
-              "height": 169,
-              "image_path": "figures/2611.41874/table-013.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 876
-            },
-            {
-              "caption": "Table 4: Server agent task completion (%). All configurations use native attention. Q3 streams experts, and the two ternary columns report streamed and native expert routing.",
-              "figure_id": "table-4-11",
-              "figure_number": "4",
-              "height": 138,
-              "image_path": "figures/2611.41874/table-014.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 960
-            },
-            {
-              "caption": "Table 7: Question answering on 64 matched questions across four approximately 990K-token BABILong-derived contexts. The same Q3 checkpoint uses native attention and unrestricted expert selection during prefill, and expert streaming during decode in all rows. GPU evaluation simulates KV residency for Residency-Biased Attention (RBA). Resident counts are token positions per sparseattention layer. Output-limit hits count as failures.",
-              "figure_id": "table-7-8",
-              "figure_number": "7",
-              "height": 142,
-              "image_path": "figures/2611.41874/table-015.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 590
-            },
-            {
-              "caption": "Table 8: Mean KL from the GPU distribution to the iPhone distribution in nats/token for fixed continuations from a common numerical state. Expert streaming is enabled throughout. Each cell includes two trajectories and 8,192 continuation positions in total.",
-              "figure_id": "table-8-9",
-              "figure_number": "8",
-              "height": 113,
-              "image_path": "figures/2611.41874/table-016.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 510
-            },
-            {
-              "caption": "Table 11: From all weights and full attention history to the Q3 decode working set at 1,000,000 positions. The final column uses 32 resident experts and 16,384 resident KV positions per layer.",
-              "figure_id": "table-11-3",
-              "figure_number": "11",
-              "height": 205,
-              "image_path": "figures/2611.41874/table-017.webp",
-              "kind": "table",
-              "page": 25,
-              "width": 790
-            },
-            {
-              "caption": "Table 12: Packed payload in GB at one million positions. Weights are fixed at the 32-resident-expert configuration so the last column isolates the choice of KV pool.",
-              "figure_id": "table-12-4",
-              "figure_number": "12",
-              "height": 141,
-              "image_path": "figures/2611.41874/table-018.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 790
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2611.41874/hero.webp",
+          "hero_figure": null,
           "novelty": 9,
           "pdf_url": "https://arxiv.org/pdf/2611.41874",
           "relevance": 9,
@@ -52390,5 +51546,5 @@
   "schema_version": 1,
   "subtopic_id": "efficient-attention",
   "topic_id": "efficient-ai",
-  "total_paper_count": 546
+  "total_paper_count": 551
 }

@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Latent Action Models
 
-**260 papers total**
+**264 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-31 | [LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models](https://arxiv.org/abs/2612.51122) | World Models: Latent Action Models, Interactive World Models | LaFreeWM learns action-conditioned world models from unlabeled video, requiring action labels for only 1% of episodes while achieving strong planning performance. | 9 | 8 |
+| 2026-12-31 | [L$^2$WAM: Looped Latent World Action Models with Warm-Start Replanning for Manipulation](https://arxiv.org/abs/2612.50474) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models, Video World Models | L²WAM enables fast, responsive manipulation by combining latent future prediction, recurrent action refinement, and warm-started replanning in a compact closed-loop policy. | 9 | 9 |
+| 2026-12-31 | [From Actions to Consequences: Consequence-Grounded Action Latents with Test-Time Alignment for Robot Policies](https://arxiv.org/abs/2612.49918) | Embodied AI: Robot Learning and Manipulation; World Models: Latent Action Models; Adaptation and Memory: Test-Time Learning | The paper improves robot policy robustness to controller mismatch by aligning intended and realized action consequences at test time. | 9 | 9 |
+| 2026-12-31 | [OpenLAM: A Latent Action Foundation Model for World Modeling and Robot Control](https://arxiv.org/abs/2612.49308) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models, Video World Models | OpenLAM learns a shared latent action space from unlabeled video, improving world modeling and robot control across embodiments. | 10 | 8 |
 | 2026-12-29 | [Bridging Perceptual and Analytic Dynamics via Function Alignment](https://arxiv.org/abs/2612.47187) | World Models: Latent Action Models; Multimodal Foundation Models: Spatial Intelligence | Bidirectional function alignment lets perceptual and analytic dynamics share corrective information while preserving their distinct predictive structures, improving long-horizon forecasting across both domains. | 8 | 9 |
 | 2026-12-29 | [SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving](https://arxiv.org/abs/2612.46121) | Embodied AI: Robot Navigation; World Models: Latent Action Models | SimpleAD is a compact perception-free autonomous-driving policy that predicts and updates latent scene representations over time to enable efficient, accurate planning. | 9 | 8 |
 | 2026-12-29 | [On Euler Spline Networks as Implicit Neural Representations](https://arxiv.org/abs/2612.45608) | World Models: Latent Action Models; 3D Vision: 3D Foundation Models | Euler spline networks form a tunable family of implicit neural representations that approaches SIRENs while enabling controlled convergence rates and accurate field-and-derivative approximation. | 8 | 8 |

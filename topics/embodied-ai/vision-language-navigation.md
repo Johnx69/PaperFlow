@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**337 papers total**
+**340 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-31 | [ZYT-MoBoT-0.5: A Generalist Robot Mobility System](https://arxiv.org/abs/2612.50262) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | ZYT-MoBoT-0.5 is a generalist robot mobility system that combines spatial reasoning, tool use, and real-time control for long-horizon navigation in diverse environments. | 9 | 8 |
+| 2026-12-31 | [SCGNav: Spatial Cognition-Guided Object Goal Navigation with Vision-Language Models](https://arxiv.org/abs/2612.49811) | Embodied AI: Vision-Language Navigation, Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | SCGNav uses closed-loop semantic, geometric, and active-recheck reasoning with a fixed vision-language model to improve object-goal navigation in unseen environments. | 9 | 8 |
+| 2026-12-31 | [MURIS: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning](https://arxiv.org/abs/2611.41423) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | MURIS introduces a benchmark and training resource for evaluating and improving multimodal models’ direct visual reasoning over indoor maps. | 9 | 8 |
 | 2026-12-30 | [Do We Need Agents at Test Time? Rethinking Agentic Vision-and-Language Navigation](https://arxiv.org/abs/2612.49133) | Embodied AI: Vision-Language Navigation | A2G replaces test-time planning agents with an offline-compiled, reusable policy graph whose execution adapts to observations, achieving strong VLN performance without online agent calls. | 9 | 8 |
 | 2026-12-30 | [RG-VLN: Benchmarking Underspecified Request Grounding in Vision-Language Navigation](https://arxiv.org/abs/2612.47997) | Embodied AI: Vision-Language Navigation | RG-VLN introduces a benchmark for navigating from underspecified user requests and shows that reduced route information substantially challenges existing VLN systems, while HiNav improves performance through hierarchical request reasoning and execution. | 9 | 7 |
 | 2026-12-30 | [Where There's a Preference, There's a Way: Embodiment-Aware, Language-Guided Off-Road Planning](https://arxiv.org/abs/2612.47557) | Embodied AI: Vision-Language Navigation | PREFER uses robot-specific embodiment features and language preferences to plan off-road routes that balance local terrain constraints with whole-route time or risk objectives. | 8 | 7 |

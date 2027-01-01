@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Learning from Human Videos
 
-**525 papers total**
+**528 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2026-12-31 | [OpenLAM: A Latent Action Foundation Model for World Modeling and Robot Control](https://arxiv.org/abs/2612.49308) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Latent Action Models, Video World Models | OpenLAM learns a shared latent action space from unlabeled video, improving world modeling and robot control across embodiments. | 10 | 8 |
+| 2026-12-31 | [SHaRe: Stereo 3D Hand Reconstruction from Egocentric Videos in the Wild](https://arxiv.org/abs/2612.49221) | Embodied AI: Learning from Human Videos | SHaRe enables fast, unified metric 3D hand reconstruction from stereo or monocular egocentric video, with strong accuracy and no retraining when depth estimators change. | 7 | 6 |
+| 2026-12-31 | [WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model](https://arxiv.org/abs/2612.48085) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos; World Models: Interactive World Models | WeaveWAM is a causal world action model trained solely on public human and robotic data to enable scalable generalist robot manipulation. | 9 | 8 |
 | 2026-12-30 | [AnthroVLA: Towards Human-Like Whole-Body Intelligence](https://arxiv.org/abs/2612.49157) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | AnthroVLA enables smoother, continuous humanoid loco-manipulation by combining human-motion priors with frame-consistent real-time action chunking. | 9 | 8 |
 | 2026-12-30 | [PHOIR: Point-Based Hand-Object Interaction Reconstruction in World Space from Egocentric Videos](https://arxiv.org/abs/2612.48124) | Embodied AI: Learning from Human Videos; 3D Vision | PHOIR reconstructs 3D hand–object interactions in world space from monocular egocentric videos using point correspondences, enabling faster optimization and strong zero-shot accuracy. | 7 | 7 |
 | 2026-12-30 | [ActMirror: Agentic Real2Sim Reconstruction from Monocular Manipulation Videos](https://arxiv.org/abs/2612.48047) | Embodied AI: Robot Learning and Manipulation, Learning from Human Videos | ActMirror uses an agentic, feedback-driven pipeline to reconstruct editable 3D scenes and synchronized hand–object motion from monocular manipulation videos for robot learning. | 8 | 8 |

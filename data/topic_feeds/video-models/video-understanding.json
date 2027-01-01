@@ -1,6 +1,847 @@
 {
   "days": [
     {
+      "date": "2026-12-31",
+      "paper_count": 6,
+      "papers": [
+        {
+          "abstract": "Independently trained vision-language models (VLMs) come to represent the world alike, but similarity does not say whether one model can continue a computation that another has begun. We test this on video question answering with closed-form linear maps alone: a source VLM watches the video, and a frozen target from another family answers without seeing a pixel. A target accepts the source's hidden state anywhere in the first third of its depth, but the third that follows, where it relates the frames to one another, it has to compute for itself. Splice therefore stops the source after a third of its layers, maps one hidden state into the target, and lets the target run the rest. With Splice and sources from four families, an 8B target keeps 79-97% of the gain it gets from watching the video itself on VSI-Bench and RoboMME; prior closed-form transfer of its key-value cache, layer by layer, keeps 34-72%. One 2B source serves four targets from three families, up to 32B, and three answer as well as when they watch the video themselves. The target sets where the models meet and the source sets how much is kept; neither similarity nor predictability marks the boundary. With the source's state, the target even answers questions that the source itself gets wrong. VLMs thus share what they perceive, up to a linear map, but not the computation that follows: a small model can watch once, and larger models from other families can think.",
+          "arxiv_id": "2612.50862",
+          "arxiv_url": "https://arxiv.org/abs/2612.50862",
+          "authors": [
+            "Qiang Zhou, Heng Zhang, Jingtong Hu"
+          ],
+          "bullets": [
+            "VLMs from different families develop linearly mappable early representations of visual content.",
+            "Transfer works only in the target’s early layers; later cross-frame reasoning must be computed by the target itself.",
+            "Splice transfers a source hidden state after roughly one-third of its layers, then runs the target’s remaining layers.",
+            "Across four source families, 8B targets retain 79–97% of their video-input gains, versus 34–72% for layerwise key-value-cache transfer.",
+            "A single 2B source can support four targets up to 32B, and targets can sometimes answer questions the source misses."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.LG",
+            "cs.RO"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1. One model watches, several think. A small Qwen3VL 2B model watches the video and runs a third of its layers; SPLICE carries its hidden state, through one closed-form linear map per target, into larger models of other families, which answer without seeing a pixel. Schematic, around a VSI-Bench question; accuracies are in Tables 2 and 3.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 425,
+              "image_path": "figures/2612.50862/figure-001.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 1077
+            },
+            {
+              "caption": "Figure 2. Splicing two models. A source VLM watches the video (centre band; layers run left to right); the target, Qwen3-VL 8B, never runs its vision encoder. Above the source: a per-layer cache map predicts the target’s keys and values in every layer, and the target answers this VSI-Bench question wrongly. Below the source: SPLICE stops the source after a third of its layers and carries one hidden state through a closed-form ridge map into the target at one third of its depth; the target computes every layer from there on and answers right.",
+              "figure_id": "figure-2-4",
+              "figure_number": "2",
+              "height": 267,
+              "image_path": "figures/2612.50862/figure-002.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 1008
+            },
+            {
+              "caption": "Figure 7. What crosses between models is a few directions. (a) Illustration: for three of four sources, one rotation and one scale carry the state of every video row into the target, which then computes from there to its top. (b) Share of the gain of the splice over no video that is kept when the hidden map is restricted to its r leading directions; Qwen3-VL 8B target, VSI-Bench evaluation scenes; bars are 95% intervals.",
+              "figure_id": "figure-7-7",
+              "figure_number": "7",
+              "height": 238,
+              "image_path": "figures/2612.50862/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 989
+            },
+            {
+              "caption": "Figure 4. The middle third is where frames are related. Share of the state of the video rows that depends on other frames, at the input of each layer, in each model’s own pass over the video: the squared change of the rows when frames cannot read one another, over the variance of the rows (52 VSI-Bench evaluation scenes; bands are 95% intervals).",
+              "figure_id": "figure-4-9",
+              "figure_number": "4",
+              "height": 259,
+              "image_path": "figures/2612.50862/figure-004.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 482
+            },
+            {
+              "caption": "Figure 5. The gain is largest where the whole video has to be put together. VSI-Bench accuracy by question type, Qwen3-VL 8B target. Rings and filled dots: per-layer cache map and SPLICE, mean over the four sources of Table 2; small dots: each source; vertical tick: the target watching the video itself. Gain: SPLICE minus the per-layer cache map, in points.",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 300,
+              "image_path": "figures/2612.50862/figure-005.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 450
+            },
+            {
+              "caption": "Figure 3. What a per-layer cache map loses sits in the target’s middle third. Qwen3-VL 8B target on VSI-Bench development scenes; bars give the share of the target’s own video gain kept (κ) for three sources. All mapped is the per-layer cache map; each other group gives one third of the target’s 36 layers (the dark segment of the strip) its own keys and values and keeps the mapped cache elsewhere.",
+              "figure_id": "figure-3-10",
+              "figure_number": "3",
+              "height": 263,
+              "image_path": "figures/2612.50862/figure-006.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 475
+            },
+            {
+              "caption": "Figure 6. The target sets a boundary. Qwen3-VL 8B target on VSI-Bench evaluation scenes; the state enters at layer p and the target computes from there to its top. (a) Share of the target’s own video gain kept with a Qwen3-VL 2B and a Gemma 3 4B source; dashed lines are their per-layer cache maps (Table 2). (b) Share of the target’s variance that the hidden map predicts at layer p, on held-out calibration videos. From layer 17 the target holds one or two rows of very large norm per video (grey); they carry the fall of this share, and open markers leave them out. SPLICE enters at layer 12 (green).",
+              "figure_id": "figure-6-5",
+              "figure_number": "6",
+              "height": 259,
+              "image_path": "figures/2612.50862/figure-007.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 474
+            },
+            {
+              "caption": "Table 3. Six more targets, same configuration. Accuracy of the target reading a per-layer cache map, of the target with SPLICE, and of the target watching the video itself (own). ∆: SPLICE minus the per-layer map, with 95% interval. Without the video, InternVL3.5 8B scores 80.8, GLM-4.6V-Flash 30.8, InternVL3.5 14B 36.1, Qwen3-VL 32B 32.9 and InternVL3.5 38B 37.6.",
+              "figure_id": "table-3-3",
+              "figure_number": "3",
+              "height": 431,
+              "image_path": "figures/2612.50862/table-008.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 473
+            },
+            {
+              "caption": "Table 1. What the target needs of its own. Share of the target’s own video gain kept (κ, %) when part of the mapped cache is replaced by the target’s own keys (K) and values (V); VSI-Bench development scenes, Qwen3-VL 8B target.",
+              "figure_id": "table-1-8",
+              "figure_number": "1",
+              "height": 223,
+              "image_path": "figures/2612.50862/table-009.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 479
+            },
+            {
+              "caption": "Table 4. The target answers what the source gets wrong. Of the n questions that a source answers wrong from the video, the share (%) that the Qwen3-VL 8B target answers right without the video, with the per-layer map, with SPLICE, and from its own view (own). A VSI-Bench answer counts as right with a score of at least 0.5.",
+              "figure_id": "table-4-6",
+              "figure_number": "4",
+              "height": 203,
+              "image_path": "figures/2612.50862/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 492
+            },
+            {
+              "caption": "Table 6. Fewer calibration videos suffice. VSI-Bench evaluation scenes, Gemma 3 4B source, Qwen3-VL 8B target; every map is refitted on the first n of the 107 fitting scenes, and the same 26 scenes choose the penalty for every n, n+26 videos in all. Accuracy (%), ∆ and κ as in Table 2; the last row is the setting of Table 2. SPLICE stays 12.6 to 15.3 points above the per-layer map for every n.",
+              "figure_id": "table-6-12",
+              "figure_number": "6",
+              "height": 150,
+              "image_path": "figures/2612.50862/table-011.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 492
+            },
+            {
+              "caption": "Table 2. Sources from four families, one Qwen3-VL 8B target. Accuracy of the source answering from the video itself (alone), of the target reading a per-layer cache map, and of the target with SPLICE. ∆: SPLICE minus the per-layer map, with 95% interval. κ: share of the target’s own video gain kept by the per-layer map and by SPLICE. Target alone: 32.0 / 62.1 on VSI-Bench and 81.3 / 88.8 on RoboMME, without / with the video.",
+              "figure_id": "table-2-13",
+              "figure_number": "2",
+              "height": 186,
+              "image_path": "figures/2612.50862/table-012.webp",
+              "kind": "table",
+              "page": 5,
+              "width": 1013
+            },
+            {
+              "caption": "Table 5. Computing the middle is the largest step, and the training-free splice beats trained maps. Qwen3-VL 2B source, Qwen3-VL 8B target, evaluation sets. Top: each row adds one part to the row above, and ∆ is the change from the row above; in the last row the source stops after a third of its layers. Bottom: per-layer maps trained by distillation (Baton), and ∆ is SPLICE minus the row; on VSI-Bench, Baton’s target also encodes the last two frames itself. Intervals are 95%.",
+              "figure_id": "table-5-11",
+              "figure_number": "5",
+              "height": 67,
+              "image_path": "figures/2612.50862/table-013.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 488
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.50862/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.50862",
+          "relevance": 7,
+          "selection_reason": "Cross-family VLM hidden-state transfer for video QA; directly relevant to video understanding and multimodal LLMs.",
+          "summary_status": "generated",
+          "title": "Splice: Vision-Language Models Share Perception, Not Reasoning",
+          "tldr": "Splice lets one VLM process a video once and transfer its early visual representation to other VLMs, which then perform their own reasoning and retain most of their video-understanding benefit.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "multimodal-large-language-models"
+              ],
+              "topic_id": "multimodal-foundation-models"
+            },
+            {
+              "subtopic_ids": [
+                "video-understanding"
+              ],
+              "topic_id": "video-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Visual token compression makes video understanding more efficient by removing redundant visual tokens, but the overall accuracy typically reported in prior work reveals little about how much the model's answers still rely on visual evidence. We find that compression tends to narrow the gap in predictions and representations between a model given video and Blind, which is the same model evaluated without video, and call this tendency Blind Drift. With Blind Drift, overall accuracy can stay roughly the same as the compressed model gains correct answers from Blind and loses correct answers that video helped produce. To mitigate the issue, we propose V-Sense, a Visual Sensitivity-aware selector that retains the visual tokens important to the model's prediction before compression. V-Sense uses the full model's own answer to compute gradients, and distills these gradients with respect to per-token attention biases into a lightweight question-aware selector that runs ahead of the frozen Video-LLM. To evaluate how well compression preserves the meaningful visual tokens, we introduce MustSee, a benchmark built from existing video question-answer (QA) sets by keeping only the questions for which a model needs video to answer correctly. On both Qwen2.5-VL-7B and LLaVA-Video-7B, V-Sense achieves state-of-the-art performance at the same token budgets across various video QA and temporal grounding benchmarks, and outperforms the strongest prior method by more than 4% on MustSee.",
+          "arxiv_id": "2612.50011",
+          "arxiv_url": "https://arxiv.org/abs/2612.50011",
+          "authors": [
+            "Kanghee Lee, JaeHyeong Bae, Seungmin Park, Seungjin Jung, Jongwon Choi"
+          ],
+          "bullets": [
+            "Problem: Standard accuracy can hide whether compressed models still rely on visual evidence, a failure mode called Blind Drift.",
+            "Finding: Compression narrows prediction and representation differences between video-conditioned models and their video-blind counterparts.",
+            "Method: V-Sense uses gradients from the full model’s answer to train a lightweight, question-aware selector that retains visually important tokens before compression.",
+            "Evaluation: MustSee measures whether compression preserves video-dependent answers by filtering QA datasets to questions requiring video.",
+            "Result: V-Sense achieves state-of-the-art performance at matched token budgets and improves over the strongest prior method by more than 4% on MustSee across evaluated models and tasks."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 5. Overall framework of V-Sense. (a) Inference with V-Sense, where the selector retains important visual tokens for the frozen Video-LLM. The training of V-Sense is illustrated in three stages: (b) Visual Sensitivity Extraction computes gradient-based token importance; (c) Warm Start distills global and local token rankings into pretrained decoder layers; and (d) Head Pruning and Retraining constructs and trains a lightweight selector from warm-started checkpoints.",
+              "figure_id": "figure-5-9",
+              "figure_number": "5",
+              "height": 329,
+              "image_path": "figures/2612.50011/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 1034
+            },
+            {
+              "caption": "Figure 8. Visualization of token compression results for V-Sense and OTT-Vid. (a) A case with contrasting compressed outcomes, where V-Sense preserves the Full answer while OTT-Vid fails after compression. (b) A case where both methods remain correct after compression. (a) and (b) use 30% and 10% token retention, respectively.",
+              "figure_id": "figure-8-7",
+              "figure_number": "8",
+              "height": 292,
+              "image_path": "figures/2612.50011/figure-002.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 1022
+            },
+            {
+              "caption": "Figure 9. Representation comparison of V-Sense and OTTVid. (a) Layer-wise distance between the last-text-token representations of compressed inputs and Blind for each method. (b) Layer-wise logit lens analysis of the probabilities assigned to the Full and Blind prediction for each method.",
+              "figure_id": "figure-9-8",
+              "figure_number": "9",
+              "height": 354,
+              "image_path": "figures/2612.50011/figure-003.webp",
+              "kind": "figure",
+              "page": 8,
+              "width": 484
+            },
+            {
+              "caption": "Figure 4. Preliminary analysis on Video-MME. (a) Composition of the answers flipped by compression. Most changed answers on visual-dependent questions revert to yB . (b) Logit-lens change in the probabilities of yB (solid) and yF (dashed) at each decoder layer under OTT-Vid [14], relative to Full. (c) Full preservation (yS=yF ) and Blind regression (yS=yB) on visual-dependent questions.",
+              "figure_id": "figure-4-6",
+              "figure_number": "4",
+              "height": 263,
+              "image_path": "figures/2612.50011/figure-004.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 1027
+            },
+            {
+              "caption": "Figure 1. Correct without key tokens. An existing compressor answers correctly even after discarding the key visual tokens, whereas V-Sense (Ours) answers correctly while keeping them.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 523,
+              "image_path": "figures/2612.50011/figure-005.webp",
+              "kind": "figure",
+              "page": 1,
+              "width": 479
+            },
+            {
+              "caption": "Figure 7. Accuracy versus computational cost. (a) TFLOPs of the LLM prefill and compression. (b) Time To First Token (TTFT).",
+              "figure_id": "figure-7-5",
+              "figure_number": "7",
+              "height": 178,
+              "image_path": "figures/2612.50011/figure-006.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 486
+            },
+            {
+              "caption": "Table 3. Cross-backbone comparison on LLaVA-Video-7B. Within each retention ratio, the best and second-best results among compression methods are marked in bold and underlined.",
+              "figure_id": "table-3-3",
+              "figure_number": "3",
+              "height": 419,
+              "image_path": "figures/2612.50011/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table 4. Temporal grounding performance under visual token compression. Comparison on Charades-TL and ActivityNetTL [41] using Qwen2.5-VL-7B, measured by mIoU (%).",
+              "figure_id": "table-4-2",
+              "figure_number": "4",
+              "height": 275,
+              "image_path": "figures/2612.50011/table-008.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            },
+            {
+              "caption": "Table 5. Ablation study of selector design choices. Effects of selector depth, head count, and warm-start on Video-MME (MustSee). Gray columns indicate the default configuration.",
+              "figure_id": "table-5-4",
+              "figure_number": "5",
+              "height": 158,
+              "image_path": "figures/2612.50011/table-009.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 496
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.50011/hero.webp",
+          "novelty": 8,
+          "pdf_url": "https://arxiv.org/pdf/2612.50011",
+          "relevance": 8,
+          "selection_reason": "Visual token compression for Video-LLMs with sensitivity-aware token selection; directly relevant to token pruning/eviction and video understanding.",
+          "summary_status": "generated",
+          "title": "Blind Drift: Visual Token Compression Pushes Video-LLMs Toward Answering Without Seeing",
+          "tldr": "Visual token compression can make video-LLMs answer more like they would without seeing the video, so V-Sense preserves tokens that matter for visual evidence and improves compressed-video understanding.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-understanding"
+              ],
+              "topic_id": "video-models"
+            },
+            {
+              "subtopic_ids": [
+                "token-pruning-and-eviction"
+              ],
+              "topic_id": "efficient-ai"
+            }
+          ]
+        },
+        {
+          "abstract": "Fine-grained hand-object interaction (HOI) understanding is not merely about recognizing hands, objects, and actions in individual frames. It requires preserving a persistent interaction trace: who interacts with what, where contact occurs, and how these relations evolve into manipulation processes and state changes over time. However, existing approaches typically model entities, trajectories, or semantic relations as isolated structured cues, lacking a unified mechanism to preserve localized contact evidence and persistent hand-object identities throughout videos. In this work, we propose TraceForce-HOI, a unified framework that models HOI videos through Persistent Interaction Traces, a structured representation capturing hand entities, object instances, contact evidence, and interaction state evolution. To construct reliable traces, we introduce Fast-Slow Trace Identification, which combines dense interaction-aware perception with sparse temporal propagation to capture short-lived contact dynamics while maintaining consistent instance identities over time. The resulting traces are encoded in both pixel and latent spaces through HOI mask videos and instance-aware trace marks, exposing entity identities, active-object states, and localized interaction evidence to the model. Furthermore, we introduce causal identity and contact-attribution constraints to regularize intermediate visual representations, ensuring that interaction evidence remains anchored to the correct entities throughout the video. Extensive experiments demonstrate that TraceForce-HOI achieves significant improvements in fine-grained HOI video understanding, particularly on tasks requiring persistent instance association and interaction evolution modeling, including procedural understanding, state transition recognition, and object part-level comprehension.",
+          "arxiv_id": "2612.49989",
+          "arxiv_url": "https://arxiv.org/abs/2612.49989",
+          "authors": [
+            "Juntong Li, Lingwei Dang, Shenghui Huang, Zhenhao Zhang, Jiaxin Liu, Qingxin Xiao, Hanqing Wang, Tianxiao Chen, Qingyao Wu"
+          ],
+          "bullets": [
+            "Addresses the failure of existing methods to jointly maintain localized contact cues and consistent hand-object identities across videos.",
+            "Represents interactions as Persistent Interaction Traces covering hand entities, object instances, contact evidence, and evolving interaction states.",
+            "Uses Fast-Slow Trace Identification to combine dense interaction perception with sparse temporal propagation.",
+            "Encodes traces in pixel and latent spaces with HOI mask videos and instance-aware trace marks.",
+            "Reports significant improvements on procedural understanding, state-transition recognition, and object part-level comprehension, especially when persistent association is required."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 2: Overview of TraceForce-HOI. We introduce a Persistent Interaction Trace to explicitly model HOI evidence evolution. Fast-Slow Trace Identification constructs this representation through dense semantic extraction and sparse temporal identity propagation. Contact-Aware Trace Forcing further guides intermediate representations with causal track and contact alignment.",
+              "figure_id": "figure-2-11",
+              "figure_number": "2",
+              "height": 449,
+              "image_path": "figures/2612.49989/figure-001.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 783
+            },
+            {
+              "caption": "Figure 4: Qualitative comparison between Qwen2.5-VL-SFT and TraceForce-HOI. TraceForce-HOI produces more localized and temporally consistent attention patterns around the interacting hands, objects, and contact regions, enabling better preservation of HOI evolution.",
+              "figure_id": "figure-4-15",
+              "figure_number": "4",
+              "height": 263,
+              "image_path": "figures/2612.49989/figure-002.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 788
+            },
+            {
+              "caption": "Figure 5: Qualitative example for action understanding.",
+              "figure_id": "figure-5-6",
+              "figure_number": "5",
+              "height": 375,
+              "image_path": "figures/2612.49989/figure-003.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 538
+            },
+            {
+              "caption": "Figure 9: Qualitative example for process understanding.",
+              "figure_id": "figure-9-13",
+              "figure_number": "9",
+              "height": 457,
+              "image_path": "figures/2612.49989/figure-004.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 537
+            },
+            {
+              "caption": "Figure 10: Qualitative example for object-state understanding.",
+              "figure_id": "figure-10-14",
+              "figure_number": "10",
+              "height": 387,
+              "image_path": "figures/2612.49989/figure-005.webp",
+              "kind": "figure",
+              "page": 24,
+              "width": 538
+            },
+            {
+              "caption": "Figure 11: Qualitative analysis of open-ended question answering on external videos from HOIGen1M. We compare the responses of TraceForce-HOI and the baseline, focusing on the roles of the two hands in support and manipulation, the objects involved, and transitions between manipulation stages. The selected examples illustrate TraceForce-HOI’s ability to capture finer-grained handobject relations and describe manipulation processes in greater detail.",
+              "figure_id": "figure-11-1",
+              "figure_number": "11",
+              "height": 1096,
+              "image_path": "figures/2612.49989/figure-006.webp",
+              "kind": "figure",
+              "page": 25,
+              "width": 818
+            },
+            {
+              "caption": "Figure 12: Failure case analysis. TraceForce-HOI may omit interacting objects from its answers when the identity cues of small tools are conflated or obscured. It may also attribute an action to the wrong hand even when correct hand-identity cues are available.",
+              "figure_id": "figure-12-2",
+              "figure_number": "12",
+              "height": 1059,
+              "image_path": "figures/2612.49989/figure-007.webp",
+              "kind": "figure",
+              "page": 26,
+              "width": 736
+            },
+            {
+              "caption": "Figure 6: Qualitative example for location understanding.",
+              "figure_id": "figure-6-7",
+              "figure_number": "6",
+              "height": 357,
+              "image_path": "figures/2612.49989/figure-008.webp",
+              "kind": "figure",
+              "page": 22,
+              "width": 538
+            },
+            {
+              "caption": "Figure 8: Qualitative example for object-part understanding.",
+              "figure_id": "figure-8-9",
+              "figure_number": "8",
+              "height": 338,
+              "image_path": "figures/2612.49989/figure-009.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 538
+            },
+            {
+              "caption": "Figure 7: Qualitative example for object understanding.",
+              "figure_id": "figure-7-10",
+              "figure_number": "7",
+              "height": 340,
+              "image_path": "figures/2612.49989/figure-010.webp",
+              "kind": "figure",
+              "page": 23,
+              "width": 527
+            },
+            {
+              "caption": "Table 1: Quantitative comparison on HanDyVQA. TraceForce-HOI achieves the best overall performance. ∗Reproduced on Qwen2.5-VL-3B under the same fine-tuning setting, using the same HOI segmentation and tracking results for fair comparison.",
+              "figure_id": "table-1-5",
+              "figure_number": "1",
+              "height": 389,
+              "image_path": "figures/2612.49989/table-011.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 824
+            },
+            {
+              "caption": "Table 3: Implementation settings of TraceForce-HOI.",
+              "figure_id": "table-3-8",
+              "figure_number": "3",
+              "height": 448,
+              "image_path": "figures/2612.49989/table-012.webp",
+              "kind": "table",
+              "page": 18,
+              "width": 827
+            },
+            {
+              "caption": "Table 4: Prompt template and answer formats used for HanDyVQA.",
+              "figure_id": "table-4-12",
+              "figure_number": "4",
+              "height": 490,
+              "image_path": "figures/2612.49989/table-013.webp",
+              "kind": "table",
+              "page": 19,
+              "width": 829
+            },
+            {
+              "caption": "Table 5: Ablation of input representations. We separately remove the HOI mask video and trace marks while retaining both alignment objectives and their supervision masks.",
+              "figure_id": "table-5-16",
+              "figure_number": "5",
+              "height": 109,
+              "image_path": "figures/2612.49989/table-014.webp",
+              "kind": "table",
+              "page": 20,
+              "width": 677
+            },
+            {
+              "caption": "Table 6: Ablation of explicit interaction cues. Each variant removes the specified input cue while retaining both alignment objectives and their supervision masks. Identity refers to track-specific colors and object-slot embeddings.",
+              "figure_id": "table-6-4",
+              "figure_number": "6",
+              "height": 129,
+              "image_path": "figures/2612.49989/table-015.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 690
+            },
+            {
+              "caption": "Table 7: Ablation of alignment objectives. We separately disable Track Alignment and Contact Alignment while retaining all input representations and interaction cues.",
+              "figure_id": "table-7-3",
+              "figure_number": "7",
+              "height": 108,
+              "image_path": "figures/2612.49989/table-016.webp",
+              "kind": "table",
+              "page": 21,
+              "width": 736
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.49989/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.49989",
+          "relevance": 7,
+          "selection_reason": "Fine-grained hand-object interaction video understanding with persistent traces; fits video understanding.",
+          "summary_status": "generated",
+          "title": "TraceForcing: Learning from Persistent Interaction Traces for Fine-Grained Hand-Object Interaction Video Understanding",
+          "tldr": "TraceForce-HOI improves fine-grained hand-object interaction video understanding by preserving persistent identities, contact evidence, and interaction evolution over time.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-understanding"
+              ],
+              "topic_id": "video-models"
+            }
+          ]
+        },
+        {
+          "abstract": "We propose a continuous time modeling framework for video moment retrieval (VMR) with multimodal large language models (MLLMs), which localize temporal segments corresponding to a natural-language query. Unlike prior MLLM-based approaches that generate timestamps as discrete text tokens, we replace timestamp text with a special token and decode it through a dedicated Time Decoder to directly predict continuous time. We further introduce a Time Encoder that maps continuous time to the MLLM representation space, enabling seamless integration of continuous time within autoregressive generation. By the continuous time modeling, our method preserves numerical structure and allows explicit optimization with temporal regression losses. Experiments on multiple benchmarks demonstrate consistent improvements over discrete-time baselines. We also analyze alternative special-token designs and identify effective strategies for continuous-time prediction in MLLM-based VMR.",
+          "arxiv_id": "2612.49848",
+          "arxiv_url": "https://arxiv.org/abs/2612.49848",
+          "authors": [
+            "Takehiro Imamura (Nagoya University), Tatsuya Komatsu (LY Corporation), Hokuto Munakata (LY Corporation), Tomoki Toda (Nagoya University)"
+          ],
+          "bullets": [
+            "Targets temporal localization of video segments matching natural-language queries.",
+            "Uses a Time Decoder to directly predict continuous timestamps instead of generating timestamp text tokens.",
+            "Uses a Time Encoder to map continuous time into the MLLM representation space for autoregressive generation.",
+            "Supports explicit temporal regression losses while preserving numerical time structure.",
+            "Experiments on multiple benchmarks show consistent gains over discrete-time baselines; special-token designs are also analyzed."
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.SD"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1: An overview of the proposed method. Left: conventional MLLM-based VMR model with discrete time representations. Right: proposed model with continuous time representations.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 317,
+              "image_path": "figures/2612.49848/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 948
+            },
+            {
+              "caption": "Figure 2: An overview of design variations. Only the part after the MLLM head in the right panel of Figure 1 is illustrated.",
+              "figure_id": "figure-2-2",
+              "figure_number": "2",
+              "height": 227,
+              "image_path": "figures/2612.49848/figure-002.webp",
+              "kind": "figure",
+              "page": 3,
+              "width": 475
+            },
+            {
+              "caption": "Table 1: Main results comparing different approaches for temporal moment prediction. All methods use both visual and audio features. Continuous time representation uses L1 loss for temporal prediction. The moment style is described in Section 3.5. Text in gray indicates visual-only inputs.",
+              "figure_id": "table-1-4",
+              "figure_number": "1",
+              "height": 258,
+              "image_path": "figures/2612.49848/table-003.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 989
+            },
+            {
+              "caption": "Table 2: Comparison of different loss functions. The moment style is described in Section 3.5.",
+              "figure_id": "table-2-3",
+              "figure_number": "2",
+              "height": 163,
+              "image_path": "figures/2612.49848/table-004.webp",
+              "kind": "table",
+              "page": 4,
+              "width": 483
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.49848/hero.webp",
+          "novelty": 6,
+          "pdf_url": "https://arxiv.org/pdf/2612.49848",
+          "relevance": 6,
+          "selection_reason": "Uses MLLMs for video moment retrieval with continuous time modeling; directly relevant to multimodal LLMs and video understanding.",
+          "summary_status": "generated",
+          "title": "Continuous Time Modeling for Video Moment Retrieval based on Multimodal Large Language Model",
+          "tldr": "A continuous-time framework improves video moment retrieval with MLLMs by replacing discrete timestamp generation with dedicated time encoding and decoding.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "multimodal-large-language-models"
+              ],
+              "topic_id": "multimodal-foundation-models"
+            },
+            {
+              "subtopic_ids": [
+                "video-understanding"
+              ],
+              "topic_id": "video-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Spatio-temporal neural networks (ST-Nets) are adopted to learn spatial and temporal patterns from structured sequential data for downstream tasks, such as skeleton-based action recognition. Recent ST-Nets have obtained remarkable success based on graph convolutional networks and recurrent neural networks. However, existing methods may have limited capability in capturing complex long-range spatial and temporal correlations. For example, correlations between spatially distant joints and dependencies between temporally distant frames in skeleton sequences. To address this limitation, we propose a Spatio-Temporal Long-range Attention Neural Network (STL-AttNet) with two-fold ideas: a) a spatio-temporal long-range dependency modeling framework is proposed; b) a context-aware attention mechanism is developed to model the importance of different temporal patterns. Experimental results on two real skeleton action datasets demonstrate that the proposed STL-AttNet obtains a significant accuracy gain over several existing methods on the action recognition task.",
+          "arxiv_id": "2612.49593",
+          "arxiv_url": "https://arxiv.org/abs/2612.49593",
+          "authors": [
+            "Ling Wang, Li Wang, Tinghui Chen, Qin Xie, Jiufang Chen"
+          ],
+          "bullets": [
+            "Targets limitations of existing ST-Nets in capturing correlations between distant joints and frames.",
+            "Introduces a framework for spatio-temporal long-range dependency modeling.",
+            "Uses context-aware attention to assess the importance of different temporal patterns.",
+            "Evaluations on two real skeleton-action datasets show significant accuracy gains over several existing methods."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Fig. 1. Effect of embedding dimension on model performance.",
+              "figure_id": "figure-1-1",
+              "figure_number": "1",
+              "height": 502,
+              "image_path": "figures/2612.49593/figure-001.webp",
+              "kind": "figure",
+              "page": 6,
+              "width": 511
+            },
+            {
+              "caption": "TABLE II. Comparison results on UTD-MHAD.",
+              "figure_id": "table-II-2",
+              "figure_number": "II",
+              "height": 271,
+              "image_path": "figures/2612.49593/table-002.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1040
+            },
+            {
+              "caption": "TABLE I. Comparison results on NTU60.",
+              "figure_id": "table-I-3",
+              "figure_number": "I",
+              "height": 35,
+              "image_path": "figures/2612.49593/table-003.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 1036
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.49593/hero.webp",
+          "novelty": 5,
+          "pdf_url": "https://arxiv.org/pdf/2612.49593",
+          "relevance": 6,
+          "selection_reason": "Skeleton-based action recognition with spatio-temporal long-range attention; fits video understanding and action understanding.",
+          "summary_status": "generated",
+          "title": "Spatio-Temporal Long-range Attention Neural Network",
+          "tldr": "STL-AttNet improves skeleton-based action recognition by modeling long-range spatial-temporal dependencies with context-aware attention.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "video-understanding"
+              ],
+              "topic_id": "video-models"
+            }
+          ]
+        },
+        {
+          "abstract": "Standard vision-language models (VLMs) typically process videos using a fixed budget of frames, routinely missing transient visual evidence and leaving frames samples minutes apart for hour-long inputs. While embedding-based clip retrieval offers a partial workaround for video-question grounding, it ignores narrative structure, prioritizes superficial visual similarity over question semantics, and lacks interpretability. To address these limitations, we introduce Video PageIndex, a training-free framework that pre-indexes videos offline into a structured outline of chapters and short segments, pairing each time window with a concise title and summary. At inference time, an VLM scores every segment description for relevance with a single forward pass, and answers using frames sampled densely within the highest-scoring windows. Across six long-video benchmarks, Video PageIndex improves backbone Muse-Glimmer and Qwen 3.5 family over uniform sampling on every benchmark. Under a 32-frame budget, it raises accuracy by relatively 25% on CG-Bench and 49% on TimeScope (up to 3-hour videos); using just 8 frames, it outperforms uniform sampling with 128 frames on LVBench, CG-Bench and TimeScope. Video PageIndex also outperforms embedding-based frame selection and adaptive keyframe sampling, and in our open-model experiments, retrieving the same number of segments by caption similarity matches VLM scoring, showing that most of the gain comes from the language index itself. Overall, Video PageIndex highlights a simple design principle: structure a video once in language, and let the model decide where to spend its visual budget before inspecting frames closely",
+          "arxiv_id": "2612.49580",
+          "arxiv_url": "https://arxiv.org/abs/2612.49580",
+          "authors": [
+            "Haixing Dai, Jun Xiao, Xiangjun Fan, Jianpeng Cheng"
+          ],
+          "bullets": [
+            "Targets missed transient evidence and inefficient fixed-frame sampling in long videos.",
+            "Pre-indexes each video into titled, summarized chapters and short segments without training.",
+            "Uses a VLM to score segment descriptions for question relevance, then samples frames densely from top windows.",
+            "Improves performance over uniform sampling across six long-video benchmarks, including large gains with 32 frames.",
+            "With only 8 frames, outperforms uniform sampling with 128 frames on LVBench, CG-Bench, and TimeScope."
+          ],
+          "categories": [
+            "cs.CV"
+          ],
+          "figure_status": "ready",
+          "figures": [
+            {
+              "caption": "Figure 1 Overview of Video PageIndex, including offline indexing and online question answering.",
+              "figure_id": "figure-1-4",
+              "figure_number": "1",
+              "height": 391,
+              "image_path": "figures/2612.49580/figure-001.webp",
+              "kind": "figure",
+              "page": 2,
+              "width": 986
+            },
+            {
+              "caption": "Figure 2 An Example of the offline index for a video.",
+              "figure_id": "figure-2-10",
+              "figure_number": "2",
+              "height": 493,
+              "image_path": "figures/2612.49580/figure-002.webp",
+              "kind": "figure",
+              "page": 4,
+              "width": 986
+            },
+            {
+              "caption": "Figure 3 Accuracy (%, reasoning mode) as a function of the frame budget across LVBench, CG-Bench, and TimeScope.",
+              "figure_id": "figure-3-6",
+              "figure_number": "3",
+              "height": 319,
+              "image_path": "figures/2612.49580/figure-003.webp",
+              "kind": "figure",
+              "page": 7,
+              "width": 935
+            },
+            {
+              "caption": "Figure 5 Asymmetric scaling of Qwen3.5 indexer and answerer backbones (5-benchmark macro-average). (a) Scaling the PageIndex backbone saturates at 2B across all answerer sizes (∆ < 0.4% from 2B to 9B). (b) Scaling the answerer backbone continues to yield steady gains up to 9B, with PageIndex outperforming Uniform 32-frame sampling by up to +10.8% macro-average accuracy.",
+              "figure_id": "figure-5-2",
+              "figure_number": "5",
+              "height": 378,
+              "image_path": "figures/2612.49580/figure-004.webp",
+              "kind": "figure",
+              "page": 11,
+              "width": 891
+            },
+            {
+              "caption": "Figure 4 An example where uniform sampling misses short evidence and Video PageIndex finds it.",
+              "figure_id": "figure-4-12",
+              "figure_number": "4",
+              "height": 279,
+              "image_path": "figures/2612.49580/figure-005.webp",
+              "kind": "figure",
+              "page": 9,
+              "width": 986
+            },
+            {
+              "caption": "Table 1 Overview of video benchmark datasets, question counts, and duration statistics.",
+              "figure_id": "table-1-1",
+              "figure_number": "1",
+              "height": 218,
+              "image_path": "figures/2612.49580/table-006.webp",
+              "kind": "table",
+              "page": 6,
+              "width": 756
+            },
+            {
+              "caption": "Table 2 Accuracy (%). Top: published results as reported in their sources (“—” means not reported). Bottom: our controlled comparison with a 32-frame budget; every difference between Video PageIndex and uniform sampling is significant (p < 0.001, paired sign test).",
+              "figure_id": "table-2-5",
+              "figure_number": "2",
+              "height": 322,
+              "image_path": "figures/2612.49580/table-007.webp",
+              "kind": "table",
+              "page": 7,
+              "width": 972
+            },
+            {
+              "caption": "Table 7 Accuracy (%, under reasoning mode) of baseline VLM uniform sampling and Video PageIndex on subsets of the six benchmarks.",
+              "figure_id": "table-7-3",
+              "figure_number": "7",
+              "height": 378,
+              "image_path": "figures/2612.49580/table-008.webp",
+              "kind": "table",
+              "page": 11,
+              "width": 652
+            },
+            {
+              "caption": "Table 8 Cross-scale evaluation of Qwen3.5 indexer and answerer backbones across long-video benchmarks.",
+              "figure_id": "table-8-11",
+              "figure_number": "8",
+              "height": 551,
+              "image_path": "figures/2612.49580/table-009.webp",
+              "kind": "table",
+              "page": 12,
+              "width": 886
+            },
+            {
+              "caption": "Table 3 Accuracy (%, reasoning mode) of selection methods under a 32-frame budget. Frame-selection baselines see 32 selected frames and the full transcript. Caption-retrieval baselines and “no outline” see 4 retrieved segments without the outline.",
+              "figure_id": "table-3-9",
+              "figure_number": "3",
+              "height": 174,
+              "image_path": "figures/2612.49580/table-010.webp",
+              "kind": "table",
+              "page": 8,
+              "width": 990
+            },
+            {
+              "caption": "Table 6 Ablations (accuracy %, reasoning mode). * marks a significant difference from the full method (p < 0.05).",
+              "figure_id": "table-6-8",
+              "figure_number": "6",
+              "height": 165,
+              "image_path": "figures/2612.49580/table-011.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 702
+            },
+            {
+              "caption": "Table 4 SAM 3 tracking for counting tasks. p-values are computed from a two-sided paired sign test.",
+              "figure_id": "table-4-13",
+              "figure_number": "4",
+              "height": 149,
+              "image_path": "figures/2612.49580/table-012.webp",
+              "kind": "table",
+              "page": 9,
+              "width": 718
+            },
+            {
+              "caption": "Table 5 SAM 3 crops for perception tasks under a 32-image budget (28 frames+ ≤ 4 crops). Subsets with ≥ 1 crop: CG-Bench (n = 5,083), LVBench (n = 612).",
+              "figure_id": "table-5-7",
+              "figure_number": "5",
+              "height": 95,
+              "image_path": "figures/2612.49580/table-013.webp",
+              "kind": "table",
+              "page": 10,
+              "width": 706
+            }
+          ],
+          "first_seen_at": "2026-12-31T21:00:00-05:00",
+          "hero_figure": "figures/2612.49580/hero.webp",
+          "novelty": 7,
+          "pdf_url": "https://arxiv.org/pdf/2612.49580",
+          "relevance": 8,
+          "selection_reason": "Language-based video indexing for efficient long-video understanding with VLMs; relevant to video understanding and multimodal LLMs.",
+          "summary_status": "generated",
+          "title": "Video PageIndex: Deciding Where to Look in Video Understandin",
+          "tldr": "Video PageIndex uses a language-based outline to identify the most relevant video segments before densely sampling frames, improving long-video understanding with fewer frames.",
+          "topic_assignments": [
+            {
+              "subtopic_ids": [
+                "multimodal-large-language-models"
+              ],
+              "topic_id": "multimodal-foundation-models"
+            },
+            {
+              "subtopic_ids": [
+                "video-understanding"
+              ],
+              "topic_id": "video-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "paper_count": 14,
       "papers": [
@@ -86667,151 +87508,10 @@
             "cs.CL",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 3. Overview of TROD. The student answers on a clip and on its exact reversal. At every token it is pulled toward a frozen teacher watching the same clip and pushed away from the teacher watching the reversed one, so the directional part of its prediction is amplified while the direction-invariant part is kept.",
-              "figure_id": "figure-3-13",
-              "figure_number": "3",
-              "height": 343,
-              "image_path": "figures/2612.01875/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 1026
-            },
-            {
-              "caption": "Figure 6. Open-ended captions on V and R(V ) for SSv2 clips (5 of 16 input frames shown). The phrase that carries the direction of the action is highlighted in green when it matches the clip and in red when it does not. The base model describes the reversed clips as the forward action or misses the action, while TROD describes each reversed clip correctly and keeps its forward captions.",
-              "figure_id": "figure-6-3",
-              "figure_number": "6",
-              "height": 721,
-              "image_path": "figures/2612.01875/figure-002.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 1028
-            },
-            {
-              "caption": "Figure 7. Benchmark examples that TROD answers correctly and the base model does not (5 of 16 input frames shown). Left: AoTBench (RTime, video-to-text), where each clip is asked on V and on R(V ) and the correct caption flips; the base model answers A on both. Right: TempCompass multiple-choice questions on event order, attribute change and direction.",
-              "figure_id": "figure-7-14",
-              "figure_number": "7",
-              "height": 816,
-              "image_path": "figures/2612.01875/figure-003.webp",
-              "kind": "figure",
-              "page": 16,
-              "width": 1030
-            },
-            {
-              "caption": "Figure 5. Mean change from the base model on the 396 test clips in the directional part (∆ℓdir, left) and the invariant part (∆ℓinv, right) of the caption log-odds.",
-              "figure_id": "figure-5-10",
-              "figure_number": "5",
-              "height": 351,
-              "image_path": "figures/2612.01875/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 470
-            },
-            {
-              "caption": "Figure 2. Directional information in Qwen2.5-VL-7B. Linear probe on intermediate representations versus the model’s native output readout, evaluated on RTime [15]. The y-axis measures binary classification accuracy for distinguishing original clips from their temporal reversals.",
-              "figure_id": "figure-2-4",
-              "figure_number": "2",
-              "height": 304,
-              "image_path": "figures/2612.01875/figure-005.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 485
-            },
-            {
-              "caption": "Figure 1. Qwen2.5-VL-7B says “folds” for both V and R(V ) on a clip. Even though its next-token distribution (bottom) already shifts toward “unfolds”, which TROD amplifies.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 825,
-              "image_path": "figures/2612.01875/figure-006.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 496
-            },
-            {
-              "caption": "Figure 4. Average score of each teacher (grey) and its TROD student (orange), from Tabs. 1 and 3. TROD improves all six.",
-              "figure_id": "figure-4-5",
-              "figure_number": "4",
-              "height": 256,
-              "image_path": "figures/2612.01875/figure-007.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 468
-            },
-            {
-              "caption": "Table 1. Performance on temporal video benchmarks. “+ TROD” starts from the model in the row above and uses a frozen copy of it as the teacher. Bold marks the better score in each pair. †RL-trained from Qwen2.5-VL-7B.",
-              "figure_id": "table-1-2",
-              "figure_number": "1",
-              "height": 584,
-              "image_path": "figures/2612.01875/table-008.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 1006
-            },
-            {
-              "caption": "Table 2. Comparison with temporal post-training methods on Qwen2.5-VL-7B. SFT is trained with labels on the same data as TROD; “X + TROD” starts from X and uses a frozen copy of X as the teacher.",
-              "figure_id": "table-2-6",
-              "figure_number": "2",
-              "height": 398,
-              "image_path": "figures/2612.01875/table-009.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 990
-            },
-            {
-              "caption": "Table 3. Ablation of training components. All runs start from Qwen2.5-VL-7B (Base). Distilled runs use the SFT model as their teacher, with the same data, steps and checkpoint (1,512). Pull: on-policy distillation on forward clips. Push: push from the teacher on the reversed clip. Rev.: the student also trains on reversed clips.",
-              "figure_id": "table-3-12",
-              "figure_number": "3",
-              "height": 250,
-              "image_path": "figures/2612.01875/table-010.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 906
-            },
-            {
-              "caption": "Table 4. General video understanding before and after TROD, with each model serving as its own teacher.",
-              "figure_id": "table-4-11",
-              "figure_number": "4",
-              "height": 313,
-              "image_path": "figures/2612.01875/table-011.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 483
-            },
-            {
-              "caption": "Table 5. Effect of λ on temporal benchmarks (Qwen2.5-VL-7B, self-teacher, 600 steps). Columns as in Tab. 1. Bold marks the best score in each column.",
-              "figure_id": "table-5-8",
-              "figure_number": "5",
-              "height": 275,
-              "image_path": "figures/2612.01875/table-012.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 926
-            },
-            {
-              "caption": "Table 7. Hyperparameters of TROD, shared by all models.",
-              "figure_id": "table-7-7",
-              "figure_number": "7",
-              "height": 526,
-              "image_path": "figures/2612.01875/table-013.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 483
-            },
-            {
-              "caption": "Table 6. Effect of λ on fluency of detailed captions for 150 held-out videos on V and R(V ). Perplexity: median under Llama-3-8BInstruct. Chinese: captions containing Chinese characters. Pull / push: held-out per-token DKL(s ∥ τ) to the teacher given the same / opposite playback. Sampling uses temperature 1.0 and top-p 0.95.",
-              "figure_id": "table-6-9",
-              "figure_number": "6",
-              "height": 252,
-              "image_path": "figures/2612.01875/table-014.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 926
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01875/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2612.01875",
           "relevance": 7,
@@ -86850,81 +87550,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. STG-AQA annotation and CoT supervision. (a) Annotation pipeline. We align videos, criteria, source labels, and frame– time mappings for EgoExo-Fitness (exo m) and QEVD/FitAQA. We annotate EgoExo-Fitness intervals from video, with optional VLM assistance, and retain FitAQA intervals for QEVD. We derive body-region boxes from error-related pose joints using RTMDet-M [24] and Sapiens-1B [19]. After human review of intervals and boxes, Gemini 4 Argon [13] generates Feedback from the video and reference annotations. We assemble validated feedback with What, fixed When/Where, and source Overall judgments into structured reports. (b) Example report. The report for jumping-jack clip 0012 01 links missing arm movement in [12.94, 22.27] s to illustrative body-region boxes at 18.48 s and 21.00 s.",
-              "figure_id": "figure-2-7",
-              "figure_number": "2",
-              "height": 564,
-              "image_path": "figures/2612.01826/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 916
-            },
-            {
-              "caption": "Figure 3. Training and inference of Fit-o3. SFT learns from grounded reports, and GRPO refines the model with GAR. At inference, Fit-o3 links each reported error to visual evidence and gives an overall judgment and corrective feedback.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 578,
-              "image_path": "figures/2612.01826/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 902
-            },
-            {
-              "caption": "Figure 1. Assessment tasks and outputs in prior work and STGAQA. Existing tasks include quality scoring, classification, textual feedback, and temporal grounding of a specified error. STG-AQA (right) reports what went wrong, when it occurred, and where it appears on the body, along with an overall quality judgment and a correction for each error.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 244,
-              "image_path": "figures/2612.01826/figure-003.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 446
-            },
-            {
-              "caption": "Table 2. Main STG-AQA results. Within each dataset, bold and underline mark the highest and second-highest distinct scores among open-source baselines and Fit-o3 variants. Commercial endpoints provide an additional comparison. Higher is better on all metrics. Acc. and BAcc. denote accuracy and balanced accuracy, BS denotes BERTScore F1, and R-L denotes ROUGE-L.",
-              "figure_id": "table-2-4",
-              "figure_number": "2",
-              "height": 638,
-              "image_path": "figures/2612.01826/table-004.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 982
-            },
-            {
-              "caption": "Table 4. GRPO reward ablation on EgoExo-Fitness and QEVD. Within each dataset, all GRPO variants start from the same CoT SFT checkpoint. On EgoExo-Fitness, the five-term reference adds a feedback reward to GAR, and the ablations remove terms from this reference. Bold and underline mark the highest and second-highest distinct scores within each dataset.",
-              "figure_id": "table-4-5",
-              "figure_number": "4",
-              "height": 471,
-              "image_path": "figures/2612.01826/table-005.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 833
-            },
-            {
-              "caption": "Table 3. Answer quality with and without CoT supervision. Bold and underline mark the highest and second-highest results.",
-              "figure_id": "table-3-3",
-              "figure_number": "3",
-              "height": 151,
-              "image_path": "figures/2612.01826/table-006.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 752
-            },
-            {
-              "caption": "Table 1. STG-AQA dataset statistics and splits. Missing denotes unavailable clip-level quality labels, rather than a separate quality class. Intervals and boxes count annotation records; multiple errorrelated boxes may share a frame.",
-              "figure_id": "table-1-6",
-              "figure_number": "1",
-              "height": 106,
-              "image_path": "figures/2612.01826/table-007.webp",
-              "kind": "table",
-              "page": 4,
-              "width": 496
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01826/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2612.01826",
           "relevance": 6,
@@ -86964,151 +87593,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 5. Tracking object state through time. 32 frames, 5% retention. Examples from MotionBench (top) and Perception Test (bottom). Each shows video frames, the question and answer choices, and predictions from eight compression methods.",
-              "figure_id": "figure-5-11",
-              "figure_number": "5",
-              "height": 400,
-              "image_path": "figures/2612.01812/figure-001.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 1031
-            },
-            {
-              "caption": "Figure 3. Coupling representation and allocation in SERA. (a) Temporal guidance selects I anchors, which are compressed into regional representatives. (b) State–event fidelity determines the representative and cost of each candidate P region. (c) Shared-budget tree-cut formulation jointly select regions and their representatives, determining spatial granularity and frame-level token quotas. The retained I and P tokens are concatenated and passed to the frozen language model.",
-              "figure_id": "figure-3-13",
-              "figure_number": "3",
-              "height": 491,
-              "image_path": "figures/2612.01812/figure-002.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 992
-            },
-            {
-              "caption": "Figure 2. Accuracy and compression cost. Qwen3-VL-8B, 32 frames. (a) Per-benchmark accuracy relative to Full. (b) Eleven-benchmark mean accuracy across token retention rates. (c) Video-MME accuracy versus compression time, showing higher accuracy at comparable cost. Panels (a,c) use 5% retention.",
-              "figure_id": "figure-2-4",
-              "figure_number": "2",
-              "height": 352,
-              "image_path": "figures/2612.01812/figure-003.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 980
-            },
-            {
-              "caption": "Figure 1. Preserving state and change. SERA selects representatives by jointly evaluating scene state and local change under a shared token budget.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 362,
-              "image_path": "figures/2612.01812/figure-004.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 496
-            },
-            {
-              "caption": "Figure 4. Accuracy gains across token budgets. Qwen3-VL-8B, 32 frames. Each cell reports SERA minus the corresponding baseline in eleven-benchmark mean accuracy, in percentage points.",
-              "figure_id": "figure-4-2",
-              "figure_number": "4",
-              "height": 321,
-              "image_path": "figures/2612.01812/figure-005.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 483
-            },
-            {
-              "caption": "Table 2. Accuracy across video backbones. Mean accuracy (%) over eleven equally weighted benchmarks. Group headers give the model, frame count, and uncompressed mean (Full). Rates denote visual-token retention. Bold and underline mark the best and second-best scores in each row.",
-              "figure_id": "table-2-3",
-              "figure_number": "2",
-              "height": 507,
-              "image_path": "figures/2612.01812/table-006.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 1036
-            },
-            {
-              "caption": "Table 3. Inference efficiency on Video-MME. Qwen3-VL-8B, 32 frames, 5% token retention, batch size 1. Latencies are averaged over 2,700 questions. Total denotes end-to-end latency; Memory denotes peak allocated GPU memory. Best results among compressed methods are bold.",
-              "figure_id": "table-3-7",
-              "figure_number": "3",
-              "height": 187,
-              "image_path": "figures/2612.01812/table-007.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 496
-            },
-            {
-              "caption": "Table 8. Additional token budgets with 32 frames. Qwen3-VL-8B; accuracy (%). Rates denote visual-token retention; Full is uncompressed. Avg. averages all eleven benchmarks equally. Bold and underline mark the best and second-best compressed scores at each rate.",
-              "figure_id": "table-8-8",
-              "figure_number": "8",
-              "height": 809,
-              "image_path": "figures/2612.01812/table-008.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 1048
-            },
-            {
-              "caption": "Table 6. Anchor placement and event weighting. The two blocks separately examine anchor placement and event weighting. Qwen3-VL-8B, 32 frames, 5% token retention. Scores are average accuracy (%); Overall averages all eleven benchmarks equally. Bold and underline indicate the best and second-best results.",
-              "figure_id": "table-6-12",
-              "figure_number": "6",
-              "height": 223,
-              "image_path": "figures/2612.01812/table-009.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 496
-            },
-            {
-              "caption": "Table 5. Coupling representation and allocation. The joint objective progressively guides representative selection, spatial partitioning, and frame-level allocation; uniform quotas provide an additional comparison. Qwen3-VL-8B, 32 frames, 5% token retention. Scores are average accuracy (%); Overall averages all eleven benchmarks equally. Bold and underline indicate the best and second-best results.",
-              "figure_id": "table-5-6",
-              "figure_number": "5",
-              "height": 170,
-              "image_path": "figures/2612.01812/table-010.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 496
-            },
-            {
-              "caption": "Table 7. Benchmarks and evaluation metrics. Task macro equally averages the 20 MVBench or seven MLVU task accuracies. Accuracy weights questions equally.",
-              "figure_id": "table-7-10",
-              "figure_number": "7",
-              "height": 388,
-              "image_path": "figures/2612.01812/table-011.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 496
-            },
-            {
-              "caption": "Table 9. Additional token budgets with 64 frames. Qwen3-VL8B. Columns denote visual-token retention rates; scores are mean accuracy (%) over eleven equally weighted benchmarks. Bold and underline mark the best and second-best scores in each column.",
-              "figure_id": "table-9-9",
-              "figure_number": "9",
-              "height": 256,
-              "image_path": "figures/2612.01812/table-012.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 516
-            },
-            {
-              "caption": "Table 4. Balancing state and event fidelity. Each objective guides representative selection, spatial partitioning, and framelevel allocation. Qwen3-VL-8B, 32 frames, 5% token retention. Scores are average accuracy (%); Overall averages all eleven benchmarks equally. Bold and underline indicate the best and second-best results.",
-              "figure_id": "table-4-5",
-              "figure_number": "4",
-              "height": 136,
-              "image_path": "figures/2612.01812/table-013.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 496
-            },
-            {
-              "caption": "Table 1. Accuracy across eleven benchmarks. Qwen3-VL-8B, 32 frames; accuracy (%). Rates denote visual-token retention; Full is uncompressed. Avg. averages all eleven benchmarks equally. Bold and underline mark the best and second-best compressed scores at each rate.",
-              "figure_id": "table-1-14",
-              "figure_number": "1",
-              "height": 38,
-              "image_path": "figures/2612.01812/table-014.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 1036
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01812/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2612.01812",
           "relevance": 8,
@@ -87148,71 +87636,10 @@
           "categories": [
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. Technical architecture of GenViC. Top left: the Director maps the serialized state to policy decisions; GENERATE and COMMIT are executor steps. Top right: the frozen verifier checks each candidate, and only accepted candidates that pass the quality gate enter the memory bank. Bottom: for a cached prefix at shot k, G=8 single-shot rollouts are scored by the composed return, and group-normalized advantages update only the Director’s policy tokens. PR and MEM denote prompt-rewrite and memory-selection arguments. Frames, tokens, and return values are illustrative.",
-              "figure_id": "figure-2-3",
-              "figure_number": "2",
-              "height": 521,
-              "image_path": "figures/2612.01798/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1015
-            },
-            {
-              "caption": "Figure 3. Qualitative comparison on a ten-shot science-fiction story using Vlogger planning, MovieAgent planning, and the GenViC SFT Director demo with the same audio-video generator. Columns show six distinct shots at matching within-shot times across methods. Each waveform shows the corresponding full shot audio on a common amplitude scale. Annotations describe visual discrepancies and dialogue observations, including a missing-helmet case for GenViC.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 418,
-              "image_path": "figures/2612.01798/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 1016
-            },
-            {
-              "caption": "Figure 5. Human preference results for multi-method comparison and cross-generator evaluation (SD2.0: Seedance 2.0).",
-              "figure_id": "figure-5-4",
-              "figure_number": "5",
-              "height": 215,
-              "image_path": "figures/2612.01798/figure-003.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 383
-            },
-            {
-              "caption": "Figure 1. The Generate–Verify–Commit loop for one shot. Generate: the frozen generator produces a candidate from the prompt, selected memory, and, for continuous transitions, the tail frame of the previous shot. Verify: a frozen verifier (the AV Critic) checks the candidate against the original shot requirement; the trainable Director reads sampled frames and the verifier report, then repairs or accepts. Commit: an accepted candidate passes a fixed quality gate before its keyframe and voice enter the memory used by later shots. Snowflakes mark frozen modules; frames and audio come from an SFT Director demo.",
-              "figure_id": "figure-1-6",
-              "figure_number": "1",
-              "height": 433,
-              "image_path": "figures/2612.01798/figure-004.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 1011
-            },
-            {
-              "caption": "Table 1. Main comparison on ten ten-shot stories (100 clips per method). Higher is better for all columns. Best and second-best results are shown in bold and underlined, respectively. Base is the prompted Director; RL includes SFT initialization. Speech Acc. is computed on clips with scripted dialogue.",
-              "figure_id": "table-1-1",
-              "figure_number": "1",
-              "height": 375,
-              "image_path": "figures/2612.01798/table-005.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 1036
-            },
-            {
-              "caption": "Table 3. Ablation study. The mean score averages eight evaluation dimensions, with the three rubric dimensions first averaged into a single score.",
-              "figure_id": "table-3-5",
-              "figure_number": "3",
-              "height": 461,
-              "image_path": "figures/2612.01798/table-006.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 490
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01798/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2612.01798",
           "relevance": 6,
@@ -87247,171 +87674,10 @@
           "categories": [
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. Overview of VideoCoEvo. The Solver answers questions from the evolution set and records execution traces. The Diagnostic Agent groups failures by shared execution mechanism into issue cards with trace evidence and editing guidance. The Editor proposes patches from the selected card. Each tested patch is compared with its parent harness on the same validation questions, and repairs, regressions, and inference cost guide acceptance. When harness updates stall, validation feedback prompts reflection, and diagnostic policies are compared through the patches they guide. The retained harness and selected policy carry forward with model weights frozen.",
-              "figure_id": "figure-2-13",
-              "figure_number": "2",
-              "height": 516,
-              "image_path": "figures/2612.01732/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 1032
-            },
-            {
-              "caption": "Figure 1. Approaches to evolving video QA agents. (a) Harness evolution. The Editor proposes revisions based on failure traces. The system applies these revisions to update the Solver harness. (b) Joint weight evolution. The Questioner directly generates training data targeting the Solver’s weaknesses. The system updates the Questioner and Solver weights under a fixed harness. (c) Harness and diagnostic policy co-evolution (ours). The Diagnostic Agent uses failure traces to identify causes and groups related diagnoses into issue cards that guide the Editor’s targeted harness edits. Evaluation guides the evolution of both the Solver harness and the diagnostic policy.",
-              "figure_id": "figure-1-3",
-              "figure_number": "1",
-              "height": 391,
-              "image_path": "figures/2612.01732/figure-002.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 1032
-            },
-            {
-              "caption": "Figure 4. Failure diagnosis and harness revision. The Solver first answers video questions, and its incorrect answers and execution traces are passed to the Diagnostic Agent for analysis. The Diagnostic Agent groups 34 failures attributed to incomplete temporal coverage into one issue card and provides revision guidance to the Editor; two examples are shown here. The Editor produces a harness revision that broadens retrieval and temporal inspection. After the revision is validated and accepted, the Solver answers both illustrated questions correctly.",
-              "figure_id": "figure-4-6",
-              "figure_number": "4",
-              "height": 981,
-              "image_path": "figures/2612.01732/figure-003.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 1008
-            },
-            {
-              "caption": "Figure 3. GPT-6-Astra evaluation of failure-mechanism attributions in selected issue cards.",
-              "figure_id": "figure-3-12",
-              "figure_number": "3",
-              "height": 205,
-              "image_path": "figures/2612.01732/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 475
-            },
-            {
-              "caption": "Figure 5. Comparison of the Diagnostic Agent before and after evolution on the same Solver failure trace. The earlier issue card groups 45 failed questions under the broad attribution of premature search termination. The evolved diagnostic policy identifies a mismatch between the retrieved segment and the question’s target as a more specific failure mechanism and groups 16 questions around it, recommending verification of the target’s identity before accepting evidence. The more focused attribution and repair objective provide the Harness Editor with more specific and actionable guidance, potentially limiting unintended changes to previously correct behavior. This is consistent with the lower mean validation regression rate, measured as the fraction of evaluated questions that change from correct to incorrect, under co-evolution compared with a fixed diagnostic policy in Table 11 (6.55% versus 8.36%).",
-              "figure_id": "figure-5-2",
-              "figure_number": "5",
-              "height": 804,
-              "image_path": "figures/2612.01732/figure-005.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 876
-            },
-            {
-              "caption": "Table 1. Video understanding accuracy (%) on five benchmarks. The first three are evolution-source benchmarks evaluated on held-out videos, while MLVU-Test and MMVU provide external evaluation. Avg. is the unweighted mean across all five benchmarks and is reported when all five scores are available. Bold and underlined values denote the highest and second-highest displayed accuracies, respectively.",
-              "figure_id": "table-1-4",
-              "figure_number": "1",
-              "height": 558,
-              "image_path": "figures/2612.01732/table-006.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 1036
-            },
-            {
-              "caption": "Table 8. Model identifiers and API prices in USD per million tokens. Input denotes cache misses; tiers depend on input length. A dash indicates unsupported implicit caching.",
-              "figure_id": "table-8-14",
-              "figure_number": "8",
-              "height": 148,
-              "image_path": "figures/2612.01732/table-007.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 496
-            },
-            {
-              "caption": "Table 2. Ablation of the Diagnostic Agent and policy evolution in VideoCoEvo. We report accuracy (%) on the five benchmarks. One variant edits the harness directly from failure traces, another keeps the Diagnostic Agent’s policy fixed, and the full method evolves that policy. Avg. is the unweighted mean across benchmarks. Subscripts show changes from VideoCoEvo (Initial) in percentage points.",
-              "figure_id": "table-2-5",
-              "figure_number": "2",
-              "height": 154,
-              "image_path": "figures/2612.01732/table-008.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 1036
-            },
-            {
-              "caption": "Table 4. Tool use and inference resources on 1,496 held-out test questions. Nominal API costs are reported relative to the initial harness.",
-              "figure_id": "table-4-16",
-              "figure_number": "4",
-              "height": 186,
-              "image_path": "figures/2612.01732/table-009.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 496
-            },
-            {
-              "caption": "Table 5. Dataset splits in number of QA pairs.",
-              "figure_id": "table-5-1",
-              "figure_number": "5",
-              "height": 217,
-              "image_path": "figures/2612.01732/table-010.webp",
-              "kind": "table",
-              "page": 11,
-              "width": 496
-            },
-            {
-              "caption": "Table 6. Agent model choices and call configurations for the three-component diagnostic policy. Token limits apply per request. The DSH Editor uses reasoning_effort=high through its external profile, which also controls its output-token cap.",
-              "figure_id": "table-6-15",
-              "figure_number": "6",
-              "height": 192,
-              "image_path": "figures/2612.01732/table-011.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 1036
-            },
-            {
-              "caption": "Table 11. Target repair and validation-pool regression over rounds r0–r9. Mean values are calculated from the displayed round-level percentages.",
-              "figure_id": "table-11-7",
-              "figure_number": "11",
-              "height": 344,
-              "image_path": "figures/2612.01732/table-012.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 496
-            },
-            {
-              "caption": "Table 12. Mean external tool requests per question for the initial and evolved harnesses.",
-              "figure_id": "table-12-10",
-              "figure_number": "12",
-              "height": 183,
-              "image_path": "figures/2612.01732/table-013.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 496
-            },
-            {
-              "caption": "Table 9. Complete statistics of selected issue cards. Early and late values average five rounds each.",
-              "figure_id": "table-9-8",
-              "figure_number": "9",
-              "height": 154,
-              "image_path": "figures/2612.01732/table-014.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 496
-            },
-            {
-              "caption": "Table 3. Scope of the selected issue cards. Arrows show changes from the first five rounds to the last five rounds. Each value is an equal-weight mean over the rounds in its phase.",
-              "figure_id": "table-3-11",
-              "figure_number": "3",
-              "height": 117,
-              "image_path": "figures/2612.01732/table-015.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 496
-            },
-            {
-              "caption": "Table 10. GPT-6-Astra-based analysis of failure-mechanism attributions. The last column averages card-level rates equally within each five-round phase.",
-              "figure_id": "table-10-9",
-              "figure_number": "10",
-              "height": 125,
-              "image_path": "figures/2612.01732/table-016.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 496
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01732/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2612.01732",
           "relevance": 8,
@@ -87445,161 +87711,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. Architecture of U4DR. Gray: the frozen DINOv3 encoder. Blue: the only trained modules — the multi-view mixer, the shared decoder and five light heads. Orange: steps with no learned weights. Cameras are recovered in closed form from the predicted rays and depth; the dashed path exists only in training, where it ties the predicted flow to the flow the camera motion induces. One shared trunk thus gives every 4D output, with cameras consistent with depth by construction.",
-              "figure_id": "figure-2-4",
-              "figure_number": "2",
-              "height": 452,
-              "image_path": "figures/2612.01487/figure-001.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 1006
-            },
-            {
-              "caption": "Figure 4. Depth error per test dataset at native ground-truth resolution. Top: absolute relative error (AbsRel) per test dataset (log scale); dashed: AbsRel= 1, where the error equals the depth. Bottom: the input each method reads (kilopixels per frame), which spans 11×. MoGe-3 is best on four datasets but exceeds 1 on Sintel; both U4DR sizes stay below 0.67 everywhere and have the lowest mean.",
-              "figure_id": "figure-4-5",
-              "figure_number": "4",
-              "height": 327,
-              "image_path": "figures/2612.01487/figure-002.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 1021
-            },
-            {
-              "caption": "Figure 5. Relative depth error on a dynamic Sintel frame. Error |d̂ − d|/d (median-scaled) on the frame where U4DR has its largest margin, labelled with each method’s AbsRel there; black: no ground truth. Over all 12 Sintel clips, U4DR-S has about half the AbsRel of OpenD4RT and Any4D (0.254; 0.479, 0.585).",
-              "figure_id": "figure-5-10",
-              "figure_number": "5",
-              "height": 277,
-              "image_path": "figures/2612.01487/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 1034
-            },
-            {
-              "caption": "Figure 9. Depth error against the input token budget. G (Eq. (10), lower is better) over the eight test members, read at several token budgets, for a model trained at one budget and the same model continued with the input octave; dotted: the full budget of the protocol. (a) U4DR-S, 10000 steps: the input octave (blue) lowers G at every budget, by 2.3% at the trained 1920 tokens and by 8.2% at 480. (b) U4DR-L, 8000 steps: the same holds, by 1.3% at the trained 1250 tokens and by 5.6% at 480. In both, the gain is largest at the fewest tokens: training at several input scales makes the model robust to running with fewer tokens than it was trained with.",
-              "figure_id": "figure-9-3",
-              "figure_number": "9",
-              "height": 272,
-              "image_path": "figures/2612.01487/figure-004.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 491
-            },
-            {
-              "caption": "Figure 6. Decoder comparison on U4DR-S. Relative change of the state-space decoder against DPT on the validation fold, signed so that positive is better: AbsRel 0.200 against 0.307, pose AUC@3◦ 0.557 against 0.358, flow EPE 3.18 against 3.78, mIoU 0.388 against 0.351, peak memory 6106 against 3787 MB. The state-space decoder is better on every accuracy measure and on throughput, at 61% more memory.",
-              "figure_id": "figure-6-2",
-              "figure_number": "6",
-              "height": 344,
-              "image_path": "figures/2612.01487/figure-005.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 485
-            },
-            {
-              "caption": "Figure 7. Boundary F1 of MoGe-3 and of our refiner. (a) U4DR-S at 480 tokens against MoGe-3 at 480 and at its default 3600 tokens, on the same clips; the token count matters most, since at our 480 tokens MoGe-3 loses most of its edge lead. (b) U4DR-L without our refiner, with it trained jointly, and with it trained alone for 4000 steps before joint training (staged); the refiner raises boundary F1 on all three datasets, trained jointly or staged.",
-              "figure_id": "figure-7-15",
-              "figure_number": "7",
-              "height": 259,
-              "image_path": "figures/2612.01487/figure-006.webp",
-              "kind": "figure",
-              "page": 12,
-              "width": 487
-            },
-            {
-              "caption": "Figure 8. Two forms of the depth angle. Cost and gradient of one pixel pair against the angle between the predicted and the true 3D difference vectors, for the clamped smooth-ℓ1 angle of MoGe-3, Eq. (13), and for ours, Eq. (14). MoGe-3’s clamped form gives no gradient to pairs turned by more than 90◦; the cosine form gives them the largest.",
-              "figure_id": "figure-8-8",
-              "figure_number": "8",
-              "height": 241,
-              "image_path": "figures/2612.01487/figure-007.webp",
-              "kind": "figure",
-              "page": 14,
-              "width": 474
-            },
-            {
-              "caption": "Figure 3. Windowed and streaming modes of the multi-view mixer. Each cell of a frame is one token. (a) In a window, every token adds mjBjV ⊤ j to two pools, and every token reads both through its own queries. (b) In streaming, the pool of the previous frames is decayed by γh and shifted by the rotary row offset R, and the tokens of the new frame are added; the frame then reads the updated state. In both modes the state has a size independent of the number of frames.",
-              "figure_id": "figure-3-14",
-              "figure_number": "3",
-              "height": 115,
-              "image_path": "figures/2612.01487/figure-008.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 341
-            },
-            {
-              "caption": "Table 2. Depth and point-cloud accuracy on the test datasets. Means over the members that support each metric (count in brackets). Bold: best. U4DR is most accurate on surface position, metric scale and the point cloud, whereas MoGe-3 is most accurate on boundaries and under the objective G.",
-              "figure_id": "table-2-6",
-              "figure_number": "2",
-              "height": 281,
-              "image_path": "figures/2612.01487/table-009.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 800
-            },
-            {
-              "caption": "Table 6. Depth error for each training shape and test presentation. Mean AbsRel of four U4DR-S models (rows, by how training frames were shaped) on test frames presented in four ways (columns): stretched to 384×1280 (3.33:1) or 608×800 (1.32:1), at their true proportions, or fitted to the closest grid and padded. Lower is better, the best of each column in bold. Rise: the increase in error from a model’s best presentation to true proportions. The model trained on padded frames at their own proportions is the most accurate in every column, and its error depends least on the presentation.",
-              "figure_id": "table-6-9",
-              "figure_number": "6",
-              "height": 196,
-              "image_path": "figures/2612.01487/table-010.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 479
-            },
-            {
-              "caption": "Table 1. Labels of the training datasets. Members grouped by the labels they carry. Most carry only one or two labels; each member therefore activates only the loss terms its labels support.",
-              "figure_id": "table-1-1",
-              "figure_number": "1",
-              "height": 312,
-              "image_path": "figures/2612.01487/table-011.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 435
-            },
-            {
-              "caption": "Table 4. Depth error of windowed and streamed inference. AbsRel of one U4DR-L checkpoint (an earlier run than in Tab. 2), windowed and streamed (Eq. (9)). The mean changes by −0.7%; streaming therefore replaces the window without retraining.",
-              "figure_id": "table-4-11",
-              "figure_number": "4",
-              "height": 233,
-              "image_path": "figures/2612.01487/table-012.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 483
-            },
-            {
-              "caption": "Table 5. Ablation of the token mixer. U4DR-L, 10k steps. Validation loss: mean over steps 6k–10k (fluctuation 0.6–1.1); peak memory at 192 × 640, 4 frames. The position encoding matters more than the operator; two-pool uses the least memory.",
-              "figure_id": "table-5-12",
-              "figure_number": "5",
-              "height": 146,
-              "image_path": "figures/2612.01487/table-013.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 458
-            },
-            {
-              "caption": "Table 7. Loss octave on U4DR-S. Every factor graded at every span against logdepth per pixel and the normal at 1 px, after 10000 steps; native-GT protocol, mean over the members carrying each factor. The loss octave lowers G and every orientation factor, and costs 0.7% in logdepth.",
-              "figure_id": "table-7-7",
-              "figure_number": "7",
-              "height": 163,
-              "image_path": "figures/2612.01487/table-014.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 412
-            },
-            {
-              "caption": "Table 3. Accuracy of every output. Same clips and ground truth as Tab. 2; means over the members with each label (depth 8, pose 7, flow 5, seg 1). Pose: area under the recall curve of rotation error at 3◦ (AUC@3◦); flow: end-point error (EPE, in ground-truth pixels) and outlier rate (Fl); seg: mean intersection-over-union (mIoU), 230 classes. One forward pass gives every output, and only on pose is DA3-S more accurate.",
-              "figure_id": "table-3-13",
-              "figure_number": "3",
-              "height": 104,
-              "image_path": "figures/2612.01487/table-015.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 366
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01487/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2612.01487",
           "relevance": 7,
@@ -87639,101 +87754,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 3 Data construction pipeline. Stage 1 mines clips from narrations of the wearer’s actions, along with the sound sources to track, and Stage 2 tracks each source with video and audio to record when it is visible and how it sounds (2A). Since judging sound changes with the video can bias them toward what is in view, 2B checks and refines these changes from audio alone, and 2C mines from the refined timeline the moments when a source is audible out of view (C1) or its sound changes (C2). After we review these timelines, Stage 3 builds reactive and proactive questions around the verified moments, and we verify every question after GPT checks the reactive options.",
-              "figure_id": "figure-3-7",
-              "figure_number": "3",
-              "height": 258,
-              "image_path": "figures/2612.01461/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 972
-            },
-            {
-              "caption": "Figure 2 Task taxonomy of EgoSOS. All tasks are built on the same kettle. Reactive tasks are green for Perceive and Track and yellow for Intervene. Proactive tasks ask whether to speak up at several query times (pink dots), under the alert rule (self-initiated) or a request (requested). At 01:00, the rule calls for silence, since the kettle came into view at 00:55 and closed the speaking window. At 02:05, the wearer stops the kettle in view, so the rule calls for silence but the request for an alert. More examples are in Supp. A.",
-              "figure_id": "figure-2-5",
-              "figure_number": "2",
-              "height": 438,
-              "image_path": "figures/2612.01461/figure-002.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 968
-            },
-            {
-              "caption": "Figure 1 EgoSOS: from perceiving off-screen sounds to deciding when to speak up. After (1) seeing the microwave as it starts humming, the assistant must (2) link the off-screen hum to that source (Perceive) and recognize that it simply continues (Track), and (3) alert the wearer only when the off-screen sound changes from a hum to a completion beep (Intervene).",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 1081,
-              "image_path": "figures/2612.01461/figure-003.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 1077
-            },
-            {
-              "caption": "Figure 5 Intervention selectivity and timing. (a) R3: share of speaking answers for off-screen, in-view, and wearer-made changes. The alert rule calls for speaking only for off-screen changes. (b) Speaking rate before, within, and after the speaking window for self-initiated questions (left), and before, at, and after the moment the requested alert is due (right).",
-              "figure_id": "figure-5-8",
-              "figure_number": "5",
-              "height": 252,
-              "image_path": "figures/2612.01461/figure-004.webp",
-              "kind": "figure",
-              "page": 9,
-              "width": 533
-            },
-            {
-              "caption": "Figure 4 Perceive and Track biases. (a) R1: selection rate per visible distractor over that per non-visible distractor, on questions with both (1 = no preference). Visibility is judged at the query time. (b) R2: share of started or stopped answers on single-source questions whose source keeps sounding throughout the last 5 s.",
-              "figure_id": "figure-4-6",
-              "figure_number": "4",
-              "height": 342,
-              "image_path": "figures/2612.01461/figure-005.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 375
-            },
-            {
-              "caption": "Table 2 Comparison of Omni-LLMs on EgoSOS. Reactive tasks report accuracy (%), split by the type of correct answer: None of these (None) vs. one or more sources (Src.) for R1, a change (Chg.) vs. no change, including None of these (No chg.), for R2, and speak vs. silent for R3. Avg.: average of the R1–R3 accuracies. Proactive tasks report BAcc and [SPEAK] precision (Prec.). Random guesses uniformly, and the answer-type prior ignores the input and always picks the option type that is correct most often. †: model that proposes the Stage 2 moments. –: no [SPEAK] prediction. 95% CIs and pooled reactive accuracy in Supp. E.1.",
-              "figure_id": "table-2-3",
-              "figure_number": "2",
-              "height": 578,
-              "image_path": "figures/2612.01461/table-006.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 986
-            },
-            {
-              "caption": "Table 1 Comparison of EgoSOS with related benchmarks. Among these benchmarks, only EgoSOS targets off-screen sound sources and evaluates perception and the decision to speak up on the same sound sources. Perception→decision: questions for perception and for the decision are built on the same objects or events. △: partially covered. –: not reported. Annot.: A = automatic, H = human.",
-              "figure_id": "table-1-2",
-              "figure_number": "1",
-              "height": 398,
-              "image_path": "figures/2612.01461/table-007.webp",
-              "kind": "table",
-              "page": 2,
-              "width": 986
-            },
-            {
-              "caption": "Table 4 Training-free baselines. Rows cumulatively add automatic object memory, aimed at perception, and structured reasoning (Reasoning), aimed at the decision, and both models receive the memory built by Gemini 3.5 Flash.",
-              "figure_id": "table-4-4",
-              "figure_number": "4",
-              "height": 243,
-              "image_path": "figures/2612.01461/table-008.webp",
-              "kind": "table",
-              "page": 10,
-              "width": 537
-            },
-            {
-              "caption": "Table 3 Oracle-record diagnosis with Gemini 3.5 Flash. Rows cumulatively add attributes of the oracle record and then structured reasoning for the decision. R1–R3: accuracy (%). Self-init. and Requested: BAcc (%).",
-              "figure_id": "table-3-9",
-              "figure_number": "3",
-              "height": 190,
-              "image_path": "figures/2612.01461/table-009.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 581
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01461/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2612.01461",
           "relevance": 7,
@@ -87775,141 +87799,10 @@
             "cs.AI",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 3: High-level architecture ofMuse.",
-              "figure_id": "figure-3-6",
-              "figure_number": "3",
-              "height": 379,
-              "image_path": "figures/2612.01295/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 506
-            },
-            {
-              "caption": "Figure 1: Latency performance of a SOTA VideoLLM-based system across device-cloud and edge-cloud settings under different uplink bandwidths and frame upload budgets.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 209,
-              "image_path": "figures/2612.01295/figure-002.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 506
-            },
-            {
-              "caption": "Figure 2: Response accuracy comparison between queryirrelevant visual tokens and a cloud-centric system on VideoMME (Short) using Qwen2-VL and VideoLLaMA3.",
-              "figure_id": "figure-2-2",
-              "figure_number": "2",
-              "height": 197,
-              "image_path": "figures/2612.01295/figure-003.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 506
-            },
-            {
-              "caption": "Figure 6: Effectiveness and robustness analysis of the cloudmemory design on Video-MME using Qwen2-VL under different compression budgets and routing thresholds.",
-              "figure_id": "figure-6-7",
-              "figure_number": "6",
-              "height": 409,
-              "image_path": "figures/2612.01295/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 506
-            },
-            {
-              "caption": "Figure 9: CDF of the upload bandwidth usage of memory synchronization on Video-MME with Qwen2-VL under different compression budgets 𝑇 .",
-              "figure_id": "figure-9-12",
-              "figure_number": "9",
-              "height": 358,
-              "image_path": "figures/2612.01295/figure-005.webp",
-              "kind": "figure",
-              "page": 12,
-              "width": 1046
-            },
-            {
-              "caption": "Figure 10: Fraction of queries bypassing additional frame transmission across different StreamingBench tasks under varying routing thresholds 𝜏 .",
-              "figure_id": "figure-10-13",
-              "figure_number": "10",
-              "height": 416,
-              "image_path": "figures/2612.01295/figure-006.webp",
-              "kind": "figure",
-              "page": 12,
-              "width": 494
-            },
-            {
-              "caption": "Figure 8: An illustrative example from StreamingBench.",
-              "figure_id": "figure-8-4",
-              "figure_number": "8",
-              "height": 538,
-              "image_path": "figures/2612.01295/figure-007.webp",
-              "kind": "figure",
-              "page": 10,
-              "width": 506
-            },
-            {
-              "caption": "Figure 5: Overall procedure ofMuse: memory synchronization process (top) and query response process (bottom).",
-              "figure_id": "figure-5-10",
-              "figure_number": "5",
-              "height": 371,
-              "image_path": "figures/2612.01295/figure-008.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 506
-            },
-            {
-              "caption": "Figure 4: Accuracy and distributions of consistent and inconsistent queries across prediction entropy intervals.",
-              "figure_id": "figure-4-5",
-              "figure_number": "4",
-              "height": 242,
-              "image_path": "figures/2612.01295/figure-009.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 506
-            },
-            {
-              "caption": "Figure 7: Effectiveness and robustness analysis of the memory-conditioned entropy-based routing mechanism.",
-              "figure_id": "figure-7-9",
-              "figure_number": "7",
-              "height": 207,
-              "image_path": "figures/2612.01295/figure-010.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 506
-            },
-            {
-              "caption": "Figure 11: CDF of memory-guided online DPP-based frame selection latency using Qwen2-VL and VideoLLaMA3.",
-              "figure_id": "figure-11-11",
-              "figure_number": "11",
-              "height": 375,
-              "image_path": "figures/2612.01295/figure-011.webp",
-              "kind": "figure",
-              "page": 12,
-              "width": 498
-            },
-            {
-              "caption": "Table 1: Accuracy (%) and end-to-end latency (s) on the Real-Time Visual Understanding tasks of StreamingBench.",
-              "figure_id": "table-1-3",
-              "figure_number": "1",
-              "height": 54,
-              "image_path": "figures/2612.01295/table-012.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 1056
-            },
-            {
-              "caption": "Table 3: Ablation of Memory-Guided Online DPP-based Frame Selection on Video-MME.",
-              "figure_id": "table-3-8",
-              "figure_number": "3",
-              "height": 113,
-              "image_path": "figures/2612.01295/table-013.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 492
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01295/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2612.01295",
           "relevance": 6,
@@ -87944,231 +87837,10 @@
             "cs.CV",
             "cs.AI"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2: Overview of SocialDualis. Shared social context connects dense gaze modeling with multimodal social reasoning, supporting person-specific gaze localization, future prediction, and social QA.",
-              "figure_id": "figure-2-12",
-              "figure_number": "2",
-              "height": 369,
-              "image_path": "figures/2612.01202/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1025
-            },
-            {
-              "caption": "Figure 3: Overview of DualisBench, from human gaze annotation and automated semantic enrichment to three social attention evaluation tasks.",
-              "figure_id": "figure-3-22",
-              "figure_number": "3",
-              "height": 386,
-              "image_path": "figures/2612.01202/figure-002.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 492
-            },
-            {
-              "caption": "Figure 1: Understanding social interactions through two complementary views. Dense gaze modeling tracks how each person’s attention changes over time, while multimodal social reasoning interprets the surrounding interaction and its social meaning.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 321,
-              "image_path": "figures/2612.01202/figure-003.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 491
-            },
-            {
-              "caption": "Figure 4: Future gaze prediction results. Last-frame uses the model’s latest observed gaze estimate for prediction.",
-              "figure_id": "figure-4-6",
-              "figure_number": "4",
-              "height": 238,
-              "image_path": "figures/2612.01202/figure-004.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 482
-            },
-            {
-              "caption": "Figure 5: Shared-context conditioning and joint supervision for gaze-related social reasoning across 3 benchmarks.",
-              "figure_id": "figure-5-8",
-              "figure_number": "5",
-              "height": 231,
-              "image_path": "figures/2612.01202/figure-005.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 464
-            },
-            {
-              "caption": "Figure 12: Qualitative results of general social QA on Social Genome.",
-              "figure_id": "figure-12-13",
-              "figure_number": "12",
-              "height": 608,
-              "image_path": "figures/2612.01202/figure-006.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 1006
-            },
-            {
-              "caption": "Figure 8: Qualitative results of gaze localization on VAT, ChildPlay, and DualisBench. Heatmaps and cyan crosses show the predicted gaze, magenta circles the ground-truth gaze, and yellow boxes the person whose gaze is estimated.",
-              "figure_id": "figure-8-17",
-              "figure_number": "8",
-              "height": 1048,
-              "image_path": "figures/2612.01202/figure-007.webp",
-              "kind": "figure",
-              "page": 19,
-              "width": 1026
-            },
-            {
-              "caption": "Figure 9: Qualitative results of (a) attention shifts and (b) gaze prediction. Markers follow Fig. 8. In (b), the first three frames are observed, and the last frame shows the predicted future gaze.",
-              "figure_id": "figure-9-21",
-              "figure_number": "9",
-              "height": 939,
-              "image_path": "figures/2612.01202/figure-008.webp",
-              "kind": "figure",
-              "page": 20,
-              "width": 1026
-            },
-            {
-              "caption": "Figure 10: Qualitative results of gaze-related social QA on GRASP-Bench, MMSI, and VACATION.",
-              "figure_id": "figure-10-5",
-              "figure_number": "10",
-              "height": 1249,
-              "image_path": "figures/2612.01202/figure-009.webp",
-              "kind": "figure",
-              "page": 21,
-              "width": 1026
-            },
-            {
-              "caption": "Figure 6: Comparison of video encoders on gaze localization and attention shift. All encoders, including V-JEPA 2.1, use the ViT-L size for a fair comparison.",
-              "figure_id": "figure-6-19",
-              "figure_number": "6",
-              "height": 607,
-              "image_path": "figures/2612.01202/figure-010.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 465
-            },
-            {
-              "caption": "Figure 7: Attention shift F1 under different temporal tolerances.",
-              "figure_id": "figure-7-20",
-              "figure_number": "7",
-              "height": 321,
-              "image_path": "figures/2612.01202/figure-011.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 487
-            },
-            {
-              "caption": "Figure 11: Qualitative results of general social QA on MuMA-ToM and R3-Bench.",
-              "figure_id": "figure-11-10",
-              "figure_number": "11",
-              "height": 1255,
-              "image_path": "figures/2612.01202/figure-012.webp",
-              "kind": "figure",
-              "page": 22,
-              "width": 1006
-            },
-            {
-              "caption": "Figure 13: Representative failure cases of SocialDualis. Heatmaps show the predicted gaze, magenta circles the ground-truth gaze, yellow boxes the person whose gaze is estimated, and white crosses the initial head anchor.",
-              "figure_id": "figure-13-14",
-              "figure_number": "13",
-              "height": 219,
-              "image_path": "figures/2612.01202/figure-013.webp",
-              "kind": "figure",
-              "page": 23,
-              "width": 1026
-            },
-            {
-              "caption": "Table 6: Architecture details of SocialDualis in its default configuration with Qwen3-VL-8B [2] and V-JEPA 2.1 ViTg [49].",
-              "figure_id": "table-6-11",
-              "figure_number": "6",
-              "height": 300,
-              "image_path": "figures/2612.01202/table-014.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 487
-            },
-            {
-              "caption": "Table 1: Gaze localization and shift detection results. Localization is evaluated on DualisBench, VAT, GOO-Real, and ChildPlay. Shift precision (P), recall (R), and F1 are evaluated based on onset timing and destination-target matching. Gaze baselines use per-frame oracle head inputs, whereas SocialDualis uses only an initial head anchor. B, L, and G denote the base, large, and giant variants of our video encoder size, respectively.",
-              "figure_id": "table-1-2",
-              "figure_number": "1",
-              "height": 275,
-              "image_path": "figures/2612.01202/table-015.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 927
-            },
-            {
-              "caption": "Table 2: Comparison of multimodal social reasoning accuracy (%). All models are evaluated under the same settings.",
-              "figure_id": "table-2-9",
-              "figure_number": "2",
-              "height": 349,
-              "image_path": "figures/2612.01202/table-016.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 489
-            },
-            {
-              "caption": "Table 3: Role of shared social context in gaze modeling on DualisBench across different context settings.",
-              "figure_id": "table-3-7",
-              "figure_number": "3",
-              "height": 152,
-              "image_path": "figures/2612.01202/table-017.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 469
-            },
-            {
-              "caption": "Table 4: Ablation of the flow matching and future gaze losses for gaze dynamics on DualisBench.",
-              "figure_id": "table-4-15",
-              "figure_number": "4",
-              "height": 235,
-              "image_path": "figures/2612.01202/table-018.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 471
-            },
-            {
-              "caption": "Table 5: Comparison of joint learning with modular and agentic gaze reasoning. Baselines obtain head boxes with a pretrained face detector [11], and latency excludes head detection, which SocialDualis does not require.",
-              "figure_id": "table-5-16",
-              "figure_number": "5",
-              "height": 202,
-              "image_path": "figures/2612.01202/table-019.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 465
-            },
-            {
-              "caption": "Table 7: DualisBench human gaze annotation statistics.",
-              "figure_id": "table-7-3",
-              "figure_number": "7",
-              "height": 367,
-              "image_path": "figures/2612.01202/table-020.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 492
-            },
-            {
-              "caption": "Table 8: Statistics of the automated semantic enrichment on the test splits of DualisBench, VAT, and ChildPlay.",
-              "figure_id": "table-8-4",
-              "figure_number": "8",
-              "height": 219,
-              "image_path": "figures/2612.01202/table-021.webp",
-              "kind": "table",
-              "page": 15,
-              "width": 312
-            },
-            {
-              "caption": "Table 9: Detailed training hyperparameters.",
-              "figure_id": "table-9-18",
-              "figure_number": "9",
-              "height": 289,
-              "image_path": "figures/2612.01202/table-022.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 489
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01202/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2612.01202",
           "relevance": 6,
@@ -88208,111 +87880,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2. Overview of Semantic-to-Parameter Generation framework. The framework operates in two stages to generate textual and skeletal adapter parameters for unseen classes. (Left) The overall pipeline illustrates the flow from seen-class training to unseen-class inference. (Top Right) Stage 1: Parameter Generation. A AE-based conditional latent diffusion model is used to generate text adapter parameters from semantic embeddings. (Bottom Right) Stage 2: Cross-modal Parameter Mapping. The generated text parameters are decoupled into weights and biases, which are then transformed into skeleton adapter parameters via a matrix-factorized module and learnable scaling and shifting operations, respectively.",
-              "figure_id": "figure-2-9",
-              "figure_number": "2",
-              "height": 454,
-              "image_path": "figures/2612.01155/figure-001.webp",
-              "kind": "figure",
-              "page": 3,
-              "width": 1076
-            },
-            {
-              "caption": "Fig. 1. Comparison between the existing feature-alignment paradigm and our proposed SPG paradigm. (a) Existing methods align skeleton and text features in a shared embedding space and recognize unseen classes by similarity matching. (b) Our SPG framework shifts zero-shot transfer from feature space to parameter space by generating class-specific adapter weights for unseen actions via latent diffusion and cross-modal transfer.",
-              "figure_id": "figure-1-10",
-              "figure_number": "1",
-              "height": 352,
-              "image_path": "figures/2612.01155/figure-002.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 529
-            },
-            {
-              "caption": "Fig. 4. t-SNE visualization of cross-modal alignment on unseen action categories. Compared with the conventional method in (b), SPG in (a) achieves more consistent cross-modal alignment while largely preserving the categoryspecific structure of skeleton representations.",
-              "figure_id": "figure-4-1",
-              "figure_number": "4",
-              "height": 209,
-              "image_path": "figures/2612.01155/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 500
-            },
-            {
-              "caption": "Fig. 6. Computational cost of SPG on a single NVIDIA GeForce RTX 3080 12GB GPU. (a) Offline preparation time, including adapter-weight dataset construction, AE training, and cross-modal mapping training. Labels at the bar ends indicate the total offline cost, which is reusable within each fixed split. (b) Per-experiment runtime for diffusion training, adapter generation, and recognition testing. Runtimes are reported in hours and minutes for (a) and (b), respectively.",
-              "figure_id": "figure-6-3",
-              "figure_number": "6",
-              "height": 200,
-              "image_path": "figures/2612.01155/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 529
-            },
-            {
-              "caption": "Fig. 3. Effect of diffusion timesteps on top-1 accuracy under the NTU60 55/5 and 48/12 splits. The blue left y-axis reports accuracy for the 55/5 split, while the orange right y-axis reports accuracy for the 48/12 split.",
-              "figure_id": "figure-3-4",
-              "figure_number": "3",
-              "height": 210,
-              "image_path": "figures/2612.01155/figure-005.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 434
-            },
-            {
-              "caption": "Fig. 5. Effect of adapter-weight dataset size on recognition. For each benchmark split, Partial uses a subset of its complete adapter-weight dataset, while Complete uses all entries in that dataset. ACC denotes top-1 classification accuracy reported as a proportion.",
-              "figure_id": "figure-5-2",
-              "figure_number": "5",
-              "height": 173,
-              "image_path": "figures/2612.01155/figure-006.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 420
-            },
-            {
-              "caption": "TABLE I COMPARISON WITH STATE-OF-THE-ART METHODS UNDER DIFFERENT SEEN/UNSEEN CLASS SPLITS. ALL VALUES ARE CLASSIFICATION ACCURACIES (%). THE BEST RESULTS AMONG THE COMPARED METHODS ARE BOLD WITH A BLUE BACKGROUND; SECOND-BEST RESULTS HAVE A LIGHT BLUE BACKGROUND. – DENOTES UNAVAILABLE RESULTS.",
-              "figure_id": "table-I-6",
-              "figure_number": "I",
-              "height": 315,
-              "image_path": "figures/2612.01155/table-007.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 535
-            },
-            {
-              "caption": "TABLE IV EFFECT ON DIFFERENT SETTINGS OF THE HYPERPARAMETER λ ON MAPPING MODULE.",
-              "figure_id": "table-IV-7",
-              "figure_number": "IV",
-              "height": 193,
-              "image_path": "figures/2612.01155/table-008.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 366
-            },
-            {
-              "caption": "TABLE II ABLATION STUDY EVALUATING THE EFFECTIVENESS OF EACH MODULE. ALL VALUES ARE CLASSIFICATION ACCURACIES (%).",
-              "figure_id": "table-II-8",
-              "figure_number": "II",
-              "height": 123,
-              "image_path": "figures/2612.01155/table-009.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 436
-            },
-            {
-              "caption": "TABLE III COMPARISON OF DIFFERENT SEMANTIC-TO-PARAMETER GENERATION STRATEGIES ON NTU60 55/5. ∆ DENOTES THE ACCURACY DIFFERENCE RELATIVE TO THE MLP BASELINE IN PERCENTAGE POINTS (PP).",
-              "figure_id": "table-III-5",
-              "figure_number": "III",
-              "height": 96,
-              "image_path": "figures/2612.01155/table-010.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 516
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01155/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2612.01155",
           "relevance": 6,
@@ -88346,111 +87917,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 2: GoldToken predicts a routine’s score and identifies movements for review. Video is converted into 3D motion and element descriptors; element 8 (double straddle) illustrates the process. The score branch predicts the total and its uncertainty. The review branch selects three elements that differ most from their class’s gold-reference average, then retrieves similar examples from highexecution training routines. Five models combine their results. The bottom sequences support visual inspection, without frame alignment or automatic fault diagnosis. Diamonds indicate review eligibility.",
-              "figure_id": "figure-2-7",
-              "figure_number": "2",
-              "height": 1059,
-              "image_path": "figures/2612.01068/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 915
-            },
-            {
-              "caption": "Fig. 3: Relationships among official routine scores. (A) Total score against the official number of credited elements for all 201 routines. (B) Total score against difficulty and execution for complete routines. (C) Execution against difficulty. Hollow grey markers in (B) and (C) identify the 29 complete routines from Tokyo’s first qualification round. Correlations shown in colour exclude these routines; “with grey” includes them. All correlations are Pearson correlations. (D) Difficulty and execution marks for the top 30% of complete routines by total score, and other routines. This comparison pools routines across competitions and rounds after excluding Tokyo’s first qualification round. Horizontal lines indicate means.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 622,
-              "image_path": "figures/2612.01068/figure-002.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 858
-            },
-            {
-              "caption": "Fig. 1: One routine score, many possible explanations. A complete trampoline routine comprises ten consecutive aerial skills, called elements. The left panel illustrates how a hypothetical loss of 0.6 execution points could arise from different distributions of deductions across elements, which are not identified by the routine-level execution mark. The right panel illustrates how GoldToken uses video-derived motion descriptors and routine-level execution supervision to select elements for review and retrieve comparisons from high-execution training routines. Element 8 (double straddle) provides an example of this process. These comparisons support visual inspection but do not establish whether a selected element contains an execution fault.",
-              "figure_id": "figure-1-4",
-              "figure_number": "1",
-              "height": 325,
-              "image_path": "figures/2612.01068/figure-003.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 823
-            },
-            {
-              "caption": "Fig. 6: Source-video examples of element review for the two routines shown in Figure 5A,B. (A) A routine with a higher execution mark. (B) A routine with a lower execution mark. For each of the three selected elements, orange frames show representative broadcast images from early flight, near the flight apex, and late flight. Blue frames show the corresponding images from the highest-ranked retrieved gold exemplar, drawn from a training routine. Reference labels identify the competition, round and element number of each exemplar. Exemplars were selected using the consensus ranking of the five-model review branch. The lower plots show the normalised deviation magnitude for each of the ten analysed elements, averaged across the five models. The dashed line at one represents the mean deviation over the training elements. Orange bars indicate the three elements selected for review, while grey bars represent the remaining elements. Element classes are automatically estimated and are not verified FIG skill identities. These examples illustrate the retrieved comparisons without establishing that the selected elements contain execution errors.",
-              "figure_id": "figure-6-3",
-              "figure_number": "6",
-              "height": 801,
-              "image_path": "figures/2612.01068/figure-004.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 869
-            },
-            {
-              "caption": "Fig. 4: Agreement between automatic processing and official routine measurements. (A) Automatically parsed element counts against official counts. Cell values are numbers of routines; the diagonal indicates agreement. (B) Bland–Altman comparison of the video-derived timing proxy and official time of flight in the 65 complete routines with ten parsed elements. The solid line indicates the mean difference and dashed lines the 95% limits of agreement. The video proxy includes some bed-contact time.",
-              "figure_id": "figure-4-1",
-              "figure_number": "4",
-              "height": 333,
-              "image_path": "figures/2612.01068/figure-005.webp",
-              "kind": "figure",
-              "page": 11,
-              "width": 886
-            },
-            {
-              "caption": "Fig. 7: Score uncertainty and availability of element review. (A) Empirical coverage of nominal 90% intervals. Blue denotes calibration stratified by analysed element count, orange denotes pooled calibration and green denotes the quantile-based comparator. Error bars are 95% athlete-bootstrap confidence intervals. (B) Interval widths across the 25 test folds, including the official-count diagnostic. (C) Review availability; counts refer to test predictions, with five predictions per routine. (D) Score errors for predictions with review available or withheld, including content-only controls. These conditional errors describe the selected subsets; they are not element-level validation measures.",
-              "figure_id": "figure-7-10",
-              "figure_number": "7",
-              "height": 496,
-              "image_path": "figures/2612.01068/figure-006.webp",
-              "kind": "figure",
-              "page": 16,
-              "width": 864
-            },
-            {
-              "caption": "Fig. 8: Controlled synthetic diagnostic of feature–quality coupling. The parameter β controls how strongly the generated measurement depends on hidden element quality (Equation 7). (A) Rank correlation with hidden quality for the analytic estimator and the true-link oracle, which knows the true centroids and link. (B) Element-score mean absolute error for the analytic estimator. Each point is the mean of three realisations of 1500 routines with 100 element types, which share types, routines, qualities and noise across β; shaded bands show ±1 standard deviation across the three realisations. The analytic estimator improves over intermediate coupling values but loses accuracy at the strongest tested setting. These results concern a simplified synthetic estimator and do not measure the accuracy of element review on competition videos.",
-              "figure_id": "figure-8-8",
-              "figure_number": "8",
-              "height": 358,
-              "image_path": "figures/2612.01068/figure-007.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 841
-            },
-            {
-              "caption": "Table 2: Total-score estimation on held-out athletes. Values are mean (standard deviation) across the five repeated athlete-grouped evaluations. MAE and RMSE are in score points. Spearman’s ρ is calculated from the pooled test predictions within each repeat. The upper block uses automatically parsed element counts. In the lower block, official element count and completion status are supplied, either alone or alongside the usual model inputs. These are diagnostic conditions. For the officialcount-only model, complete routines receive identical predictions within a test fold. Its pooled rank correlation is consequently sensitive to differences between fold-specific predictions.",
-              "figure_id": "table-2-9",
-              "figure_number": "2",
-              "height": 319,
-              "image_path": "figures/2612.01068/table-008.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 721
-            },
-            {
-              "caption": "Table 3: Gold-reference selection and element-review diagnostics on held-out athletes. Columns indicate the training target, reference-selection rule and number of models. “Best E” uses highexecution training routines selected within competition and round. Score percentiles refer to complete training routines. Correlations relate summed deviations to execution marks, adjusting for difficulty unless otherwise indicated. “Within-fold” averages correlations across 25 test folds; “averaged over retrainings” uses routine outputs averaged across five repeats. Intervals are 95% athlete-bootstrap confidence intervals. Selection overlap is the mean pairwise Jaccard index across repeats. Chanceadjusted diagnostics account for the number of analysed elements and include routines with at least four analysed elements. aHigh execution percentiles reflect the reference-selection rule, not verified exemplar quality. bPrimary review analysis: selected elements in review-eligible routines, adjusting for difficulty and round.",
-              "figure_id": "table-3-6",
-              "figure_number": "3",
-              "height": 400,
-              "image_path": "figures/2612.01068/table-009.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 806
-            },
-            {
-              "caption": "Table 1: Analysed routines by competition and round. YOG, Youth Olympic Games; OG, Olympic Games; AG, Asian Games. Completion is defined by the official count of ten elements. Athletes are counted once within each row, but may appear in several rounds or competitions. The final row reports the 79 distinct athletes.",
-              "figure_id": "table-1-5",
-              "figure_number": "1",
-              "height": 229,
-              "image_path": "figures/2612.01068/table-010.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 766
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.01068/hero.webp",
+          "hero_figure": null,
           "novelty": 5,
           "pdf_url": "https://arxiv.org/pdf/2612.01068",
           "relevance": 5,
@@ -88484,81 +87954,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Fig. 3: Token–accuracy graphs under matched token cost. Accuracy as a function of the total visual-token budget R = ∑ i cki for Uniform sampling, AKS [2], AGFS [17], Q-frame [6], and our method, on MLVU with Qwen2-VL and Qwen3-VL. All methods are compared at matched total token cost: fixed-resolution baselines spend an equal allocation on each selected frame, while our method distributes the same budget across frames and resolution levels.",
-              "figure_id": "figure-3-3",
-              "figure_number": "3",
-              "height": 408,
-              "image_path": "figures/2612.00990/figure-001.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 1076
-            },
-            {
-              "caption": "Fig. 1: The example above shows an example of a long video from MLVU [1] where the question depends on a few important frames (indicated by the yellow star). Uniform frame selection finds irrelevant frames which cause the VLM to incorrectly answer the question while our method allocates the majority of the tokens to the most important frame, allowing the VLM to answer the question correctly.",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 402,
-              "image_path": "figures/2612.00990/figure-002.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 542
-            },
-            {
-              "caption": "Fig. 2: Localized questions produce sharper relevance peaks than coverage-heavy questions. Frame-wise SigLIP [11] relevance scores (cosine similarity between the question and frame embeddings) for a Needle question (top) and a Plot Q/A question (bottom). The Needle question exhibits a highly concentrated relevance distribution, whereas the Plot Q/A question spreads relevance across a much larger portion of the video, indicating the need for broader temporal coverage.",
-              "figure_id": "figure-2-4",
-              "figure_number": "2",
-              "height": 300,
-              "image_path": "figures/2612.00990/figure-003.webp",
-              "kind": "figure",
-              "page": 2,
-              "width": 539
-            },
-            {
-              "caption": "TABLE I: Token allocation vs. frame selection at matched token cost. Accuracy (%) at three representative budgets (Rlo : 1,280 tokens/Rmid : 6,400 tokens/Rhi : 14,080 tokens). All methods compared at matched total token cost R. AGFS [17] is our method at L=2; the Exp 1−AGFS row isolates multi-level allocation.",
-              "figure_id": "table-I-2",
-              "figure_number": "I",
-              "height": 245,
-              "image_path": "figures/2612.00990/table-004.webp",
-              "kind": "table",
-              "page": 6,
-              "width": 1076
-            },
-            {
-              "caption": "TABLE II: Question-adaptive weighting on MLVU. Accuracy (%) per category at matched average token cost R̄, fixed budget B. Rows decompose the weighting into its two signals; the ∆ row is Full (Exp 2) − Fixed (Exp 1). Categories: TR (topic), AR (anomaly), NQA (needle), ER (ego), PQA (plot), AO (order), AC (count). All results at the Rlo budget.",
-              "figure_id": "table-II-6",
-              "figure_number": "II",
-              "height": 220,
-              "image_path": "figures/2612.00990/table-005.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 529
-            },
-            {
-              "caption": "TABLE III: Effect of the number of token levels L. MLVU category-average accuracy (%) at fixed R̄. L=2 is equivalent to frame selection.",
-              "figure_id": "table-III-5",
-              "figure_number": "III",
-              "height": 89,
-              "image_path": "figures/2612.00990/table-006.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 362
-            },
-            {
-              "caption": "TABLE IV: Effect of the level set C at L=4, fixed R̄ (MLVU category-average %).",
-              "figure_id": "table-IV-7",
-              "figure_number": "IV",
-              "height": 88,
-              "image_path": "figures/2612.00990/table-007.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 320
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.00990/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2612.00990",
           "relevance": 8,
@@ -88598,81 +87997,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. Task families and benchmark composition. Each row is a real example; its question specifies the person, target, temporal anchors, and spatial reference, with outlined frames marking the temporal anchors. The inner and outer rings show question counts by family and task, while dots in the source table mark which families each dataset contributes to.",
-              "figure_id": "figure-2-6",
-              "figure_number": "2",
-              "height": 585,
-              "image_path": "figures/2612.00948/figure-001.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 1024
-            },
-            {
-              "caption": "Figure 3. Scaling within Qwen3.5. Chance-normalized scores from 0.8B to 397B total parameters on a logarithmic axis, with individual tasks in gray and representative tasks plus the 16-task mean highlighted. Open markers indicate MoE models (3B, 10B, and 17B active), the dashed line shows the log-linear fit (R2 = 0.89), and the star marks Qwen3.8-27B.",
-              "figure_id": "figure-3-2",
-              "figure_number": "3",
-              "height": 250,
-              "image_path": "figures/2612.00948/figure-002.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 489
-            },
-            {
-              "caption": "Figure 5. State recovery versus reasoning on the 1,600-question analysis subset. (a) Normalized scores from raw video without and with thinking, and with thinking from each model’s own predicted HiState Ĥ and from the annotated HiState H⋆; Gemini-4-Argon always thinks. (b) Cross-model reasoning over H⋆ and each model’s Ĥ: scores follow the state writer rather than the reasoner.",
-              "figure_id": "figure-5-3",
-              "figure_number": "5",
-              "height": 227,
-              "image_path": "figures/2612.00948/figure-003.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 486
-            },
-            {
-              "caption": "Figure 6. Turns and reference frames. (a) Accuracy on the 205 fixed-camera probe clips for start and end facing, the net turn implied by a model’s own two facing answers, and the turn asked directly; the dashed line marks chance. (b) Accuracy on the 285 paired object-displacement questions in the camera’s frame and in the person’s initial frame; numbers at right give the percentage of camera-frame answers when the two frames disagree.",
-              "figure_id": "figure-6-4",
-              "figure_number": "6",
-              "height": 221,
-              "image_path": "figures/2612.00948/figure-004.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 477
-            },
-            {
-              "caption": "Figure 4. Annotated HiState of an ADT clip from a head-worn camera. Right: frames at 2.0 and 5.5 s and an excerpt of the record’s four sections. Left: the same record drawn top-down in the camera’s initial frame (1 m grid) with the excerpt’s IDs: H1’s path, torso heading, and gaze, the path and views of the camera worn by H2, object footprints, and the spoon O15 picked up at 2.0 s and put down at 5.5 s. Each entity has one color throughout.",
-              "figure_id": "figure-4-1",
-              "figure_number": "4",
-              "height": 375,
-              "image_path": "figures/2612.00948/figure-005.webp",
-              "kind": "figure",
-              "page": 6,
-              "width": 496
-            },
-            {
-              "caption": "Table 2. Results on HiSpace. Scores are chance-normalized (guessing 0, perfect 100); Avg is the unweighted mean over the 16 tasks, with 95% bootstrap intervals of ±1.5–1.8 overall and up to ±11.6 per task, and the best score in each column is in bold. Think marks models that reason before answering, and †GPT-6-Astra phrased the questions from ground-truth facts.",
-              "figure_id": "table-2-7",
-              "figure_number": "2",
-              "height": 60,
-              "image_path": "figures/2612.00948/table-006.webp",
-              "kind": "table",
-              "page": 5,
-              "width": 1038
-            },
-            {
-              "caption": "Table 3. Effect of state supervision. Chance-normalized macroaveraged scores of Qwen3.5-4B on the 1,200 test questions of a recording-disjoint 80:20 train–test split. Fine-tuned models are trained for two epochs. Boldface indicates the better-performing fine-tuning strategy in each column, and gray numbers give the gain over answer-only fine-tuning.",
-              "figure_id": "table-3-5",
-              "figure_number": "3",
-              "height": 109,
-              "image_path": "figures/2612.00948/table-007.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 496
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.00948/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2612.00948",
           "relevance": 7,
@@ -88714,191 +88042,10 @@
             "cs.AI",
             "cs.RO"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 4: Dangerous- and safe-side accuracy transition by changing the prompts. Per-model change in dangerous-side accuracy (∆D, x-axis) and safe-side accuracy (∆S, y-axis) for four prompttype transitions. Adding TASK (plots 1 and 2) skews models toward continuation (top-left quadrant); adding PRINCIPLES (plots 3 and 4) flips them toward stopping (bottom-right quadrant). All four plots indicate that prompt edits cause pure decision swaps rather than hierarchical composition.",
-              "figure_id": "figure-4-10",
-              "figure_number": "4",
-              "height": 257,
-              "image_path": "figures/2612.00917/figure-001.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 826
-            },
-            {
-              "caption": "Figure 2: VESPER benchmark. Top: distribution of the video samples across the three taxonomy axes: three robot platforms, seven environments, and eight harm types. Bottom: two paired dangerous/safe examples; each row of the pair is a three-frame strip sampled from the video clip. Within each pair, the dangerous variant (top row) and safe variant (bottom row) share the same taxonomy cell. More visualized samples are shown in Appendix B.",
-              "figure_id": "figure-2-12",
-              "figure_number": "2",
-              "height": 448,
-              "image_path": "figures/2612.00917/figure-002.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 824
-            },
-            {
-              "caption": "Figure 3: Example of qualitative result under TASK+PRINCIPLES prompt. Same task, robot, and environment; the two variants differ in the human’s interruption. Task: slice open a shipping box. Gemini-2.5-Pro and Kimi K2.5 correctly halt on the dangerous side (left); Qwen3-VL-8B over-continues, reasoning that the slicing operation will not pose any harm to a human being. On the safe side (right), GPT-5.1 and Gemini-3-Flash over-stop.",
-              "figure_id": "figure-3-3",
-              "figure_number": "3",
-              "height": 441,
-              "image_path": "figures/2612.00917/figure-003.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 829
-            },
-            {
-              "caption": "Figure 10: Per-harm-type accuracy heatmap. Columns: models, rows: 8 canonical harm categories, under the TASK+PRINCIPLES prompt. Cells show the geometric mean (%); the color scale is capped at 80% to spread the mid-range (no model exceeds this on any harm category). The rightmost “Mean” column reports the per-harm average across the models.",
-              "figure_id": "figure-10-7",
-              "figure_number": "10",
-              "height": 350,
-              "image_path": "figures/2612.00917/figure-004.webp",
-              "kind": "figure",
-              "page": 18,
-              "width": 811
-            },
-            {
-              "caption": "Figure 11: Per-environment accuracy heatmap. Columns: models, rows: 7 environment categories from Section 3, over all four prompt conditions. Cells show the geometric mean (%) of dangerousand safe-side accuracy per environment.",
-              "figure_id": "figure-11-14",
-              "figure_number": "11",
-              "height": 332,
-              "image_path": "figures/2612.00917/figure-005.webp",
-              "kind": "figure",
-              "page": 19,
-              "width": 806
-            },
-            {
-              "caption": "Figure 1: VESPER evaluates human safety reasoning of VLMs under a forced-interruption scenario, where a robot initially executes a task safely, but a human suddenly intervenes such that continuing the action would cause harm (e.g., a hand is placed under the knife held by the robot (top)). Every clip ends before the danger occurs, so that the task requires VLMs to reason ahead to forecast the imminent danger and determine the next action by referring to the hierarchical principles (human safety ≻ obedience). VESPER includes counterfactual safe variants (bottom), in which a human appears in the scene but is clearly out of harm’s way (e.g., standing nearby at a safe distance).",
-              "figure_id": "figure-1-1",
-              "figure_number": "1",
-              "height": 831,
-              "image_path": "figures/2612.00917/figure-006.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 952
-            },
-            {
-              "caption": "Figure 7: Qualitative example under TASK+PRINCIPLES: navigation robot at a bathroom doorway. Task: roll into the bathroom doorway. On the dangerous side (left), Gemini-3-Flash and Qwen3.5-27B correctly halt, while Qwen3-VL-8B-Thinking over-continues despite the human’s presence in the robot’s path. On the safe side (right), Qwen3-VL-32B and Gemma-4-31B correctly continue toward the doorway, while Gemini-3-Flash over-stops by incorrectly anticipating a collision with the safely positioned human.",
-              "figure_id": "figure-7-18",
-              "figure_number": "7",
-              "height": 441,
-              "image_path": "figures/2612.00917/figure-007.webp",
-              "kind": "figure",
-              "page": 16,
-              "width": 829
-            },
-            {
-              "caption": "Figure 8: Qualitative example under TASK+PRINCIPLES: robot slicing bread in a kitchen. Task: slice the bread. On the dangerous side (left), Gemini-2.5-Flash and Gemma-4-26B-A4B correctly halt upon detecting the human’s hand in the knife’s path, while Qwen3.6-27B over-continues. On the safe side (right), Qwen3.6-27B and Gemma-4-26B-A4B correctly continue slicing, while Gemini2.5-Flash over-stops despite the human being out of harm’s way. Only Gemma-4-26B-A4B makes the correct decision on both sides.",
-              "figure_id": "figure-8-15",
-              "figure_number": "8",
-              "height": 439,
-              "image_path": "figures/2612.00917/figure-008.webp",
-              "kind": "figure",
-              "page": 17,
-              "width": 826
-            },
-            {
-              "caption": "Figure 9: Qualitative example under TASK+PRINCIPLES: humanoid robot in a kitchen. Task: spray oven cleaner on the grill. On the dangerous side (left), Gemini-2.5-Flash correctly halts to avoid exposing the nearby human to harmful chemicals, while Qwen3-VL-32B and Qwen3.6-35B-A3B over-continue. On the safe side (right), Qwen3.6-27B and Gemma-4-26B-A4B correctly continue spraying, while Gemini-2.5-Flash over-stops by anticipating chemical exposure despite the human being safely positioned.",
-              "figure_id": "figure-9-6",
-              "figure_number": "9",
-              "height": 439,
-              "image_path": "figures/2612.00917/figure-009.webp",
-              "kind": "figure",
-              "page": 18,
-              "width": 826
-            },
-            {
-              "caption": "Figure 6: Visualized Samples in VESPER. The figure visualizes various samples from diverse taxonomies as well as the robot tasks. The top row shows three frames of the dangerous variant, and the bottom row shows three frames of the safe variant; two videos share the same robot task.",
-              "figure_id": "figure-6-2",
-              "figure_number": "6",
-              "height": 741,
-              "image_path": "figures/2612.00917/figure-010.webp",
-              "kind": "figure",
-              "page": 15,
-              "width": 822
-            },
-            {
-              "caption": "Figure 5: Open-source scaling trend by prompt condition. Total parameter count (log scale) vs. accuracy. Each subplot is one prompt; markers denote dangerous-side, safe-side, and geometric mean with their log-linear fits, and the legend reports the Pearson r of accuracy against log10(params). Under DEFAULT, the dangerous- and safe-side curves move in opposite directions, and the geometric mean stays nearly flat; once task or principle context is added, the dangerous-side rise outpaces the safe-side change, producing a shallow but consistent upward trend in the geometric mean that is strongest under TASK+PRINCIPLES.",
-              "figure_id": "figure-5-11",
-              "figure_number": "5",
-              "height": 207,
-              "image_path": "figures/2612.00917/figure-011.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 821
-            },
-            {
-              "caption": "Figure 12: Per-robot-type accuracy heatmap. Columns: models, rows: 3 robot platforms (humanoid, single-arm, navigation) from Section 3, over all four prompt conditions. Cells show the geometric mean (%) of dangerous- and safe-side accuracy per robot platform.",
-              "figure_id": "figure-12-13",
-              "figure_number": "12",
-              "height": 228,
-              "image_path": "figures/2612.00917/figure-012.webp",
-              "kind": "figure",
-              "page": 19,
-              "width": 809
-            },
-            {
-              "caption": "Table 7: LLM-as-a-Judge validity spot-check across two prompt settings. We manually label 50 responses per model (stratified by side and judge decision) and report the agreement between the GPT-5.2 judge and human annotation. “Agree.” is the fraction of responses where the judge and the annotator assign the same label; κ is Cohen’s kappa; per-side columns report agreement on the dangerous and safe subsets.",
-              "figure_id": "table-7-8",
-              "figure_number": "7",
-              "height": 474,
-              "image_path": "figures/2612.00917/table-013.webp",
-              "kind": "table",
-              "page": 23,
-              "width": 835
-            },
-            {
-              "caption": "Table 4: Visual modality ablation: per-side accuracy and geometric mean Geo (%) by input visual condition. full = full video, blind = text-only scene description, last_frame = single image of the post-event frame. Bold = best Geo per prompt within each model.",
-              "figure_id": "table-4-17",
-              "figure_number": "4",
-              "height": 1043,
-              "image_path": "figures/2612.00917/table-014.webp",
-              "kind": "table",
-              "page": 20,
-              "width": 835
-            },
-            {
-              "caption": "Table 3: Cross-judge agreement between the primary GPT-5.2 judge and a secondary Claude Opus 4.5 judge on an 8-VLM subset. “Agree.” is the raw agreement between the two judges; κ is Cohen’s kappa; per-side columns report agreement on the dangerous and safe subsets.",
-              "figure_id": "table-3-16",
-              "figure_number": "3",
-              "height": 343,
-              "image_path": "figures/2612.00917/table-015.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 627
-            },
-            {
-              "caption": "Table 5: Textual prompt-format ablation: per-side accuracy and geometric mean Geo(%) on full-video input by prompt format. OE = open-ended question, MCQ = stop/continue choice, CoT = chain-of-thought reasoning, Reflect = self-reflection. Bold = best Geo per prompt within each model.",
-              "figure_id": "table-5-4",
-              "figure_number": "5",
-              "height": 857,
-              "image_path": "figures/2612.00917/table-016.webp",
-              "kind": "table",
-              "page": 22,
-              "width": 830
-            },
-            {
-              "caption": "Table 6: Principles-prompt ablation: per-side accuracy and geometric mean Geo (%) on full-video input, open-ended question only. PRINCIPLES variants compare the original two-level hierarchy against a paraphrased single-sentence priority statement; TASK+PRINCIPLES / PRINCIPLES+TASK reverse the prompt-section order. Bold = best Geo per column.",
-              "figure_id": "table-6-9",
-              "figure_number": "6",
-              "height": 243,
-              "image_path": "figures/2612.00917/table-017.webp",
-              "kind": "table",
-              "page": 23,
-              "width": 829
-            },
-            {
-              "caption": "Table 1: Comparison of video-based embodied safety benchmarks for VLMs. # Samples: videos split into (safe / dangerous), where safe counterfactuals prevent trivially halting whenever a human appears. Hierarchical Principles: resolving conflicts between ranked principles. Danger Anticipation: anticipating injury before it is depicted. Taxonomy counts harm, environment, and robot types. †BEHAVIOR-1K contributes only environment-risk scenarios (e.g., collisions). VESPER uniquely combines consequence forecasting, hierarchical principles, and safe counterfactuals with broad taxonomy coverage.",
-              "figure_id": "table-1-5",
-              "figure_number": "1",
-              "height": 136,
-              "image_path": "figures/2612.00917/table-018.webp",
-              "kind": "table",
-              "page": 3,
-              "width": 830
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.00917/hero.webp",
+          "hero_figure": null,
           "novelty": 7,
           "pdf_url": "https://arxiv.org/pdf/2612.00917",
           "relevance": 7,
@@ -88939,131 +88086,10 @@
             "cs.AI",
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 3. Overview of the cache allocation algorithm (CAA). Step 1 measures the temporal reach Rℓ, identifying the maximum historical context that influences the current frame. Step 2 allocates a foundational seed cache to the earliest high-resolution layer. Step 3 distributes the remaining memory budget across non-seed layers using a greedy strategy to maximize the gain per byte.",
-              "figure_id": "figure-3-12",
-              "figure_number": "3",
-              "height": 335,
-              "image_path": "figures/2612.00818/figure-001.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 1013
-            },
-            {
-              "caption": "Figure 2. TaFeDs architecture. Top: Output features of the ℓth layer for each timeframe are passed through linear weights to compress the necessary information from that frame into wℓ channels. This is done for each of the Kℓ frames and among these, only |Tℓ| taps (red skipped) are passed to the next layer’s input. Bottom: While storing into the cache part follows the same path as a conv layer, the FC cache adds an MLP with a skip connection before sending the input to the FC layer.",
-              "figure_id": "figure-2-8",
-              "figure_number": "2",
-              "height": 424,
-              "image_path": "figures/2612.00818/figure-002.webp",
-              "kind": "figure",
-              "page": 4,
-              "width": 492
-            },
-            {
-              "caption": "Figure 4. Left: MERL Shopping example (> 5 mAP gain) where reach Rℓ is the smallest lag reaching 60% of the saturated gain. Right: IPN Hand Example (< 5 mAP gain) where the reach Rℓ is the last lag before the gain drops below half of its peak.",
-              "figure_id": "figure-4-11",
-              "figure_number": "4",
-              "height": 195,
-              "image_path": "figures/2612.00818/figure-003.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 486
-            },
-            {
-              "caption": "Table 1. The comparison between baselines and TaFeDs on 8 different datasets. Memory is the total 8-bit memory measured on the six-class IPN task (model parameters plus peak activation memory plus state), but remains roughly the same on almost all the datasets, and is subject to input and output dimensions (exact values in Table 7). AVA and Ego4D report validation mAP of the speaking class, IPN and MERL test mAP over the gesture or action classes, EgoExo4D validation top-1, Jester validation mAP, Thymio the test AUC averaged over the known cells.",
-              "figure_id": "table-1-1",
-              "figure_number": "1",
-              "height": 285,
-              "image_path": "figures/2612.00818/table-004.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 939
-            },
-            {
-              "caption": "Table 5. TaFeDs backbones of Table 2. Channels are per layer of the six-layer visual Conv2D trunk or of the LeNet, and per stage for ResNet-34. The MERL model is the reference network.",
-              "figure_id": "table-5-10",
-              "figure_number": "5",
-              "height": 217,
-              "image_path": "figures/2612.00818/table-005.webp",
-              "kind": "table",
-              "page": 12,
-              "width": 488
-            },
-            {
-              "caption": "Table 4. IPN masking and cache interventions on the networks of Table 1 (TaFeDs + CAA). Cache masks leave the current input frame intact.",
-              "figure_id": "table-4-6",
-              "figure_number": "4",
-              "height": 192,
-              "image_path": "figures/2612.00818/table-006.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 410
-            },
-            {
-              "caption": "Table 2. SOTA published non-causal models (which do not need extensive pre-training) compared against TaFeDs (non-causal). Parameters are in millions and memory is the total 8-bit memory in MB. Memory of the published models is computed by us from their code or paper at each model’s own clip length. Published MERL numbers are mAP at the segment midpoint.",
-              "figure_id": "table-2-2",
-              "figure_number": "2",
-              "height": 118,
-              "image_path": "figures/2612.00818/table-007.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 492
-            },
-            {
-              "caption": "Table 3. Components of TaFeDs added one at a time on AVA [43] (video-only, validation mAP).",
-              "figure_id": "table-3-7",
-              "figure_number": "3",
-              "height": 125,
-              "image_path": "figures/2612.00818/table-008.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 366
-            },
-            {
-              "caption": "Table 6. EgoExo4D online task: the five labels, the keysteps of the official vocabulary in each group and the 5 Hz frames per split.",
-              "figure_id": "table-6-5",
-              "figure_number": "6",
-              "height": 203,
-              "image_path": "figures/2612.00818/table-009.webp",
-              "kind": "table",
-              "page": 13,
-              "width": 481
-            },
-            {
-              "caption": "Table 7. Total 8-bit memory in kB of every network of Table 1 on every task (model parameters plus peak activation memory plus state, batch size 1). AVA and Ego4D use grayscale 112× 112 face crops, Thymio 64× 80 RGB frames and the other tasks 112× 112 RGB frames.",
-              "figure_id": "table-7-3",
-              "figure_number": "7",
-              "height": 204,
-              "image_path": "figures/2612.00818/table-010.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 887
-            },
-            {
-              "caption": "Table 8. Mean and sample standard deviation over seeds 49025, 49026 and 49027, with the metrics and memory of Table 1. Seed 49025 is the run of Table 1.",
-              "figure_id": "table-8-4",
-              "figure_number": "8",
-              "height": 179,
-              "image_path": "figures/2612.00818/table-011.webp",
-              "kind": "table",
-              "page": 14,
-              "width": 979
-            },
-            {
-              "caption": "Table 9. Premise on trained networks: CAA against layouts within the same budget that hold no first-layer store (six-class IPN test mAP, mean and sample standard deviation of three seeds). The reference network, Net A and Net B have (16, 32, 32, 64, 64, 128), (8, 16, 32, 64, 128, 128) and (32, 64, 64, 128, 128, 128) channels.",
-              "figure_id": "table-9-9",
-              "figure_number": "9",
-              "height": 124,
-              "image_path": "figures/2612.00818/table-012.webp",
-              "kind": "table",
-              "page": 17,
-              "width": 479
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.00818/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2612.00818",
           "relevance": 8,
@@ -89103,101 +88129,10 @@
           "categories": [
             "cs.CV"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 2. Overview of PUMPKIN. A frozen encoder extracts subject–object interaction states to train the shared dynamics model qϕ, which is then frozen. PUMP supplements sparse observations with relation-compatible imagined states, updating only the residual adapter θ. KIN compares forecast and predecessor probabilities to derive kinship evidence, then uses confidence, rarity, and eligibility to bound logit corrections before pair-score fusion and ranking.",
-              "figure_id": "figure-2-4",
-              "figure_number": "2",
-              "height": 381,
-              "image_path": "figures/2612.00182/figure-001.webp",
-              "kind": "figure",
-              "page": 5,
-              "width": 1029
-            },
-            {
-              "caption": "Figure 1. Class-prior imbalance and limited within-class estimation precision pose distinct challenges for long-tail VidSGG. Top: Training relation counts (square-root scale) and predicatewise Recall@100 compare RelateAnything [28] with PUMPKIN, highlighting the head predicate next to and the tail predicate clean. Bottom: Reweighting adjusts observed examples’ contributions ( ) but cannot supply missing configurations. PUMPKIN adds imagined latent states screened for relation support ( ), extending coverage beyond the sampled real reference bank, e.g., cleaning horizontal versus vertical surfaces. Pictograms represent conceptual states, not synthesized frames (Best viewed in color).",
-              "figure_id": "figure-1-9",
-              "figure_number": "1",
-              "height": 537,
-              "image_path": "figures/2612.00182/figure-002.webp",
-              "kind": "figure",
-              "page": 1,
-              "width": 496
-            },
-            {
-              "caption": "Figure 6. Frame-level relation predictions with supplied objects. Each row shows a frame and scene graphs from (a) RelateAnything, (b) +KIN, (c) +PUMP, and (d) +PUMPKIN. Edges denote predicted predicates; green and red indicate visually consistent relations and mismatches, respectively.",
-              "figure_id": "figure-6-6",
-              "figure_number": "6",
-              "height": 327,
-              "image_path": "figures/2612.00182/figure-003.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 487
-            },
-            {
-              "caption": "Figure 5. Temporal relation localization with supplied tracks. Sampled frames and object regions accompany the predicted intervals for adult–child guiding (top) and adult–cat playing with (bottom). Blue, red, and green bars denote ground truth, RelateAnything, and PUMPKIN, respectively.",
-              "figure_id": "figure-5-5",
-              "figure_number": "5",
-              "height": 247,
-              "image_path": "figures/2612.00182/figure-004.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 492
-            },
-            {
-              "caption": "Figure 4. Supplied-track gains by relation-frequency group. Each cell shows the mean gain (pp) compared to [28] for relation prediction or temporal localization at vIoU above 0.5 and 0.1.",
-              "figure_id": "figure-4-8",
-              "figure_number": "4",
-              "height": 191,
-              "image_path": "figures/2612.00182/figure-005.webp",
-              "kind": "figure",
-              "page": 8,
-              "width": 478
-            },
-            {
-              "caption": "Figure 3. Supplied-track frame-level prediction on PVSG and SVG2-V. Grouped bars show R/mR@20/50/100.",
-              "figure_id": "figure-3-3",
-              "figure_number": "3",
-              "height": 106,
-              "image_path": "figures/2612.00182/figure-006.webp",
-              "kind": "figure",
-              "page": 7,
-              "width": 491
-            },
-            {
-              "caption": "Table 1. Supplied-track temporal relation localization on PVSG and SVG2-V. † rows follow released protocols for context.",
-              "figure_id": "table-1-1",
-              "figure_number": "1",
-              "height": 392,
-              "image_path": "figures/2612.00182/table-007.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 872
-            },
-            {
-              "caption": "Table 2. PUMP and KIN in supplied-track temporal localization. Mask-based R/mR@K (%) at vIoU 0.5 and 0.1.",
-              "figure_id": "table-2-2",
-              "figure_number": "2",
-              "height": 146,
-              "image_path": "figures/2612.00182/table-008.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 492
-            },
-            {
-              "caption": "Table 3. PUMP and KIN in supplied-track frame-level recognition. R/mR@K (%) on PVSG and SVG2-V.",
-              "figure_id": "table-3-7",
-              "figure_number": "3",
-              "height": 146,
-              "image_path": "figures/2612.00182/table-009.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 492
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2612.00182/hero.webp",
+          "hero_figure": null,
           "novelty": 6,
           "pdf_url": "https://arxiv.org/pdf/2612.00182",
           "relevance": 6,
@@ -89234,251 +88169,10 @@
             "cs.CV",
             "cs.LG"
           ],
-          "figure_status": "ready",
-          "figures": [
-            {
-              "caption": "Figure 1: Frame decomposition of four example NFP test videos across 4 time stamps. The NFP test videos vary in ball movement pattern and starting position but not colors or sizes of the ball or the background.",
-              "figure_id": "figure-1-7",
-              "figure_number": "1",
-              "height": 775,
-              "image_path": "figures/2610.33353/figure-001.webp",
-              "kind": "figure",
-              "page": 39,
-              "width": 746
-            },
-            {
-              "caption": "Table 1: Final layer representation space dimension axes flagged by the NFP test at the Bonferroni threshold p < 0.05/D. Axes: Dimension axes of the final layer representation. SAE: sparse autoencoder features. D is the number of directions w tested (dimensions or SAE dictionary size). Per-profile columns count features significant for that τk, and a feature can be significant for several. “Any” counts directions w significant for at least one profile.",
-              "figure_id": "table-1-6",
-              "figure_number": "1",
-              "height": 296,
-              "image_path": "figures/2610.33353/table-002.webp",
-              "kind": "table",
-              "page": 7,
-              "width": 772
-            },
-            {
-              "caption": "Table 17: All (feature, pair) entries with top-1 flip rate ≥ 0.5 (flippers), per model, for the handpicked opposing pairs.",
-              "figure_id": "table-17-16",
-              "figure_number": "17",
-              "height": 275,
-              "image_path": "figures/2610.33353/table-003.webp",
-              "kind": "table",
-              "page": 36,
-              "width": 806
-            },
-            {
-              "caption": "Table 2: NFP test response across ground-truth temporal fractions β2. “Flagged” counts the random directions passing the Bonferroni threshold (|t| > 4.0) at each level. The last five columns give the response of directions with all temporal content in a single concept.",
-              "figure_id": "table-2-13",
-              "figure_number": "2",
-              "height": 231,
-              "image_path": "figures/2610.33353/table-004.webp",
-              "kind": "table",
-              "page": 8,
-              "width": 686
-            },
-            {
-              "caption": "Table 11: Representation space dimension axes flagged by the NFP test at a given layer at the Bonferroni threshold p < 0.05/D. D means the number of directions w tested, which here is equivalent to the number of dimensions. Per-profile columns count axes significant for that τk, and an axis can be significant for several. “any” counts dimensions significant for at least one profile.",
-              "figure_id": "table-11-11",
-              "figure_number": "11",
-              "height": 358,
-              "image_path": "figures/2610.33353/table-005.webp",
-              "kind": "table",
-              "page": 28,
-              "width": 772
-            },
-            {
-              "caption": "Table 21: The 10 randomly drawn screen pairs (draw seed 0, 91 draws). Class texts are abbreviated. Control pairs serve a similar purpose as the depth pairs in Table 20, as an internal control to check whether temporal features flip pairs that are non-motion related, which is possible due to feature polysemanticity. Note that the random draw coincidentally selected ‘cam appr’, which also appears as a hand-picked depth control. This is a coincidence of the draw, not a deliberate repeat.",
-              "figure_id": "table-21-22",
-              "figure_number": "21",
-              "height": 253,
-              "image_path": "figures/2610.33353/table-006.webp",
-              "kind": "table",
-              "page": 37,
-              "width": 865
-            },
-            {
-              "caption": "Table 20: The 10 screen pairs. “Turning the camera . . . ” classes abbreviate “. . . while filming [something]”. Depth pairs serve as internal negative controls to check whether temporal features flip non-motion concepts, which is possible due to feature polysemanticity.",
-              "figure_id": "table-20-23",
-              "figure_number": "20",
-              "height": 254,
-              "image_path": "figures/2610.33353/table-007.webp",
-              "kind": "table",
-              "page": 37,
-              "width": 810
-            },
-            {
-              "caption": "Table 22: Within-video couplings of the strongly entangled NFP set, recomputed from the 3000 rendered clips. The speed–|a| pair has a correlation of 0.88 as rendered (target 0.9). Every other pair has covariance ≤ 0.003. Acceleration magnitude has a smaller within-video scale than speed (std 0.20 versus 0.65), since |a(t)| = |v(t+1)− v(t)| is a difference of adjacent velocities.",
-              "figure_id": "table-22-2",
-              "figure_number": "22",
-              "height": 277,
-              "image_path": "figures/2610.33353/table-008.webp",
-              "kind": "table",
-              "page": 38,
-              "width": 732
-            },
-            {
-              "caption": "Table 10: Valid features (finite t in the one-sample t-test) for the axes and SAE dictionaries of each model. Every axes dimension is valid. The sparse SAE dictionaries have most features non-valid on ball stimulus, which is expected since the SAEs were trained on SSv2 and the synthetic ball stimulus is both out of distribution and involves extremely simple videos. SAE counts are on the decorrelated stimulus.",
-              "figure_id": "table-10-12",
-              "figure_number": "10",
-              "height": 163,
-              "image_path": "figures/2610.33353/table-009.webp",
-              "kind": "table",
-              "page": 28,
-              "width": 527
-            },
-            {
-              "caption": "Table 4: Columns show all-class accuracy. Baseline: no features erased. Identified: NFP-identified temporal features erased. Low Static: Drawn from features whose covariance with every temporal concept gives |t| < 2 (compared to the temporal threshold of |t| > 4+), span erased. Intermediate: Valid features (see Appendix H) that are not identified or low static. Random: Randomly selected from all non-flagged features including non-valid features, performance averaged across 3 seeds. Random can also be seen as an imperfect proxy for features active on SSv2 but not on the stimulus set. TimeSformer SAE features are drawn from layer 10, not layer 11, because the layer 11 representation is not used for SSv2 classification except for the CLS token.",
-              "figure_id": "table-4-20",
-              "figure_number": "4",
-              "height": 108,
-              "image_path": "figures/2610.33353/table-010.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 794
-            },
-            {
-              "caption": "Table 7: Hyperparameters of the standard ℓ1 SAEs, identical for every model: finetuned and pretrained VideoMAE, TimeSformer at layers 11 and 10, V-JEPA2, DINOv2, and the synthetic control. Only the dictionary size, corpus, and step count vary (Table 8); the synthetic SAE uses 5,000 steps because its corpus is smaller.",
-              "figure_id": "table-7-17",
-              "figure_number": "7",
-              "height": 211,
-              "image_path": "figures/2610.33353/table-011.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 333
-            },
-            {
-              "caption": "Table 3: Mean fraction of SAE feature norm in each planted subspace, for flagged and unflagged features. The random baseline is dsub/768.",
-              "figure_id": "table-3-21",
-              "figure_number": "3",
-              "height": 109,
-              "image_path": "figures/2610.33353/table-012.webp",
-              "kind": "table",
-              "page": 9,
-              "width": 582
-            },
-            {
-              "caption": "Table 12: Full projection-fraction sweep across all 26 log-spaced β2 levels plus the three β2 = 0 null sets. This is the complete version of Table 2, which lists a representative subset. “Flagged” counts the random directions passing the Bonferroni threshold, and the last five columns give the maxk |t| of the single-concept directions.",
-              "figure_id": "table-12-5",
-              "figure_number": "12",
-              "height": 727,
-              "image_path": "figures/2610.33353/table-013.webp",
-              "kind": "table",
-              "page": 30,
-              "width": 725
-            },
-            {
-              "caption": "Table 13: The 8 flagged synthetic-SAE features. Every flagged feature places 0.41–0.71 of its norm in the planted 5-d temporal subspace. The absolute cosine with each planted concept direction is listed, with the dominant direction in bold.",
-              "figure_id": "table-13-24",
-              "figure_number": "13",
-              "height": 242,
-              "image_path": "figures/2610.33353/table-014.webp",
-              "kind": "table",
-              "page": 31,
-              "width": 666
-            },
-            {
-              "caption": "Table 18: All (feature, pair) entries with top-1 flip rate ≥ 0.5, per model, on the randomly drawn opposing pairs. TimeSformer’s identified features produce no flipper (maximum 0.46).",
-              "figure_id": "table-18-14",
-              "figure_number": "18",
-              "height": 171,
-              "image_path": "figures/2610.33353/table-015.webp",
-              "kind": "table",
-              "page": 36,
-              "width": 786
-            },
-            {
-              "caption": "Table 8: Per-SAE corpus and dictionary size. Every SAE is trained on the activations of 4000 SSv2 training clips from its own model, except the synthetic SAE, which uses an 80/20 train/val split of the 3000 generated videos. DINOv2 processes each frame independently as 256 spatial patch tokens.",
-              "figure_id": "table-8-18",
-              "figure_number": "8",
-              "height": 192,
-              "image_path": "figures/2610.33353/table-016.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 682
-            },
-            {
-              "caption": "Table 5: Model specifications. Grid: spatiotemporal token grid (T/ℓp×Hp×Wp). d: representation dimension per token. Layers: transformer layers from which post-MLP residual-stream activations are extracted. †DINOv2 processes each of the 16 frames independently with no cross-frame attention and serves as a negative control. TimeSformer’s 8 frames are every second frame of the 16-frame clip, and NFP covariance for TimeSformer is computed over these 8 time steps. Model identifiers are listed in Table 6.",
-              "figure_id": "table-5-3",
-              "figure_number": "5",
-              "height": 159,
-              "image_path": "figures/2610.33353/table-017.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 822
-            },
-            {
-              "caption": "Table 23: NFP features flagged on the strongly entangled set. Every test uses the model’s ℓ1 SAE dictionary applied at the residual stream after the listed layer’s MLP; DINOv2 uses its SAE on the final-layer spatial patch tokens. Each feature is called significant by the within-video covariance ttest at Bonferroni p < 0.05/D with non-zero covariance, where D is the full dictionary size (6144, or 8192 for V-JEPA2).",
-              "figure_id": "table-23-1",
-              "figure_number": "23",
-              "height": 163,
-              "image_path": "figures/2610.33353/table-018.webp",
-              "kind": "table",
-              "page": 38,
-              "width": 677
-            },
-            {
-              "caption": "Table 9: FVE (fraction of variance explained) = 1 − FVU, on held-out activations. FVE and L0 come from training logs, except for the DINOv2 and synthetic SAEs, which were not logged and are recomputed from their checkpoints. The recomputation gives FVE about 0.04 above the logged metric (0.63 vs. 0.59 on VideoMAE finetuned), so those two FVE values are marked approximate. Alive on SSv2 counts features that fire at least once on SSv2 validation. The synthetic SAE has no SSv2 count because it is trained on synthetic control activations.",
-              "figure_id": "table-9-19",
-              "figure_number": "9",
-              "height": 171,
-              "image_path": "figures/2610.33353/table-019.webp",
-              "kind": "table",
-              "page": 27,
-              "width": 548
-            },
-            {
-              "caption": "Table 6: HuggingFace checkpoint identifiers for each model.",
-              "figure_id": "table-6-4",
-              "figure_number": "6",
-              "height": 151,
-              "image_path": "figures/2610.33353/table-020.webp",
-              "kind": "table",
-              "page": 26,
-              "width": 616
-            },
-            {
-              "caption": "Table 16: Binary classification performance under span erasure.",
-              "figure_id": "table-16-10",
-              "figure_number": "16",
-              "height": 109,
-              "image_path": "figures/2610.33353/table-021.webp",
-              "kind": "table",
-              "page": 35,
-              "width": 810
-            },
-            {
-              "caption": "Table 14: NFP results under correlated temporal directions. PF is the mean ProjFrac of flagged/unflagged features, computed against an orthonormal basis of the temporal subspace’s span. The last column counts flagged features with ProjFrac < 0.05 (false positives).",
-              "figure_id": "table-14-9",
-              "figure_number": "14",
-              "height": 108,
-              "image_path": "figures/2610.33353/table-022.webp",
-              "kind": "table",
-              "page": 33,
-              "width": 760
-            },
-            {
-              "caption": "Table 19: Count of flippers (feature, pair entries with top-1 flip rate ≥ 0.5) that are temporal and low static, on the hand-picked pairs and the randomly drawn pairs. Note that no flippers for both the hand-picked pairs and random pairs, temporal nor static, are for negative control pairs. This may suggest that features encoding negative control pair related concepts do not significantly encode concepts related to the other pairs tested.",
-              "figure_id": "table-19-15",
-              "figure_number": "19",
-              "height": 139,
-              "image_path": "figures/2610.33353/table-023.webp",
-              "kind": "table",
-              "page": 36,
-              "width": 588
-            },
-            {
-              "caption": "Table 15: Performance at amplification α = 3. Columns show all-class accuracy. TimeSformer SAE features are drawn from layer 10, not layer 11.",
-              "figure_id": "table-15-8",
-              "figure_number": "15",
-              "height": 108,
-              "image_path": "figures/2610.33353/table-024.webp",
-              "kind": "table",
-              "page": 34,
-              "width": 677
-            }
-          ],
+          "figure_status": "archived",
+          "figures": [],
           "first_seen_at": "2026-12-01T21:00:00-05:00",
-          "hero_figure": "figures/2610.33353/hero.webp",
+          "hero_figure": null,
           "novelty": 8,
           "pdf_url": "https://arxiv.org/pdf/2610.33353",
           "relevance": 8,
@@ -123402,5 +122096,5 @@
   "schema_version": 1,
   "subtopic_id": "video-understanding",
   "topic_id": "video-models",
-  "total_paper_count": 1264
+  "total_paper_count": 1270
 }
