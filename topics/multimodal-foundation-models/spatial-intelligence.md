@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Spatial Intelligence
 
-**1447 papers total**
+**1449 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [SLIDE: Semantic Layout Information Decodability and Evolution in Vision-Language Models for Document Understanding](https://arxiv.org/abs/2612.51009) | Multimodal Foundation Models: Spatial Intelligence | SLIDE maps how geometric and logical document-layout signals emerge, evolve, and can be steered across VLM layers and modules. | 7 | 7 |
+| 2027-01-01 | [Plann3r: Predicting Planning Costs Grounded in 3D](https://arxiv.org/abs/2612.24826) | Embodied AI: Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | Plann3r predicts 3D-grounded, pixel-level geodesic planning costs from images to improve robot navigation and enable sim-to-real deployment. | 8 | 7 |
 | 2026-12-31 | [Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents](https://arxiv.org/abs/2612.51095) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Multimodal Foundation Models: Spatial Intelligence | GPT-based robot coding agents can remain effective in simulated manipulation tasks despite missing, biased, or low-resolution spatial information, likely by using incremental visual feedback to correct their trajectories. | 7 | 6 |
 | 2026-12-31 | [TANDEM: An MLLM-Guided Policy for Tactile-Informed Manipulation Beyond Demonstrations](https://arxiv.org/abs/2612.51071) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Multimodal Foundation Models: Spatial Intelligence | TANDEM combines MLLM spatial guidance with tactile-aware learned control to improve manipulation beyond demonstrations, achieving strong real-world performance on tactile-dependent tasks. | 8 | 8 |
 | 2026-12-31 | [General-purpose multimodal LLMs directly tackle diverse spatiotemporal transcriptomics tasks](https://arxiv.org/abs/2612.50643) | Multimodal Foundation Models: Multimodal Large Language Models, Spatial Intelligence | A general-purpose multimodal LLM directly solved a broad range of spatial and spatiotemporal transcriptomics tasks from figures and tables without specialized models or hand-crafted prompts. | 7 | 8 |

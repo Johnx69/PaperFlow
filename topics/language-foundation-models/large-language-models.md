@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Large Language Models
 
-**3374 papers total**
+**3377 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [In-gram: In-Context N-gram Memory for Hybrid Language Models with Fewer Attention Layers](https://arxiv.org/abs/2612.39155) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models, LLM Memory | In-gram adds constant-cost hashed N-gram memory to hybrid language models, enabling much longer-context recall with fewer softmax-attention layers and substantially less session state. | 7 | 8 |
+| 2027-01-01 | [Reasoning in Large Language Models Causes More Utilitarian Judgments](https://arxiv.org/abs/2612.38009) | Language Foundation Models: Large Language Models | Across 136 open-weight LLMs, enabling intermediate reasoning increased self- and other-sacrificial utilitarian judgments, paralleling a key human dual-process effect. | 5 | 5 |
+| 2027-01-01 | [Prefix-LM: Prefix-Invariant Transformers for Width-Adaptive Progressive Inference](https://arxiv.org/abs/2611.41819) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Prefix-LM enables width-adaptive, progressively refinable LLM inference by making smaller submodels’ representations prefixes of larger ones. | 7 | 8 |
 | 2026-12-31 | [Encoding Is Not Control: Which System-Prompt Rules Do Hybrid LLMs Read from Their Recurrent State?](https://arxiv.org/abs/2612.50760) | Language Foundation Models: Large Language Models, LLM Memory, Long-Context Models | Hybrid LLMs encode system-prompt rules in their recurrent state but often require attention KV to actually control behavior, so system rules should remain pinned in the KV cache. | 8 | 8 |
 | 2026-12-31 | [PURGE: Extreme MoE Pruning via Joint Reconstruction with Functional Token Weighting](https://arxiv.org/abs/2612.50731) | Efficient AI; Language Foundation Models: Large Language Models | PURGE prunes MoE experts aggressively by jointly optimizing reconstruction under native rerouting, while weighting tokens by their functional role to preserve task performance without retraining. | 7 | 7 |
 | 2026-12-31 | [Score Centering Beyond The First Step](https://arxiv.org/abs/2612.50712) | Language Foundation Models: Large Language Models | Score Centering can be derived without importance sampling and improved through multi-step regression that captures second-order information, yielding stronger math-reasoning accuracy than GRPO and single-step SC in the reported setting. | 5 | 6 |

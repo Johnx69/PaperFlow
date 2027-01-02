@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Generation and Understanding
 
-**2314 papers total**
+**2316 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [Multi-Turn Hierarchical Policies with Consensus Distillation for Dense Video Captioning](https://arxiv.org/abs/2612.50856) | Video Generation and Understanding: Video Understanding | HiCoD improves dense video captioning by combining hierarchical planning, multi-turn reinforcement learning, and consensus distillation to select and localize events more effectively. | 6 | 7 |
+| 2027-01-01 | [Proxy2Policy: From a Single Image to Robot Policies via a Proxy Scene](https://arxiv.org/abs/2612.00289) | Embodied AI: Robot Learning and Manipulation; Video Generation and Understanding: Video Diffusion | Proxy2Policy synthesizes robot-policy demonstrations from a single RGB-D image by using a simplified proxy scene for reliable trajectories and video generation for realistic observations. | 9 | 8 |
 | 2026-12-31 | [Clio: Long Video Generation with Memory Caching](https://arxiv.org/abs/2612.51179) | Video Generation and Understanding: Video Diffusion | Clio enables efficient long-video generation by caching and retrieving compact segment-level memories to preserve coherence across distant scenes. | 8 | 7 |
 | 2026-12-31 | [Splice: Vision-Language Models Share Perception, Not Reasoning](https://arxiv.org/abs/2612.50862) | Multimodal Foundation Models: Multimodal Large Language Models; Video Generation and Understanding: Video Understanding | Splice lets one VLM process a video once and transfer its early visual representation to other VLMs, which then perform their own reasoning and retain most of their video-understanding benefit. | 7 | 8 |
 | 2026-12-31 | [ShadowFiend: HDR Lighting Tokens for Shadow-Consistent Vehicle Insertion in Driving Videos](https://arxiv.org/abs/2612.50313) | Video Generation and Understanding: Video Diffusion | ShadowFiend uses HDR lighting tokens to make inserted vehicles and their cast shadows match the lighting of real driving videos. | 7 | 7 |

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Understanding
 
-**1270 papers total**
+**1271 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [Multi-Turn Hierarchical Policies with Consensus Distillation for Dense Video Captioning](https://arxiv.org/abs/2612.50856) | Video Generation and Understanding: Video Understanding | HiCoD improves dense video captioning by combining hierarchical planning, multi-turn reinforcement learning, and consensus distillation to select and localize events more effectively. | 6 | 7 |
 | 2026-12-31 | [Splice: Vision-Language Models Share Perception, Not Reasoning](https://arxiv.org/abs/2612.50862) | Multimodal Foundation Models: Multimodal Large Language Models; Video Generation and Understanding: Video Understanding | Splice lets one VLM process a video once and transfer its early visual representation to other VLMs, which then perform their own reasoning and retain most of their video-understanding benefit. | 7 | 8 |
 | 2026-12-31 | [Blind Drift: Visual Token Compression Pushes Video-LLMs Toward Answering Without Seeing](https://arxiv.org/abs/2612.50011) | Video Generation and Understanding: Video Understanding; Efficient AI: Token Pruning and Eviction | Visual token compression can make video-LLMs answer more like they would without seeing the video, so V-Sense preserves tokens that matter for visual evidence and improves compressed-video understanding. | 8 | 8 |
 | 2026-12-31 | [TraceForcing: Learning from Persistent Interaction Traces for Fine-Grained Hand-Object Interaction Video Understanding](https://arxiv.org/abs/2612.49989) | Video Generation and Understanding: Video Understanding | TraceForce-HOI improves fine-grained hand-object interaction video understanding by preserving persistent identities, contact evidence, and interaction evolution over time. | 7 | 7 |

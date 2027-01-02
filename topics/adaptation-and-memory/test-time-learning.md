@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Test-Time Learning
 
-**1155 papers total**
+**1157 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [In-context calibration enables universal motor decoding across individuals, tasks and species](https://arxiv.org/abs/2612.49156) | Adaptation and Memory: Test-Time Learning | PANEA enables rapid, fine-tuning-free motor decoding across new individuals, tasks, sessions, and species using only a few calibration trials. | 6 | 8 |
+| 2027-01-01 | [Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs](https://arxiv.org/abs/2612.48018) | Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | Retrieval-induced inhibition helps LLMs suppress outdated facts and recall the latest values without retraining or labels. | 8 | 8 |
 | 2026-12-31 | [DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models](https://arxiv.org/abs/2612.51192) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Video World Models, Interactive World Models; Adaptation and Memory: Test-Time Learning | DreamOne improves robot generalization to unseen tasks by letting unified world-action models imagine, evaluate, and learn from successful video-only futures at test time. | 9 | 9 |
 | 2026-12-31 | [PoseAdapt: Pose-Conditioned Action Policy Learning with Test-Time Adaptation for Robotic Manipulation](https://arxiv.org/abs/2612.50682) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Test-Time Learning | PoseAdapt improves robotic manipulation by conditioning visuomotor policies on object-centric 6DoF poses and adapting them online to unseen configurations and environmental changes. | 8 | 7 |
 | 2026-12-31 | [The Optimizer Behind the Recurrence: Stability-Aware Learning Rates for Test-Time Training](https://arxiv.org/abs/2612.50590) | Adaptation and Memory: Test-Time Learning | The paper derives stability-aware internal learning rates for test-time training models, linking optimizer convergence to downstream performance and enabling principled architecture design. | 9 | 8 |

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Interactive World Models
 
-**1363 papers total**
+**1364 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [LaGym: Optimizing Autonomous Driving through Closed-Loop Interaction with Latent World Models](https://arxiv.org/abs/2612.48061) | Embodied AI: Robot Navigation, Robot Learning and Manipulation; World Models: Interactive World Models | LaGym enables end-to-end autonomous-driving policy learning through closed-loop interaction with latent world models, achieving strong closed- and open-loop performance across multiple benchmarks. | 9 | 9 |
 | 2026-12-31 | [WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene](https://arxiv.org/abs/2612.51197) | World Models: Video World Models, Interactive World Models | WorldRW uses a revisable 3D Gaussian scene as memory to generate more consistent, realistic long-range camera-controlled worlds. | 9 | 9 |
 | 2026-12-31 | [DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models](https://arxiv.org/abs/2612.51192) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Video World Models, Interactive World Models; Adaptation and Memory: Test-Time Learning | DreamOne improves robot generalization to unseen tasks by letting unified world-action models imagine, evaluate, and learn from successful video-only futures at test time. | 9 | 9 |
 | 2026-12-31 | [LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models](https://arxiv.org/abs/2612.51122) | World Models: Latent Action Models, Interactive World Models | LaFreeWM learns action-conditioned world models from unlabeled video, requiring action labels for only 1% of episodes while achieving strong planning performance. | 9 | 8 |

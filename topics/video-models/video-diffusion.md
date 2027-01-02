@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Video Diffusion
 
-**744 papers total**
+**745 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [Proxy2Policy: From a Single Image to Robot Policies via a Proxy Scene](https://arxiv.org/abs/2612.00289) | Embodied AI: Robot Learning and Manipulation; Video Generation and Understanding: Video Diffusion | Proxy2Policy synthesizes robot-policy demonstrations from a single RGB-D image by using a simplified proxy scene for reliable trajectories and video generation for realistic observations. | 9 | 8 |
 | 2026-12-31 | [Clio: Long Video Generation with Memory Caching](https://arxiv.org/abs/2612.51179) | Video Generation and Understanding: Video Diffusion | Clio enables efficient long-video generation by caching and retrieving compact segment-level memories to preserve coherence across distant scenes. | 8 | 7 |
 | 2026-12-31 | [ShadowFiend: HDR Lighting Tokens for Shadow-Consistent Vehicle Insertion in Driving Videos](https://arxiv.org/abs/2612.50313) | Video Generation and Understanding: Video Diffusion | ShadowFiend uses HDR lighting tokens to make inserted vehicles and their cast shadows match the lighting of real driving videos. | 7 | 7 |
 | 2026-12-31 | [Mask Fields in Video Diffusion Transformers: Diagnosing and Calibrating Internal Localization for Training-Free Editing](https://arxiv.org/abs/2612.50053) | Video Generation and Understanding: Video Diffusion | MAFIC calibrates unstable cross-attention fields into coherent, temporally stable video-editing masks without additional training or external segmenters. | 7 | 7 |

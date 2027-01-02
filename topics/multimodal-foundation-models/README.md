@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Multimodal Foundation Models
 
-**4090 papers total**
+**4094 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [SLIDE: Semantic Layout Information Decodability and Evolution in Vision-Language Models for Document Understanding](https://arxiv.org/abs/2612.51009) | Multimodal Foundation Models: Spatial Intelligence | SLIDE maps how geometric and logical document-layout signals emerge, evolve, and can be steered across VLM layers and modules. | 7 | 7 |
+| 2027-01-01 | [Beyond the Digits: How Typographic and Caption Cues Displace Numerical Grounding in Vision-Language Models](https://arxiv.org/abs/2612.42750) | Multimodal Foundation Models: Multimodal Large Language Models | Vision-language models can rely on typographic emphasis and captions instead of numerical values when interpreting tables, exposing a serious grounding weakness. | 6 | 6 |
+| 2027-01-01 | [Plann3r: Predicting Planning Costs Grounded in 3D](https://arxiv.org/abs/2612.24826) | Embodied AI: Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | Plann3r predicts 3D-grounded, pixel-level geodesic planning costs from images to improve robot navigation and enable sim-to-real deployment. | 8 | 7 |
+| 2027-01-01 | [Scaling Mixture-of-Experts Image Generators with Better Representations](https://arxiv.org/abs/2611.41781) | Multimodal Foundation Models; Efficient AI | Repr-MoE breaks the sparsity ceiling in image generation by combining large sparse expert capacity with semantically stronger visual representations. | 6 | 8 |
 | 2026-12-31 | [Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning](https://arxiv.org/abs/2612.51117) | Multimodal Foundation Models: Multimodal Large Language Models | Multimodal LLMs can answer graph state-tracking questions correctly while still relying on the order of updates, so evaluations should test confidence margins across histories with the same final state. | 6 | 7 |
 | 2026-12-31 | [Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents](https://arxiv.org/abs/2612.51095) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Multimodal Foundation Models: Spatial Intelligence | GPT-based robot coding agents can remain effective in simulated manipulation tasks despite missing, biased, or low-resolution spatial information, likely by using incremental visual feedback to correct their trajectories. | 7 | 6 |
 | 2026-12-31 | [TANDEM: An MLLM-Guided Policy for Tactile-Informed Manipulation Beyond Demonstrations](https://arxiv.org/abs/2612.51071) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Multimodal Foundation Models: Spatial Intelligence | TANDEM combines MLLM spatial guidance with tactile-aware learned control to improve manipulation beyond demonstrations, achieving strong real-world performance on tactile-dependent tasks. | 8 | 8 |

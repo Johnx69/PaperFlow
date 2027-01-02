@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Language Foundation Models
 
-**4998 papers total**
+**5002 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs](https://arxiv.org/abs/2612.48018) | Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | Retrieval-induced inhibition helps LLMs suppress outdated facts and recall the latest values without retraining or labels. | 8 | 8 |
+| 2027-01-01 | [In-gram: In-Context N-gram Memory for Hybrid Language Models with Fewer Attention Layers](https://arxiv.org/abs/2612.39155) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models, LLM Memory | In-gram adds constant-cost hashed N-gram memory to hybrid language models, enabling much longer-context recall with fewer softmax-attention layers and substantially less session state. | 7 | 8 |
+| 2027-01-01 | [Reasoning in Large Language Models Causes More Utilitarian Judgments](https://arxiv.org/abs/2612.38009) | Language Foundation Models: Large Language Models | Across 136 open-weight LLMs, enabling intermediate reasoning increased self- and other-sacrificial utilitarian judgments, paralleling a key human dual-process effect. | 5 | 5 |
+| 2027-01-01 | [Prefix-LM: Prefix-Invariant Transformers for Width-Adaptive Progressive Inference](https://arxiv.org/abs/2611.41819) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Prefix-LM enables width-adaptive, progressively refinable LLM inference by making smaller submodels’ representations prefixes of larger ones. | 7 | 8 |
 | 2026-12-31 | [Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning](https://arxiv.org/abs/2612.51130) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory, Long-Context Models | Sapience combines a replaceable transformer with a persistent, versioned memory store to support efficient long-context reasoning and continual learning. | 8 | 8 |
 | 2026-12-31 | [Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory](https://arxiv.org/abs/2612.51103) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | Continual learning requires more than preventing forgetting: models need explicit corrections and procedural training to reliably apply changed facts, while shared-memory retrieval can propagate updates without retraining. | 8 | 7 |
 | 2026-12-31 | [Retrieve, Expand, Decide: A Modular Design Framework for Long-Term Memory Access](https://arxiv.org/abs/2612.51072) | Language Foundation Models: LLM Memory | RED modularizes long-term memory access into Retrieve, Expand, and Decide components, enabling clearer evaluation, cross-system composition, and improved accuracy-cost tradeoffs. | 7 | 7 |

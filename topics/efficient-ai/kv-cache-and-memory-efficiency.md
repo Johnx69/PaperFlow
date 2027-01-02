@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # KV Cache and Memory Efficiency
 
-**1248 papers total**
+**1250 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [In-gram: In-Context N-gram Memory for Hybrid Language Models with Fewer Attention Layers](https://arxiv.org/abs/2612.39155) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models, LLM Memory | In-gram adds constant-cost hashed N-gram memory to hybrid language models, enabling much longer-context recall with fewer softmax-attention layers and substantially less session state. | 7 | 8 |
+| 2027-01-01 | [Prefix-LM: Prefix-Invariant Transformers for Width-Adaptive Progressive Inference](https://arxiv.org/abs/2611.41819) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Prefix-LM enables width-adaptive, progressively refinable LLM inference by making smaller submodels’ representations prefixes of larger ones. | 7 | 8 |
 | 2026-12-31 | [Understanding the Principles and Techniques of Efficient LLM Inference](https://arxiv.org/abs/2612.51084) | Efficient AI: KV Cache and Memory Efficiency | This paper develops principles for optimizing LLM inference across CPUs, GPUs, and heterogeneous systems, showing when switching processors between prompt processing and token generation can reduce latency. | 8 | 6 |
 | 2026-12-31 | [StateKV: Visibility-Aware KV Cache Management for Vision-Language-Action Policies](https://arxiv.org/abs/2612.50662) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Efficient AI: KV Cache and Memory Efficiency; Adaptation and Memory: Embodied Memory | StateKV improves bounded visual memory for history-dependent VLA manipulation by preserving spatially relevant pre-occlusion evidence and arm-motion events. | 9 | 8 |
 | 2026-12-31 | [Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs](https://arxiv.org/abs/2612.50393) | Efficient AI: Efficient Attention, KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | HyBridge accelerates long-context prefill for hybrid linear-attention LLMs by sharing full-attention KV caches while independently rewriting linear-attention states. | 8 | 8 |

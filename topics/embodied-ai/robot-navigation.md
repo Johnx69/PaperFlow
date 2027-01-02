@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Robot Navigation
 
-**1504 papers total**
+**1507 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [LaGym: Optimizing Autonomous Driving through Closed-Loop Interaction with Latent World Models](https://arxiv.org/abs/2612.48061) | Embodied AI: Robot Navigation, Robot Learning and Manipulation; World Models: Interactive World Models | LaGym enables end-to-end autonomous-driving policy learning through closed-loop interaction with latent world models, achieving strong closed- and open-loop performance across multiple benchmarks. | 9 | 9 |
+| 2027-01-01 | [Plann3r: Predicting Planning Costs Grounded in 3D](https://arxiv.org/abs/2612.24826) | Embodied AI: Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | Plann3r predicts 3D-grounded, pixel-level geodesic planning costs from images to improve robot navigation and enable sim-to-real deployment. | 8 | 7 |
+| 2027-01-01 | [ASAP: Arbitrary-Step Safe Planning with MeanFlow and Control Barrier Functions](https://arxiv.org/abs/2611.41794) | Embodied AI: Robot Navigation, Robot Learning and Manipulation | ASAP enables fast, formally safe robotic planning with any number of MeanFlow sampling steps, including one-step generation. | 8 | 8 |
 | 2026-12-31 | [Mamba4RIO: Learned 4D Radar-Inertial Odometry with Selective State Space Models](https://arxiv.org/abs/2612.50892) | Embodied AI: Robot Navigation | Mamba4RIO is a causal, linear-time Mamba-based radar–inertial odometry system that robustly fuses asynchronous 4D radar and IMU data. | 8 | 7 |
 | 2026-12-31 | [GRC-DM: Geometry-Robust Conflict-Aware Decision-Making for Unsignalized Intersections](https://arxiv.org/abs/2612.50878) | Embodied AI: Robot Navigation | GRC-DM improves zero-shot safety across unseen unsignalized-intersection geometries by using conflict-point-relative, permutation-invariant state representations, though with reduced efficiency. | 7 | 7 |
 | 2026-12-31 | [NYU-FrodoBots-27K: A Large-Scale Dataset and Benchmark for Critical Events in Sidewalk Navigation](https://arxiv.org/abs/2612.50803) | Embodied AI: Robot Navigation | NYU-FrodoBots-27K is a large multimodal dataset and benchmark for anticipating rare critical events in sidewalk-robot navigation, revealing limited and poorly timed anticipation by existing models. | 8 | 6 |

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Vision-Language Navigation
 
-**340 papers total**
+**341 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness](https://arxiv.org/abs/2612.30218) | Embodied AI: Vision-Language Navigation; Adaptation and Memory: Embodied Memory | Etak enables training-free general embodied navigation by combining VLM supervision, VLN execution, and an evolving memory of raw experiences to plan and verify routes across tasks. | 8 | 7 |
 | 2026-12-31 | [ZYT-MoBoT-0.5: A Generalist Robot Mobility System](https://arxiv.org/abs/2612.50262) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | ZYT-MoBoT-0.5 is a generalist robot mobility system that combines spatial reasoning, tool use, and real-time control for long-horizon navigation in diverse environments. | 9 | 8 |
 | 2026-12-31 | [SCGNav: Spatial Cognition-Guided Object Goal Navigation with Vision-Language Models](https://arxiv.org/abs/2612.49811) | Embodied AI: Vision-Language Navigation, Robot Navigation; Multimodal Foundation Models: Spatial Intelligence | SCGNav uses closed-loop semantic, geometric, and active-recheck reasoning with a fixed vision-language model to improve object-goal navigation in unseen environments. | 9 | 8 |
 | 2026-12-31 | [MURIS: A Map-Centric Multimodal Model and Benchmark for Indoor Spatial Reasoning](https://arxiv.org/abs/2611.41423) | Embodied AI: Vision-Language Navigation; Multimodal Foundation Models: Spatial Intelligence | MURIS introduces a benchmark and training resource for evaluating and improving multimodal models’ direct visual reasoning over indoor maps. | 9 | 8 |

@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Continual and Online Learning
 
-**1231 papers total**
+**1232 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [Self-evolving AI agents acquire and transfer experimental know-how](https://arxiv.org/abs/2612.48797) | Adaptation and Memory: Continual and Online Learning, Embodied Memory | eSPIRIT enables AI agents to accumulate and transfer practical experimental know-how, improving their ability to design and control physical systems. | 7 | 8 |
 | 2026-12-31 | [Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning](https://arxiv.org/abs/2612.51130) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory, Long-Context Models | Sapience combines a replaceable transformer with a persistent, versioned memory store to support efficient long-context reasoning and continual learning. | 8 | 8 |
 | 2026-12-31 | [Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory](https://arxiv.org/abs/2612.51103) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | Continual learning requires more than preventing forgetting: models need explicit corrections and procedural training to reliably apply changed facts, while shared-memory retrieval can propagate updates without retraining. | 8 | 7 |
 | 2026-12-31 | [Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts](https://arxiv.org/abs/2612.51092) | Adaptation and Memory: Continual and Online Learning | SERG enables agents to reuse workflows while adapting error corrections to organization-specific policies without changing model weights. | 7 | 7 |

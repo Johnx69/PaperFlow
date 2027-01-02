@@ -6,10 +6,14 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Adaptation and Memory
 
-**2846 papers total**
+**2850 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [In-context calibration enables universal motor decoding across individuals, tasks and species](https://arxiv.org/abs/2612.49156) | Adaptation and Memory: Test-Time Learning | PANEA enables rapid, fine-tuning-free motor decoding across new individuals, tasks, sessions, and species using only a few calibration trials. | 6 | 8 |
+| 2027-01-01 | [Self-evolving AI agents acquire and transfer experimental know-how](https://arxiv.org/abs/2612.48797) | Adaptation and Memory: Continual and Online Learning, Embodied Memory | eSPIRIT enables AI agents to accumulate and transfer practical experimental know-how, improving their ability to design and control physical systems. | 7 | 8 |
+| 2027-01-01 | [Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs](https://arxiv.org/abs/2612.48018) | Adaptation and Memory: Test-Time Learning; Language Foundation Models: LLM Memory | Retrieval-induced inhibition helps LLMs suppress outdated facts and recall the latest values without retraining or labels. | 8 | 8 |
+| 2027-01-01 | [Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness](https://arxiv.org/abs/2612.30218) | Embodied AI: Vision-Language Navigation; Adaptation and Memory: Embodied Memory | Etak enables training-free general embodied navigation by combining VLM supervision, VLN execution, and an evolving memory of raw experiences to plan and verify routes across tasks. | 8 | 7 |
 | 2026-12-31 | [DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models](https://arxiv.org/abs/2612.51192) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; World Models: Video World Models, Interactive World Models; Adaptation and Memory: Test-Time Learning | DreamOne improves robot generalization to unseen tasks by letting unified world-action models imagine, evaluate, and learn from successful video-only futures at test time. | 9 | 9 |
 | 2026-12-31 | [Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning](https://arxiv.org/abs/2612.51130) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory, Long-Context Models | Sapience combines a replaceable transformer with a persistent, versioned memory store to support efficient long-context reasoning and continual learning. | 8 | 8 |
 | 2026-12-31 | [Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory](https://arxiv.org/abs/2612.51103) | Adaptation and Memory: Continual and Online Learning; Language Foundation Models: LLM Memory | Continual learning requires more than preventing forgetting: models need explicit corrections and procedural training to reliably apply changed facts, while shared-memory retrieval can propagate updates without retraining. | 8 | 7 |

@@ -6,10 +6,13 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Efficient AI
 
-**4531 papers total**
+**4534 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [In-gram: In-Context N-gram Memory for Hybrid Language Models with Fewer Attention Layers](https://arxiv.org/abs/2612.39155) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models, LLM Memory | In-gram adds constant-cost hashed N-gram memory to hybrid language models, enabling much longer-context recall with fewer softmax-attention layers and substantially less session state. | 7 | 8 |
+| 2027-01-01 | [Prefix-LM: Prefix-Invariant Transformers for Width-Adaptive Progressive Inference](https://arxiv.org/abs/2611.41819) | Efficient AI: KV Cache and Memory Efficiency; Language Foundation Models: Large Language Models | Prefix-LM enables width-adaptive, progressively refinable LLM inference by making smaller submodels’ representations prefixes of larger ones. | 7 | 8 |
+| 2027-01-01 | [Scaling Mixture-of-Experts Image Generators with Better Representations](https://arxiv.org/abs/2611.41781) | Multimodal Foundation Models; Efficient AI | Repr-MoE breaks the sparsity ceiling in image generation by combining large sparse expert capacity with semantically stronger visual representations. | 6 | 8 |
 | 2026-12-31 | [Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer](https://arxiv.org/abs/2612.51096) | Efficient AI: Token Pruning and Eviction | Controlled GRPO makes a variable-loop transformer shorten its reasoning scaffolding, but not transfer multi-hop composition into latent loops. | 7 | 7 |
 | 2026-12-31 | [Understanding the Principles and Techniques of Efficient LLM Inference](https://arxiv.org/abs/2612.51084) | Efficient AI: KV Cache and Memory Efficiency | This paper develops principles for optimizing LLM inference across CPUs, GPUs, and heterogeneous systems, showing when switching processors between prompt processing and token generation can reduce latency. | 8 | 6 |
 | 2026-12-31 | [The Weight of Intelligence: How Many Experts Does a Robot Need?](https://arxiv.org/abs/2612.51082) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Efficient AI | Pruning rarely used Mixture-of-Experts components can make large robot-use language models much smaller with little loss in control performance. | 8 | 7 |

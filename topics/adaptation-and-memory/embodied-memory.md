@@ -6,10 +6,12 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # Embodied Memory
 
-**619 papers total**
+**621 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [Self-evolving AI agents acquire and transfer experimental know-how](https://arxiv.org/abs/2612.48797) | Adaptation and Memory: Continual and Online Learning, Embodied Memory | eSPIRIT enables AI agents to accumulate and transfer practical experimental know-how, improving their ability to design and control physical systems. | 7 | 8 |
+| 2027-01-01 | [Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness](https://arxiv.org/abs/2612.30218) | Embodied AI: Vision-Language Navigation; Adaptation and Memory: Embodied Memory | Etak enables training-free general embodied navigation by combining VLM supervision, VLN execution, and an evolving memory of raw experiences to plan and verify routes across tasks. | 8 | 7 |
 | 2026-12-31 | [StateKV: Visibility-Aware KV Cache Management for Vision-Language-Action Policies](https://arxiv.org/abs/2612.50662) | Embodied AI: Vision-Language-Action, Robot Learning and Manipulation; Efficient AI: KV Cache and Memory Efficiency; Adaptation and Memory: Embodied Memory | StateKV improves bounded visual memory for history-dependent VLA manipulation by preserving spatially relevant pre-occlusion evidence and arm-motion events. | 9 | 8 |
 | 2026-12-31 | [RoboMME-Tempo: Benchmarking and Mitigating Temporal Shortcuts in Robotic Memory](https://arxiv.org/abs/2612.50651) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | RoboMME-Tempo exposes severe temporal shortcut failures in robotic memory, while TDSG substantially improves robustness across execution tempos. | 8 | 7 |
 | 2026-12-31 | [TaskJev: Streaming Execution Monitoring for Hierarchical Robotic Agents](https://arxiv.org/abs/2612.50648) | Embodied AI: Robot Learning and Manipulation; Adaptation and Memory: Embodied Memory | TaskJev is a streaming visual verifier that enables hierarchical robotic agents to monitor execution continuously, reducing VLM calls and improving task success over periodic monitoring. | 8 | 7 |

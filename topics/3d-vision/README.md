@@ -6,10 +6,11 @@ SOURCE: configs/topics.yaml + data/papers.json
 
 # 3D Vision
 
-**2013 papers total**
+**2014 papers total**
 
 | Date | Paper | Topics | TL;DR | Rel. | Nov. |
 |---|---|---|---|---:|---:|
+| 2027-01-01 | [ARISA: Adaptive Residual Image Sampling Architecture for UAV LiDAR Point Cloud Semantic Segmentation Using Multimodality](https://arxiv.org/abs/2612.51029) | 3D Vision | ARISA improves UAV LiDAR semantic segmentation by adaptively refining RGB sampling locations to reduce multimodal misregistration near boundaries and occlusions. | 6 | 6 |
 | 2026-12-31 | [Circular Topological Transforms: Geometric Chirality with Completeness](https://arxiv.org/abs/2612.51048) | 3D Vision | CIRCUiT converts injective directional transforms into representations that are both rotation/translation-complete and sensitive to molecular chirality. | 6 | 8 |
 | 2026-12-31 | [PHAME: Polar Hierarchical Adaptive Multi-task Encoder for Joint 3D Detection and Occupancy Prediction](https://arxiv.org/abs/2612.50817) | 3D Vision | PHAME improves joint 3D detection and occupancy prediction by correcting multimodal BEV misalignment through adaptive geometric fusion and task-aware learning. | 7 | 6 |
 | 2026-12-31 | [Turning Aerial LiDAR Surveys into Digital Twins for Model Training with Racine-Lidar-F](https://arxiv.org/abs/2612.50694) | 3D Vision | Racine-Lidar-F labels aerial LiDAR points into seven French Lidar HD classes and converts them into accurate digital-twin surfaces for perception and control model training. | 6 | 6 |
